@@ -25,12 +25,12 @@ export default function SeriesSections() {
       <Scene id="help">
         <HowIHelp />
       </Scene>
-      <Scene id="stage">
+      <Scene id="stage" className="!pb-0">
         <Stage />
       </Scene>
-      <Scene id="framework">
+      {/* <Scene id="framework">
         <Framework />
-      </Scene>
+      </Scene> */}
       <Scene id="courses" className="!py-0 sm:!py-0">
         <Courses />
       </Scene>

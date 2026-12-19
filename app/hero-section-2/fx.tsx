@@ -20,7 +20,7 @@ function useMedia(query: string) {
 export const useFinePointer = () => useMedia("(hover: hover) and (pointer: fine)");
 export const useReducedMotionPref = () => useMedia("(prefers-reduced-motion: reduce)");
 
-export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; strength?: number }) {
+export function Magnetic({ children, strength = 0.35, className = "" }: { children: ReactNode; strength?: number; className?: string }) {
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const x = useSpring(0, { stiffness: 220, damping: 18 });
@@ -39,7 +39,7 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
   };
 
   return (
-    <motion.span className="inline-flex" style={{ x, y }} onPointerMove={onMove} onPointerLeave={reset}>
+    <motion.span className={`inline-flex ${className}`} style={{ x, y }} onPointerMove={onMove} onPointerLeave={reset}>
       {children}
     </motion.span>
   );
