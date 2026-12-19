@@ -1,14 +1,15 @@
 .hero {
-  --red: #ff1f1f;
-  --red-deep: #c90d0d;
+  --red: #e5132b;
+  --red-deep: #b30f22;
   --pad: clamp(20px, 3.7vw, 58px);
   position: relative;
   overflow: hidden;
   padding-top: 78px;
   background:
-    radial-gradient(60% 55% at 56% 52%, rgba(150, 0, 0, 0.38), transparent 70%),
-    radial-gradient(120% 80% at 50% 0%, #111012 0%, #0a0a0b 60%),
-    #0a0a0b;
+    radial-gradient(60% 55% at 56% 52%, rgba(229, 19, 43, 0.35), transparent 70%),
+    radial-gradient(90% 70% at 88% 96%, rgba(90, 20, 120, 0.25), transparent 70%),
+    radial-gradient(120% 80% at 50% 0%, #111012 0%, #07070a 60%),
+    #07070a;
   color: #fff;
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
@@ -31,8 +32,8 @@
   height: 80%;
   background: radial-gradient(
     50% 50% at 55% 45%,
-    rgba(255, 20, 20, 0.42),
-    rgba(180, 0, 0, 0.18) 45%,
+    rgba(229, 19, 43, 0.45),
+    rgba(120, 8, 20, 0.18) 45%,
     transparent 72%
   );
   filter: blur(20px);
@@ -84,8 +85,8 @@
   width: 100%;
   height: auto;
   filter: brightness(0.66) contrast(1.12) saturate(0.95)
-    drop-shadow(16px -6px 34px rgba(255, 25, 25, 0.55))
-    drop-shadow(-10px 0 30px rgba(255, 25, 25, 0.25));
+    drop-shadow(12px -4px 24px rgba(229, 19, 43, 0.1))
+    drop-shadow(-8px 0 22px rgba(229, 19, 43, 0.1));
 }
 
 .portraitTint {
@@ -96,8 +97,8 @@
   mask-image: url("/images/sagar-blazer.png");
   mask-size: 100% 100%;
   background:
-    linear-gradient(100deg, rgba(0, 0, 0, 0.55) 0%, transparent 30%, transparent 55%, rgba(255, 30, 30, 0.55) 82%, rgba(255, 30, 30, 0.75) 100%),
-    linear-gradient(to bottom, transparent 45%, rgba(120, 0, 0, 0.45) 100%);
+    linear-gradient(100deg, rgba(0, 0, 0, 0.55) 0%, transparent 30%, transparent 55%, rgba(229, 19, 43, 0.55) 82%, rgba(229, 19, 43, 0.75) 100%),
+    linear-gradient(to bottom, transparent 45%, rgba(120, 10, 20, 0.45) 100%);
   mix-blend-mode: hard-light;
   opacity: 0.85;
 }
@@ -188,14 +189,14 @@
 
 .name {
   margin: 0;
-  font-family: var(--font-anton), Impact, sans-serif;
+  font-family: var(--font-series-display), "Bebas Neue", Impact, sans-serif;
   font-weight: 400;
-  font-size: clamp(104px, 10.4vw, 164px);
+  font-size: clamp(88px, 8.8vw, 132px);
   line-height: 0.98;
   text-transform: uppercase;
-  letter-spacing: -0.005em;
+  letter-spacing: 0.01em;
   color: #fff;
-  text-shadow: 0 6px 30px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
 }
 
 .dot {
@@ -238,14 +239,12 @@
   color: #fff;
   font-weight: 700;
   font-size: 19px;
-  box-shadow: 0 10px 30px -8px rgba(255, 31, 31, 0.6);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
 .cta:hover {
-  background: #ff3535;
+  background: #ff3d5a;
   transform: translateY(-2px);
-  box-shadow: 0 16px 40px -10px rgba(255, 31, 31, 0.8);
 }
 
 .ctaIcon {
@@ -303,13 +302,13 @@
   height: 8px;
   border-radius: 50%;
   background: var(--red);
-  box-shadow: 0 0 0 0 rgba(255, 31, 31, 0.6);
+  box-shadow: 0 0 0 0 rgba(229, 19, 43, 0.6);
   animation: pulse 2s ease-out infinite;
 }
 
 @keyframes pulse {
   to {
-    box-shadow: 0 0 0 10px rgba(255, 31, 31, 0);
+    box-shadow: 0 0 0 10px rgba(229, 19, 43, 0);
   }
 }
 
@@ -422,7 +421,7 @@
 }
 
 .watch:hover .playRing {
-  background: rgba(255, 31, 31, 0.15);
+  background: rgba(229, 19, 43, 0.15);
 }
 
 .playIcon {
@@ -751,8 +750,8 @@
   position: absolute;
   bottom: -10px;
   border-radius: 50%;
-  background: #ff3b3b;
-  box-shadow: 0 0 8px 2px rgba(255, 40, 40, 0.7);
+  background: #e5132b;
+  box-shadow: 0 0 8px 2px rgba(229, 19, 43, 0.7);
   opacity: 0;
   animation: ember 10s linear infinite;
 }
@@ -830,10 +829,10 @@
 @keyframes dotBlink {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 31, 31, 0);
+    box-shadow: 0 0 0 0 rgba(229, 19, 43, 0);
   }
   50% {
-    box-shadow: 0 0 22px 4px rgba(255, 31, 31, 0.65);
+    box-shadow: 0 0 22px 4px rgba(229, 19, 43, 0.65);
   }
 }
 
@@ -919,7 +918,7 @@
 .progressFx {
   position: relative;
   overflow: hidden;
-  background: rgba(255, 31, 31, 0.3);
+  background: rgba(229, 19, 43, 0.3);
 }
 
 .progressFx::after {
@@ -952,7 +951,7 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, var(--red), rgba(255, 31, 31, 0));
+  background: linear-gradient(90deg, var(--red), rgba(229, 19, 43, 0));
   transform-origin: left;
   scale: 0 1;
   animation: lineDraw 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0s) + 0.5s) both;
@@ -971,7 +970,7 @@
 
 .statsFx li:hover strong {
   translate: 6px 0;
-  text-shadow: 0 0 24px rgba(255, 31, 31, 0.6);
+  text-shadow: 0 0 24px rgba(229, 19, 43, 0.6);
 }
 
 @media (max-width: 1024px) {

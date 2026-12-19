@@ -62,7 +62,7 @@ export default function About() {
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                 <div>
                   <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{t("STARRING")}</p>
-                  <p className="font-display text-3xl leading-none text-bone">Sagar Babar</p>
+                  <p className="font-display text-3xl leading-none text-bone">{t("Sagar Babar")}</p>
                 </div>
                 <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">TOP 100</span>
               </div>

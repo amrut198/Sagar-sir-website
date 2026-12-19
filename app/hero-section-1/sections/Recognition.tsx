@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { stage } from "../../hero-section-2/sections/data";
 import { Reveal, SectionTitle } from "./ui";
+import { useLanguage } from "../../i18n";
 
 const credentials = [
   { title: "Top 100 Impact Leader", sub: "2021" },
@@ -13,11 +14,12 @@ const credentials = [
 ];
 
 export default function Recognition() {
+  const { t } = useLanguage();
   const [first, second] = stage.moments;
 
   return (
     <section id="recognition" className="mx-auto max-w-[1560px] px-[clamp(20px,3.7vw,58px)] pt-16">
-      <SectionTitle index="04" label="Recognition" script="A legacy of" title="Global Recognition" aside={<p className="max-w-sm text-ash">{stage.sub}</p>} />
+      <SectionTitle index="04" label={t("Recognition")} script={t("A legacy of")} title={t("Global Recognition")} aside={<p className="max-w-sm text-ash">{t(stage.sub)}</p>} />
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
         <Reveal className="lg:col-span-7">
@@ -35,9 +37,9 @@ export default function Recognition() {
               key={c.title}
               className={`border-b border-white/10 py-7 sm:px-5 lg:border-b-0 ${i > 0 ? "lg:border-l" : ""} ${i % 2 === 1 ? "sm:border-l lg:border-l" : ""}`}
             >
-              <span aria-hidden className="mb-4 block size-2.5 bg-blaze" />
-              <p className="font-poster text-[1.55rem] uppercase leading-[1.02] text-bone">{c.title}</p>
-              <p className="mt-2 text-sm text-ash">{c.sub}</p>
+              <span aria-hidden className="mb-4 block size-2.5 bg-[radial-gradient(closest-side,#e5132b52,#e5132b12_55%,#0000)]" />
+              <p className="font-display text-[1.55rem] uppercase leading-[1.02] text-bone">{t(c.title)}</p>
+              <p className="mt-2 text-sm text-ash">{t(c.sub)}</p>
             </li>
           ))}
         </ul>
@@ -47,6 +49,7 @@ export default function Recognition() {
 }
 
 function Photo({ moment, large = false }: { moment: (typeof stage.moments)[number]; large?: boolean }) {
+  const { t } = useLanguage();
   return (
     <figure className="group relative">
       <div className="relative aspect-[1896/830] overflow-hidden rounded-[4px] ring-1 ring-white/10">
@@ -59,10 +62,10 @@ function Photo({ moment, large = false }: { moment: (typeof stage.moments)[numbe
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       </div>
-      <figcaption className="relative -mt-6 ml-5 inline-flex items-center gap-3 rounded-[4px] bg-blaze px-5 py-3 shadow-[0_14px_40px_-12px_rgba(229,19,43,0.7)]">
+      <figcaption className="relative -mt-6 ml-5 inline-flex items-center gap-3 rounded-[4px] bg-[radial-gradient(closest-side,#e5132b52,#e5132b12_55%,#0000)] px-5 py-3">
         <span aria-hidden className="size-2 bg-white" />
-        <span className={`font-poster uppercase leading-none text-bone ${large ? "text-[clamp(1.3rem,2vw,1.8rem)]" : "text-[clamp(1.1rem,1.6vw,1.45rem)]"}`}>
-          {moment.caption}
+        <span className={`font-display uppercase leading-none text-bone ${large ? "text-[clamp(1.3rem,2vw,1.8rem)]" : "text-[clamp(1.1rem,1.6vw,1.45rem)]"}`}>
+          {t(moment.caption)}
         </span>
       </figcaption>
     </figure>

@@ -22,6 +22,7 @@ import {
   useTransform,
 } from "motion/react";
 import styles from "./Hero.module.css";
+import { useLanguage } from "../i18n";
 
 const stats = [
   { value: "5000+", label: ["Learners", "enrolled"] },
@@ -31,22 +32,22 @@ const stats = [
 
 const cursors: { x: number; y: number; c: string; d: number }[] = [
   { x: 24.8, y: 3.5, c: "#ffffff", d: 0 },
-  { x: 16.3, y: 8.3, c: "#a5f3fc", d: 1.2 },
-  { x: 14.8, y: 14, c: "#f9a8d4", d: 2.1 },
-  { x: 8.2, y: 27.7, c: "#f9a8d4", d: 0.6 },
+  { x: 16.3, y: 8.3, c: "#ff5a6e", d: 1.2 },
+  { x: 14.8, y: 14, c: "#ff8a9a", d: 2.1 },
+  { x: 8.2, y: 27.7, c: "#ff8a9a", d: 0.6 },
   { x: 29.3, y: 27.4, c: "#ffffff", d: 1.7 },
   { x: 32.5, y: 25.3, c: "#ffffff", d: 2.6 },
   { x: 37.6, y: 32.3, c: "#ffffff", d: 0.9 },
-  { x: 85.4, y: 7.5, c: "#f9a8d4", d: 1.4 },
-  { x: 97.1, y: 4.7, c: "#a5f3fc", d: 2.3 },
+  { x: 85.4, y: 7.5, c: "#ff8a9a", d: 1.4 },
+  { x: 97.1, y: 4.7, c: "#ff5a6e", d: 2.3 },
   { x: 76.2, y: 17.2, c: "#ffffff", d: 0.3 },
   { x: 84.7, y: 17.5, c: "#ffffff", d: 1.9 },
-  { x: 71.4, y: 29, c: "#f9a8d4", d: 2.8 },
+  { x: 71.4, y: 29, c: "#ff8a9a", d: 2.8 },
   { x: 48, y: 43.5, c: "#ffffff", d: 1.1 },
   { x: 61, y: 53.4, c: "#ffffff", d: 0.4 },
   { x: 48.5, y: 58.7, c: "#ffffff", d: 2.4 },
-  { x: 57.6, y: 73.7, c: "#a5f3fc", d: 1.6 },
-  { x: 61.3, y: 77.7, c: "#d8b4fe", d: 0.8 },
+  { x: 57.6, y: 73.7, c: "#ff5a6e", d: 1.6 },
+  { x: 61.3, y: 77.7, c: "#ff3d5a", d: 0.8 },
 ];
 
 const embers = [
@@ -96,6 +97,16 @@ function CountUp({ value, delay }: { value: string; delay: number }) {
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const { t } = useLanguage();
+
+  // Devanagari must be split per grapheme (not code unit) or the matras break apart
+  const name = t("Sagar");
+  const nameChars =
+    "Segmenter" in Intl
+      ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(name), (s) => s.segment)
+      : name === "Sagar"
+        ? name.split("")
+        : [name];
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -122,7 +133,7 @@ export default function Hero() {
   const glowY = useTransform(py, [-1, 1], [-25, 25]);
   const spotX = useMotionValue(-1000);
   const spotY = useMotionValue(-1000);
-  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${spotX}px ${spotY}px, rgba(255, 40, 40, 0.16), transparent 65%)`;
+  const spotlight = useMotionTemplate`radial-gradient(420px circle at ${spotX}px ${spotY}px, rgba(229, 19, 43, 0.16), transparent 65%)`;
 
   const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (reduce || e.pointerType !== "mouse") return;
@@ -179,9 +190,9 @@ export default function Hero() {
         >
           <defs>
             <linearGradient id="heroWordFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ff1414" />
-              <stop offset="0.45" stopColor="#d40a0a" />
-              <stop offset="1" stopColor="#5c0303" />
+              <stop offset="0" stopColor="#ff3d5a" />
+              <stop offset="0.45" stopColor="#e5132b" />
+              <stop offset="1" stopColor="#6e0d1d" />
             </linearGradient>
             <linearGradient id="heroWordShine" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -202,7 +213,7 @@ export default function Hero() {
               )}
             </linearGradient>
           </defs>
-          <text
+          {/* <text
             x="0"
             y="420"
             textLength="1430"
@@ -220,7 +231,7 @@ export default function Hero() {
             className={styles.wordShine}
           >
             PORTFÓLIO
-          </text>
+          </text> */}
         </motion.svg>
 
         <div className={styles.portrait} aria-hidden>
@@ -251,43 +262,41 @@ export default function Hero() {
 
         <motion.div className={styles.left} style={{ y: leftY, opacity: textOpacity }}>
           <div className={`${styles.tags} ${styles.reveal}`} style={{ "--d": "0.15s" } as CSSProperties}>
-            <p className={styles.tagRed}>Marathi SME Business Coach</p>
+            <p className={styles.tagRed}>{t("Marathi SME Business Coach")}</p>
             <p className={styles.tagWhite}>
-              Entrepreneur <i /> Educator <i /> Speaker
+              {t("Entrepreneur")} <i /> {t("Educator")} <i /> {t("Speaker")}
             </p>
           </div>
 
           <div className={styles.intro}>
-            <p className={`${styles.hi} ${styles.reveal}`} style={{ "--d": "0.4s" } as CSSProperties}>Hi, I&rsquo;m</p>
+            <p className={`${styles.hi} ${styles.reveal}`} style={{ "--d": "0.4s" } as CSSProperties}>{t("Hi, I'm")}</p>
             <h1 className={`${styles.name} ${styles.reveal}`} style={{ "--d": "0.5s" } as CSSProperties}>
               <span aria-hidden>
-                {"Sagar".split("").map((ch, i) => (
+                {nameChars.map((ch, i) => (
                   <span key={i} className={styles.char} style={{ "--i": i } as CSSProperties}>
                     {ch}
                   </span>
                 ))}
               </span>
               <span className={styles.dot} aria-hidden />
-              <span className="sr-only">Sagar</span>
-              <span className="sr-only"> Babar</span>
+              <span className="sr-only">{t("Sagar")}</span>
+              <span className="sr-only"> {t("Babar")}</span>
             </h1>
             <p className={`${styles.role} ${styles.reveal}`} style={{ "--d": "0.62s" } as CSSProperties}>
-              Business Coach &amp;
+              {t("Business Coach &")}
               <br />
-              Chief AI Officer
+              {t("Chief AI Officer")}
             </p>
             <p className={`${styles.lead} ${styles.reveal}`} style={{ "--d": "0.7s" } as CSSProperties}>
-              I help entrepreneurs build businesses that last &mdash; through
-              clarity, systems, and disciplined execution, taught in simple
-              Marathi.
+              {t("I help entrepreneurs build businesses that last through clarity, systems, and disciplined execution, taught in simple Marathi.")}
             </p>
             <Link href="/all-courses" className={`${styles.cta} ${styles.ctaFx} ${styles.reveal}`} style={{ "--d": "0.8s" } as CSSProperties}>
-              Explore Courses
+              {t("Explore Courses")}
               <ArrowRight className={styles.ctaIcon} strokeWidth={2.2} />
             </Link>
             <p className={`${styles.location} ${styles.reveal}`} style={{ "--d": "0.88s" } as CSSProperties}>
               <MapPin className={styles.pin} strokeWidth={2} />
-              Online <i /> Courses in Marathi
+              {t("Online")} <i /> {t("Courses in Marathi")}
             </p>
           </div>
         </motion.div>
@@ -298,7 +307,7 @@ export default function Hero() {
         >
           <p className={`${styles.available} ${styles.reveal}`} style={{ "--d": "0.2s" } as CSSProperties}>
             <span className={styles.liveDot} />
-            Top 100 Impact Leader · 2021
+            {t("Top 100 Impact Leader · 2021")}
           </p>
 
           <div className={styles.rightBody}>
@@ -306,10 +315,7 @@ export default function Hero() {
               <span className={`${styles.taglineIcon} ${styles.spin}`}>
                 <Asterisk strokeWidth={2.2} />
               </span>
-              <p>
-                Building businesses
-                that last.
-              </p>
+              <p>{t("Building businesses that last.")}</p>
             </div>
 
             <ul className={`${styles.stats} ${styles.statsFx}`}>
@@ -321,10 +327,8 @@ export default function Hero() {
                 >
                   <CountUp value={s.value} delay={0.8 + i * 0.1} />
                   <span>
-                    {s.label[0]}
-                    {s.label[1]}
-                    {s.link 
-                    }
+                    {t(s.label[0])}
+                    {t(s.label[1])}
                   </span>
                 </li>
               ))}
@@ -338,9 +342,9 @@ export default function Hero() {
           <span className={`${styles.playRing} ${styles.ripple}`}>
             <Play className={styles.playIcon} />
           </span>
-          <span className={styles.watchText}>1-on-1 Mentorship</span>
+          <span className={styles.watchText}>{t("1-on-1 Mentorship")}</span>
           <span className={styles.crumbs}>
-            Business 1.0 <em>/</em> Sales &amp; Marketing
+            {t("Business 1.0")} <em>/</em> {t("Sales & Marketing")}
           </span>
         </Link>
 
@@ -351,16 +355,16 @@ export default function Hero() {
             ))}
           </div>
           <p className={styles.playerStats}>
-            5000+ Learners <span>|</span> 200M+ Reach
+            {t("5000+ Learners")} <span>|</span> {t("200M+ Reach")}
           </p>
           <span className={`${styles.progress} ${styles.progressFx}`} />
           <span className={styles.sep} />
-          <span className={styles.action}>Join Now</span>
+          <span className={styles.action}>{t("Join Now")}</span>
           <span className={styles.speed}>1×</span>
           <RotateCw className={styles.replay} strokeWidth={2} />
         </div>
 
-        <p className={styles.selected}>Courses / Mentorship / Community</p>
+        <p className={styles.selected}>{t("Courses / Mentorship / Community")}</p>
       </div>
     </section>
   );

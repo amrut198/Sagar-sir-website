@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { courses, coursesIntro, type Course } from "../../hero-section-2/sections/data";
 import { RedButton, Reveal, SectionTitle } from "./ui";
+import { useLanguage } from "../../i18n";
 
 const fallback: Record<string, { src: string; position: string }> = {
   "business-canvas": { src: "/images/sagar-sb3.png", position: "50% 25%" },
@@ -16,17 +17,18 @@ function photoFor(c: Course) {
 }
 
 export default function Courses() {
+  const { t } = useLanguage();
   return (
     <section id="courses" className="mx-auto max-w-[1560px] px-[clamp(20px,3.7vw,58px)] pt-16">
       <SectionTitle
         index="05"
-        label="Courses"
-        title="Our Courses"
+        label={t("Courses")}
+        title={t("Our Courses")}
         aside={
           <div className="max-w-md">
-            <p className="text-ash">{coursesIntro}</p>
+            <p className="text-ash">{t(coursesIntro)}</p>
             <div className="mt-6">
-              <RedButton href="/all-courses">All Courses</RedButton>
+              <RedButton href="/all-courses">{t("All Courses")}</RedButton>
             </div>
           </div>
         }
@@ -44,6 +46,7 @@ export default function Courses() {
 }
 
 function CourseCard({ course, index, featured }: { course: Course; index: number; featured: boolean }) {
+  const { t } = useLanguage();
   const photo = photoFor(course);
   return (
     <Link
@@ -60,28 +63,28 @@ function CourseCard({ course, index, featured }: { course: Course; index: number
           style={{ objectPosition: photo.position }}
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-coal-2 via-transparent to-transparent" />
-        <span className="absolute left-4 top-4 rounded-[4px] bg-blaze px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-bone">
-          Course {String(index + 1).padStart(2, "0")}
+        <span className="absolute left-4 top-4 rounded-[4px] bg-[radial-gradient(closest-side,#e5132b52,#e5132b12_55%,#0000)] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-bone">
+          {t("Course")} {String(index + 1).padStart(2, "0")}
         </span>
       </div>
 
       <div className={`flex flex-1 flex-col p-6 ${featured ? "sm:p-8" : ""}`}>
-        <h3 className={`font-poster uppercase leading-[0.95] text-bone ${featured ? "text-[clamp(2.2rem,4vw,3.4rem)]" : "text-[2rem]"}`}>{course.title}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-ash">{course.logline}</p>
+        <h3 className={`font-display uppercase leading-[0.95] text-bone ${featured ? "text-[clamp(2.2rem,4vw,3.4rem)]" : "text-[2rem]"}`}>{t(course.title)}</h3>
+        <p className="mt-3 text-[15px] leading-relaxed text-ash">{t(course.logline)}</p>
         <ul className={`mt-5 space-y-2.5 ${featured ? "sm:grid sm:grid-cols-3 sm:gap-5 sm:space-y-0" : ""}`}>
           {course.bullets.map((b) => (
             <li key={b} className="flex gap-3 text-sm leading-snug text-bone/85">
-              <span aria-hidden className="mt-1.5 size-1.5 shrink-0 bg-blaze" />
-              {b}
+              <span aria-hidden className="mt-1.5 size-1.5 shrink-0 bg-[radial-gradient(closest-side,#e5132b52,#e5132b12_55%,#0000)]" />
+              {t(b)}
             </li>
           ))}
         </ul>
         <span className="mt-auto pt-7 text-sm font-bold uppercase tracking-[0.18em] text-crimson-2">
-          View course <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+          {t("View course")} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
         </span>
       </div>
 
-      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-blaze transition-transform duration-500 ease-out group-hover:scale-x-100" />
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[radial-gradient(closest-side,#e5132b52,#e5132b12_55%,#0000)] transition-transform duration-500 ease-out group-hover:scale-x-100" />
     </Link>
   );
 }
