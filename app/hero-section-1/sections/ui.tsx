@@ -65,7 +65,7 @@ export function SectionTitle({
   );
 }
 
-/** Primary red CTA — same shape as the hero's "Explore Courses". */
+/** Primary red CTA same shape as the hero's "Explore Courses". */
 export function RedButton({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
   const cls =
     "group inline-flex h-14 items-center justify-between gap-6 rounded-[4px] bg-blaze px-7 text-[17px] font-bold text-bone shadow-[0_10px_30px_-8px_rgba(229,19,43,0.6)] transition hover:-translate-y-0.5 hover:bg-[#ff3d5a]";

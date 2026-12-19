@@ -80,7 +80,7 @@ export default function About() {
           >
             “{t(about.quote)}”
           </motion.p>
-          <p className="mt-4 text-sm text-mist">— {t(about.quoteBy)}</p>
+          <p className="mt-4 text-sm text-mist">{t(about.quoteBy)}</p>
 
           <motion.div
             className="mt-8 space-y-4"

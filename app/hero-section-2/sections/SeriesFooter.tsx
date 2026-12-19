@@ -52,7 +52,7 @@ export default function SeriesFooter() {
         <blockquote className="relative">
           <span aria-hidden className="absolute -left-1 -top-6 font-serif text-7xl italic leading-none text-crimson-2/30">&ldquo;</span>
           <p className="relative font-serif text-2xl italic leading-snug text-bone">{t(footer.quote)}</p>
-          <footer className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">— {t(footer.quoteBy)}</footer>
+          <footer className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">{t(footer.quoteBy)}</footer>
         </blockquote>
       </motion.div>
 

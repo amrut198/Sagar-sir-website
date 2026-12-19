@@ -112,7 +112,7 @@ export default function HeroGhost() {
         <div className={styles.pitch}>
           <p className={styles.pitchLine}>Build a Business That Lasts.</p>
           <p className={styles.pitchSub}>
-            The only Marathi SME Business Coach — practical coaching for
+            The only Marathi SME Business Coach practical coaching for
             founders &amp; entrepreneurs.
           </p>
           <ul className={styles.stats}>

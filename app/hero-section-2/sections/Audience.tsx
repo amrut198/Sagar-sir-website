@@ -159,7 +159,7 @@ function FlipCard({ index }: { index: number }) {
 
           <div className="relative mt-auto">
             <p className="mb-4 text-xs leading-relaxed text-mist">
-              <span className="font-semibold text-bone/90">{t(a.title)}</span> — {t(a.tagline)}
+              <span className="font-semibold text-bone/90">{t(a.title)}</span> {t(a.tagline)}
             </p>
             <Link
               href={ctas[index].href}

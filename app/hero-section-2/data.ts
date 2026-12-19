@@ -6,7 +6,7 @@ export const profile = {
   meta: ["Top 100 Impact Leader · 2021", "Online", "Courses in Marathi"],
   roles: ["Business Coach", "Chief AI Officer", "Entrepreneur", "Educator", "Speaker"],
   intro:
-    "I help entrepreneurs build businesses that last — through clarity, systems, and disciplined execution, taught in simple Marathi.",
+    "I help entrepreneurs build businesses that last through clarity, systems, and disciplined execution, taught in simple Marathi.",
   portrait: {
     src: "/images/sagar-blazer.png",
     width: 1134,

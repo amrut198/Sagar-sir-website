@@ -6,7 +6,7 @@ const testimonials = [
     name: "Rishikesh Mane",
     role: "HR Consultancy",
     quote:
-      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth — this isn't just teaching, it's real guidance.",
+      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth this isn't just teaching, it's real guidance.",
     avatar: "/images/avatar-rishikesh.png",
     initials: null,
   },

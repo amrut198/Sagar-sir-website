@@ -39,7 +39,7 @@ export default function Footer() {
 
         <div>
           <p className="font-brush text-[clamp(1.4rem,2vw,1.8rem)] leading-snug text-bone">&ldquo;{footer.quote}&rdquo;</p>
-          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.2em] text-crimson-2">— {footer.quoteBy}</p>
+          <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.2em] text-crimson-2">{footer.quoteBy}</p>
         </div>
       </div>
 

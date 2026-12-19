@@ -44,7 +44,7 @@ export const about = {
     { value: 100, suffix: "+", label: "Speaking Platforms" },
     { value: 200, suffix: "M+", label: "Digital Views" },
   ],
-  quote: "Entrepreneurship is not about speed or scale alone — it is about building businesses that last.",
+  quote: "Entrepreneurship is not about speed or scale alone it is about building businesses that last.",
   quoteBy: "As said by Sagar",
 };
 
@@ -55,7 +55,7 @@ export const expertise = [
     title: "Entrepreneur",
     description: "CEO of multiple ventures with real-world business-building experience.",
     detail:
-      "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy — bringing hands-on experience of building and running ventures into everything he teaches.",
+      "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy bringing hands-on experience of building and running ventures into everything he teaches.",
     highlights: ["CEO of multiple ventures", "President & Chief AI Officer", "Technology-driven growth"],
     palette: crimson,
   },
@@ -64,7 +64,7 @@ export const expertise = [
     title: "Business Coach",
     description: "Guides founders on fundamentals, funding, and growth.",
     detail:
-      "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses — clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.",
+      "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.",
     highlights: ["Only Marathi SME Business Coach", "1-on-1 mentorship", "Fundamentals · Funding · Growth"],
     palette: gold,
   },
@@ -95,7 +95,7 @@ export const help = [
   { title: "Disciplined Execution", description: "Collaborating with academia and industry to build resilient enterprises and future-ready talent.", palette: ember },
 ];
 
-/* How I Help — the full "Top 10" row: the 3 pillars + real offerings from the live site */
+/* How I Help the full "Top 10" row: the 3 pillars + real offerings from the live site */
 export const helpCards = [
   { label: "The Mindset", ...help[0] },
   { label: "The Foundation", ...help[1] },
@@ -190,7 +190,7 @@ export const courses: Course[] = [
   {
     id: "ultimate-bundle",
     title: "Ultimate Bundle",
-    logline: "Complete business learning pathway — All core modules together",
+    logline: "Complete business learning pathway All core modules together",
     bullets: ["Integrates Business 1.0, Sales & Marketing and more", "Structured progression from startup basics to growth", "Best value path for serious business learners"],
     href: "/courses/ultimate-business-bundle",
     palette: silver,
@@ -199,7 +199,7 @@ export const courses: Course[] = [
   {
     id: "business-canvas",
     title: "Business Canvas",
-    logline: "Design your business model with clarity — Turn your idea into a structured plan",
+    logline: "Design your business model with clarity Turn your idea into a structured plan",
     bullets: ["Define your customer, value proposition & revenue streams", "Build a clear business model before execution", "Validate your idea with a practical 9-step framework"],
     href: "/courses/business-canvas",
     palette: ember,

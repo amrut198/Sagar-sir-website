@@ -36,7 +36,7 @@ export default function Expertise() {
       <SectionHeading
         kicker={t("4 Seasons")}
         title={t("Multi-Dimensional Expertise")}
-        aside={<p className="max-w-xs text-sm text-mist">{t("One person, four roles — hover or tap each to see the story behind it.")}</p>}
+        aside={<p className="max-w-xs text-sm text-mist">{t("One person, four roles hover or tap each to see the story behind it.")}</p>}
       />
 
       <div className="gutter relative" onPointerLeave={() => window.clearTimeout(hoverTimer.current)}>

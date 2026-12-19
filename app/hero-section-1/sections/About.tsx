@@ -61,7 +61,7 @@ export default function About() {
                 {about.quote}
                 <span className="text-crimson-2">&rdquo;</span>
               </p>
-              <footer className="mt-3 text-[13px] font-bold uppercase tracking-[0.22em] text-ash">— {about.quoteBy}</footer>
+              <footer className="mt-3 text-[13px] font-bold uppercase tracking-[0.22em] text-ash">{about.quoteBy}</footer>
             </blockquote>
           </Reveal>
 

@@ -53,8 +53,8 @@ const mr: Record<string, string> = {
   Entrepreneur: "उद्योजक",
   Educator: "शिक्षक",
   Speaker: "वक्ता",
-  "I help entrepreneurs build businesses that last — through clarity, systems, and disciplined execution, taught in simple Marathi.":
-    "मी उद्योजकांना टिकाऊ व्यवसाय उभारण्यास मदत करतो — स्पष्टता, प्रणाली आणि शिस्तबद्ध अंमलबजावणीद्वारे, सरळ मराठीत शिकवतो.",
+  "I help entrepreneurs build businesses that last through clarity, systems, and disciplined execution, taught in simple Marathi.":
+    "मी उद्योजकांना टिकाऊ व्यवसाय उभारण्यास मदत करतो स्पष्टता, प्रणाली आणि शिस्तबद्ध अंमलबजावणीद्वारे, सरळ मराठीत शिकवतो.",
   "Explore Courses": "अभ्यासक्रम पहा",
   "1-on-1 Mentorship": "1-ऑन-1 मार्गदर्शन",
   "Access Courses": "अभ्यासक्रम अनुसरण करा",
@@ -93,47 +93,47 @@ const mr: Record<string, string> = {
   "About Sagar": "सागर बद्दल",
   STARRING: "मुख्य भूमिका",
   "Sagar Babar is a technology-driven entrepreneur, strategic business mentor, and Chief AI Officer at Comsense Technologies, leading innovation and long-term business strategy.":
-    "सागर बाबर हे तंत्रज्ञान-चालित उद्योजक, व्यावसायिक मार्गदर्शक आणि कॉमसेन्स टेक्नॉलॉजीजचे चीफ एआय ऑफिसर आहेत — नावीन्य आणि दीर्घकालीन व्यवसाय धोरणाचे नेतृत्व करणारे.",
+    "सागर बाबर हे तंत्रज्ञान-चालित उद्योजक, व्यावसायिक मार्गदर्शक आणि कॉमसेन्स टेक्नॉलॉजीजचे चीफ एआय ऑफिसर आहेत नावीन्य आणि दीर्घकालीन व्यवसाय धोरणाचे नेतृत्व करणारे.",
   "He works with entrepreneurs to enable sustainable growth through clarity, systems, and execution.":
     "ते उद्योजकांसोबत स्पष्टता, प्रणाली आणि अंमलबजावणीद्वारे शाश्वत वाढ साध्य करण्यासाठी काम करतात.",
   "Students Mentored": "मार्गदर्शित विद्यार्थी",
   "Speaking Platforms": "भाषण मंच",
   "Digital Views": "डिजिटल दृश्ये",
-  "Entrepreneurship is not about speed or scale alone — it is about building businesses that last.":
-    "उद्योजकता केवळ वेग किंवा आकाराबद्दल नाही — ती टिकाऊ व्यवसाय उभारण्याबद्दल आहे.",
+  "Entrepreneurship is not about speed or scale alone it is about building businesses that last.":
+    "उद्योजकता केवळ वेग किंवा आकाराबद्दल नाही ती टिकाऊ व्यवसाय उभारण्याबद्दल आहे.",
   "As said by Sagar": "सागर यांचे म्हणणे",
   "As said by Sagar.": "सागर यांचे म्हणणे.",
   "Entrepreneurship is not about speed or scale alone - it is about building businesses that last.":
-    "उद्योजकता केवळ वेग किंवा आकाराबद्दल नाही — ती टिकाऊ व्यवसाय उभारण्याबद्दल आहे.",
+    "उद्योजकता केवळ वेग किंवा आकाराबद्दल नाही ती टिकाऊ व्यवसाय उभारण्याबद्दल आहे.",
 
   /* ---------- expertise ---------- */
   "4 Seasons": "4 सीझन",
   "Multi-Dimensional Expertise": "बहुआयामी कुशलता",
-  "One person, four roles — hover or tap each to see the story behind it.":
-    "एक व्यक्ती, चार भूमिका — प्रत्येकावर होवर किंवा टॅप करून मागील कथा जाणून घ्या.",
+  "One person, four roles hover or tap each to see the story behind it.":
+    "एक व्यक्ती, चार भूमिका प्रत्येकावर होवर किंवा टॅप करून मागील कथा जाणून घ्या.",
   Season: "सीझन",
   Role: "भूमिका",
   of: "पैकी",
-  "CEO of multiple ventures with real-world business-building experience.": "अनेक उपक्रमांचे CEO — वास्तविक व्यवसाय-उभारणीचा अनुभव.",
-  "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy — bringing hands-on experience of building and running ventures into everything he teaches.":
-    "कॉमसेन्स टेक्नॉलॉजीजमधील अध्यक्ष आणि चीफ एआय ऑफिसर म्हणून सागर नावीन्य आणि दीर्घकालीन व्यवसाय धोरणाचे नेतृत्व करतात — उभारणी आणि संचालनाचा व्यावहारिक अनुभव ते जे शिकवतात त्या प्रत्येक गोष्टीत आणतात.",
+  "CEO of multiple ventures with real-world business-building experience.": "अनेक उपक्रमांचे CEO वास्तविक व्यवसाय-उभारणीचा अनुभव.",
+  "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy bringing hands-on experience of building and running ventures into everything he teaches.":
+    "कॉमसेन्स टेक्नॉलॉजीजमधील अध्यक्ष आणि चीफ एआय ऑफिसर म्हणून सागर नावीन्य आणि दीर्घकालीन व्यवसाय धोरणाचे नेतृत्व करतात उभारणी आणि संचालनाचा व्यावहारिक अनुभव ते जे शिकवतात त्या प्रत्येक गोष्टीत आणतात.",
   "CEO of multiple ventures": "अनेक उपक्रमांचे CEO",
   "President & Chief AI Officer": "अध्यक्ष आणि चीफ एआय ऑफिसर",
   "Technology-driven growth": "तंत्रज्ञान-चालित वाढ",
   "Guides founders on fundamentals, funding, and growth.": "संस्थापकांना पाया, वित्त आणि वाढीमध्ये मार्गदर्शन करतात.",
-  "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses — clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.":
-    "एकमेव मराठी SME बिझनेस कोच म्हणून ते संस्थापकांना वाढत्या व्यवसायाला संरचना देण्यास मदत करतात — स्पष्ट पाया, विवेकी वित्तीय निर्णय आणि शाश्वत वाढीसाठी तयार प्रणाली, सरळ मराठीत समजावून सांगतात.",
+  "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.":
+    "एकमेव मराठी SME बिझनेस कोच म्हणून ते संस्थापकांना वाढत्या व्यवसायाला संरचना देण्यास मदत करतात स्पष्ट पाया, विवेकी वित्तीय निर्णय आणि शाश्वत वाढीसाठी तयार प्रणाली, सरळ मराठीत समजावून सांगतात.",
   "1-on-1 mentorship": "1-ऑन-1 मार्गदर्शन",
   "Fundamentals · Funding · Growth": "पाया · वित्त · वाढ",
   "Mentored 5,000+ entrepreneurs in practical business skills.": "5,000+ उद्योजकांना व्यावहारिक व्यवसाय कौशल्यांचे प्रशिक्षण दिले.",
   "Through structured courses like Business 1.0, Sales & Marketing, Business Canvas and LinkedIn Growth, he turns real enterprise experience into practical, step-by-step learning that entrepreneurs apply directly to their businesses.":
-    "बिझनेस 1.0, सेल्स अ‍ॅण्ड मार्केटिंग, बिझनेस कॅनव्हास आणि लिंक्डइन ग्रोथ सारख्या संरचित अभ्यासक्रमांद्वारे ते खऱ्या एंटरप्राईझ अनुभवाला व्यावहारिक, टप्प्याटप्प्याच्या शिक्षणात बदलतात — जे उद्योजक थेट आपल्या व्यवसायात वापरतात.",
+    "बिझनेस 1.0, सेल्स अ‍ॅण्ड मार्केटिंग, बिझनेस कॅनव्हास आणि लिंक्डइन ग्रोथ सारख्या संरचित अभ्यासक्रमांद्वारे ते खऱ्या एंटरप्राईझ अनुभवाला व्यावहारिक, टप्प्याटप्प्याच्या शिक्षणात बदलतात जे उद्योजक थेट आपल्या व्यवसायात वापरतात.",
   "5,000+ learners enrolled": "5,000+ नोंदणीकृत शिकणारे",
   "5 structured courses": "5 संरचित अभ्यासक्रम",
   "Taught in simple Marathi": "सरळ मराठीत शिकवले",
   "Delivered 100+ talks on leadership and growth.": "नेतृत्व आणि वाढवर 100+ व्याख्याने सादर केली.",
   "Recognised as a Top 100 Impact Leader (2021), Sagar has shared the stage with world-renowned leaders and carries his message on leadership, entrepreneurship and growth to a professional reach of 200M+.":
-    "टॉप 100 इम्पॅक्ट लीडर (2021) म्हणून सन्मानित सागर यांनी जगप्रसिद्ध नेत्यांसोबत मंच शेअर केले आहे — नेतृत्व, उद्योजकता आणि वाढीचा संदेश 200M+ व्यावसायिक पोहोचीपर्यंत नेतात.",
+    "टॉप 100 इम्पॅक्ट लीडर (2021) म्हणून सन्मानित सागर यांनी जगप्रसिद्ध नेत्यांसोबत मंच शेअर केले आहे नेतृत्व, उद्योजकता आणि वाढीचा संदेश 200M+ व्यावसायिक पोहोचीपर्यंत नेतात.",
   "100+ talks delivered": "100+ व्याख्याने सादर",
   "200M+ professional": "200M+ व्यावसायिक पोहोच",
 
@@ -185,7 +185,7 @@ const mr: Record<string, string> = {
   "Carrying the message of building businesses that last.": "टिकाऊ व्यवसाय उभारणीचा संदेश पोहोचवणे.",
   "First of its kind": "प्रथम प्रकारचा",
   "Marathi Entrepreneurship": "मराठी उद्योजकता",
-  "Practical business coaching for founders, in simple Marathi.": "संस्थापकांसाठी व्यावहारिक बिझनेस कोचिंग — सरळ मराठीत.",
+  "Practical business coaching for founders, in simple Marathi.": "संस्थापकांसाठी व्यावहारिक बिझनेस कोचिंग सरळ मराठीत.",
   "A Legacy of Global Recognition": "जागतिक मान्यतेचा वारसा",
   "on stage": "मंचावर",
   "Sharing the Stage with World-Renowned Leaders": "जगप्रसिद्ध नेत्यांसोबत मंच शेअर करताना",
@@ -198,7 +198,7 @@ const mr: Record<string, string> = {
   "5 Originals": "5 ओरिजिनल्स",
   "Our Courses": "आमचे अभ्यासक्रम",
   "These courses are developed from real entrepreneurial and enterprise experience, refined through engagement with market leaders, experts, and institutions. Each course addresses a specific stage of the entrepreneurial and business journey.":
-    "हे अभ्यासक्रम खऱ्या उद्योजकीय आणि एंटरप्राईझ अनुभवातून तयार झाले आहेत — बाजारपेठेतील नेते, तज्ज्ञ आणि संस्थांशी संवादातून परिष्कृत. प्रत्येक अभ्यासक्रम उद्योजकीय आणि व्यवसाय प्रवासाच्या एका विशिष्ट टप्प्यासाठी आहे.",
+    "हे अभ्यासक्रम खऱ्या उद्योजकीय आणि एंटरप्राईझ अनुभवातून तयार झाले आहेत बाजारपेठेतील नेते, तज्ज्ञ आणि संस्थांशी संवादातून परिष्कृत. प्रत्येक अभ्यासक्रम उद्योजकीय आणि व्यवसाय प्रवासाच्या एका विशिष्ट टप्प्यासाठी आहे.",
   "SCROLL TO BROWSE →": "ब्राउझ करण्यासाठी स्क्रोल करा →",
   COURSES: "अभ्यासक्रम",
   ORIGINAL: "ओरिजिनल",
@@ -215,13 +215,13 @@ const mr: Record<string, string> = {
   "Understand channels, funnels, and customer psychology": "चॅनेल, फनेल आणि ग्राहक मानसशास्त्र समजून घ्या",
   "Boost conversions with actionable frameworks": "व्यावहारिक फ्रेमवर्कद्वारे कन्व्हर्झन वाढवा",
   "Ultimate Bundle": "अल्टिमेट बंडल",
-  "Complete business learning pathway — All core modules together": "संपूर्ण व्यवसाय शिक्षण मार्ग — सर्व मुख्य मॉड्यूल एकत्र",
+  "Complete business learning pathway All core modules together": "संपूर्ण व्यवसाय शिक्षण मार्ग सर्व मुख्य मॉड्यूल एकत्र",
   "Integrates Business 1.0, Sales & Marketing and more": "बिझनेस 1.0, सेल्स अ‍ॅण्ड मार्केटिंग आणि बरेच काही एकत्र",
   "Structured progression from startup basics to growth": "स्टार्टअप पासून वाढीपर्यंत संरचित प्रगती",
   "Best value path for serious business learners": "गंभीर व्यवसाय शिकणाऱ्यांसाठी सर्वोत्तम मूल्याचा मार्ग",
   "Business Canvas": "बिझनेस कॅनव्हास",
-  "Design your business model with clarity — Turn your idea into a structured plan":
-    "तुमचे व्यवसाय मॉडेल स्पष्टतेने डिझाइन करा — तुमच्या कल्पनेला संरचित योजनेत बदला",
+  "Design your business model with clarity Turn your idea into a structured plan":
+    "तुमचे व्यवसाय मॉडेल स्पष्टतेने डिझाइन करा तुमच्या कल्पनेला संरचित योजनेत बदला",
   "Define your customer, value proposition & revenue streams": "तुमचे ग्राहक, मूल्य प्रस्ताव आणि महसूल प्रवाह परिभाषित करा",
   "Build a clear business model before execution": "अंमलबजावणीपूर्वी एक स्पष्ट व्यवसाय मॉडेल तयार करा",
   "Validate your idea with a practical 9-step framework": "तुमच्या कल्पनेला व्यावहारिक 9-चरण फ्रेमवर्कसह प्रमाणित करा",
@@ -241,14 +241,14 @@ const mr: Record<string, string> = {
   "3 Pathways": "3 मार्ग",
   "Who I Work With": "मी कोणासोबत काम करतो",
   "From aspiring entrepreneurs to established institutions, I provide structured pathways for sustainable growth and success.":
-    "उत्साही उद्योजकांपासून स्थापित संस्थांपर्यंत — मी शाश्वत वाढीसाठी संरचित मार्ग पुरवतो.",
+    "उत्साही उद्योजकांपासून स्थापित संस्थांपर्यंत मी शाश्वत वाढीसाठी संरचित मार्ग पुरवतो.",
   Individuals: "व्यक्ती",
   Businesses: "व्यवसाय",
   Ecosystems: "परिसंस्था",
   Pathway: "मार्ग",
   "Students, Aspiring Entrepreneurs & Startups": "विद्यार्थी, उत्साही उद्योजक आणि स्टार्टअप्स",
   "Building the Right Foundation Early": "लवकर योग्य पाया तयार करा",
-  "Introducing entrepreneurship as a skill and responsibility, not just an idea": "उद्योजकता केवळ कल्पना नाही — एक कौशल्य आणि जबाबदारी म्हणून ओळख",
+  "Introducing entrepreneurship as a skill and responsibility, not just an idea": "उद्योजकता केवळ कल्पना नाही एक कौशल्य आणि जबाबदारी म्हणून ओळख",
   "Small Business Owners & Entrepreneurs": "लहान व्यवसाय मालक आणि उद्योजक",
   "Bringing Structure to Growing Businesses": "वाढत्या व्यवसायाला संरचना देणे",
   "Applying the Sagar Babar Course to live business challenges": "सागर बाबर कोर्स थेट व्यवसाय आव्हानांवर लागू करणे",
@@ -273,7 +273,7 @@ const mr: Record<string, string> = {
   Pune: "पुणे",
   "HR Consultancy": "एचआर कन्सल्टन्सी",
   "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth—this isn't just teaching, it's real guidance.":
-    "सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकूरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले. वाढीसाठी स्पष्ट दृष्टी मिळाली — हे केवळ शिकवणे नाही, तर खरे मार्गदर्शन आहे.",
+    "सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकूरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले. वाढीसाठी स्पष्ट दृष्टी मिळाली हे केवळ शिकवणे नाही, तर खरे मार्गदर्शन आहे.",
   "Rohan Deshmukh": "रोहन देशमुख",
   Mumbai: "मुंबई",
   "Digital Marketing Agency": "डिजिटल मार्केटिंग एजन्सी",

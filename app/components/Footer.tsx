@@ -61,7 +61,7 @@ export default function Footer() {
             />
             <p className="max-w-xs text-[15px] leading-relaxed text-[#4a5380] dark:text-white/60">
               Building strong businesses through clarity, discipline, and
-              technology — empowering entrepreneurs and institutions for
+              technology empowering entrepreneurs and institutions for
               sustainable growth.
             </p>
             <a
@@ -107,10 +107,10 @@ export default function Footer() {
         </div>
 
         <blockquote className="mx-auto mt-14 max-w-2xl text-center text-[15px] leading-relaxed text-[#071a34]/70 dark:text-white/60">
-          &ldquo;Entrepreneurship is not about speed or scale alone — it is
+          &ldquo;Entrepreneurship is not about speed or scale alone it is
           about building businesses that last.&rdquo;
           <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#4a5380] dark:text-white/50">
-            — Sagar Babar
+            Sagar Babar
           </p>
         </blockquote>
 

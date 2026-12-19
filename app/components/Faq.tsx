@@ -7,31 +7,31 @@ const faqs = [
   },
   {
     q: "Are the courses in Marathi or English?",
-    a: "The core courses are taught in simple, practical Marathi so complex business concepts are easy to grasp — and learners from non-Marathi backgrounds have also found them clear and easy to follow.",
+    a: "The core courses are taught in simple, practical Marathi so complex business concepts are easy to grasp and learners from non-Marathi backgrounds have also found them clear and easy to follow.",
   },
   {
     q: "What does Business 1.0 cover?",
-    a: "A structured pathway to build a business from idea to ₹2 Crore revenue — entrepreneurial mindset, business fundamentals, and disciplined execution, all in one course.",
+    a: "A structured pathway to build a business from idea to ₹2 Crore revenue entrepreneurial mindset, business fundamentals, and disciplined execution, all in one course.",
   },
   {
     q: "How do I access my courses after enrolling?",
-    a: "Every enrollment gets access through course.sagarbabar.com — use the Access Courses button to log in and watch your active courses anytime.",
+    a: "Every enrollment gets access through course.sagarbabar.com use the Access Courses button to log in and watch your active courses anytime.",
   },
   {
     q: "Can I work with Sagar one-on-one?",
-    a: "Yes — 1-on-1 mentorship is available for founders who want direct, personal guidance. Apply through the Mentorship page.",
+    a: "Yes 1-on-1 mentorship is available for founders who want direct, personal guidance. Apply through the Mentorship page.",
   },
   {
     q: "What is the Growth Community?",
-    a: "A community for entrepreneurs who want structured, sustainable growth — learning, accountability, and support that continues beyond the courses.",
+    a: "A community for entrepreneurs who want structured, sustainable growth learning, accountability, and support that continues beyond the courses.",
   },
   {
     q: "How is this different from other business courses?",
-    a: "These courses are developed from real entrepreneurial and enterprise experience, refined through engagement with market leaders, experts, and institutions — not theory.",
+    a: "These courses are developed from real entrepreneurial and enterprise experience, refined through engagement with market leaders, experts, and institutions not theory.",
   },
   {
     q: "Do you work with institutions and academia?",
-    a: "Yes — collaborations with academia and industry to build resilient enterprises and future-ready talent, from workshops to long-term programs.",
+    a: "Yes collaborations with academia and industry to build resilient enterprises and future-ready talent, from workshops to long-term programs.",
   },
 ];
 
