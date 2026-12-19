@@ -16,7 +16,8 @@ import {
 } from "motion/react";
 import { ArrowRight, Info, MapPin, Plus } from "lucide-react";
 import { floating, profile, stats } from "./data";
-import { EASE, Magnetic, Particles, useFinePointer, useReducedMotionPref } from "./fx";
+import { EASE, Magnetic, Particles, useDesktopLayout, useFinePointer, useReducedMotionPref } from "./fx";
+import { useLanguage } from "../i18n";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } };
 const item = {
@@ -35,6 +36,8 @@ const letter = {
 export default function SeriesHero() {
   const ref = useRef<HTMLElement>(null);
   const fine = useFinePointer();
+  const desktop = useDesktopLayout();
+  const { t } = useLanguage();
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -83,8 +86,8 @@ export default function SeriesHero() {
       </div>
 
       <motion.div
-        className="absolute inset-x-0 top-16 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
+        className="absolute inset-x-0 top-16 z-[2] flex h-[48svh] items-end justify-center lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
+        style={desktop ? { y: imgY, scale: imgScale, opacity: fade } : undefined}
       >
         <motion.div
           className="relative h-full w-full lg:h-[86vh]"
@@ -95,7 +98,7 @@ export default function SeriesHero() {
         >
           <motion.div
             aria-hidden
-            className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]"
+            className="absolute bottom-[8%] left-1/2 hidden h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)] lg:block"
             animate={{ scale: [1, 1.03, 1], opacity: [0.85, 1, 0.85] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -106,35 +109,35 @@ export default function SeriesHero() {
             sizes="(max-width: 1024px) 100vw, 54vw"
             alt={profile.portrait.alt}
             priority
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_88%)] lg:[mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
           />
           <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
 
           {floating.map((f, i) => (
-            <FloatChip key={f.text} {...f} index={i} mx={chipX} my={chipY} />
+            <FloatChip key={f.text} {...f} text={t(f.text)} sub={t(f.sub)} index={i} mx={chipX} my={chipY} />
           ))}
         </motion.div>
       </motion.div>
 
-      <div aria-hidden className="absolute inset-x-0 top-[40svh] z-[3] h-[36svh] bg-gradient-to-b from-transparent via-ink/70 to-ink lg:hidden" />
+      <div aria-hidden className="absolute inset-x-0 top-[34svh] z-[3] h-[28svh] bg-gradient-to-b from-transparent via-ink/85 to-ink lg:hidden" />
       <div aria-hidden className="absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.7)_32%,transparent_58%)] lg:block" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
 
       <motion.div
-        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-16 pt-[54svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-28"
-        style={{ y: textY, opacity: fade }}
+        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-12 pt-[52svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-28"
+        style={desktop ? { y: textY, opacity: fade } : undefined}
         variants={container}
         initial="hidden"
         animate="show"
       >
-        <motion.p variants={item} className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2 sm:text-xs">
+        <motion.p variants={item} className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2 sm:mb-4 sm:text-xs">
           <motion.span
             className="h-px bg-crimson-2"
             initial={{ width: 0 }}
             animate={{ width: 32 }}
             transition={{ duration: 0.8, delay: 0.3, ease: EASE }}
           />
-          {profile.kicker}
+          {t(profile.kicker)}
         </motion.p>
 
         <h1 className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: "clamp(4rem, 12vw, 11rem)" }}>
@@ -153,33 +156,33 @@ export default function SeriesHero() {
           {profile.lastName}
         </motion.p>
 
-        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
+        <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist sm:mt-5">
           <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{profile.badge}</span>
           {profile.meta.map((m, i) => (
             <span key={m} className="flex items-center gap-3">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
               {i === 1 && <MapPin className="-mr-1.5 size-3.5 text-crimson-2" strokeWidth={2.2} />}
-              {m}
+              {t(m)}
             </span>
           ))}
         </motion.div>
 
-        <motion.div variants={item} className="mt-4 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
+        <motion.div variants={item} className="mt-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:mt-4 sm:text-xs sm:tracking-[0.34em]">
           <RotatingRole />
         </motion.div>
 
-        <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
-          {profile.intro}
+        <motion.p variants={item} className="mt-3 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:mt-4 sm:text-base">
+          {t(profile.intro)}
         </motion.p>
 
-        <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
+        <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
           <Magnetic>
             <Link
               href="/all-courses"
               data-cursor="link"
               className="group flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
             >
-              Explore Courses
+              {t("Explore Courses")}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
             </Link>
           </Magnetic>
@@ -188,23 +191,23 @@ export default function SeriesHero() {
               href="/mentorship"
               className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
             >
-              <Plus className="size-4" strokeWidth={2.4} /> 1-on-1 Mentorship
+              <Plus className="size-4" strokeWidth={2.4} /> {t("1-on-1 Mentorship")}
             </Link>
           </Magnetic>
           <Link
             href="/about"
-            aria-label="About Sagar Babar"
+            aria-label={t("About Sagar Babar")}
             className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-bone transition hover:border-bone hover:bg-white/10"
           >
             <Info className="size-5" strokeWidth={2} />
           </Link>
         </motion.div>
 
-        <motion.ul variants={item} className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/10 pt-6">
+        <motion.ul variants={item} className="mt-7 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5 sm:mt-10 sm:pt-6">
           {stats.map((s, i) => (
             <li key={s.label} className={i > 0 ? "border-l border-white/10 pl-4 sm:pl-6" : "pr-4"}>
               <CountUp value={s.value} delay={1.1 + i * 0.12} />
-              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-mist sm:text-[11px]">{s.label}</span>
+              <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-mist sm:text-[11px]">{t(s.label)}</span>
             </li>
           ))}
         </motion.ul>
@@ -221,7 +224,7 @@ export default function SeriesHero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 0.8 }}
         >
-          SCROLL
+          {t("SCROLL")}
         </motion.span>
         <span className="relative h-10 w-px overflow-hidden bg-white/15">
           <motion.span
@@ -232,13 +235,14 @@ export default function SeriesHero() {
         </span>
       </motion.div>
 
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />
+      <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: desktop ? blackout : 0 }} />
     </section>
   );
 }
 
 function RotatingRole() {
   const reduced = useReducedMotionPref();
+  const { t } = useLanguage();
   const [i, setI] = useState(0);
 
   useEffect(() => {
@@ -249,7 +253,7 @@ function RotatingRole() {
 
   return (
     <>
-      <span className="text-bone/60">I&rsquo;m a</span>
+      <span className="text-bone/60">{t("hero.rolePrefix")}</span>
       <span className="relative inline-flex h-[1.4em] min-w-[14ch] items-center overflow-hidden text-crimson-2">
         <AnimatePresence mode="wait" initial={false}>
           <motion.span
@@ -260,11 +264,12 @@ function RotatingRole() {
             exit={{ y: "-100%", opacity: 0, filter: "blur(6px)" }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            {profile.roles[i]}
+            {t(profile.roles[i])}
           </motion.span>
         </AnimatePresence>
       </span>
-      <span className="sr-only">{profile.roles.join(", ")}</span>
+      <span>{t("hero.roleSuffix")}</span>
+      <span className="sr-only">{profile.roles.map((r) => t(r)).join(", ")}</span>
     </>
   );
 }

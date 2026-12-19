@@ -4,8 +4,10 @@ import { motion } from "motion/react";
 import type { Course } from "./data";
 import { EASE, Tilt } from "./sectionFx";
 import { CourseArt } from "./CoursePoster";
+import { useLanguage } from "../../i18n";
 
 export default function CourseCard({ course, index, onOpen }: { course: Course; index: number; onOpen: () => void }) {
+  const { t } = useLanguage();
   return (
     <motion.article
       className="w-[84vw] shrink-0 snap-start sm:w-[62vw] lg:w-[46vw] xl:w-[42vw]"
@@ -26,7 +28,7 @@ export default function CourseCard({ course, index, onOpen }: { course: Course; 
               onOpen();
             }
           }}
-          aria-label={`Open ${course.title}`}
+          aria-label={`${t("Open")} ${t(course.title)}`}
           className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
         >
           <motion.div layoutId={`course-art-${course.id}`} className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -37,20 +39,22 @@ export default function CourseCard({ course, index, onOpen }: { course: Course; 
 
           <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
             <span className="font-display text-xl leading-none text-crimson-2">S</span>
-            <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL</span>
+            <span className="text-[10px] font-bold tracking-[0.34em] text-bone/80">{t("ORIGINAL")}</span>
           </div>
           <span className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold text-bone sm:right-7 sm:top-7">
             {String(index + 1).padStart(2, "0")}
           </span>
 
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 [transform:translateZ(40px)]">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">Course</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-mist">{t("Course")}</p>
             <motion.h3 layoutId={`course-title-${course.id}`} className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-bone">
-              {course.title}
+              {t(course.title)}
             </motion.h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75 sm:text-[15px]">{course.logline}</p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75 sm:text-[15px]">{t(course.logline)}</p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
-              <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">▶ View Course</span>
+              <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">
+                ▶ {t("View Course")}
+              </span>
             </div>
           </div>
         </div>

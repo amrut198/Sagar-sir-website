@@ -8,7 +8,7 @@ const credentials = [
   { title: "Top 100 Impact Leader", sub: "2021" },
   { title: "President & Chief AI Officer", sub: "Comsense Technologies" },
   { title: "5,000+ Learners Enrolled", sub: "Across every course" },
-  { title: "200M+ Professional Reach", sub: "Across platforms" },
+  { title: "200M+ Professional", sub: "Across platforms" },
   { title: "Only Marathi SME Business Coach", sub: "Taught in simple Marathi" },
 ];
 

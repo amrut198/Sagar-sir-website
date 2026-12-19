@@ -25,7 +25,7 @@ export default function SeriesSections() {
       <Scene id="help" className="!pb-0">
         <HowIHelp />
       </Scene>
-      <Scene id="stage" className="!pb-0">
+      <Scene id="stage" className="!sm:pb-0 !pb-8">
         <Stage />
       </Scene>
       {/* <Scene id="framework">

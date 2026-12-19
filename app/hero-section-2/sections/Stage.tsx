@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { courses, stage } from "./data";
 import { EASE, SectionHeading, Tilt } from "./sectionFx";
 import { RailButtons } from "./Rail";
+import { useLanguage } from "../../i18n";
 
 const moments = [
   {
@@ -33,7 +34,7 @@ const moments = [
   {
     id: "reach",
     laurel: "Reach",
-    title: "200M+ Professional Reach",
+    title: "200M+ Professional",
     org: "Across platforms",
     detail: "Carrying the message of building businesses that last.",
   },
@@ -59,10 +60,11 @@ function Laurel({ side }: { side: "l" | "r" }) {
 
 export default function Stage() {
   const rail = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
 
   return (
     <>
-      <SectionHeading kicker="Awards season" title="Top Moments" />
+      <SectionHeading kicker={t("Awards season")} title={t("Top Moments")} />
 
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [perspective:1400px]">
         {moments.map((a, i) => (
@@ -80,13 +82,13 @@ export default function Stage() {
                 <div className="relative flex items-center gap-1">
                   <Laurel side="l" />
                   <div className="px-1">
-                    <p className="text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{a.laurel}</p>
+                    <p className="text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{t(a.laurel)}</p>
                   </div>
                   <Laurel side="r" />
                 </div>
-                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{a.title}</h3>
-                <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>
-                <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{a.detail}</p>
+                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{t(a.title)}</h3>
+                <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{t(a.org)}</p>
+                <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{t(a.detail)}</p>
               </article>
             </Tilt>
           </motion.div>
@@ -97,9 +99,9 @@ export default function Stage() {
       <div className="mt-16">
         <div className="gutter mb-4 flex flex-wrap items-end justify-between gap-2">
           <h3 className="text-lg font-semibold text-bone sm:text-4xl">
-            {stage.title} <span className="text-mist">· on stage</span>
+            {t(stage.title)} <span className="text-mist">· {t("on stage")}</span>
           </h3>
-          <p className="text-xs text-smoke">{stage.sub}</p>
+          <p className="text-xs text-smoke">{t(stage.sub)}</p>
         </div>
         <div className="gutter grid gap-4 md:grid-cols-2 [perspective:1400px]">
           {stage.moments.map((m, i) => (
@@ -123,8 +125,8 @@ export default function Stage() {
                   <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d9b46a]/70 to-transparent" />
                   <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                     <span>
-                      <span className="block text-[9px] font-bold uppercase tracking-[0.24em] text-[#d9b46a]">Sharing the stage</span>
-                      <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-bone">{m.caption}</span>
+                      <span className="block text-[9px] font-bold uppercase tracking-[0.24em] text-[#d9b46a]">{t("Sharing the stage")}</span>
+                      <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-bone">{t(m.caption)}</span>
                     </span>
                     <span className="flex items-center gap-0.5" aria-hidden>
                       <Laurel side="l" />

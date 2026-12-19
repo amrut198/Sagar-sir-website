@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { excellence, type Palette } from "./data";
 import { EASE, RevealText, useFinePointer } from "./sectionFx";
 import { RailButtons } from "./Rail";
+import { useLanguage } from "../../i18n";
 
 const GLYPHS = ["★", "AI", "5K", "200M", "SME"];
 
@@ -32,14 +33,15 @@ export function PosterBackdrop({ palette, children, className = "" }: { palette:
 
 export default function Excellence() {
   const fine = useFinePointer();
+  const { t } = useLanguage();
   const [hovered, setHovered] = useState<number | null>(null);
   const rail = useRef<HTMLDivElement>(null);
 
   return (
     <section aria-labelledby="excellence-title" className="relative z-10 -mt-10 pb-10 sm:mt-16">
       <div className="gutter mb-4 flex items-end justify-between">
-        <RevealText as="h2" text="Trusted Excellence" className="text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
-        <span className="hidden text-xs text-smoke sm:block">Credentials that back every lesson</span>
+        <RevealText as="h2" text={t("Trusted Excellence")} className="text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
+        <span className="hidden text-xs text-smoke sm:block">{t("Credentials that back every lesson")}</span>
       </div>
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : "drag"}>
@@ -67,12 +69,14 @@ export default function Excellence() {
                     </PosterBackdrop>
                   </motion.div>
                   <div className="absolute inset-0 flex flex-col justify-end p-4">
-                    <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">Credential {String(i + 1).padStart(2, "0")}</span>
+                    <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">
+                      {t("Credential")} {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="font-display text-2xl leading-none tracking-wide text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
-                      {item.title}
+                      {t(item.title)}
                     </span>
                     <span className="mt-1 text-xs text-mist opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
-                      {item.sub}
+                      {t(item.sub)}
                     </span>
                   </div>
                   <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-xs text-bone backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-bone group-hover:bg-bone group-hover:text-ink">

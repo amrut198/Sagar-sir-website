@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { GraduationCap, Landmark, RotateCw, Store, type LucideIcon } from "lucide-react";
 import { audience, audienceIntro } from "./data";
 import { EASE, SectionHeading, useFinePointer, useReducedMotionPref } from "./sectionFx";
+import { useLanguage } from "../../i18n";
 
 const icons: LucideIcon[] = [GraduationCap, Store, Landmark];
 const scale = ["Individuals", "Businesses", "Ecosystems"];
@@ -18,10 +19,11 @@ const ctas = [
 
 export default function Audience() {
   const reduced = useReducedMotionPref();
+  const { t } = useLanguage();
 
   return (
     <>
-      <SectionHeading kicker="3 Pathways" title="Who I Work With" aside={<p className="max-w-xs text-sm text-mist">{audienceIntro}</p>} />
+      <SectionHeading kicker={t("3 Pathways")} title={t("Who I Work With")} aside={<p className="max-w-xs text-sm text-mist">{t(audienceIntro)}</p>} />
 
       <div className="gutter relative">
         <svg
@@ -67,6 +69,7 @@ function FlipCard({ index }: { index: number }) {
   const hue = a.palette.accent;
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
+  const { t } = useLanguage();
   const [flipped, setFlipped] = useState(false);
   const toggle = () => setFlipped((f) => !f);
 
@@ -84,7 +87,7 @@ function FlipCard({ index }: { index: number }) {
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
-        aria-label={`${a.title}. ${a.tagline}. Approach: ${a.approach}`}
+        aria-label={`${t(a.title)}. ${t(a.tagline)}. ${t("Approach")}: ${t(a.approach)}`}
         onClick={toggle}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -108,10 +111,10 @@ function FlipCard({ index }: { index: number }) {
 
           <div className="relative flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              Pathway 0{index + 1}
+              {t("Pathway")} 0{index + 1}
             </span>
             <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-bone/70">
-              {scale[index]}
+              {t(scale[index])}
             </span>
           </div>
 
@@ -126,13 +129,13 @@ function FlipCard({ index }: { index: number }) {
           </motion.span>
 
           <div className="relative mt-auto">
-            <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-[0.95] tracking-wide text-bone">{a.title}</h3>
+            <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-[0.95] tracking-wide text-bone">{t(a.title)}</h3>
             <span className="mt-3 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink" style={{ background: hue }}>
-              {a.tagline}
+              {t(a.tagline)}
             </span>
             <span className="mt-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">
               <RotateCw className="size-3.5" strokeWidth={2} aria-hidden />
-              {fine ? "Hover to see the approach" : "Tap to see the approach"}
+              {t(fine ? "Hover to see the approach" : "Tap to see the approach")}
             </span>
           </div>
         </div>
@@ -148,15 +151,15 @@ function FlipCard({ index }: { index: number }) {
               <Icon className="size-5" strokeWidth={1.8} />
             </span>
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              Approach
+              {t("Approach")}
             </span>
           </div>
 
-          <p className="relative mt-6 font-serif text-[clamp(1.5rem,2.1vw,2rem)] italic leading-[1.2] text-bone">&ldquo;{a.approach}&rdquo;</p>
+          <p className="relative mt-6 font-serif text-[clamp(1.5rem,2.1vw,2rem)] italic leading-[1.2] text-bone">&ldquo;{t(a.approach)}&rdquo;</p>
 
           <div className="relative mt-auto">
             <p className="mb-4 text-xs leading-relaxed text-mist">
-              <span className="font-semibold text-bone/90">{a.title}</span> — {a.tagline}
+              <span className="font-semibold text-bone/90">{t(a.title)}</span> — {t(a.tagline)}
             </p>
             <Link
               href={ctas[index].href}
@@ -165,7 +168,7 @@ function FlipCard({ index }: { index: number }) {
               className="group/cta inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-ink transition hover:brightness-110"
               style={{ background: hue }}
             >
-              {ctas[index].label}
+              {t(ctas[index].label)}
               <span className="transition-transform group-hover/cta:translate-x-1">→</span>
             </Link>
           </div>

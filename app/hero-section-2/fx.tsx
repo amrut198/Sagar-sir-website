@@ -19,6 +19,7 @@ function useMedia(query: string) {
 
 export const useFinePointer = () => useMedia("(hover: hover) and (pointer: fine)");
 export const useReducedMotionPref = () => useMedia("(prefers-reduced-motion: reduce)");
+export const useDesktopLayout = () => useMedia("(min-width: 1024px)");
 
 export function Magnetic({ children, strength = 0.35, className = "" }: { children: ReactNode; strength?: number; className?: string }) {
   const fine = useFinePointer();

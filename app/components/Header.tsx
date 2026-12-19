@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ChevronDown } from "lucide-react";
+import { useLanguage } from "../i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -13,25 +14,44 @@ const ACCESS_URL =
   "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
 
 const courses = [
-  { title: "Business 1.0", href: "/courses/business-1.0" },
-  { title: "Sales & Marketing", href: "/courses/sales-marketing" },
-  { title: "Business Canvas", href: "/courses/business-canvas" },
-  { title: "LinkedIn Growth", href: "/courses/linkedin-growth" },
-  { title: "Ultimate Business Bundle", href: "/courses/ultimate-business-bundle" },
+  { key: "header.business10", href: "/courses/business-1.0" },
+  { key: "header.salesMarketing", href: "/courses/sales-marketing" },
+  { key: "header.businessCanvas", href: "/courses/business-canvas" },
+  { key: "header.linkedInGrowth", href: "/courses/linkedin-growth" },
+  { key: "header.ultimateBundle", href: "/courses/ultimate-business-bundle" },
 ];
 
 const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Me", href: "/about" },
-  { label: "Courses", href: "/all-courses", dropdown: true },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Mentorship", href: "/mentorship" },
-  { label: "Growth Community", href: "/growth" },
+  { key: "common.home", href: "/" },
+  { key: "header.aboutMe", href: "/about" },
+  { key: "header.courses", href: "/all-courses", dropdown: true },
+  { key: "header.gallery", href: "/gallery" },
+  { key: "header.mentorship", href: "/mentorship" },
+  { key: "header.growthCommunity", href: "/growth" },
 ];
+
+function LangToggle({ className = "" }: { className?: string }) {
+  const { lang, setLang } = useLanguage();
+  const seg = (active: boolean) =>
+    `rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition ${
+      active ? "bg-[#e5132b] text-white" : "text-[#a7a6ad] hover:text-[#f4f1ec]"
+    }`;
+  return (
+    <div className={`flex items-center rounded-full border border-white/15 bg-white/[0.04] p-0.5 ${className}`} role="group" aria-label="Language">
+      <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} className={seg(lang === "en")}>
+        EN
+      </button>
+      <button type="button" onClick={() => setLang("mr")} aria-pressed={lang === "mr"} className={seg(lang === "mr")}>
+        मराठी
+      </button>
+    </div>
+  );
+}
 
 export default function Header() {
   const pathname = usePathname();
   const { scrollY } = useScroll();
+  const { t } = useLanguage();
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
@@ -68,31 +88,31 @@ export default function Header() {
               return link.dropdown ? (
                 <div key={link.href} className="group/dd relative">
                   <Link href={link.href} className={cls} aria-haspopup="true">
-                    {link.label}
+                    {t(link.key)}
                     <ChevronDown className="size-3.5 transition-transform duration-300 group-hover/dd:rotate-180" />
                     {underline}
                   </Link>
                   <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
                     <div className="w-60 rounded-xl border border-white/10 bg-[#0e0e13]/95 p-2 shadow-2xl backdrop-blur-xl">
-                      <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-[#6d6c75]">COURSES</p>
+                      <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-[#6d6c75]">{t("header.coursesLabel")}</p>
                       {courses.map((course) => (
                         <Link
                           key={course.href}
                           href={course.href}
                           className="block rounded-lg px-3 py-2 text-sm text-[#f4f1ec] transition hover:bg-white/5"
                         >
-                          {course.title}
+                          {t(course.key)}
                         </Link>
                       ))}
                       <Link href="/all-courses" className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff3d5a] transition hover:bg-white/5">
-                        All Courses
+                        {t("header.allCourses")}
                       </Link>
                     </div>
                   </div>
                 </div>
               ) : (
                 <Link key={link.href} href={link.href} className={cls}>
-                  {link.label}
+                  {t(link.key)}
                   {underline}
                 </Link>
               );
@@ -101,13 +121,14 @@ export default function Header() {
         </div>
 
         <div className="flex items-center gap-3">
+          <LangToggle className="hidden shrink-0 lg:flex" />
           <a
             href={ACCESS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="access-btn hidden shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#f4f1ec] sm:block"
           >
-            <span className="relative z-10">ACCESS COURSES</span>
+            <span className="relative z-10">{t("header.accessCourses")}</span>
           </a>
           <button
             type="button"
@@ -139,14 +160,17 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${isActive(l.href) ? "text-[#ff3d5a]" : "text-[#f4f1ec]"}`}
                 >
-                  {l.label}
+                  {t(l.key)}
                 </Link>
               </motion.div>
             ))}
             <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * navLinks.length }}>
               <a href={ACCESS_URL} target="_blank" rel="noopener noreferrer" className="block w-full py-3 text-left font-display text-3xl tracking-wide text-[#f4f1ec]">
-                Access Courses ↗
+                {t("header.accessCourses")} ↗
               </a>
+            </motion.div>
+            <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * (navLinks.length + 1) }} className="py-3">
+              <LangToggle className="lg:hidden" />
             </motion.div>
           </motion.nav>
         )}

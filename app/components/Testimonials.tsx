@@ -6,7 +6,7 @@ const testimonials = [
     name: "Rishikesh Mane",
     role: "HR Consultancy",
     quote:
-      "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth — this isn't just teaching, it's real guidance.",
+      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth — this isn't just teaching, it's real guidance.",
     avatar: "/images/avatar-rishikesh.png",
     initials: null,
   },
@@ -14,7 +14,7 @@ const testimonials = [
     name: "Rohan Deshmukh",
     role: "Digital Marketing Agency",
     quote:
-      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. Highly recommended for anyone looking to grow their service business!",
+      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. Highly recommended for anyone looking to grow their service business!",
     avatar: null,
     initials: "RD",
   },
@@ -22,7 +22,7 @@ const testimonials = [
     name: "Datta Dhige",
     role: "Organic Vegetables · Chikhli, Buldhana",
     quote:
-      "Sagar Sir's course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
+      "Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
     avatar: "/images/avatar-datta.png",
     initials: null,
   },
@@ -30,7 +30,7 @@ const testimonials = [
     name: "Vanita Kanade",
     role: "Home Food Business",
     quote:
-      "Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided me clear mentorship and direction for growing my business. Heartfelt thanks!",
+      "Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided me clear mentorship and direction for growing my business. Heartfelt thanks!",
     avatar: "/images/avatar-vanita.png",
     initials: null,
   },

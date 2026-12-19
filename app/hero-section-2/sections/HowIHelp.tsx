@@ -6,12 +6,14 @@ import { helpCards } from "./data";
 import { EASE, SectionHeading } from "./sectionFx";
 import { PosterBackdrop } from "./Excellence";
 import { RailButtons } from "./Rail";
+import { useLanguage } from "../../i18n";
 
 export default function HowIHelp() {
   const rail = useRef<HTMLDivElement>(null);
+  const { t } = useLanguage();
   return (
     <>
-      <SectionHeading kicker={`Top ${helpCards.length} · ways I help`} title="How I Help" />
+      <SectionHeading kicker={t("Top 10 · ways I help")} title={t("How I Help")} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto mb-6">
           {helpCards.map((pick, i) => (
@@ -38,10 +40,10 @@ export default function HowIHelp() {
                   <PosterBackdrop palette={pick.palette} />
                 </div>
                 <div className="absolute inset-0 flex flex-col justify-between p-4">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{pick.label}</span>
+                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{t(pick.label)}</span>
                   <div>
-                    <p className="font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{pick.title}</p>
-                    <p className="mt-2 text-[12.5px] leading-snug text-mist">{pick.description}</p>
+                    <p className="font-display sm:text-[2.1rem] text-[1.5rem] leading-[0.92] tracking-wide text-bone">{t(pick.title)}</p>
+                    <p className="mt-2 text-[12.5px] leading-snug text-mist">{t(pick.description)}</p>
                   </div>
                 </div>
               </div>

@@ -18,7 +18,7 @@ const faqs = [
     a: "Every enrollment gets access through course.sagarbabar.com — use the Access Courses button to log in and watch your active courses anytime.",
   },
   {
-    q: "Can I work with Sagar Sir one-on-one?",
+    q: "Can I work with Sagar one-on-one?",
     a: "Yes — 1-on-1 mentorship is available for founders who want direct, personal guidance. Apply through the Mentorship page.",
   },
   {

@@ -27,7 +27,7 @@ export const excellence = [
   { title: "Top 100 Impact Leader", sub: "Recognised for impact", palette: crimson },
   { title: "President, and Chief AI Officer", sub: "Comsense Technologies", palette: silver },
   { title: "5000+ Learners Enrolled", sub: "Across all courses", palette: gold },
-  { title: "200M+ Professional Reach", sub: "Across platforms", palette: rose },
+  { title: "200M+ Professional", sub: "Across platforms", palette: rose },
   { title: "Only Marathi SME Business Coach", sub: "In simple Marathi", palette: ember },
 ];
 
@@ -45,7 +45,7 @@ export const about = {
     { value: 200, suffix: "M+", label: "Digital Views" },
   ],
   quote: "Entrepreneurship is not about speed or scale alone — it is about building businesses that last.",
-  quoteBy: "As said by Sagar Sir",
+  quoteBy: "As said by Sagar",
 };
 
 /* Multi-Dimensional Expertise */
@@ -83,7 +83,7 @@ export const expertise = [
     description: "Delivered 100+ talks on leadership and growth.",
     detail:
       "Recognised as a Top 100 Impact Leader (2021), Sagar has shared the stage with world-renowned leaders and carries his message on leadership, entrepreneurship and growth to a professional reach of 200M+.",
-    highlights: ["100+ talks delivered", "Top 100 Impact Leader · 2021", "200M+ professional reach"],
+    highlights: ["100+ talks delivered", "Top 100 Impact Leader · 2021", "200M+ professional"],
     palette: rose,
   },
 ];
@@ -223,7 +223,7 @@ export const reviews = [
     business: "HR Consultancy",
     avatar: "/images/avatar-rishikesh.png",
     quote:
-      "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth—this isn't just teaching, it's real guidance.",
+      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth—this isn't just teaching, it's real guidance.",
   },
   {
     name: "Rohan Deshmukh",
@@ -231,7 +231,7 @@ export const reviews = [
     business: "Digital Marketing Agency",
     avatar: null,
     quote:
-      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
+      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
   },
   {
     name: "Datta Dhige",
@@ -239,7 +239,7 @@ export const reviews = [
     business: "Organic Vegetables",
     avatar: "/images/avatar-datta.png",
     quote:
-      "I have a business of selling organic vegetables. Sagar Sir's course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
+      "I have a business of selling organic vegetables. Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
   },
   {
     name: "Vanita Kanade",
@@ -247,7 +247,7 @@ export const reviews = [
     business: "Kitchen (Home Food Preparation)",
     avatar: "/images/avatar-vanita.png",
     quote:
-      "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
+      "I run a home food business. Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
   },
 ];
 
@@ -268,5 +268,5 @@ export const footer = {
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
   ],
   quote: "Entrepreneurship is not about speed or scale alone - it is about building businesses that last.",
-  quoteBy: "As said by Sagar Sir",
+  quoteBy: "As said by Sagar.",
 };

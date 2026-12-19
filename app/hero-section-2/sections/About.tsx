@@ -5,6 +5,7 @@ import Image from "next/image";
 import { animate, motion, useInView } from "motion/react";
 import { about } from "./data";
 import { EASE, SectionHeading, Tilt, useReducedMotionPref } from "./sectionFx";
+import { useLanguage } from "../../i18n";
 
 function Counter({ value, suffix, delay }: { value: number; suffix: string; delay: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -34,10 +35,12 @@ function Counter({ value, suffix, delay }: { value: number; suffix: string; dela
 }
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <>
-      <SectionHeading kicker="The Pilot" title="About Sagar" />
-      <div className="gutter grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
+      <SectionHeading kicker={t("The Pilot")} title={t("About Sagar")} />
+      <div className="gutter grid items-center gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <motion.div
           className="mx-auto w-full max-w-md lg:max-w-none"
           initial={{ opacity: 0, scale: 0.88, filter: "blur(12px)" }}
@@ -46,19 +49,19 @@ export default function About() {
           transition={{ duration: 1.2, ease: EASE }}
         >
           <Tilt max={5} className="rounded-2xl">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10">
+            <div className="relative aspect-square overflow-hidden rounded-2xl ring-1 ring-white/10">
               <Image
                 src={about.image.src}
                 width={about.image.width}
                 height={about.image.height}
-                sizes="(max-width: 1024px) 90vw, 40vw"
+                sizes="(max-width: 1024px) 90vw, 35vw"
                 alt={about.image.alt}
-                className="absolute bottom-0 left-1/2 h-[100%] w-auto max-w-none -translate-x-1/2 object-contain object-bottom"
+                className="absolute inset-0 h-full w-full object-cover object-bottom"
               />
               
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
                 <div>
-                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">STARRING</p>
+                  <p className="text-[10px] font-bold tracking-[0.3em] text-crimson-2">{t("STARRING")}</p>
                   <p className="font-display text-3xl leading-none text-bone">Sagar Babar</p>
                 </div>
                 <span className="rounded border border-white/30 px-1.5 text-[10px] font-bold text-bone">TOP 100</span>
@@ -75,9 +78,9 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 1, ease: EASE }}
           >
-            “{about.quote}”
+            “{t(about.quote)}”
           </motion.p>
-          <p className="mt-4 text-sm text-mist">— {about.quoteBy}</p>
+          <p className="mt-4 text-sm text-mist">— {t(about.quoteBy)}</p>
 
           <motion.div
             className="mt-8 space-y-4"
@@ -92,7 +95,7 @@ export default function About() {
                 className="max-w-2xl text-[15px] leading-relaxed text-bone/80 sm:text-base"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}
               >
-                {p}
+                {t(p)}
               </motion.p>
             ))}
           </motion.div>
@@ -113,7 +116,7 @@ export default function About() {
                 <dd>
                   <Counter value={c.value} suffix={c.suffix} delay={0.2 + i * 0.12} />
                 </dd>
-                <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{c.label}</dt>
+                <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.28em] text-smoke">{t(c.label)}</dt>
               </motion.div>
             ))}
           </motion.dl>

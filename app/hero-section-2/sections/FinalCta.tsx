@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ACCESS_URL, footer } from "./data";
 import { EASE, Magnetic, Particles } from "./sectionFx";
+import { useLanguage } from "../../i18n";
 
 const ctas = [
   { label: "Explore Courses", href: "/all-courses", primary: true, cursor: "play" },
@@ -14,6 +15,7 @@ const ctas = [
 
 export default function FinalCta() {
   const ref = useRef<HTMLElement>(null);
+  const { t } = useLanguage();
   const lenis = useLenis();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.2"] });
   const spacing = useTransform(scrollYProgress, [0, 1], ["0.6em", "0.02em"]);
@@ -26,7 +28,7 @@ export default function FinalCta() {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center">
+    <section id="contact" ref={ref} className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 sm:py-24 py-16 text-center">
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(229,19,43,0.18),transparent_70%)]" />
       <Particles count={36} />
 
@@ -36,13 +38,14 @@ export default function FinalCta() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
       >
-        The Next Episode
+        {t("The Next Episode")}
       </motion.p>
       <motion.h2
         className="relative font-display uppercase leading-[0.85] text-bone"
         style={{ fontSize: "clamp(3.2rem, 11vw, 10rem)", letterSpacing: spacing, filter: blur, opacity }}
       >
-        Build a business that lasts.
+        <span className="mb-1 block text-[0.4em] text-crimson-2 sm:mb-2">{t("Ideas are common.")}</span>
+        {t("Execution is rare.")}
       </motion.h2>
 
       <motion.div
@@ -53,7 +56,7 @@ export default function FinalCta() {
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
         <p className="text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">SAGAR BABAR</p>
-        <p className="mt-4 text-sm leading-relaxed text-mist sm:text-base">{footer.blurb}</p>
+        <p className="mt-4 text-sm leading-relaxed text-mist sm:text-base">{t(footer.blurb)}</p>
       </motion.div>
 
       <motion.div
@@ -78,7 +81,7 @@ export default function FinalCta() {
                   }`}
                 >
                   {c.primary && <span>▶</span>}
-                  {c.label.toUpperCase()}
+                  {t(c.label).toUpperCase()}
                   {external && <span className="text-mist">↗</span>}
                 </a>
               </Magnetic>
@@ -89,7 +92,7 @@ export default function FinalCta() {
 
       <div className="relative mt-16 flex flex-wrap justify-center gap-6 text-xs font-semibold tracking-[0.24em] text-smoke">
         <button type="button" onClick={toTop} className="hover:text-bone">
-          ▲ BACK TO TOP
+          ▲ {t("BACK TO TOP")}
         </button>
       </div>
     </section>

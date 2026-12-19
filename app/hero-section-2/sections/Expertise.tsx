@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { expertise } from "./data";
 import { EASE, SectionHeading, useReducedMotionPref } from "./sectionFx";
+import { useLanguage } from "../../i18n";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const HOVER_DELAY = 110;
@@ -19,6 +20,7 @@ const photos = [
 
 export default function Expertise() {
   const reduced = useReducedMotionPref();
+  const { t } = useLanguage();
   const hoverTimer = useRef<number | undefined>(undefined);
   const [open, setOpen] = useState(0);
 
@@ -32,9 +34,9 @@ export default function Expertise() {
   return (
     <>
       <SectionHeading
-        kicker={`${expertise.length} Seasons`}
-        title="Multi-Dimensional Expertise"
-        aside={<p className="max-w-xs text-sm text-mist">One person, four roles — hover or tap each to see the story behind it.</p>}
+        kicker={t("4 Seasons")}
+        title={t("Multi-Dimensional Expertise")}
+        aside={<p className="max-w-xs text-sm text-mist">{t("One person, four roles — hover or tap each to see the story behind it.")}</p>}
       />
 
       <div className="gutter relative" onPointerLeave={() => window.clearTimeout(hoverTimer.current)}>
@@ -81,7 +83,7 @@ export default function Expertise() {
 
                     <span className="relative block min-w-0 flex-1 font-display uppercase leading-[0.9] tracking-wide" style={{ fontSize: "clamp(2rem, 6vw, 5.5rem)" }}>
                       <span className="text-outline block truncate transition-[-webkit-text-stroke-color] duration-300 group-hover:[-webkit-text-stroke-color:rgba(244,241,236,0.55)]">
-                        {s.title}
+                        {t(s.title)}
                       </span>
                       <motion.span
                         aria-hidden
@@ -91,7 +93,7 @@ export default function Expertise() {
                         animate={{ clipPath: isActive ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
                         transition={{ duration: reduced ? 0 : 0.7, ease: EASE }}
                       >
-                        {s.title}
+                        {t(s.title)}
                       </motion.span>
                     </span>
 
@@ -126,10 +128,10 @@ export default function Expertise() {
                           </span>
                           <span className="block max-w-2xl">
                             <span className="mb-3 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.24em] text-ink" style={{ background: s.palette.accent }}>
-                              Season {pad(s.number)} · Role {pad(s.number)} of {pad(expertise.length)}
+                              {t("Season")} {pad(s.number)} · {t("Role")} {pad(s.number)} {t("of")} {pad(expertise.length)}
                             </span>
-                            <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{s.description}</span>
-                            <span className="mt-3 block text-[15px] leading-relaxed text-bone/70 sm:text-base">{s.detail}</span>
+                            <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{t(s.description)}</span>
+                            <span className="mt-3 block text-[15px] leading-relaxed text-bone/70 sm:text-base">{t(s.detail)}</span>
                             <span className="mt-5 flex flex-wrap gap-2">
                               {s.highlights.map((h, k) => (
                                 <motion.span
@@ -141,7 +143,7 @@ export default function Expertise() {
                                   transition={{ duration: 0.4, delay: reduced ? 0 : 0.25 + k * 0.07, ease: EASE }}
                                 >
                                   <Check className="size-3.5" style={{ color: s.palette.accent }} strokeWidth={2.5} />
-                                  {h}
+                                  {t(h)}
                                 </motion.span>
                               ))}
                             </span>
