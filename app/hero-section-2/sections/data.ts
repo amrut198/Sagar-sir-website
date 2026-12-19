@@ -50,10 +50,42 @@ export const about = {
 
 /* Multi-Dimensional Expertise */
 export const expertise = [
-  { number: 1, title: "Entrepreneur", description: "CEO of multiple ventures with real-world business-building experience.", palette: crimson },
-  { number: 2, title: "Business Coach", description: "Guides founders on fundamentals, funding, and growth.", palette: amber },
-  { number: 3, title: "Educator", description: "Mentored 5,000+ entrepreneurs in practical business skills.", palette: jade },
-  { number: 4, title: "Speaker", description: "Delivered 100+ talks on leadership and growth.", palette: ocean },
+  {
+    number: 1,
+    title: "Entrepreneur",
+    description: "CEO of multiple ventures with real-world business-building experience.",
+    detail:
+      "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy — bringing hands-on experience of building and running ventures into everything he teaches.",
+    highlights: ["CEO of multiple ventures", "President & Chief AI Officer", "Technology-driven growth"],
+    palette: crimson,
+  },
+  {
+    number: 2,
+    title: "Business Coach",
+    description: "Guides founders on fundamentals, funding, and growth.",
+    detail:
+      "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses — clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.",
+    highlights: ["Only Marathi SME Business Coach", "1-on-1 mentorship", "Fundamentals · Funding · Growth"],
+    palette: amber,
+  },
+  {
+    number: 3,
+    title: "Educator",
+    description: "Mentored 5,000+ entrepreneurs in practical business skills.",
+    detail:
+      "Through structured courses like Business 1.0, Sales & Marketing, Business Canvas and LinkedIn Growth, he turns real enterprise experience into practical, step-by-step learning that entrepreneurs apply directly to their businesses.",
+    highlights: ["5,000+ learners enrolled", "5 structured courses", "Taught in simple Marathi"],
+    palette: jade,
+  },
+  {
+    number: 4,
+    title: "Speaker",
+    description: "Delivered 100+ talks on leadership and growth.",
+    detail:
+      "Recognised as a Top 100 Impact Leader (2021), Sagar has shared the stage with world-renowned leaders and carries his message on leadership, entrepreneurship and growth to a professional reach of 200M+.",
+    highlights: ["100+ talks delivered", "Top 100 Impact Leader · 2021", "200M+ professional reach"],
+    palette: ocean,
+  },
 ];
 
 /* How I Help */

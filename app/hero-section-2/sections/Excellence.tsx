@@ -36,7 +36,7 @@ export default function Excellence() {
   const rail = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-labelledby="excellence-title" className="relative z-10 -mt-10 pb-10 sm:-mt-16">
+    <section aria-labelledby="excellence-title" className="relative z-10 -mt-10 pb-10 sm:mt-16">
       <div className="gutter mb-4 flex items-end justify-between">
         <RevealText as="h2" text="Trusted Excellence" className="text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
         <span className="hidden text-xs text-smoke sm:block">Credentials that back every lesson</span>
