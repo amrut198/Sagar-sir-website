@@ -76,13 +76,13 @@ export default function Expertise() {
                   onClick={() => setOpen(i)}
                   className="group block w-full py-5 text-left sm:py-7"
                 >
-                  <motion.span className="flex items-center gap-4 sm:gap-8" animate={{ opacity: isActive ? 1 : 0.4 }} transition={{ duration: 0.4 }}>
+                  <motion.span className="flex items-center gap-4 sm:gap-8" animate={{ opacity: isActive ? 1 : 0.6 }} transition={{ duration: 0.4 }}>
                     <span className="w-10 shrink-0 font-display text-lg tracking-wide transition-colors sm:w-14 sm:text-2xl" style={{ color: isActive ? s.palette.accent : "#6d6c75" }}>
                       S{pad(s.number)}
                     </span>
 
                     <span className="relative block min-w-0 flex-1 font-display uppercase leading-[0.9] tracking-wide" style={{ fontSize: "clamp(2rem, 6vw, 5.5rem)" }}>
-                      <span className="text-outline block truncate transition-[-webkit-text-stroke-color] duration-300 group-hover:[-webkit-text-stroke-color:rgba(244,241,236,0.55)]">
+                      <span className="text-outline block truncate" style={{ WebkitTextStrokeColor: "rgba(244,241,236,0.65)" }}>
                         {t(s.title)}
                       </span>
                       <motion.span
