@@ -53,7 +53,7 @@ export default function Framework() {
             <p className="text-sm leading-relaxed text-mist">{framework.description}</p>
             <Link
               href={framework.cta.href}
-              className="group mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-crimson px-5 text-sm font-bold text-white transition hover:bg-crimson-2"
+              className="group mt-4 inline-flex min-h-12 items-center gap-2 rounded-md bg-bone px-6 text-[15px] font-bold text-ink transition hover:bg-white"
             >
               {framework.cta.label}
               <span className="transition-transform group-hover:translate-x-1">→</span>

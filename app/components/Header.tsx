@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
+import { ChevronDown } from "lucide-react";
+
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const ACCESS_URL =
   "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
@@ -17,6 +21,7 @@ const courses = [
 ];
 
 const navLinks = [
+  { label: "Home", href: "/" },
   { label: "About Me", href: "/about" },
   { label: "Courses", href: "/all-courses", dropdown: true },
   { label: "Gallery", href: "/gallery" },
@@ -24,169 +29,128 @@ const navLinks = [
   { label: "Growth Community", href: "/growth" },
 ];
 
-const linkClass =
-  "group relative inline-flex items-center gap-1 py-1 text-[15px] font-medium text-white/90 transition-colors hover:text-[#ff3d5a]";
-
-function Underline() {
-  return (
-    <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#ff3d5a] transition-transform duration-300 group-hover:scale-x-100" />
-  );
-}
-
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const { scrollY } = useScroll();
+  const [solid, setSolid] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    setSolid(y > 40);
+    setHidden(y > 400 && y > prev && !open);
+  });
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" || pathname === "/hero-section-2" : pathname.startsWith(href));
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-[70] border-b border-white/[0.08] transition-colors duration-300 ${
-        scrolled || open ? "bg-[#0a0a0b]/90 backdrop-blur-md" : "bg-[#0a0a0b]"
-      }`}
+    <motion.header
+      className="fixed inset-x-0 top-0 z-[70]"
+      animate={{ y: hidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.45, ease: EASE }}
     >
-      <div className="mx-auto flex h-16 max-w-[1480px] items-center justify-between px-6 lg:h-[78px] lg:px-14">
-        <Link
-          href="/"
-          className="flex items-center"
-          onClick={() => setOpen(false)}
-          aria-label="Sagar Babar – home"
-        >
-          <Image
-            src="/logo-white.png"
-            alt="Sagar Babar"
-            width={868}
-            height={324}
-            priority
-            className="h-12 w-auto lg:h-[62px]"
-          />
-        </Link>
+      <div
+        className={`flex h-16 items-center justify-between gap-6 px-[clamp(16px,4vw,56px)] transition-[background,backdrop-filter] duration-500 md:h-[72px] ${
+          solid || open ? "bg-[#07070a]/80 backdrop-blur-xl" : "bg-gradient-to-b from-black/80 to-transparent"
+        }`}
+      >
+        <div className="flex items-center gap-8 lg:gap-10">
+          <Link href="/" onClick={() => setOpen(false)} aria-label="Sagar Babar – home" className="flex items-center">
+            <Image src="/logo-white.png" alt="Sagar Babar" width={868} height={324} priority className="h-10 w-auto md:h-14" />
+          </Link>
 
-        <nav
-          className="hidden items-center gap-10 xl:gap-12 lg:flex"
-          aria-label="Main navigation"
-        >
-          {navLinks.map((link) =>
-            link.dropdown ? (
-              <div key={link.href} className="group/dd relative">
-                <Link href={link.href} className={linkClass} aria-haspopup="true">
-                  {link.label}
-                  <ChevronDown className="size-4 transition-transform duration-300 group-hover/dd:rotate-180" />
-                  <Underline />
-                </Link>
-                <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
-                  <div className="w-64 rounded-xl border border-white/10 bg-[#141213] p-2 shadow-2xl shadow-black/60">
-                    {courses.map((course) => (
-                      <Link
-                        key={course.href}
-                        href={course.href}
-                        className="block rounded-lg px-3 py-2 text-sm text-zinc-300 transition-colors hover:bg-white/5 hover:text-white"
-                      >
-                        {course.title}
+          <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+            {navLinks.map((link) => {
+              const active = isActive(link.href);
+              const cls = `relative inline-flex items-center gap-1 whitespace-nowrap text-[15px] font-medium transition ${active ? "text-[#f4f1ec]" : "text-[#a7a6ad] hover:text-[#f4f1ec]"}`;
+              const underline = active && <span className="absolute -bottom-1.5 left-0 right-0 h-[2px] rounded bg-[#e5132b]" />;
+              return link.dropdown ? (
+                <div key={link.href} className="group/dd relative">
+                  <Link href={link.href} className={cls} aria-haspopup="true">
+                    {link.label}
+                    <ChevronDown className="size-3.5 transition-transform duration-300 group-hover/dd:rotate-180" />
+                    {underline}
+                  </Link>
+                  <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-[opacity,visibility] duration-200 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
+                    <div className="w-60 rounded-xl border border-white/10 bg-[#0e0e13]/95 p-2 shadow-2xl backdrop-blur-xl">
+                      <p className="px-3 pb-2 pt-1 text-[10px] font-semibold tracking-[0.24em] text-[#6d6c75]">COURSES</p>
+                      {courses.map((course) => (
+                        <Link
+                          key={course.href}
+                          href={course.href}
+                          className="block rounded-lg px-3 py-2 text-sm text-[#f4f1ec] transition hover:bg-white/5"
+                        >
+                          {course.title}
+                        </Link>
+                      ))}
+                      <Link href="/all-courses" className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff3d5a] transition hover:bg-white/5">
+                        All Courses
                       </Link>
-                    ))}
-                    <Link
-                      href="/all-courses"
-                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff3d5a] transition-colors hover:bg-white/5"
-                    >
-                      All Courses
-                    </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ) : (
-              <Link key={link.href} href={link.href} className={linkClass}>
-                {link.label}
-                <Underline />
-              </Link>
-            ),
-          )}
-        </nav>
-
-        <a
-          href={ACCESS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group hidden items-center gap-1.5 text-[15px] font-bold text-white lg:inline-flex"
-        >
-          Access Courses
-          <ArrowUpRight
-            strokeWidth={2.75}
-            className="size-6 text-[#ff3d5a] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
-        </a>
-
-        <button
-          type="button"
-          className="grid size-10 place-items-center rounded-lg text-zinc-200 transition-colors hover:text-white lg:hidden"
-          onClick={() => setOpen(!open)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-        </button>
-      </div>
-
-      {open && (
-        <div className="border-t border-white/[0.08] bg-[#0a0a0b]/95 backdrop-blur-md lg:hidden">
-          <nav className="mx-auto max-w-[1480px] px-6 py-4" aria-label="Mobile navigation">
-            {navLinks.map((link) =>
-              link.dropdown ? (
-                <details key={link.href} className="group border-b border-white/[0.08]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-[15px] font-medium text-zinc-200 [&::-webkit-details-marker]:hidden">
-                    {link.label}
-                    <ChevronDown className="size-4 text-zinc-500 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <div className="pb-3">
-                    {courses.map((course) => (
-                      <Link
-                        key={course.href}
-                        href={course.href}
-                        onClick={() => setOpen(false)}
-                        className="block py-2 pl-3 text-sm text-zinc-400 hover:text-white"
-                      >
-                        {course.title}
-                      </Link>
-                    ))}
-                    <Link
-                      href="/all-courses"
-                      onClick={() => setOpen(false)}
-                      className="block py-2 pl-3 text-sm font-semibold text-[#ff3d5a]"
-                    >
-                      All Courses
-                    </Link>
-                  </div>
-                </details>
               ) : (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block border-b border-white/[0.08] py-3 text-[15px] font-medium text-zinc-200 hover:text-[#ff3d5a]"
-                >
+                <Link key={link.href} href={link.href} className={cls}>
                   {link.label}
+                  {underline}
                 </Link>
-              ),
-            )}
-            <div className="pt-4">
-              <a
-                href={ACCESS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#ff3d5a] !text-[12px] font-bold text-white"
-              >
-                Access Courses
-                <ArrowUpRight strokeWidth={2.5} className="size-5" />
-              </a>
-            </div>
+              );
+            })}
           </nav>
         </div>
-      )}
-    </header>
+
+        <div className="flex items-center gap-3">
+          <a
+            href={ACCESS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="access-btn hidden shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#f4f1ec] sm:block"
+          >
+            <span className="relative z-10">ACCESS COURSES</span>
+          </a>
+          <button
+            type="button"
+            className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <motion.span className="block h-0.5 w-5 bg-[#f4f1ec]" animate={{ rotate: open ? 45 : 0, y: open ? 4 : 0 }} />
+            <motion.span className="block h-0.5 w-5 bg-[#f4f1ec]" animate={{ rotate: open ? -45 : 0, y: open ? -4 : 0 }} />
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence>
+        {open && (
+          <motion.nav
+            aria-label="Mobile navigation"
+            className="border-b border-white/5 bg-[#07070a]/95 px-[clamp(16px,4vw,56px)] pb-6 pt-2 backdrop-blur-xl lg:hidden"
+            initial={{ clipPath: "inset(0 0 100% 0)" }}
+            animate={{ clipPath: "inset(0 0 0% 0)" }}
+            exit={{ clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.45, ease: EASE }}
+          >
+            {navLinks.map((l, i) => (
+              <motion.div key={l.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i }}>
+                <Link
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className={`block w-full py-3 text-left font-display text-3xl tracking-wide ${isActive(l.href) ? "text-[#ff3d5a]" : "text-[#f4f1ec]"}`}
+                >
+                  {l.label}
+                </Link>
+              </motion.div>
+            ))}
+            <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * navLinks.length }}>
+              <a href={ACCESS_URL} target="_blank" rel="noopener noreferrer" className="block w-full py-3 text-left font-display text-3xl tracking-wide text-[#f4f1ec]">
+                Access Courses ↗
+              </a>
+            </motion.div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

@@ -22,7 +22,7 @@ export default function SeriesSections() {
       <Scene id="expertise">
         <Expertise />
       </Scene>
-      <Scene id="help">
+      <Scene id="help" className="!pb-0">
         <HowIHelp />
       </Scene>
       <Scene id="stage" className="!pb-0">

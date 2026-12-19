@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #07070a;
+  --foreground: #f4f1ec;
 }
 
 @theme inline {
@@ -66,9 +66,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #07070a;
+    --foreground: #f4f1ec;
   }
+}
+
+html {
+  background: var(--background);
 }
 
 body {
@@ -78,3 +82,73 @@ body {
 }
 
 
+
+/* ---------- navbar "Access Courses" highlight ---------- */
+@property --access-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.access-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.access-btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(from var(--access-angle), transparent 0% 68%, #ff3d5a 84%, #ffd3da 91%, transparent 100%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: access-spin 3s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.access-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: access-shine 4s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+
+.access-btn:hover {
+  background-color: #e5132b;
+  border-color: #e5132b;
+  color: #fff;
+}
+
+@keyframes access-spin {
+  to {
+    --access-angle: 360deg;
+  }
+}
+
+@keyframes access-shine {
+  0% {
+    translate: 0 0;
+  }
+  40%,
+  100% {
+    translate: 420% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .access-btn::before,
+  .access-btn::after {
+    animation: none;
+  }
+}

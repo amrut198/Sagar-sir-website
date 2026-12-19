@@ -21,9 +21,10 @@ export default function SmoothScroll() {
     <ReactLenis
       root
       options={{
-        lerp: 0.085,
-        wheelMultiplier: 0.95,
-        anchors: { offset: -80 },
+        duration: 1.15,
+        smoothWheel: true,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        anchors: { offset: -72 },
       }}
     />
   );

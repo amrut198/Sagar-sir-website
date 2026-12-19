@@ -13,11 +13,11 @@ export default function HowIHelp() {
     <>
       <SectionHeading kicker={`Top ${helpCards.length} · ways I help`} title="How I Help" />
       <div className="group/rail relative">
-        <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto pb-6">
+        <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-2 overflow-x-auto mb-6">
           {helpCards.map((pick, i) => (
             <motion.div
               key={pick.title}
-              className="group relative flex h-[320px] shrink-0 snap-start items-end sm:h-[380px]"
+              className="group relative flex h-[320px] shrink-0 snap-start items-end sm:h-[420px]"
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "0px -5% 0px 0px" }}
@@ -48,7 +48,6 @@ export default function HowIHelp() {
             </motion.div>
           ))}
         </div>
-        <RailButtons rail={rail} />
       </div>
     </>
   );

@@ -12,7 +12,7 @@ export default function Scene({ id, children, className = "" }: { id: string; ch
   const scale = useTransform(scrollYProgress, [0, 1], [0.97, 1]);
 
   return (
-    <motion.section id={id} ref={ref} style={{ opacity, scale }} className={`relative scroll-mt-20 py-16 ${className}`}>
+    <motion.section id={id} ref={ref} style={{ opacity, scale }} className={`relative scroll-mt-16 py-16  ${className}`}>
       {children}
     </motion.section>
   );
