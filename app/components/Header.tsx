@@ -25,11 +25,11 @@ const navLinks = [
 ];
 
 const linkClass =
-  "group relative inline-flex items-center gap-1 py-1 text-[15px] font-medium text-white/90 transition-colors hover:text-[#ff1f1f]";
+  "group relative inline-flex items-center gap-1 py-1 text-[15px] font-medium text-white/90 transition-colors hover:text-[#ff3d5a]";
 
 function Underline() {
   return (
-    <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#ff1f1f] transition-transform duration-300 group-hover:scale-x-100" />
+    <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-[#ff3d5a] transition-transform duration-300 group-hover:scale-x-100" />
   );
 }
 
@@ -92,7 +92,7 @@ export default function Header() {
                     ))}
                     <Link
                       href="/all-courses"
-                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff1f1f] transition-colors hover:bg-white/5"
+                      className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#ff3d5a] transition-colors hover:bg-white/5"
                     >
                       All Courses
                     </Link>
@@ -117,7 +117,7 @@ export default function Header() {
           Access Courses
           <ArrowUpRight
             strokeWidth={2.75}
-            className="size-6 text-[#ff1f1f] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="size-6 text-[#ff3d5a] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />
         </a>
 
@@ -156,7 +156,7 @@ export default function Header() {
                     <Link
                       href="/all-courses"
                       onClick={() => setOpen(false)}
-                      className="block py-2 pl-3 text-sm font-semibold text-[#ff1f1f]"
+                      className="block py-2 pl-3 text-sm font-semibold text-[#ff3d5a]"
                     >
                       All Courses
                     </Link>
@@ -167,7 +167,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-white/[0.08] py-3 text-[15px] font-medium text-zinc-200 hover:text-[#ff1f1f]"
+                  className="block border-b border-white/[0.08] py-3 text-[15px] font-medium text-zinc-200 hover:text-[#ff3d5a]"
                 >
                   {link.label}
                 </Link>
@@ -178,7 +178,7 @@ export default function Header() {
                 href={ACCESS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#ff1f1f] !text-[12px] font-bold text-white"
+                className="flex h-11 w-full items-center justify-center gap-1.5 rounded-full bg-[#ff3d5a] !text-[12px] font-bold text-white"
               >
                 Access Courses
                 <ArrowUpRight strokeWidth={2.5} className="size-5" />

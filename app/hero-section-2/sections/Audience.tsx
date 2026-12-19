@@ -32,9 +32,9 @@ export default function Audience() {
         >
           <defs>
             <linearGradient id="audienceGrowth" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stopColor="#46e3a8" />
-              <stop offset="0.5" stopColor="#ffb547" />
-              <stop offset="1" stopColor="#4cc9ff" />
+              <stop offset="0" stopColor="#ff7a45" />
+              <stop offset="0.5" stopColor="#d9b46a" />
+              <stop offset="1" stopColor="#ff6f91" />
             </linearGradient>
           </defs>
           <motion.path

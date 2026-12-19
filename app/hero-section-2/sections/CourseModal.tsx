@@ -91,7 +91,7 @@ export default function CourseModal({ course, onClose, onSwitch }: { course: Cou
 
           <motion.div key={course.id} className="px-5 pb-12 sm:px-10" initial="hidden" animate="show" transition={{ staggerChildren: 0.08, delayChildren: 0.25 }}>
             <motion.div variants={block} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-mist">
-              <span className="font-semibold text-[#46e3a8]">Course {String(idx + 1).padStart(2, "0")}</span>
+              <span className="font-semibold text-crimson-2">Course {String(idx + 1).padStart(2, "0")}</span>
               <span className="h-1 w-1 rounded-full bg-smoke" />
               <span>In simple Marathi</span>
             </motion.div>

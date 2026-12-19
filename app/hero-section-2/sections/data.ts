@@ -1,10 +1,10 @@
 export type Palette = { from: string; via: string; to: string; accent: string };
 
 export const crimson: Palette = { from: "#24060b", via: "#6e0d1d", to: "#09070a", accent: "#ff3d5a" };
-export const amber: Palette = { from: "#1c1003", via: "#6b3c06", to: "#0a0806", accent: "#ffb547" };
-export const ocean: Palette = { from: "#04121f", via: "#0f4c6e", to: "#05080d", accent: "#4cc9ff" };
-export const violet: Palette = { from: "#120822", via: "#3d1a6e", to: "#07060c", accent: "#b98bff" };
-export const jade: Palette = { from: "#03150f", via: "#0d5a40", to: "#050a08", accent: "#46e3a8" };
+export const gold: Palette = { from: "#1a1305", via: "#5e4512", to: "#0a0806", accent: "#d9b46a" };
+export const rose: Palette = { from: "#1f0611", via: "#651a3c", to: "#0a0508", accent: "#ff6f91" };
+export const silver: Palette = { from: "#101014", via: "#34343c", to: "#07070a", accent: "#d6d3cc" };
+export const ember: Palette = { from: "#1f0b04", via: "#6e2a0e", to: "#0a0605", accent: "#ff7a45" };
 
 export const ACCESS_URL = "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
 
@@ -12,23 +12,23 @@ export type SectionId = "excellence" | "about" | "expertise" | "help" | "stage" 
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
   excellence: { nav: "Excellence", card: "Trusted Excellence", meta: "5 Credentials", palette: crimson },
-  about: { nav: "About", card: "About Sagar", meta: "The Pilot • Impact Leader", palette: violet },
-  expertise: { nav: "Expertise", card: "Multi-Dimensional Expertise", meta: "4 Seasons", palette: amber },
-  help: { nav: "How I Help", card: "How I Help", meta: "Top 3 Pillars", palette: jade },
+  about: { nav: "About", card: "About Sagar", meta: "The Pilot • Impact Leader", palette: silver },
+  expertise: { nav: "Expertise", card: "Multi-Dimensional Expertise", meta: "4 Seasons", palette: gold },
+  help: { nav: "How I Help", card: "How I Help", meta: "Top 3 Pillars", palette: ember },
   stage: { nav: "Recognition", card: "A Legacy of Global Recognition", meta: "Sharing the stage", palette: crimson },
-  framework: { nav: "Framework", card: "Sagar Babar Course", meta: "Featured Framework", palette: violet },
+  framework: { nav: "Framework", card: "Sagar Babar Course", meta: "Featured Framework", palette: silver },
   courses: { nav: "Courses", card: "Our Courses", meta: "5 Originals", palette: crimson },
-  audience: { nav: "Who I Work With", card: "Who I Work With", meta: "3 Pathways", palette: ocean },
-  reviews: { nav: "Reviews", card: "What Learners Say", meta: "Real experiences", palette: amber },
+  audience: { nav: "Who I Work With", card: "Who I Work With", meta: "3 Pathways", palette: rose },
+  reviews: { nav: "Reviews", card: "What Learners Say", meta: "Real experiences", palette: gold },
 };
 
 /* Trusted Excellence */
 export const excellence = [
   { title: "Top 100 Impact Leader", sub: "Recognised for impact", palette: crimson },
-  { title: "President, and Chief AI Officer", sub: "Comsense Technologies", palette: violet },
-  { title: "5000+ Learners Enrolled", sub: "Across all courses", palette: amber },
-  { title: "200M+ Professional Reach", sub: "Across platforms", palette: ocean },
-  { title: "Only Marathi SME Business Coach", sub: "In simple Marathi", palette: jade },
+  { title: "President, and Chief AI Officer", sub: "Comsense Technologies", palette: silver },
+  { title: "5000+ Learners Enrolled", sub: "Across all courses", palette: gold },
+  { title: "200M+ Professional Reach", sub: "Across platforms", palette: rose },
+  { title: "Only Marathi SME Business Coach", sub: "In simple Marathi", palette: ember },
 ];
 
 /* About Sagar */
@@ -66,7 +66,7 @@ export const expertise = [
     detail:
       "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses — clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.",
     highlights: ["Only Marathi SME Business Coach", "1-on-1 mentorship", "Fundamentals · Funding · Growth"],
-    palette: amber,
+    palette: gold,
   },
   {
     number: 3,
@@ -75,7 +75,7 @@ export const expertise = [
     detail:
       "Through structured courses like Business 1.0, Sales & Marketing, Business Canvas and LinkedIn Growth, he turns real enterprise experience into practical, step-by-step learning that entrepreneurs apply directly to their businesses.",
     highlights: ["5,000+ learners enrolled", "5 structured courses", "Taught in simple Marathi"],
-    palette: jade,
+    palette: ember,
   },
   {
     number: 4,
@@ -84,15 +84,29 @@ export const expertise = [
     detail:
       "Recognised as a Top 100 Impact Leader (2021), Sagar has shared the stage with world-renowned leaders and carries his message on leadership, entrepreneurship and growth to a professional reach of 200M+.",
     highlights: ["100+ talks delivered", "Top 100 Impact Leader · 2021", "200M+ professional reach"],
-    palette: ocean,
+    palette: rose,
   },
 ];
 
 /* How I Help */
 export const help = [
   { title: "Entrepreneurial Mindset", description: "Enabling structured and sustainable growth across entrepreneurship and education.", palette: crimson },
-  { title: "Business Fundamentals", description: "Helping individuals and institutions bridge ideas with real-world application through practical learning and mentoring.", palette: amber },
-  { title: "Disciplined Execution", description: "Collaborating with academia and industry to build resilient enterprises and future-ready talent.", palette: jade },
+  { title: "Business Fundamentals", description: "Helping individuals and institutions bridge ideas with real-world application through practical learning and mentoring.", palette: gold },
+  { title: "Disciplined Execution", description: "Collaborating with academia and industry to build resilient enterprises and future-ready talent.", palette: ember },
+];
+
+/* How I Help — the full "Top 10" row: the 3 pillars + real offerings from the live site */
+export const helpCards = [
+  { label: "The Mindset", ...help[0] },
+  { label: "The Foundation", ...help[1] },
+  { label: "The Execution", ...help[2] },
+  { label: "Personal guidance", title: "1-on-1 Mentorship", description: "Direct guidance for founders on fundamentals, funding, and growth.", palette: rose },
+  { label: "Idea to revenue", title: "Business 1.0", description: "Build a structured business from idea to ₹2 Crore revenue.", palette: crimson },
+  { label: "Revenue engine", title: "Sales & Marketing", description: "Predictable customer acquisition systems and actionable frameworks.", palette: gold },
+  { label: "Model clarity", title: "Business Canvas", description: "Validate your idea with a practical 9-step framework.", palette: silver },
+  { label: "Personal brand", title: "LinkedIn Growth", description: "Build a powerful personal brand and consistent B2B leads.", palette: rose },
+  { label: "At scale", title: "Institution Programs", description: "Structured entrepreneurship programs based on the Sagar Babar Course.", palette: ember },
+  { label: "In your language", title: "Simple Marathi", description: "Every course taught in simple, practical Marathi.", palette: crimson },
 ];
 
 /* A Legacy of Global Recognition (from the live site's hero carousel) */
@@ -126,19 +140,19 @@ export const audience = [
     title: "Students, Aspiring Entrepreneurs & Startups",
     tagline: "Building the Right Foundation Early",
     approach: "Introducing entrepreneurship as a skill and responsibility, not just an idea",
-    palette: jade,
+    palette: ember,
   },
   {
     title: "Small Business Owners & Entrepreneurs",
     tagline: "Bringing Structure to Growing Businesses",
     approach: "Applying the Sagar Babar Course to live business challenges",
-    palette: amber,
+    palette: gold,
   },
   {
     title: "Institutions, Academia & Ecosystem Partners",
     tagline: "Build Entrepreneurial Capacity at Scale",
     approach: "Designing structured entrepreneurship programs based on the Sagar Babar Course",
-    palette: ocean,
+    palette: rose,
   },
 ];
 
@@ -170,7 +184,7 @@ export const courses: Course[] = [
     logline: "Master practical sales and marketing strategies that drive revenue",
     bullets: ["Build predictable customer acquisition systems", "Understand channels, funnels, and customer psychology", "Boost conversions with actionable frameworks"],
     href: "/courses/sales-marketing",
-    palette: amber,
+    palette: gold,
     image: { src: "/images/course-s3.png", width: 1895, height: 830 },
   },
   {
@@ -179,7 +193,7 @@ export const courses: Course[] = [
     logline: "Complete business learning pathway — All core modules together",
     bullets: ["Integrates Business 1.0, Sales & Marketing and more", "Structured progression from startup basics to growth", "Best value path for serious business learners"],
     href: "/courses/ultimate-business-bundle",
-    palette: violet,
+    palette: silver,
     image: { src: "/images/course-s4.png", width: 1895, height: 830 },
   },
   {
@@ -188,7 +202,7 @@ export const courses: Course[] = [
     logline: "Design your business model with clarity — Turn your idea into a structured plan",
     bullets: ["Define your customer, value proposition & revenue streams", "Build a clear business model before execution", "Validate your idea with a practical 9-step framework"],
     href: "/courses/business-canvas",
-    palette: jade,
+    palette: ember,
   },
   {
     id: "linkedin-growth",
@@ -196,7 +210,7 @@ export const courses: Course[] = [
     logline: "Build a powerful personal brand and generate consistent B2B leads",
     bullets: ["Profile optimization for maximum visibility and authority", "Content strategies that drive engagement and inbound leads", "Network growth and relationship building frameworks"],
     href: "/courses/linkedin-growth",
-    palette: ocean,
+    palette: rose,
   },
 ];
 
