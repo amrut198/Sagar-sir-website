@@ -10,6 +10,9 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-series-display), 'Bebas Neue', Impact, sans-serif;
+  --font-poster: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  --font-brush: var(--font-script), 'Brush Script MT', cursive;
+  --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 }
 
 @theme {
@@ -24,6 +27,12 @@
   --color-bone: #f4f1ec;
   --color-mist: #a7a6ad;
   --color-smoke: #6d6c75;
+  --color-blaze: #e5132b;
+  --color-blaze-deep: #b30f22;
+  --color-coal: #07070a;
+  --color-coal-2: #0e0e13;
+  --color-coal-3: #16161d;
+  --color-ash: #a7a6ad;
 
   --animate-flow-gradient: flow-gradient 3s ease-in-out infinite;
   --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
