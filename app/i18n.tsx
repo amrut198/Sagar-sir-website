@@ -174,6 +174,7 @@ const mr: Record<string, string> = {
   /* ---------- stage ---------- */
   "Awards season": "पुरस्कार सीझन",
   "Top Moments": "मुख्य क्षण",
+  "Eka Dishecha Shodh": "एका दिशेचा शोध",
   "Impact Leader": "इम्पॅक्ट लीडर",
   Leadership: "नेतृत्व",
   "Recognised as one of the Top 100 Impact Leaders of 2021.": "2021 च्या टॉप 100 इम्पॅक्ट लीडरमध्ये सन्मानित.",

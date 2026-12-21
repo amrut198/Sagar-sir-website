@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent, type MouseEvent as RMouseEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
@@ -8,9 +8,8 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { courses, coursesIntro } from "./data";
 import { RevealText, useReducedMotionPref } from "./sectionFx";
 import CourseCard from "./CourseCard";
+import { useMouseDrag } from "./Rail";
 import { useLanguage } from "@/app/i18n";
-
-const DRAG_THRESHOLD = 6;
 
 function useDesktop() {
   return useSyncExternalStore(
@@ -22,43 +21,6 @@ function useDesktop() {
     () => window.matchMedia("(min-width: 1024px)").matches,
     () => false,
   );
-}
-
-/* Mouse drag that tells a drag apart from a click, so dragging never opens a course. */
-function useMouseDrag(onMove: (dx: number) => void, onStart: () => void, onEnd: () => void) {
-  const d = useRef({ active: false, moved: false, startX: 0 });
-  return {
-    onPointerDown: (e: RPointerEvent<HTMLElement>) => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      d.current = { active: true, moved: false, startX: e.clientX };
-      onStart();
-    },
-    onPointerMove: (e: RPointerEvent<HTMLElement>) => {
-      if (!d.current.active) return;
-      const dx = e.clientX - d.current.startX;
-      if (!d.current.moved && Math.abs(dx) > DRAG_THRESHOLD) {
-        d.current.moved = true;
-        e.currentTarget.setPointerCapture(e.pointerId);
-      }
-      if (d.current.moved) onMove(dx);
-    },
-    onPointerUp: () => {
-      if (!d.current.active) return;
-      d.current.active = false;
-      if (d.current.moved) onEnd();
-    },
-    onPointerCancel: () => {
-      d.current.active = false;
-    },
-    onClickCapture: (e: RMouseEvent<HTMLElement>) => {
-      if (d.current.moved) {
-        e.preventDefault();
-        e.stopPropagation();
-        d.current.moved = false;
-      }
-    },
-    onDragStart: (e: RMouseEvent<HTMLElement>) => e.preventDefault(),
-  };
 }
 
 export default function Courses() {

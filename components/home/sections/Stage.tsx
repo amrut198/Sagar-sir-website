@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { motion } from "motion/react";
 import { stage } from "./data";
+import { DragRail } from "./Rail";
 import { EASE, SectionHeading, Tilt } from "./sectionFx";
 import { useLanguage } from "@/app/i18n";
 
@@ -39,8 +40,8 @@ const moments = [
     id: "achievers",
     laurel: "Recognition",
     title: "Marathi Achiever",
-    org: "एका दिशेचा शोध",
-    detail: "One of 5 Marathi achievers at the book's 25th-edition launch.",
+    org: "Eka Dishecha Shodh",
+    detail: "One of 5 Marathi achievers named at the 25th-edition launch of this Marathi book.",
   },
 ];
 
@@ -99,42 +100,35 @@ export default function Stage() {
           </h3>
           <p className="text-base text-mist">{t(stage.sub)}</p>
         </div>
-        <div className="gutter grid gap-4 md:grid-cols-2 [perspective:1400px]">
-          {stage.moments.map((m, i) => (
-            <motion.div
-              key={m.src}
-              initial={{ opacity: 0, y: 50, rotateX: 18 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, margin: "-8% 0px" }}
-              transition={{ duration: 0.9, delay: i * 0.08, ease: EASE }}
-            >
-              <Tilt max={6} className="group rounded-2xl">
-                <figure className="relative aspect-[1896/830] overflow-hidden rounded-2xl ring-1 ring-[#d9b46a]/20 transition duration-500 group-hover:ring-[#d9b46a]/60">
-                  <Image
-                    src={m.src}
-                    alt={m.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    quality={90}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                  <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d9b46a]/70 to-transparent" />
-                  <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
-                    <span>
-                      <span className="block text-[9px] font-bold uppercase tracking-[0.24em] text-[#d9b46a]">{t("Sharing the stage")}</span>
-                      <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-bone">{t(m.caption)}</span>
-                    </span>
-                    <span className="flex items-center gap-0.5" aria-hidden>
-                      <Laurel side="l" />
-                      <Laurel side="r" />
-                    </span>
-                  </figcaption>
-                </figure>
-              </Tilt>
-            </motion.div>
+        <DragRail label={t(stage.title)} slideClassName="w-[88vw] sm:w-[70vw] md:w-[48vw] lg:w-[44vw]">
+          {stage.moments.map((m) => (
+            <div key={m.src} className="group rounded-2xl">
+              <figure className="relative aspect-[1896/830] overflow-hidden rounded-2xl ring-1 ring-[#d9b46a]/20 transition duration-500 group-hover:ring-[#d9b46a]/60">
+                <Image
+                  src={m.src}
+                  alt={m.alt}
+                  fill
+                  sizes="(max-width: 768px) 88vw, 46vw"
+                  draggable={false}
+                  quality={90}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#d9b46a]/70 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                  <span>
+                    <span className="block text-[9px] font-bold uppercase tracking-[0.24em] text-[#d9b46a]">{t("Sharing the stage")}</span>
+                    <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-bone">{t(m.caption)}</span>
+                  </span>
+                  <span className="flex items-center gap-0.5" aria-hidden>
+                    <Laurel side="l" />
+                    <Laurel side="r" />
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
           ))}
-        </div>
+        </DragRail>
       </div>
     </>
   );

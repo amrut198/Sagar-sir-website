@@ -115,6 +115,7 @@ export const stage = {
   moments: [
     { src: "/images/fadnavis-banner.webp", width: 1896, height: 830, alt: "Sagar Babar on stage with Shri Devendra Fadnavis", caption: "With Shri Devendra Fadnavis" },
     { src: "/images/hero-will-smith.webp", width: 1896, height: 830, alt: "Sagar Babar with Will Smith", caption: "With Will Smith" },
+    { src: "/images/course-s1.webp", width: 1896, height: 830, alt: "Sagar Babar speaking on stage at an MEDC event", caption: "On stage at MEDC" },
   ],
 };
 
