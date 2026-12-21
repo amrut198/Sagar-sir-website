@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sagar Babar website
 
-## Getting Started
+Next.js 16.5 (App Router, Cache Components) · React 19.3 · TypeScript (strict) · Tailwind CSS 4 · shadcn/ui · Playwright.
 
-First, run the development server:
+## Setup
 
 ```bash
+nvm use            # Node 20.9+ (see .nvmrc)
+npm install
+cp .env.example .env.local
+npx playwright install chromium   # once, for e2e tests
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Dev server on :3000 |
+| `npm run build` / `npm start` | Production build / serve |
+| `npm run lint` | ESLint (next/core-web-vitals + TypeScript) |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run test:e2e` | Playwright smoke tests (reuses a running dev server locally) |
+| `npm run check` | lint + typecheck + build (what CI runs) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+```
+app/              Routes (App Router)
+components/ui/    shadcn primitives (add more with `npx shadcn@latest add <name>`)
+lib/              utils (cn), site-config (SITE_URL, socials)
+tests/            Playwright specs
+docs/             SEO PRD, competitor analysis, main pages, tech-stack comparison
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Cache Components is on: route segment configs such as `export const dynamic` are not supported. Use `'use cache'` + `cacheLife` instead (see `node_modules/next/dist/docs`).
+- Security headers are set in `next.config.ts`.
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck and build on every push and PR. Deployment is not configured yet, because the hosting target is still to be decided.

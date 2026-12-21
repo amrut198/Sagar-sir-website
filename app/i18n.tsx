@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
 export type Lang = "en" | "mr";
 
@@ -354,29 +354,34 @@ type LanguageContextValue = { lang: Lang; setLang: (lang: Lang) => void; t: (key
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+const langListeners = new Set<() => void>();
+
+function subscribeLang(listener: () => void) {
+  langListeners.add(listener);
+  return () => langListeners.delete(listener);
+}
+
+function readClientLang(): Lang {
+  const saved = window.localStorage.getItem(STORAGE_KEY);
+  if (saved === "en" || saved === "mr") return saved;
+  return (navigator.language || "").toLowerCase().startsWith("mr") ? "mr" : "en";
+}
+
+function writeLang(lang: Lang) {
+  window.localStorage.setItem(STORAGE_KEY, lang);
+  langListeners.forEach((listener) => listener());
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang | null>(null);
+  const effective = useSyncExternalStore(subscribeLang, readClientLang, () => "en" as Lang);
+  const setLang = useCallback((lang: Lang) => writeLang(lang), []);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "mr") {
-      setLang(saved);
-      return;
-    }
-    if ((navigator.language || "").toLowerCase().startsWith("mr")) setLang("mr");
-    else setLang("en");
-  }, []);
-
-  const effective = lang ?? "en";
-
-  useEffect(() => {
-    if (lang === null) return;
-    window.localStorage.setItem(STORAGE_KEY, lang);
-    document.documentElement.lang = lang;
-  }, [lang]);
+    document.documentElement.lang = effective;
+  }, [effective]);
 
   const t = useCallback((key: string) => dictionaries[effective][key] ?? dictionaries.en[key] ?? key, [effective]);
-  const value = useMemo(() => ({ lang: effective, setLang, t }), [effective, t]);
+  const value = useMemo(() => ({ lang: effective, setLang, t }), [effective, setLang, t]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
