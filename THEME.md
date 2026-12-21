@@ -229,7 +229,6 @@ Each menu item has a `tone`. It renders as a tinted tile with a matching icon co
 | Component | Style |
 |---|---|
 | **Access Courses** | Pill, `h-9`, `px-5`, Inter 15px, white text, `.sb-slide-btn` gradient, lifts 2px on hover, ArrowRightCircle icon |
-| **WhatsApp help button** | Fixed bottom-left (`bottom-6 left-6`, z-index 65), 48px circle, WhatsApp green `#25D366`, white icon, lifts 2px on hover; label "WhatsApp वर विचारा" on hover (md and up). Back-to-top stays bottom-right |
 | **Apply for Mentorship** (mobile menu) | Pill, 1px `#e5132b` border, `#e5132b` text, `#e5132b/5` hover |
 | **Language switch** | Pill group, 1px border (`white/15` on dark, `slate-300` on light), active segment `#e5132b` |
 | **Mega-menu item** | 36px tinted icon tile + name (14px) + one-line description (12px) |

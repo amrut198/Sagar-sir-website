@@ -2,8 +2,6 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sagarbabar
 export const SITE_NAME = "Sagar Babar";
 export const COURSE_PLATFORM_URL = "https://course.sagarbabar.com";
 export const CONTACT_EMAIL = "contact@sagarbabar.com";
-// Digits only, with country code (e.g. 91XXXXXXXXXX). Empty until Sagar confirms the support number.
-export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/\D/g, "");
 
 export const SOCIAL_PROFILES = {
   youtube: "https://www.youtube.com/@Sagarbabar_",

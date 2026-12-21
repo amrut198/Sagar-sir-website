@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Kaushan_Script, Manrope } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
-import WhatsAppButton from "@/components/layout/WhatsAppButton";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-[#0a0a0b] font-sans text-foreground">
         <SmoothScroll />
         {children}
-        <WhatsAppButton />
       </body>
     </html>
   );
