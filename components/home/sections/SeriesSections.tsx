@@ -12,7 +12,6 @@ import Reviews from "./Reviews";
 import CaseStudies from "./CaseStudies";
 import Faq from "./Faq";
 import FinalCta from "./FinalCta";
-import Footer from "@/components/layout/Footer";
 
 export default function SeriesSections() {
   return (
@@ -49,7 +48,6 @@ export default function SeriesSections() {
         <Faq />
       </Scene>
       <FinalCta />
-      <Footer />
     </SeriesRoot>
   );
 }

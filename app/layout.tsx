@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Kaushan_Script, Manrope } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import BackToTop from "@/components/layout/BackToTop";
+import { LanguageProvider } from "@/app/i18n";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -45,7 +49,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SmoothScroll />
-        {children}
+        <LanguageProvider>
+          <Header />
+          {children}
+          <Footer />
+        </LanguageProvider>
+        <BackToTop />
       </body>
     </html>
   );
