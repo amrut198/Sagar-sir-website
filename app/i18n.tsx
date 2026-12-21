@@ -294,18 +294,11 @@ const mr: Record<string, string> = {
   "Ideas are common.": "कल्पना सर्वांकडे असतात.",
   "Execution is rare.": "अंमलबजावणी फक्त थोड्यांकडे.",
 
-  /* ---------- hero-section-1 sections ---------- */
+  /* ---------- shared section labels ---------- */
   About: "बद्दल",
-  Meet: "परिचय",
   Expertise: "कुशलता",
-  "Four Roles": "चार भूमिका",
-  "Ways I Help": "मदतीचे मार्ग",
-  "Ten ways Sagar helps founders, learners and institutions build businesses that last.":
-    "टिकाऊ व्यवसाय उभारण्यासाठी सागर संस्थापक, विद्यार्थी आणि संस्थांना कशा प्रकारे मदत करतात त्याचे दहा मार्ग.",
   Recognition: "मान्यता",
-  "A legacy of": "वारसा",
   "Global Recognition": "जागतिक मान्यता",
-  "Across every course": "प्रत्येक अभ्यासक्रमात",
   "Featured Framework": "विशेष फ्रेमवर्क",
   "Sagar Babar Course": "सागर बाबर कोर्स",
   "A structured, action-oriented framework that integrates entrepreneurial mindset, business fundamentals, and disciplined execution.":
@@ -317,26 +310,15 @@ const mr: Record<string, string> = {
   "Practical Tools": "व्यावहारिक साधने",
   "Result-Driven": "परिणामकारक",
   "View course": "अभ्यासक्रम पहा",
-  "Three Pathways": "तीन मार्ग",
-  Testimonials: "प्रतिसाद",
-  "Ready?": "तयार?",
-  "Build a business that lasts": "टिकाऊ व्यवसाय उभारा",
   Framework: "फ्रेमवर्क",
-
-  /* ---------- hero-section-1 hero ---------- */
   Sagar: "सागर",
   Babar: "बाबर",
   "Sagar Babar": "सागर बाबर",
-  "Hi, I'm": "नमस्कार, मी",
-  "Business Coach &": "बिझनेस कोच आणि",
   enrolled: "नोंदणी",
   Talks: "व्याख्याने",
   delivered: "सादर",
   Professional: "व्यावसायिक",
   reach: "पोहोच",
-  "200M+ Reach": "200M+ पोहोच",
-  "Join Now": "आता सामील व्हा",
-  "Courses / Mentorship / Community": "अभ्यासक्रम / मार्गदर्शन / कम्युनिटी",
   "Building strong businesses through clarity, discipline, and technology. Empowering entrepreneurs and institutions for sustainable growth.":
     "स्पष्टता, शिस्त आणि तंत्रज्ञानाद्वारे बळकट व्यवसाय उभारणे. उद्योजक आणि संस्थांना शाश्वत वाढीसाठी सक्षम करणे.",
   "BACK TO TOP": "वर परत जा",
