@@ -6,6 +6,7 @@ import { legalDocs } from "@/lib/legal";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE_URL, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/courses"), changeFrequency: "monthly", priority: 0.9 },
     ...legalDocs.map((d) => ({ url: absoluteUrl(`/${d.slug}`), changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 }

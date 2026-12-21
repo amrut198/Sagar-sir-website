@@ -9,7 +9,16 @@ import { EASE, SectionHeading, useReducedMotionPref } from "./sectionFx";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 import { useLanguage } from "@/app/i18n";
 
-export default function Faq() {
+type FaqItem = { q: string; a: string; link?: { label: string; href: string } };
+
+type FaqProps = { items?: FaqItem[]; kicker?: string; title?: string; intro?: string };
+
+export default function Faq({
+  items = faqs,
+  kicker = "Before you decide",
+  title = "Common Questions",
+  intro = "Straight answers to what Marathi business owners ask most before they start.",
+}: FaqProps = {}) {
   const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [open, setOpen] = useState<number | null>(0);
@@ -17,9 +26,9 @@ export default function Faq() {
   return (
     <>
       <SectionHeading
-        kicker={t("Before you decide")}
-        title={t("Common Questions")}
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Straight answers to what Marathi business owners ask most before they start.")}</p>}
+        kicker={t(kicker)}
+        title={t(title)}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(intro)}</p>}
       />
 
       <div className="gutter grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-10">
@@ -59,7 +68,7 @@ export default function Faq() {
         </aside>
 
         <ul className="space-y-3">
-          {faqs.map((f, i) => {
+          {items.map((f, i) => {
             const isOpen = open === i;
             return (
               <motion.li
