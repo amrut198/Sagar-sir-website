@@ -52,7 +52,7 @@ function Outro() {
   const { t } = useLanguage();
   return (
     <Link
-      href="/all-courses"
+      href="/courses"
       data-cursor="link"
       className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-white/15 text-center transition hover:border-crimson-2/60 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw]"
     >

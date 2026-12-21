@@ -100,7 +100,7 @@ export const helpCards = [
   { label: "The Mindset", ...help[0] },
   { label: "The Foundation", ...help[1] },
   { label: "The Execution", ...help[2] },
-  { label: "Personal guidance", title: "1-on-1 Mentorship", description: "Direct guidance for founders on fundamentals, funding, and growth.", palette: rose },
+  { label: "Personal guidance", title: "6-Month Mentorship", description: "Direct guidance for founders on fundamentals, funding, and growth.", palette: rose },
   { label: "Idea to revenue", title: "Business 1.0", description: "Build a structured business from idea to ₹2 Crore revenue.", palette: crimson },
   { label: "Revenue engine", title: "Sales & Marketing", description: "Predictable customer acquisition systems and actionable frameworks.", palette: gold },
   { label: "Model clarity", title: "Business Canvas", description: "Validate your idea with a practical 9-step framework.", palette: silver },
@@ -129,7 +129,7 @@ export const framework = {
     { title: "Practical Tools", sub: "Resources" },
     { title: "Result-Driven", sub: "Approach" },
   ],
-  cta: { label: "Explore the Course", href: "/all-courses" },
+  cta: { label: "Explore the Course", href: "/courses" },
 };
 
 /* Who I Work With */

@@ -16,9 +16,9 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "5000+", label: "Learners enrolled" },
+  { value: "5000+", label: "Learners mentored" },
   { value: "100+", label: "Talks delivered" },
-  { value: "200M+", label: "Professional reach" },
+  { value: "250K+", label: "On Instagram" },
 ];
 
 export const floating = [

@@ -111,7 +111,7 @@ export default function SeriesHero() {
             priority
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_88%)] lg:[mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
           />
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
+          <div aria-hidden className="pointer-events-none absolute inset-y-0 -right-[16vw] left-0 bg-[radial-gradient(60%_50%_at_70%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
 
           {floating.map((f, i) => (
             <FloatChip key={f.text} {...f} text={t(f.text)} sub={t(f.sub)} index={i} mx={chipX} my={chipY} />
@@ -150,7 +150,7 @@ export default function SeriesHero() {
               </span>
             ))}
           </motion.span>
-          <span className="sr-only">{t("Sagar Babar")}</span>
+          <span className="sr-only">{t("Sagar Babar, Marathi Business Coach")}</span>
         </h1>
         <motion.p variants={item} className="mt-1 text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base" aria-hidden>
           {profile.lastName}
@@ -178,11 +178,11 @@ export default function SeriesHero() {
         <motion.div variants={item} className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
           <Magnetic>
             <Link
-              href="/all-courses"
+              href="/courses/business-1.0"
               data-cursor="link"
               className="group flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
             >
-              {t("Explore Courses")}
+              {t("Start with Business 1.0 (₹999)")}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
             </Link>
           </Magnetic>
@@ -191,7 +191,7 @@ export default function SeriesHero() {
               href="/mentorship"
               className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
             >
-              <Plus className="size-4" strokeWidth={2.4} /> {t("1-on-1 Mentorship")}
+              <Plus className="size-4" strokeWidth={2.4} /> {t("Apply for Mentorship")}
             </Link>
           </Magnetic>
           <Link

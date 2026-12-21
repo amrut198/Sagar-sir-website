@@ -12,8 +12,8 @@ const icons: LucideIcon[] = [GraduationCap, Store, Landmark];
 const scale = ["Individuals", "Businesses", "Ecosystems"];
 const heights = ["lg:h-[400px]", "lg:h-[460px]", "lg:h-[520px]"];
 const ctas = [
-  { label: "Explore Courses", href: "/all-courses" },
-  { label: "1-on-1 Mentorship", href: "/mentorship" },
+  { label: "Explore Courses", href: "/courses" },
+  { label: "Apply for Mentorship", href: "/mentorship" },
   { label: "Growth Community", href: "/growth" },
 ];
 

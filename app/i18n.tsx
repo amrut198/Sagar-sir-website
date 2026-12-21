@@ -356,6 +356,13 @@ const mr: Record<string, string> = {
   "Sitemap": "साइटमॅप",
   "AI Policy": "AI धोरण",
   "5,000+ learners mentored": "५,०००+ जणांना मार्गदर्शन",
+
+  /* ---------- hero ---------- */
+  "Sagar Babar, Marathi Business Coach": "सागर बाबर, मराठी बिझनेस कोच",
+  "Start with Business 1.0 (₹999)": "Business 1.0 पासून सुरुवात करा (₹999)",
+  "Learners mentored": "जणांना मार्गदर्शन",
+  "On Instagram": "इंस्टाग्रामवर",
+  "6-Month Mentorship": "६ महिन्यांचे मार्गदर्शन",
 };
 
 const dictionaries: Record<Lang, Record<string, string>> = { en, mr };

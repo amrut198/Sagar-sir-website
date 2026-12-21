@@ -8,8 +8,8 @@ import { EASE, Magnetic, Particles } from "./sectionFx";
 import { useLanguage } from "@/app/i18n";
 
 const ctas = [
-  { label: "Explore Courses", href: "/all-courses", primary: true, cursor: "play" },
-  { label: "1-on-1 Mentorship", href: "/mentorship", cursor: "link" },
+  { label: "Explore Courses", href: "/courses", primary: true, cursor: "play" },
+  { label: "Apply for Mentorship", href: "/mentorship", cursor: "link" },
   { label: "Access Courses", href: ACCESS_URL, cursor: "link" },
 ];
 
