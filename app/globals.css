@@ -151,3 +151,42 @@ body {
     box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
   }
 }
+
+/* "Access Courses" button: crimson gradient sliding left to right on a seamless loop.
+   The gradient repeats every 50% of a 200%-wide image, so moving it one button width loops cleanly. */
+.sb-slide-btn {
+  background-color: #e5132b;
+  background-image: linear-gradient(
+    90deg,
+    #b30f22 0%,
+    #e5132b 15%,
+    #ff3d5a 25%,
+    #e5132b 35%,
+    #b30f22 50%,
+    #e5132b 65%,
+    #ff3d5a 75%,
+    #e5132b 85%,
+    #b30f22 100%
+  );
+  background-size: 200% 100%;
+  animation: sb-slide 3s linear infinite;
+}
+
+.sb-slide-btn:hover {
+  animation-duration: 1.2s;
+}
+
+@keyframes sb-slide {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-slide-btn {
+    animation: none;
+  }
+}

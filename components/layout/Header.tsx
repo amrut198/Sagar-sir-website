@@ -165,7 +165,7 @@ function MobileNav() {
           href={ACCESS_COURSES_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center rounded-full bg-[#e5132b] px-6 py-2 font-heading text-base font-normal text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-[#b30f22]"
+          className="sb-slide-btn inline-flex items-center justify-center rounded-full px-6 py-2 font-heading text-base font-normal text-white shadow-md transition-transform hover:-translate-y-0.5"
         >
           {t("header.accessCourses")}
         </a>
@@ -292,7 +292,7 @@ export default function Header() {
                 href={ACCESS_COURSES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full bg-[#e5132b] px-5 font-heading text-[0.9375rem] font-normal text-white shadow-md transition-transform hover:-translate-y-0.5 hover:bg-[#b30f22]"
+                className="sb-slide-btn inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full px-5 font-heading text-[0.9375rem] font-normal text-white shadow-md transition-transform hover:-translate-y-0.5"
               >
                 {t("header.accessCourses")} <ArrowRightCircle className="ml-2 size-5" />
               </a>
