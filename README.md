@@ -61,6 +61,7 @@ npm run dev                        # http://localhost:3000
 
 | Variable | Purpose |
 |---|---|
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp support number for the floating help button (digits with country code). Empty: the button opens the free WhatsApp Growth Community page |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin used in the sitemap, robots, llms.txt and RSS. Default `https://sagarbabar.com` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_POSTHOG_KEY` | Analytics (not wired up yet) |
 | `LEAD_WEBHOOK_URL` | Server-side lead capture endpoint (not wired up yet) |
@@ -105,6 +106,7 @@ components/
 ├── layout/               Site-wide pieces
 │   ├── Header.tsx        hostcloud-style header + mega-menu + mobile menu
 │   ├── Footer.tsx        dealplexus-style footer (black)
+│   ├── WhatsAppButton.tsx  Floating WhatsApp help button (every page)
 │   ├── BackToTop.tsx, SmoothScroll.tsx, CurrentYear.tsx
 ├── home/                 Home page design ("series" look)
 │   ├── SeriesHeroSection.tsx, SeriesHero.tsx, SeriesRoot.tsx, CustomCursor.tsx, fx.tsx, data.ts, series.css
@@ -176,6 +178,7 @@ Some pages exist only once Sagar confirms them: workshops, newsletter, ventures,
 | Add a Marathi translation | the `mr` dictionary in `app/i18n.tsx` (key = exact English text) |
 | Change a brand colour or font token | `app/globals.css` (and update [THEME.md](THEME.md)) |
 | Change home page copy or numbers | `components/home/sections/data.ts` and `components/home/data.ts` |
+| Set the WhatsApp support number | `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` / hosting env |
 | Change contact email or social links | `lib/site-config.ts` (and `socialLinks` in `lib/navigation.ts`) |
 | Add a page to the sitemap | `app/sitemap.ts` |
 | Add a blog post or episode to RSS | the `items` array in `app/rss.xml/route.ts` |
