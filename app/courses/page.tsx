@@ -11,7 +11,7 @@ import LearnerVoices from "@/components/courses/LearnerVoices";
 import HowBuying from "@/components/courses/HowBuying";
 import CoursesOrMentorship from "@/components/courses/CoursesOrMentorship";
 import Faq from "@/components/home/sections/Faq";
-import CoursesCta from "@/components/courses/CoursesCta";
+import ClosingCta from "@/components/shared/ClosingCta";
 import { courseFaqs } from "@/components/courses/data";
 
 export default function CoursesPage() {
@@ -32,7 +32,13 @@ export default function CoursesPage() {
         <section aria-label="Course questions" className="py-14 sm:py-20">
           <Faq items={courseFaqs} kicker="Before you buy" title="Course Questions" intro="Answers to what people ask most before they pick a course." />
         </section>
-        <CoursesCta />
+        <ClosingCta
+          id="courses-cta-title"
+          lead="Pick the one problem that costs you most."
+          title="Start there this week."
+          primary={{ label: "Start with Business 1.0", href: "/courses/business-1.0" }}
+          secondary={{ label: "Get the bundle", href: "/courses/ultimate-business-bundle" }}
+        />
       </main>
     </SeriesRoot>
   );
