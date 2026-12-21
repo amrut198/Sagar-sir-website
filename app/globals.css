@@ -11,6 +11,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-series-display), 'Bebas Neue', Impact, sans-serif;
+  --font-heading: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-poster: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
   --font-brush: var(--font-script), 'Brush Script MT', cursive;
   --font-body: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -93,72 +94,60 @@ body {
 
 
 
-/* ---------- navbar "Access Courses" highlight ---------- */
-@property --access-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.access-btn {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.access-btn::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(from var(--access-angle), transparent 0% 68%, #ff3d5a 84%, #ffd3da 91%, transparent 100%);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: access-spin 3s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.access-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -60%;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-20deg);
-  animation: access-shine 4s ease-in-out 1s infinite;
-  pointer-events: none;
-}
-
-.access-btn:hover {
-  background-color: #e5132b;
-  border-color: #e5132b;
-  color: #fff;
-}
-
-@keyframes access-spin {
+/* Site header (hostcloud pattern): transparent at the top, dark frost after ~100px of
+   scroll via a CSS scroll-driven animation. Sections marked [data-nav-light] flip it
+   to a white frost with dark text (see Header.tsx). */
+@keyframes sb-header-frost {
   to {
-    --access-angle: 360deg;
+    background-color: rgb(7 7 10 / 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.35);
   }
 }
 
-@keyframes access-shine {
-  0% {
-    translate: 0 0;
+@media (min-width: 1024px) {
+  @supports (animation-timeline: scroll()) {
+    .sb-header-frost {
+      animation: sb-header-frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100px;
+    }
   }
-  40%,
-  100% {
-    translate: 420% 0;
+  @supports not (animation-timeline: scroll()) {
+    .sb-header-frost {
+      background-color: rgb(7 7 10 / 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+  #site-header {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  #site-header[data-theme="light"] {
+    background-color: rgb(255 255 255 / 0.9) !important;
+    border-color: rgb(15 23 42 / 0.08);
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.06) !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .access-btn::before,
-  .access-btn::after {
-    animation: none;
+@media (max-width: 1023.98px) {
+  @supports (animation-timeline: scroll()) {
+    #site-header > div:not(:has(#mobile-nav-toggle:checked)) {
+      animation: sb-header-frost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100px;
+    }
+  }
+  @supports not (animation-timeline: scroll()) {
+    #site-header > div:not(:has(#mobile-nav-toggle:checked)) {
+      background-color: rgb(7 7 10 / 0.72);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+  }
+  #site-header[data-theme="light"] > div:not(:has(#mobile-nav-toggle:checked)) {
+    background-color: rgb(255 255 255 / 0.9) !important;
+    box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
   }
 }

@@ -254,19 +254,4 @@ export const reviews = [
 /* Footer */
 export const footer = {
   blurb: "Building strong businesses through clarity, discipline, and technology. Empowering entrepreneurs and institutions for sustainable growth.",
-  links: [
-    { label: "About Me", href: "/about" },
-    { label: "Courses", href: "/all-courses" },
-    { label: "Blogs", href: "/blogs" },
-    { label: "Resources", href: "/resources" },
-    { label: "Mentorship", href: "/mentorship" },
-    { label: "Growth Community", href: "/growth" },
-    { label: "Access Courses", href: ACCESS_URL, external: true },
-  ],
-  legal: [
-    { label: "Privacy Policy", href: "/privacy-policy" },
-    { label: "Terms & Conditions", href: "/terms-and-conditions" },
-  ],
-  quote: "Entrepreneurship is not about speed or scale alone - it is about building businesses that last.",
-  quoteBy: "As said by Sagar.",
 };

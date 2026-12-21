@@ -9,7 +9,7 @@ import Courses from "./Courses";
 import Audience from "./Audience";
 import Reviews from "./Reviews";
 import FinalCta from "./FinalCta";
-import SeriesFooter from "./SeriesFooter";
+import Footer from "@/components/layout/Footer";
 
 export default function SeriesSections() {
   return (
@@ -37,7 +37,7 @@ export default function SeriesSections() {
         <Reviews />
       </Scene>
       <FinalCta />
-      <SeriesFooter />
+      <Footer />
     </SeriesRoot>
   );
 }
