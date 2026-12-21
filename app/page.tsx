@@ -6,7 +6,7 @@ import HomeJsonLd from "@/components/home/HomeJsonLd";
 
 export default function Home() {
   return (
-    <div id="top" className="flex min-h-screen flex-col bg-[#07070a] text-foreground">
+    <div id="top" className="flex min-h-screen flex-col bg-ink text-foreground">
       <HomeJsonLd />
       <LanguageProvider>
         <SeriesHeroSection />

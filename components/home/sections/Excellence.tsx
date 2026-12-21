@@ -43,7 +43,7 @@ export default function Excellence() {
         <RevealText as="h2" text={t("Trusted Excellence")} className="text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
         <span className="hidden text-base text-mist sm:block">{t("Credentials that back every lesson")}</span>
       </div>
-      <div className="group/rail relative">
+      <div className="group/rail relative pl-14">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : "drag"}>
           {excellence.map((item, i) => {
             const shift = fine && hovered !== null && hovered !== i ? (i < hovered ? -14 : 14) : 0;
@@ -72,18 +72,18 @@ export default function Excellence() {
                     <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-crimson-2">
                       {t("Credential")} {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="font-display text-2xl leading-none tracking-wide text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
+                    <span className="font-display text-2xl leading-none tracking-wide text-paper transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
                       {t(item.title)}
                     </span>
-                    <span className="mt-1 text-sm text-mist opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <span className="mt-1 text-sm text-haze opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {t(item.sub)}
                     </span>
                   </div>
-                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-xs text-bone backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
+                  <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-xs text-paper backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
                     ✓
                   </span>
                 </div>
-                <div className="mt-2 h-[3px] w-full overflow-hidden rounded bg-white/15">
+                <div className="mt-2 h-[3px] w-full overflow-hidden rounded bg-veil/15">
                   <motion.div
                     className="h-full origin-left bg-crimson"
                     initial={{ scaleX: 0.04 }}

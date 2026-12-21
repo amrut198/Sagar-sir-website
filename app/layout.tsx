@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Kaushan_Script, Manrope } from "next/font/google";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -37,8 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${manrope.variable} ${inter.variable} ${anton.variable} ${script.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col bg-[#0a0a0b] font-sans text-foreground">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SmoothScroll />
         {children}
       </body>

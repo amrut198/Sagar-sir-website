@@ -39,10 +39,10 @@ export default function HowIHelp() {
                   <PosterBackdrop palette={pick.palette} />
                 </div>
                 <div className="absolute inset-0 flex flex-col justify-between p-4">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{t(pick.label)}</span>
+                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-paper/70">{t(pick.label)}</span>
                   <div>
-                    <p className="font-display sm:text-[2.1rem] text-[1.5rem] leading-[0.92] tracking-wide text-bone">{t(pick.title)}</p>
-                    <p className="mt-2 text-sm leading-snug text-mist">{t(pick.description)}</p>
+                    <p className="font-display sm:text-[2.1rem] text-[1.5rem] leading-[0.92] tracking-wide text-paper">{t(pick.title)}</p>
+                    <p className="mt-2 text-sm leading-snug text-haze">{t(pick.description)}</p>
                   </div>
                 </div>
               </div>

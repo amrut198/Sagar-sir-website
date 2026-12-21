@@ -113,7 +113,7 @@ function FlipCard({ index }: { index: number }) {
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
               {t("Pathway")} 0{index + 1}
             </span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-bone/70">
+            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-paper/70">
               {t(scale[index])}
             </span>
           </div>
@@ -129,11 +129,11 @@ function FlipCard({ index }: { index: number }) {
           </motion.span>
 
           <div className="relative mt-auto">
-            <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-[0.95] tracking-wide text-bone">{t(a.title)}</h3>
-            <span className="mt-3 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-ink" style={{ background: hue }}>
+            <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-[0.95] tracking-wide text-paper">{t(a.title)}</h3>
+            <span className="mt-3 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0a0d]" style={{ background: hue }}>
               {t(a.tagline)}
             </span>
-            <span className="mt-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-mist">
+            <span className="mt-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-haze">
               <RotateCw className="size-3.5" strokeWidth={2} aria-hidden />
               {t(fine ? "Hover to see the approach" : "Tap to see the approach")}
             </span>
@@ -165,7 +165,7 @@ function FlipCard({ index }: { index: number }) {
               href={ctas[index].href}
               onClick={(e) => e.stopPropagation()}
               tabIndex={flipped ? 0 : -1}
-              className="group/cta inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-ink transition hover:brightness-110"
+              className="group/cta inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-[#0b0a0d] transition hover:brightness-110"
               style={{ background: hue }}
             >
               {t(ctas[index].label)}

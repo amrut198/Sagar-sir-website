@@ -33,7 +33,7 @@ export default function Courses() {
 function SlideButtons({ onPrev, onNext, canPrev, canNext }: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean }) {
   const { t } = useLanguage();
   const cls =
-    "grid size-12 place-items-center rounded-full border border-white/25 text-bone transition hover:border-bone hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
+    "grid size-12 place-items-center rounded-full border border-veil/25 text-bone transition hover:border-bone hover:bg-veil/10 disabled:pointer-events-none disabled:opacity-30";
   return (
     <div className="flex gap-2">
       <button type="button" onClick={onPrev} disabled={!canPrev} aria-label={t("Previous course")} className={cls}>
@@ -69,9 +69,9 @@ function Outro() {
     <Link
       href="/courses"
       data-cursor="link"
-      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-white/15 text-center transition hover:border-crimson-2/60 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw]"
+      className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-veil/15 text-center transition hover:border-crimson-2/60 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw]"
     >
-      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-white/25 text-2xl text-bone transition group-hover:scale-110 group-hover:border-crimson-2 group-hover:text-crimson-2">
+      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-veil/25 text-2xl text-bone transition group-hover:scale-110 group-hover:border-crimson-2 group-hover:text-crimson-2">
         ↗
       </span>
       <span className="font-display text-3xl tracking-wide text-bone">{t("All Courses")}</span>
@@ -179,7 +179,7 @@ function PinnedCourses() {
         </motion.div>
         <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-4">
           <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">{t("COURSES")}</span>
-          <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
+          <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
             <motion.div className="h-full origin-left bg-crimson" style={{ scaleX: bar }} />
           </div>
         </div>
@@ -267,7 +267,7 @@ function RailCourses() {
       </div>
       <div className="gutter flex items-center gap-4">
         <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">{t("COURSES")}</span>
-        <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
+        <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
           <div className="h-full origin-left bg-crimson transition-transform duration-150" style={{ transform: `scaleX(${Math.max(0.06, progress)})` }} />
         </div>
       </div>

@@ -90,44 +90,44 @@ export default function CaseStudies() {
                 transition={{ duration: reduced ? 0 : 0.4, ease: EASE }}
               >
                 <div className="min-w-0">
-                  <p className="text-lg font-semibold text-bone">{t(c.name)}</p>
-                  <p className="mt-1 text-sm text-mist">
+                  <p className="text-lg font-semibold text-paper">{t(c.name)}</p>
+                  <p className="mt-1 text-sm text-haze">
                     {t(c.role)} · {t("Podcast guest")}
                   </p>
 
-                  <h3 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.92] tracking-wide text-bone">{t(c.headline)}</h3>
+                  <h3 className="mt-5 font-display text-[clamp(2.2rem,4.6vw,4rem)] leading-[0.92] tracking-wide text-paper">{t(c.headline)}</h3>
 
                   <div className="mt-6 flex flex-wrap items-center gap-2 text-sm">
-                    <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-bone/75">
-                      <span className="mr-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{t("Before")}</span>
+                    <span className="rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-paper/75">
+                      <span className="mr-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-haze/70">{t("Before")}</span>
                       {t(c.before)}
                     </span>
-                    <ArrowRight className="size-4 text-mist" aria-hidden />
-                    <span className="rounded-full px-3 py-1.5 font-semibold text-ink" style={{ background: hue }}>
+                    <ArrowRight className="size-4 text-haze" aria-hidden />
+                    <span className="rounded-full px-3 py-1.5 font-semibold text-[#0b0a0d]" style={{ background: hue }}>
                       <span className="mr-1.5 text-[10px] font-bold uppercase tracking-[0.2em] opacity-70">{t("After")}</span>
                       {t(c.after)}
                     </span>
                   </div>
 
-                  <p className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80">{t(c.story)}</p>
-                  <p className="mt-3 max-w-2xl border-l-2 pl-4 text-base leading-relaxed text-bone" style={{ borderColor: hue }}>
+                  <p className="mt-6 max-w-2xl text-base leading-relaxed text-paper/80">{t(c.story)}</p>
+                  <p className="mt-3 max-w-2xl border-l-2 pl-4 text-base leading-relaxed text-paper" style={{ borderColor: hue }}>
                     {t(c.lesson)}
                   </p>
                 </div>
 
                 <div className="flex flex-col items-start gap-5 lg:items-center lg:justify-center">
-                  <div className="relative hidden rotate-[3deg] rounded-md bg-bone p-3 pb-10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] sm:block">
+                  <div className="relative hidden rotate-[3deg] rounded-md bg-paper p-3 pb-10 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.8)] sm:block">
                     <span aria-hidden className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 -rotate-2 rounded-sm opacity-90" style={{ background: hue }} />
                     <div
-                      className="grid size-40 place-items-center rounded-sm font-display text-6xl text-bone lg:size-44"
+                      className="grid size-40 place-items-center rounded-sm font-display text-6xl text-paper lg:size-44"
                       style={{ background: `linear-gradient(150deg, ${c.palette.via}, ${c.palette.from})` }}
                       aria-hidden
                     >
                       {initials(c.name)}
                     </div>
-                    <p className="absolute inset-x-0 bottom-3 text-center font-serif text-lg italic text-ink">{c.name.replace(/^Dr\.\s*/, "").split(" ")[0]}</p>
+                    <p className="absolute inset-x-0 bottom-3 text-center font-serif text-lg italic text-[#0b0a0d]">{c.name.replace(/^Dr\.\s*/, "").split(" ")[0]}</p>
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-bone/85">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-paper/85">
                     <Mic className="size-4" style={{ color: hue }} aria-hidden />
                     {t("Conversations That Matter")} · {t(c.episode)}
                   </span>
@@ -139,20 +139,20 @@ export default function CaseStudies() {
           <div className="mx-5 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-5 sm:mx-8">
             <Link
               href={c.href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-ink transition hover:brightness-110"
+              className="inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-[#0b0a0d] transition hover:brightness-110"
               style={{ background: hue }}
             >
               {t("Listen to the full episode")} →
             </Link>
             <div className="flex items-center gap-3">
-              <span className="text-sm tabular-nums text-mist">
+              <span className="text-sm tabular-nums text-haze">
                 {String(active + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
               </span>
               <button
                 type="button"
                 onClick={() => step(-1)}
                 aria-label={t("Previous story")}
-                className="grid size-11 place-items-center rounded-full border border-white/20 text-bone transition hover:border-bone hover:bg-white/10"
+                className="grid size-11 place-items-center rounded-full border border-white/20 text-paper transition hover:border-paper hover:bg-white/10"
               >
                 <ArrowLeft className="size-4" />
               </button>
@@ -160,7 +160,7 @@ export default function CaseStudies() {
                 type="button"
                 onClick={() => step(1)}
                 aria-label={t("Next story")}
-                className="grid size-11 place-items-center rounded-full border border-white/20 text-bone transition hover:border-bone hover:bg-white/10"
+                className="grid size-11 place-items-center rounded-full border border-white/20 text-paper transition hover:border-paper hover:bg-white/10"
               >
                 <ArrowRight className="size-4" />
               </button>
@@ -178,11 +178,11 @@ export default function CaseStudies() {
                 aria-pressed={on}
                 onClick={() => setActive(i)}
                 className={`flex w-[260px] shrink-0 snap-start items-center gap-3 rounded-xl p-3 text-left ring-1 transition duration-300 xl:w-auto ${
-                  on ? "bg-white/[0.08] ring-white/30" : "bg-white/[0.02] ring-white/10 hover:bg-white/[0.05] hover:ring-white/20"
+                  on ? "bg-veil/[0.08] ring-veil/30" : "bg-veil/[0.02] ring-veil/10 hover:bg-veil/[0.05] hover:ring-veil/20"
                 }`}
               >
                 <span
-                  className="grid size-11 shrink-0 place-items-center rounded-full font-display text-lg text-bone"
+                  className="grid size-11 shrink-0 place-items-center rounded-full font-display text-lg text-paper"
                   style={{ background: `linear-gradient(150deg, ${s.palette.via}, ${s.palette.from})`, boxShadow: on ? `0 0 0 2px ${s.palette.accent}` : undefined }}
                   aria-hidden
                 >
@@ -204,7 +204,7 @@ export default function CaseStudies() {
         <p className="max-w-3xl text-base leading-relaxed text-mist">
           {t("These founders are podcast guests, not course students. Learner case studies, with numbers the owners approve, are being written.")}
         </p>
-        <Link href="/podcast" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 px-5 text-sm font-bold text-bone transition hover:border-bone">
+        <Link href="/podcast" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-veil/25 px-5 text-sm font-bold text-bone transition hover:border-bone">
           {t("Hear all episodes")} →
         </Link>
       </div>

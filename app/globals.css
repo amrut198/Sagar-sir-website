@@ -4,11 +4,45 @@
 :root {
   --background: #07070a;
   --foreground: #f4f1ec;
+  --ink: #07070a;
+  --ink-2: #0e0e13;
+  --ink-3: #16161d;
+  --bone: #f4f1ec;
+  --mist: #a7a6ad;
+  --smoke: #6d6c75;
+  --crimson-2: #ff3d5a;
+  --veil: #ffffff;
 }
+
+/* Light mode: the page flips to white with near-black text. Photos and posters
+   keep their dark treatment and use fixed white text, so they read the same in both modes. */
+html[data-mode="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #16141a;
+  --ink: #ffffff;
+  --ink-2: #f7f7f8;
+  --ink-3: #efeff1;
+  --bone: #16141a;
+  --mist: #57555e;
+  --smoke: #8b8993;
+  --crimson-2: #d81e3a;
+  --veil: #000000;
+}
+
+@custom-variant light (&:where([data-mode="light"], [data-mode="light"] *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-bone: var(--bone);
+  --color-mist: var(--mist);
+  --color-smoke: var(--smoke);
+  --color-crimson-2: var(--crimson-2);
+  --color-veil: var(--veil);
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-series-display), 'Bebas Neue', Impact, sans-serif;
   --font-heading: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -21,14 +55,9 @@
   --color-primary: #071a34;
   --color-primary-foreground: #ffffff;
   --color-accent: #4169e1;
-  --color-ink: #07070a;
-  --color-ink-2: #0e0e13;
-  --color-ink-3: #16161d;
   --color-crimson: #e5132b;
-  --color-crimson-2: #ff3d5a;
-  --color-bone: #f4f1ec;
-  --color-mist: #a7a6ad;
-  --color-smoke: #6d6c75;
+  --color-paper: #f4f1ec;
+  --color-haze: #a7a6ad;
   --color-blaze: #e5132b;
   --color-blaze-deep: #b30f22;
   --color-coal: #07070a;
@@ -72,13 +101,6 @@
     to {
       transform: translateX(-50%);
     }
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #07070a;
-    --foreground: #f4f1ec;
   }
 }
 
@@ -146,11 +168,28 @@ body {
       backdrop-filter: blur(12px);
     }
   }
+  html[data-mode="light"] #site-header > div:has(#mobile-nav-toggle:checked) {
+    background-color: #ffffff;
+  }
   #site-header[data-theme="light"] > div:not(:has(#mobile-nav-toggle:checked)) {
     background-color: rgb(255 255 255 / 0.9) !important;
     box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
   }
 }
+
+/* Header menu icons: solid round badges in the How I Help card colours, white icon. */
+.sb-icon {
+  color: #ffffff;
+  background-image: linear-gradient(135deg, var(--c1), var(--c2));
+  transition: transform 0.2s ease;
+}
+.group\/item:hover .sb-icon {
+  transform: scale(1.08);
+}
+.sb-icon-crimson { --c1: #ff3d5a; --c2: #b30f22; }
+.sb-icon-gold { --c1: #e2c07a; --c2: #9a7428; }
+.sb-icon-ember { --c1: #ff8a55; --c2: #c2410c; }
+.sb-icon-rose { --c1: #ff7b9c; --c2: #be1d5a; }
 
 /* "Access Courses" button: crimson gradient sliding left to right on a seamless loop.
    The gradient repeats every 50% of a 200%-wide image, so moving it one button width loops cleanly. */

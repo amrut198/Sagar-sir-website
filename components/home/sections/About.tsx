@@ -94,7 +94,7 @@ export default function About() {
           </motion.div>
 
           <motion.dl
-            className="mt-10 grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3"
+            className="mt-10 grid gap-px overflow-hidden rounded-xl bg-veil/10 sm:grid-cols-3"
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}

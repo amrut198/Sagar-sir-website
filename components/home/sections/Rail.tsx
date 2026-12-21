@@ -110,7 +110,7 @@ export function DragRail({ children, label, slideClassName = "" }: { children: R
   );
 
   const btn =
-    "grid size-11 place-items-center rounded-full border border-white/25 text-bone transition hover:border-bone hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
+    "grid size-11 place-items-center rounded-full border border-veil/25 text-bone transition hover:border-bone hover:bg-veil/10 disabled:pointer-events-none disabled:opacity-30";
 
   return (
     <div>
@@ -129,7 +129,7 @@ export function DragRail({ children, label, slideClassName = "" }: { children: R
         ))}
       </div>
       <div className="gutter mt-2 flex items-center gap-4">
-        <div className="h-[2px] flex-1 overflow-hidden rounded bg-white/10">
+        <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
           <div className="h-full origin-left bg-[#d9b46a] transition-transform duration-150" style={{ transform: `scaleX(${Math.max(0.08, progress)})` }} />
         </div>
         <div className="flex gap-2">

@@ -55,7 +55,7 @@ export default function Expertise() {
               >
                 <motion.span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-white/15"
+                  className="absolute inset-x-0 top-0 h-px origin-left bg-veil/15"
                   initial={{ scaleX: 0 }}
                   whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
@@ -82,7 +82,7 @@ export default function Expertise() {
                     </span>
 
                     <span className="relative block min-w-0 flex-1 font-display uppercase leading-[0.9] tracking-wide" style={{ fontSize: "clamp(2rem, 6vw, 5.5rem)" }}>
-                      <span className="text-outline block truncate" style={{ WebkitTextStrokeColor: "rgba(244,241,236,0.65)" }}>
+                      <span className="text-outline block truncate" style={{ WebkitTextStrokeColor: "color-mix(in oklab, var(--bone) 65%, transparent)" }}>
                         {t(s.title)}
                       </span>
                       <motion.span
@@ -101,9 +101,9 @@ export default function Expertise() {
                       className="grid size-11 shrink-0 place-items-center rounded-full border sm:size-14"
                       animate={{
                         rotate: isActive ? 45 : 0,
-                        borderColor: isActive ? s.palette.accent : "rgba(255,255,255,0.2)",
+                        borderColor: isActive ? s.palette.accent : "rgba(128,128,128,0.35)",
                         backgroundColor: isActive ? s.palette.accent : "rgba(0,0,0,0)",
-                        color: isActive ? "#07070a" : "#f4f1ec",
+                        color: isActive ? "#07070a" : "var(--bone)",
                       }}
                       transition={{ duration: 0.45, ease: EASE }}
                       aria-hidden
@@ -158,7 +158,7 @@ export default function Expertise() {
           })}
           <motion.li
             aria-hidden
-            className="h-px origin-left bg-white/15"
+            className="h-px origin-left bg-veil/15"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}

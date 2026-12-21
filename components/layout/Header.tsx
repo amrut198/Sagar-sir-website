@@ -4,14 +4,16 @@ import { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRightCircle, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRightCircle, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
 import { cn } from "@/lib/utils";
+import { onModeChange, setMode, useMode } from "@/lib/theme";
 import { ACCESS_COURSES_URL, headerMenus, type NavColumn, type NavLink } from "@/lib/navigation";
 
 // One brand colour for every menu icon: a soft crimson tile that fills on hover.
-const iconTile = "bg-[#e5132b]/[0.07] ring-[#e5132b]/20 transition-colors group-hover/item:bg-[#e5132b] group-hover/item:ring-[#e5132b]";
-const iconGlyph = "text-[#e5132b] transition-colors group-hover/item:text-white";
+// Solid round icons in the How I Help card colours, rotating so neighbours differ (styles in globals.css).
+const ICON_TONES = ["crimson", "gold", "ember", "rose"] as const;
+const iconClass = (col: number, row: number) => `sb-icon sb-icon-${ICON_TONES[(col + row) % ICON_TONES.length]}`;
 
 const triggerClass =
   "inline-flex h-8 w-max items-center justify-center rounded-md px-3 py-1 font-heading text-[0.9375rem] font-normal text-white/80 transition-colors hover:bg-white/10 hover:text-white [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5 [[data-theme=light]_&]:hover:text-slate-900";
@@ -32,18 +34,39 @@ function LangToggle({ className = "" }: { className?: string }) {
   );
 }
 
-function NavLinkItem({ item }: { item: NavLink }) {
+function ThemeToggle({ className = "" }: { className?: string }) {
+  const { t } = useLanguage();
+  const mode = useMode();
+  const next = mode === "light" ? "dark" : "light";
+  return (
+    <button
+      type="button"
+      onClick={() => setMode(next)}
+      aria-label={t(next === "light" ? "Switch to light mode" : "Switch to dark mode")}
+      title={t(next === "light" ? "Light mode" : "Dark mode")}
+      className={cn(
+        "grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:bg-white/10",
+        "[[data-theme=light]_&]:border-slate-300 [[data-theme=light]_&]:bg-transparent [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5",
+        className,
+      )}
+    >
+      {mode === "light" ? <Moon className="size-4" aria-hidden /> : <Sun className="size-4" aria-hidden />}
+    </button>
+  );
+}
+
+function NavLinkItem({ item, tone }: { item: NavLink; tone: string }) {
   const { t } = useLanguage();
   const Icon = item.icon;
   return (
     <li>
-      <Link href={item.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-slate-900/[0.04]">
-        <div className={cn("relative flex size-9 items-center justify-center rounded-lg ring-1", iconTile)}>
-          <Icon className={cn("size-[18px]", iconGlyph)} strokeWidth={2} aria-hidden />
+      <Link href={item.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-veil/[0.06]">
+        <div className={cn("relative flex size-9 items-center justify-center rounded-full", tone)}>
+          <Icon className="size-[18px]" strokeWidth={2} aria-hidden />
         </div>
         <div className="space-y-0.5">
-          <div className="font-heading text-sm font-normal text-slate-900">{t(item.name)}</div>
-          <p className="line-clamp-1 text-xs text-slate-500">{t(item.description)}</p>
+          <div className="font-heading text-sm font-normal text-bone">{t(item.name)}</div>
+          <p className="line-clamp-1 text-xs text-mist">{t(item.description)}</p>
         </div>
       </Link>
     </li>
@@ -54,14 +77,14 @@ function DropdownPanel({ columns }: { columns: NavColumn[] }) {
   const { t } = useLanguage();
   return (
     <div className="pointer-events-none invisible fixed inset-x-0 top-[5.25rem] z-50 -translate-y-2 px-4 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-data-[navclose]:!invisible group-data-[navclose]:!-translate-y-2 group-data-[navclose]:!opacity-0 lg:px-14">
-      <div className="pointer-events-auto mx-auto max-w-[95%] rounded-b-xl border-x border-b border-slate-200/70 bg-white p-5 pt-6 shadow-lg shadow-black/10">
-        <div className="grid gap-0 divide-x divide-slate-900/10" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+      <div className="pointer-events-auto mx-auto max-w-[95%] rounded-b-xl border-x border-b border-veil/10 bg-ink-2 p-5 pt-6 shadow-lg shadow-black/40 light:bg-white light:shadow-black/10">
+        <div className="grid gap-0 divide-x divide-veil/10" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
           {columns.map((column, i) => (
             <div key={column.label} className={i === 0 ? "pr-4" : i === columns.length - 1 ? "pl-4" : "px-4"}>
-              <span className="ml-2 font-heading text-xs font-normal text-slate-400">{t(column.label)}</span>
+              <span className="ml-2 font-heading text-xs font-normal text-smoke">{t(column.label)}</span>
               <ul className="mt-2 space-y-2">
-                {column.links.map((item) => (
-                  <NavLinkItem key={item.href} item={item} />
+                {column.links.map((item, row) => (
+                  <NavLinkItem key={item.href} item={item} tone={iconClass(i, row)} />
                 ))}
               </ul>
             </div>
@@ -103,26 +126,26 @@ function DesktopNav() {
 function MobileNav() {
   const { t } = useLanguage();
   return (
-    <nav aria-label="Mobile navigation" className="w-full text-slate-900 lg:hidden">
+    <nav aria-label="Mobile navigation" className="w-full text-bone lg:hidden">
       {headerMenus.map((menu) =>
         menu.columns ? (
-          <details key={menu.label} className="group border-b border-slate-200">
+          <details key={menu.label} className="group border-b border-veil/10">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-heading text-lg font-normal [&::-webkit-details-marker]:hidden">
               {t(menu.label)}
-              <ChevronDown className="size-4 text-slate-500 transition-transform duration-200 group-open:rotate-180" />
+              <ChevronDown className="size-4 text-mist transition-transform duration-200 group-open:rotate-180" />
             </summary>
             <div className="pb-4">
-              {menu.columns.map((column) => (
+              {menu.columns.map((column, ci) => (
                 <div key={column.label}>
-                  <p className="px-4 pb-1 pt-3 font-heading text-xs font-normal text-slate-400">{t(column.label)}</p>
+                  <p className="px-4 pb-1 pt-3 font-heading text-xs font-normal text-smoke">{t(column.label)}</p>
                   <ul>
-                    {column.links.map((link) => {
+                    {column.links.map((link, row) => {
                       const Icon = link.icon;
                       return (
                         <li key={link.href}>
-                          <Link href={link.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2 transition-colors hover:bg-slate-100">
-                            <span className={cn("flex size-7 items-center justify-center rounded-md ring-1", iconTile)}>
-                              <Icon className={cn("size-4", iconGlyph)} aria-hidden />
+                          <Link href={link.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2 transition-colors hover:bg-veil/[0.06]">
+                            <span className={cn("flex size-8 items-center justify-center rounded-full", iconClass(ci, row))}>
+                              <Icon className="size-4" strokeWidth={2} aria-hidden />
                             </span>
                             <span className="font-heading text-base font-normal">{t(link.name)}</span>
                           </Link>
@@ -135,14 +158,14 @@ function MobileNav() {
             </div>
           </details>
         ) : (
-          <Link key={menu.label} href={menu.href ?? "/"} className="block border-b border-slate-200 px-4 py-4 font-heading text-lg font-normal transition-colors hover:bg-slate-100">
+          <Link key={menu.label} href={menu.href ?? "/"} className="block border-b border-veil/10 px-4 py-4 font-heading text-lg font-normal transition-colors hover:bg-veil/[0.06]">
             {t(menu.label)}
           </Link>
         ),
       )}
 
       <div className="mt-6 flex flex-col gap-3 px-4 pb-6">
-        <LangToggle className="self-start border-slate-300 text-slate-700" />
+        <LangToggle className="self-start border-veil/20 text-bone" />
         <Link
           href="/mentorship"
           className="inline-flex items-center justify-center rounded-full border border-[#e5132b] px-6 py-2 font-heading text-base font-normal text-[#e5132b] transition-colors hover:bg-[#e5132b]/5"
@@ -171,7 +194,7 @@ function useHeaderTheme(pathname: string) {
     const check = () => {
       raf = 0;
       const line = header.getBoundingClientRect().top + 44;
-      let light = false;
+      let light = document.documentElement.dataset.mode === "light";
       document.querySelectorAll<HTMLElement>("[data-nav-light]").forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.top <= line && r.bottom >= line) light = true;
@@ -184,7 +207,9 @@ function useHeaderTheme(pathname: string) {
     check();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const offMode = onModeChange(check);
     return () => {
+      offMode();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
@@ -236,7 +261,7 @@ export default function Header() {
           "group/nav pointer-events-auto relative z-[70] mx-auto h-14 w-full max-w-[95%] lg:h-20",
           "transition-[height,background-color,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "max-lg:mt-4 max-lg:rounded-2xl max-lg:shadow-sm",
-          "max-lg:has-[:checked]:h-[calc(100vh-2rem)] max-lg:has-[:checked]:overflow-hidden max-lg:has-[:checked]:rounded-2xl max-lg:has-[:checked]:bg-white max-lg:has-[:checked]:shadow-lg",
+          "max-lg:has-[:checked]:h-[calc(100vh-2rem)] max-lg:has-[:checked]:overflow-hidden max-lg:has-[:checked]:rounded-2xl max-lg:has-[:checked]:bg-ink-2 max-lg:has-[:checked]:shadow-lg",
         )}
       >
         <input type="checkbox" id="mobile-nav-toggle" aria-label="Toggle navigation menu" className="peer sr-only !absolute lg:hidden" />
@@ -250,7 +275,7 @@ export default function Header() {
                 width={868}
                 height={324}
                 priority
-                className="sb-logo-white h-9 w-auto group-has-[:checked]/nav:hidden lg:h-12 [[data-theme=light]_&]:hidden"
+                className="sb-logo-white h-9 w-auto lg:h-12 [[data-theme=light]_&]:hidden"
               />
               <Image
                 src="/logo-black.png"
@@ -258,7 +283,7 @@ export default function Header() {
                 width={868}
                 height={324}
                 priority
-                className="sb-logo-black hidden h-9 w-auto group-has-[:checked]/nav:block lg:h-12 [[data-theme=light]_&]:block"
+                className="sb-logo-black hidden h-9 w-auto lg:h-12 [[data-theme=light]_&]:block"
               />
             </Link>
 
@@ -266,9 +291,10 @@ export default function Header() {
               <DesktopNav />
             </div>
 
+            <ThemeToggle className="relative z-20 ml-auto mr-4 size-8 lg:hidden" />
             <label
               htmlFor="mobile-nav-toggle"
-              className="relative z-20 -m-2.5 -mr-3 cursor-pointer p-2.5 text-white group-has-[:checked]/nav:text-slate-900 lg:hidden [[data-theme=light]_&]:text-slate-900"
+              className="relative z-20 -m-2.5 -mr-3 cursor-pointer p-2.5 text-white lg:hidden [[data-theme=light]_&]:text-slate-900"
             >
               <Menu className="size-5 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[:checked]/nav:rotate-90 group-has-[:checked]/nav:scale-0 group-has-[:checked]/nav:opacity-0" />
               <X className="absolute inset-0 m-auto size-5 -rotate-90 scale-0 opacity-0 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[:checked]/nav:rotate-0 group-has-[:checked]/nav:scale-100 group-has-[:checked]/nav:opacity-100" />
@@ -276,6 +302,7 @@ export default function Header() {
 
             <div className="hidden shrink-0 lg:flex lg:items-center lg:gap-3">
               <LangToggle className="border-white/15 bg-white/[0.04] text-white [[data-theme=light]_&]:border-slate-300 [[data-theme=light]_&]:bg-transparent [[data-theme=light]_&]:text-slate-700" />
+              <ThemeToggle />
               <a
                 href={ACCESS_COURSES_URL}
                 target="_blank"

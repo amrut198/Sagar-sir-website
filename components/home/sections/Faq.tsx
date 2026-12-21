@@ -30,8 +30,8 @@ export default function Faq() {
               <MessageCircleQuestion className="size-6" strokeWidth={1.7} />
             </span>
             <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.28em] text-crimson-2">{t("Still deciding?")}</p>
-            <h3 className="mt-2 font-display text-[2.2rem] leading-[0.95] tracking-wide text-bone">{t("Find your first step")}</h3>
-            <p className="mt-3 text-base leading-relaxed text-bone/75">
+            <h3 className="mt-2 font-display text-[2.2rem] leading-[0.95] tracking-wide text-paper">{t("Find your first step")}</h3>
+            <p className="mt-3 text-base leading-relaxed text-paper/75">
               {t("The course chooser asks a few questions about your business and points you to the right start.")}
             </p>
             <div className="mt-6 flex flex-col gap-3">
@@ -44,15 +44,15 @@ export default function Faq() {
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/25 px-5 text-sm font-bold text-bone transition hover:border-bone hover:bg-white/5"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-white/25 px-5 text-sm font-bold text-paper transition hover:border-paper hover:bg-white/5"
               >
                 {t("Ask us a question")} →
               </Link>
             </div>
-            <p className="mt-6 flex items-center gap-2 border-t border-white/10 pt-5 text-sm text-mist">
+            <p className="mt-6 flex items-center gap-2 border-t border-white/10 pt-5 text-sm text-haze">
               <Mail className="size-4 shrink-0" aria-hidden />
               <span>
-                {t("Or email")} <span className="font-semibold text-bone">{CONTACT_EMAIL}</span>
+                {t("Or email")} <span className="font-semibold text-paper">{CONTACT_EMAIL}</span>
               </span>
             </p>
           </div>
@@ -65,7 +65,7 @@ export default function Faq() {
               <motion.li
                 key={f.q}
                 className={`relative overflow-hidden rounded-2xl ring-1 transition-colors duration-300 ${
-                  isOpen ? "bg-white/[0.05] ring-crimson-2/40" : "bg-white/[0.02] ring-white/10 hover:bg-white/[0.04] hover:ring-white/20"
+                  isOpen ? "bg-veil/[0.05] ring-crimson-2/40" : "bg-veil/[0.02] ring-veil/10 hover:bg-veil/[0.04] hover:ring-veil/20"
                 }`}
                 initial={{ opacity: 0, y: reduced ? 0 : 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +94,7 @@ export default function Faq() {
                     <span className={`flex-1 text-lg font-semibold leading-snug transition-colors ${isOpen ? "text-bone" : "text-bone/85"}`}>{t(f.q)}</span>
                     <motion.span
                       className={`grid size-10 shrink-0 place-items-center rounded-full border transition-colors ${
-                        isOpen ? "border-crimson-2 bg-crimson-2 text-white" : "border-white/20 text-bone"
+                        isOpen ? "border-crimson-2 bg-crimson-2 text-white" : "border-veil/20 text-bone"
                       }`}
                       animate={{ rotate: isOpen ? 45 : 0 }}
                       transition={{ duration: reduced ? 0 : 0.35, ease: EASE }}
@@ -119,7 +119,7 @@ export default function Faq() {
                     {f.link && (
                       <>
                         {" "}
-                        <Link href={f.link.href} className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-white">
+                        <Link href={f.link.href} className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">
                           {t(f.link.label)}
                         </Link>
                       </>

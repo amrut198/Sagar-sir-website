@@ -80,24 +80,18 @@ Each palette is a dark 3-stop gradient (from → via → to) plus one accent for
 
 The gradient repeats exactly at 50%, so the loop is seamless. Keep that symmetry if you change the colours.
 
-### 1.6 Menu icon tones (mega-menu tiles)
+### 1.6 Menu icons
 
-Each menu item has a `tone`. It renders as a tinted tile with a matching icon colour.
+Header menu icons sit in solid round badges with a white icon, coloured from the How I Help card palettes. The colour rotates down each column and shifts one step per column, so no two neighbours match (`.sb-icon-*` in `app/globals.css`). Same colours in dark and light mode. On hover the badge grows slightly.
 
-| Tone | Tile | Ring | Icon |
-|---|---|---|---|
-| rose | `rose-50` | `rose-200/70` | `rose-600` |
-| red | `red-50` | `red-200/70` | `red-600` |
-| amber | `amber-50` | `amber-200/70` | `amber-600` |
-| orange | `orange-50` | `orange-200/70` | `orange-600` |
-| emerald | `emerald-50` | `emerald-200/70` | `emerald-600` |
-| teal | `teal-50` | `teal-200/70` | `teal-600` |
-| lime | `lime-50` | `lime-200/70` | `lime-700` |
-| sky | `sky-50` | `sky-200/70` | `sky-600` |
-| blue | `blue-50` | `blue-200/70` | `blue-600` |
-| violet | `violet-50` | `violet-200/70` | `violet-600` |
-| pink | `pink-50` | `pink-200/70` | `pink-600` |
-| slate | `slate-100` | `slate-200` | `slate-600` |
+| Tone | Gradient (135°) |
+|---|---|
+| crimson | `#ff3d5a` → `#b30f22` |
+| gold | `#e2c07a` → `#9a7428` |
+| ember | `#ff8a55` → `#c2410c` |
+| rose | `#ff7b9c` → `#be1d5a` |
+
+Sizes: 36px desktop dropdown, 32px mobile menu; icon 18px / 16px, stroke 2.
 
 ### 1.7 Footer colours (black, DealPlexus layout)
 
@@ -112,6 +106,25 @@ Each menu item has a `tone`. It renders as a tinted tile with a matching icon co
 | Stat pill | `#171717` background, ring `white/10`, pulse dot `emerald-500` |
 
 ---
+
+### 1.8 Light and dark mode
+
+Dark is the default. The header toggle (sun/moon) sets `data-mode="light"` on `<html>` and saves the choice in `localStorage` (`sagar-theme`); an inline script in `app/layout.tsx` applies it before first paint. Code: `lib/theme.ts`.
+
+| Token | Dark | Light | Use |
+|---|---|---|---|
+| `ink` | `#07070a` | `#ffffff` | Page background |
+| `ink-2` | `#0e0e13` | `#f7f7f8` | Cards on the page |
+| `ink-3` | `#16161d` | `#efeff1` | Hover and raised cards |
+| `bone` | `#f4f1ec` | `#16141a` | Main text |
+| `mist` | `#a7a6ad` | `#57555e` | Secondary text |
+| `smoke` | `#6d6c75` | `#8b8993` | Muted labels |
+| `crimson-2` | `#ff3d5a` | `#d81e3a` | Accent text and highlights |
+| `veil` | `#ffffff` | `#000000` | Borders and overlays on the page (`veil/10`, `veil/[0.05]`) |
+
+**Fixed colours (never flip):** `paper` (`#f4f1ec`) and `haze` (`#a7a6ad`) for text on photos, posters and dark cards (course cards, Trusted Excellence, How I Help, Top Moments, the Case Studies panel, the FAQ "Still deciding?" card). Text on bright accent labels uses `#0b0a0d`. The footer is black in dark mode and `#fafafa` with dark text and the black logo in light mode (`light:` overrides in `Footer.tsx`).
+
+**Rule for new components:** text on the page uses `bone`/`mist`/`smoke` and borders use `veil`; text on an image or dark card uses `paper`/`haze`. Don't use `white/…` for page borders, because it disappears in light mode.
 
 ## 2. Fonts
 

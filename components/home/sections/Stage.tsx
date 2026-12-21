@@ -83,9 +83,9 @@ export default function Stage() {
                   </div>
                   <Laurel side="r" />
                 </div>
-                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{t(a.title)}</h3>
+                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-paper">{t(a.title)}</h3>
                 <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{t(a.org)}</p>
-                <p className="relative mt-4 text-base leading-relaxed text-bone/70">{t(a.detail)}</p>
+                <p className="relative mt-4 text-base leading-relaxed text-paper/70">{t(a.detail)}</p>
               </article>
             </Tilt>
           </motion.div>
@@ -118,7 +118,7 @@ export default function Stage() {
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
                   <span>
                     <span className="block text-[9px] font-bold uppercase tracking-[0.24em] text-[#d9b46a]">{t("Sharing the stage")}</span>
-                    <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-bone">{t(m.caption)}</span>
+                    <span className="mt-1 block font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[0.95] tracking-wide text-paper">{t(m.caption)}</span>
                   </span>
                   <span className="flex items-center gap-0.5" aria-hidden>
                     <Laurel side="l" />

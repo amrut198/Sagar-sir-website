@@ -71,12 +71,12 @@ export default function SeriesHero() {
     >
       <motion.div aria-hidden className="absolute inset-0" style={{ x: glowX }}>
         <motion.div
-          className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]"
+          className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl light:bg-[radial-gradient(closest-side,rgba(229,19,43,0.10),rgba(229,19,43,0.02)_55%,transparent)] lg:right-[-4%] lg:w-[60vw]"
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: [0, 1, 0.75, 1], scale: 1 }}
           transition={{ duration: 2.2, ease: EASE }}
         />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.25),transparent)] blur-2xl" />
+        <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.25),transparent)] blur-2xl light:bg-[radial-gradient(closest-side,rgba(90,20,120,0.06),transparent)]" />
       </motion.div>
       <Particles className="z-[1]" />
       <div aria-hidden className="absolute inset-0 z-[1] overflow-hidden">
@@ -98,7 +98,7 @@ export default function SeriesHero() {
         >
           <motion.div
             aria-hidden
-            className="absolute bottom-[8%] left-1/2 hidden h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)] lg:block"
+            className="absolute bottom-[8%] left-1/2 hidden h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)] light:border-crimson-2/10 light:shadow-[0_0_80px_rgba(229,19,43,0.08),inset_0_0_60px_rgba(229,19,43,0.04)] lg:block"
             animate={{ scale: [1, 1.03, 1], opacity: [0.85, 1, 0.85] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -110,7 +110,7 @@ export default function SeriesHero() {
             quality={90}
             alt={profile.portrait.alt}
             priority
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_88%)] lg:[mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
+            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] light:lg:drop-shadow-[0_24px_40px_rgba(0,0,0,0.12)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_88%)] lg:[mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
           />
           <div aria-hidden className="pointer-events-none absolute inset-y-0 -right-[16vw] left-0 bg-[radial-gradient(60%_50%_at_70%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
 
@@ -121,7 +121,7 @@ export default function SeriesHero() {
       </motion.div>
 
       <div aria-hidden className="absolute inset-x-0 top-[34svh] z-[3] h-[28svh] bg-gradient-to-b from-transparent via-ink/85 to-ink lg:hidden" />
-      <div aria-hidden className="absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.7)_32%,transparent_58%)] lg:block" />
+      <div aria-hidden className="absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,color-mix(in_oklab,var(--color-ink)_70%,transparent)_32%,transparent_58%)] lg:block" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
 
       <motion.div
@@ -158,7 +158,7 @@ export default function SeriesHero() {
         </motion.p>
 
         <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist sm:mt-5">
-          <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{profile.badge}</span>
+          <span className="rounded border border-veil/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{profile.badge}</span>
           {profile.meta.map((m, i) => (
             <span key={m} className="flex items-center gap-3">
               {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
@@ -181,7 +181,7 @@ export default function SeriesHero() {
             <Link
               href="/courses/business-1.0"
               data-cursor="link"
-              className="group flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
+              className="group flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-bone/90 sm:px-8"
             >
               {t("Start with Business 1.0 (₹999)")}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" strokeWidth={2.4} />
@@ -190,7 +190,7 @@ export default function SeriesHero() {
           <Magnetic>
             <Link
               href="/mentorship"
-              className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
+              className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-veil/15 sm:px-8"
             >
               <Plus className="size-4" strokeWidth={2.4} /> {t("Apply for Mentorship")}
             </Link>
@@ -198,15 +198,15 @@ export default function SeriesHero() {
           <Link
             href="/about"
             aria-label={t("About Sagar Babar")}
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-bone transition hover:border-bone hover:bg-white/10"
+            className="flex h-12 w-12 items-center justify-center rounded-full border border-veil/30 text-bone transition hover:border-bone hover:bg-veil/10"
           >
             <Info className="size-5" strokeWidth={2} />
           </Link>
         </motion.div>
 
-        <motion.ul variants={item} className="mt-7 grid max-w-xl grid-cols-3 border-t border-white/10 pt-5 sm:mt-10 sm:pt-6">
+        <motion.ul variants={item} className="mt-7 grid max-w-xl grid-cols-3 border-t border-veil/10 pt-5 sm:mt-10 sm:pt-6">
           {stats.map((s, i) => (
-            <li key={s.label} className={i > 0 ? "border-l border-white/10 pl-4 sm:pl-6" : "pr-4"}>
+            <li key={s.label} className={i > 0 ? "border-l border-veil/10 pl-4 sm:pl-6" : "pr-4"}>
               <CountUp value={s.value} delay={1.1 + i * 0.12} />
               <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.18em] text-mist sm:text-[11px]">{t(s.label)}</span>
             </li>
@@ -227,7 +227,7 @@ export default function SeriesHero() {
         >
           {t("SCROLL")}
         </motion.span>
-        <span className="relative h-10 w-px overflow-hidden bg-white/15">
+        <span className="relative h-10 w-px overflow-hidden bg-veil/15">
           <motion.span
             className="absolute inset-x-0 top-0 h-1/2 bg-crimson-2"
             animate={{ y: ["-100%", "200%"] }}

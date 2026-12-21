@@ -17,7 +17,7 @@ export default function Problem() {
       />
 
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
-        <ol className="grid gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2">
+        <ol className="grid gap-px overflow-hidden rounded-2xl bg-veil/10 sm:grid-cols-2">
           {problem.symptoms.map((s, i) => (
             <motion.li
               key={s.title}

@@ -10,8 +10,8 @@ import { CONTACT_EMAIL } from "@/lib/site-config";
 // Clone of the dealplexus.com footer (components/footer.tsx there), with this site's links,
 // crimson in place of DealPlexus green, on a black background with the white logo.
 const ACCENT = "text-[#e5132b]";
-const MUTED = "text-[#a3a3a3]";
-const LINK = "text-[#a3a3a3] transition-colors duration-150 hover:text-white";
+const MUTED = "text-[#a3a3a3] light:text-[#525252]";
+const LINK = "text-[#a3a3a3] transition-colors duration-150 hover:text-white light:text-[#525252] light:hover:text-[#0a0a0a]";
 
 const SOCIAL_PATHS: Record<string, string> = {
   YouTube:
@@ -38,12 +38,13 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer role="contentinfo" className="font-heading border-t border-white/10 bg-black py-12 text-[#fafafa]">
+    <footer role="contentinfo" className="font-heading border-t border-white/10 bg-black py-12 text-[#fafafa] light:border-black/10 light:bg-[#fafafa] light:text-[#171717]">
       <div className="mx-auto max-w-7xl space-y-16 px-6">
         <div className="grid gap-12 md:grid-cols-6">
           <div className="space-y-6 md:col-span-2">
             <Link href="/" aria-label="go home" className="block size-fit">
-              <Image src="/logo-white.png" alt="Sagar Babar" width={868} height={324} className="h-16 w-auto" />
+              <Image src="/logo-white.png" alt="Sagar Babar" width={868} height={324} className="h-16 w-auto light:hidden" />
+              <Image src="/logo-black.png" alt="Sagar Babar" width={793} height={315} className="hidden h-16 w-auto light:block" />
             </Link>
 
             <p className={`text-balance text-base ${MUTED}`}>
@@ -55,7 +56,7 @@ export default function Footer() {
                 <svg className={`h-4 w-4 ${ACCENT}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white">
+                <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-white light:hover:text-[#0a0a0a]">
                   {CONTACT_EMAIL}
                 </a>
               </div>
@@ -63,7 +64,7 @@ export default function Footer() {
                 <svg className={`h-4 w-4 ${ACCENT}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 11.5a8.38 8.38 0 01-.9 3.8A8.5 8.5 0 0112.5 20a8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8A8.5 8.5 0 0112.5 3H13a8.48 8.48 0 018 8v.5z" />
                 </svg>
-                <Link href="/growth" className="transition-colors hover:text-white">
+                <Link href="/growth" className="transition-colors hover:text-white light:hover:text-[#0a0a0a]">
                   {t("Join the free WhatsApp Growth Community")}
                 </Link>
               </div>
@@ -71,12 +72,12 @@ export default function Footer() {
                 <svg className={`mt-0.5 h-4 w-4 flex-shrink-0 ${ACCENT}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422A12.083 12.083 0 0118.66 17.5 11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
                 </svg>
-                <a href={ACCESS_COURSES_URL} target="_blank" rel="noopener noreferrer" className="text-balance text-base transition-colors hover:text-white">
+                <a href={ACCESS_COURSES_URL} target="_blank" rel="noopener noreferrer" className="text-balance text-base transition-colors hover:text-white light:hover:text-[#0a0a0a]">
                   {t("Already enrolled? Access your courses")}
                 </a>
               </div>
               <div className="pt-2">
-                <p className="mb-3 block font-heading text-lg font-normal text-white">{t("Connect")}</p>
+                <p className="mb-3 block font-heading text-lg font-normal text-white light:text-[#0a0a0a]">{t("Connect")}</p>
                 <div className="flex flex-wrap gap-3 text-sm">
                   {socialLinks.map((s) => (
                     <Link key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`block ${LINK}`}>
@@ -91,7 +92,7 @@ export default function Footer() {
           <div className="grid gap-6 sm:grid-cols-2 md:col-span-4 lg:grid-cols-4">
             {footerGroups.map((link) => (
               <div key={link.group} className="space-y-4 text-sm">
-                <span className="block font-heading text-lg font-normal text-white">{t(link.group)}</span>
+                <span className="block font-heading text-lg font-normal text-white light:text-[#0a0a0a]">{t(link.group)}</span>
                 <div className="flex flex-wrap gap-4 text-balance text-base sm:flex-col">
                   {link.items.map((item) => (
                     <Link key={item.href} href={item.href} className={`block font-heading text-base font-normal ${LINK}`}>
@@ -105,14 +106,14 @@ export default function Footer() {
         </div>
 
         <div
-          className="rounded-xl border px-6 py-5 text-center text-sm leading-7 text-[#a3a3a3]"
+          className="rounded-xl border px-6 py-5 text-center text-sm leading-7 text-[#a3a3a3] light:text-[#525252]"
           style={{ borderColor: "rgba(229, 19, 43, 0.25)", backgroundColor: "rgba(229, 19, 43, 0.06)" }}
         >
           {t(
             "Course titles such as “Zero to ₹2 Crore” describe a learning goal, not a promised result. Business outcomes depend on your own effort, market and decisions. Information on government schemes can change, so always confirm it on the official portal.",
           )}
         </div>
-        <div aria-hidden className="h-px bg-[length:6px_1px] bg-repeat-x [background-image:linear-gradient(90deg,rgb(250_250_250/0.45)_1px,transparent_1px)]" />
+        <div aria-hidden className="h-px bg-[length:6px_1px] bg-repeat-x [background-image:linear-gradient(90deg,rgb(250_250_250/0.45)_1px,transparent_1px)] light:[background-image:linear-gradient(90deg,rgb(10_10_10/0.3)_1px,transparent_1px)]" />
 
         <div className="flex flex-wrap justify-between gap-4 text-center">
           <span className={`text-balance text-base ${MUTED}`}>
@@ -134,12 +135,12 @@ export default function Footer() {
                 RSS
               </Link>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-transparent bg-[#171717] py-1 pl-2 pr-4 shadow ring-1 ring-white/10">
+            <div className="flex items-center gap-2 rounded-full border border-transparent bg-[#171717] py-1 pl-2 pr-4 shadow ring-1 ring-white/10 light:bg-white light:ring-black/10">
               <div className="relative flex size-3">
                 <span className="absolute inset-0 block size-full animate-pulse rounded-full bg-emerald-500/25 duration-1500" />
                 <span className="relative m-auto block size-1 rounded-full bg-emerald-500" />
               </div>
-              <span className="font-heading text-base font-normal text-white">{t("5,000+ learners mentored")}</span>
+              <span className="font-heading text-base font-normal text-white light:text-[#171717]">{t("5,000+ learners mentored")}</span>
             </div>
           </div>
         </div>

@@ -18,13 +18,13 @@ export default function SeriesSections() {
   return (
     <SeriesRoot className="series-sections">
       <Excellence />
-      <Scene id="about">
+      <Scene id="about" className="!py-0">
         <About />
       </Scene>
       <Scene id="problem">
         <Problem />
       </Scene>
-      <Scene id="expertise">
+      <Scene id="expertise" className="!py-0">
         <Expertise />
       </Scene>
       <Scene id="help" className="!pb-0">
