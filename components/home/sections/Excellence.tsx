@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { excellence, type Palette } from "./data";
 import { EASE, RevealText, useFinePointer } from "./sectionFx";
 import { RailButtons } from "./Rail";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const GLYPHS = ["★", "AI", "5K", "200M", "SME"];
 

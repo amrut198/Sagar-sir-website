@@ -5,8 +5,7 @@ import { motion } from "motion/react";
 import { helpCards } from "./data";
 import { EASE, SectionHeading } from "./sectionFx";
 import { PosterBackdrop } from "./Excellence";
-import { RailButtons } from "./Rail";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 export default function HowIHelp() {
   const rail = useRef<HTMLDivElement>(null);

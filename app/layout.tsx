@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, Inter, Kaushan_Script, Manrope } from "next/font/google";
-import SmoothScroll from "./components/SmoothScroll";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 const manrope = Manrope({

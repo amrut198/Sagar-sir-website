@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { GraduationCap, Landmark, RotateCw, Store, type LucideIcon } from "lucide-react";
 import { audience, audienceIntro } from "./data";
 import { EASE, SectionHeading, useFinePointer, useReducedMotionPref } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const icons: LucideIcon[] = [GraduationCap, Store, Landmark];
 const scale = ["Individuals", "Businesses", "Ecosystems"];

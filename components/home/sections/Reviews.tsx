@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { reviews, reviewsIntro } from "./data";
 import { RailButtons } from "./Rail";
 import { EASE, SectionHeading, Tilt } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 export default function Reviews() {
   const rail = useRef<HTMLDivElement>(null);

@@ -1,7 +1,7 @@
-import BackToTop from "./components/BackToTop";
-import { LanguageProvider } from "./i18n";
-import SeriesHeroSection from "./hero-section-2/SeriesHeroSection";
-import SeriesSections from "./hero-section-2/sections/SeriesSections";
+import BackToTop from "@/components/layout/BackToTop";
+import { LanguageProvider } from "@/app/i18n";
+import SeriesHeroSection from "@/components/home/SeriesHeroSection";
+import SeriesSections from "@/components/home/sections/SeriesSections";
 
 export default function Home() {
   return (

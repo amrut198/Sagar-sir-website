@@ -5,7 +5,7 @@ import Image from "next/image";
 import { animate, motion, useInView } from "motion/react";
 import { about } from "./data";
 import { EASE, SectionHeading, Tilt, useReducedMotionPref } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 function Counter({ value, suffix, delay }: { value: number; suffix: string; delay: number }) {
   const ref = useRef<HTMLSpanElement>(null);

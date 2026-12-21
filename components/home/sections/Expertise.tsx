@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import { expertise } from "./data";
 import { EASE, SectionHeading, useReducedMotionPref } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const HOVER_DELAY = 110;

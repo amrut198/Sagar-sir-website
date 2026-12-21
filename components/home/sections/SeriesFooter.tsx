@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
-import CurrentYear from "../../components/CurrentYear";
+import CurrentYear from "@/components/layout/CurrentYear";
 import { footer } from "./data";
 import { EASE } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 export default function SeriesFooter() {
   const { t } = useLanguage();

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { useLanguage } from "../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -62,7 +62,7 @@ export default function Header() {
     setHidden(y > 400 && y > prev && !open);
   });
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" || pathname === "/hero-section-2" : pathname.startsWith(href));
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <motion.header

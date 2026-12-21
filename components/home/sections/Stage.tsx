@@ -1,13 +1,10 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion } from "motion/react";
-import { courses, stage } from "./data";
+import { stage } from "./data";
 import { EASE, SectionHeading, Tilt } from "./sectionFx";
-import { RailButtons } from "./Rail";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const moments = [
   {
@@ -59,7 +56,6 @@ function Laurel({ side }: { side: "l" | "r" }) {
 }
 
 export default function Stage() {
-  const rail = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
 
   return (

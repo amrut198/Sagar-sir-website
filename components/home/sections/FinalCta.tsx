@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ACCESS_URL, footer } from "./data";
 import { EASE, Magnetic, Particles } from "./sectionFx";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const ctas = [
   { label: "Explore Courses", href: "/all-courses", primary: true, cursor: "play" },

@@ -5,7 +5,6 @@ import About from "./About";
 import Expertise from "./Expertise";
 import HowIHelp from "./HowIHelp";
 import Stage from "./Stage";
-import Framework from "./Framework";
 import Courses from "./Courses";
 import Audience from "./Audience";
 import Reviews from "./Reviews";
@@ -28,9 +27,6 @@ export default function SeriesSections() {
       <Scene id="stage" className="!sm:pb-0 !pb-8">
         <Stage />
       </Scene>
-      {/* <Scene id="framework">
-        <Framework />
-      </Scene> */}
       <Scene id="courses" className="!py-0 sm:!py-0">
         <Courses />
       </Scene>

@@ -17,7 +17,7 @@ import {
 import { ArrowRight, Info, MapPin, Plus } from "lucide-react";
 import { floating, profile, stats } from "./data";
 import { EASE, Magnetic, Particles, useDesktopLayout, useFinePointer, useReducedMotionPref } from "./fx";
-import { useLanguage } from "../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } };
 const item = {

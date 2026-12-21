@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import type { Course } from "./data";
 import { EASE, Tilt } from "./sectionFx";
 import { CourseArt } from "./CoursePoster";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 export default function CourseCard({ course, index, onOpen }: { course: Course; index: number; onOpen: () => void }) {
   const { t } = useLanguage();

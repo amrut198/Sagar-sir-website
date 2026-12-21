@@ -7,7 +7,7 @@ import { courses, coursesIntro, type Course } from "./data";
 import { EASE, RevealText, useReducedMotionPref } from "./sectionFx";
 import CourseCard from "./CourseCard";
 import CourseModal from "./CourseModal";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 function useDesktop() {
   return useSyncExternalStore(

@@ -7,7 +7,7 @@ import { useLenis } from "lenis/react";
 import { ACCESS_URL, courses, type Course } from "./data";
 import { EASE, Magnetic } from "./sectionFx";
 import { CourseArt } from "./CoursePoster";
-import { useLanguage } from "../../i18n";
+import { useLanguage } from "@/app/i18n";
 
 const block = {
   hidden: { opacity: 0, y: 24, filter: "blur(8px)" },
