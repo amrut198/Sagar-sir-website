@@ -6,7 +6,6 @@ export const rose: Palette = { from: "#1f0611", via: "#651a3c", to: "#0a0508", a
 export const silver: Palette = { from: "#101014", via: "#34343c", to: "#07070a", accent: "#d6d3cc" };
 export const ember: Palette = { from: "#1f0b04", via: "#6e2a0e", to: "#0a0605", accent: "#ff7a45" };
 
-export const ACCESS_URL = "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
 
 export type SectionId = "excellence" | "about" | "expertise" | "help" | "stage" | "framework" | "courses" | "audience" | "reviews";
 

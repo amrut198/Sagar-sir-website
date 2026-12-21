@@ -2,13 +2,12 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent as RPointerEvent, type MouseEvent as RMouseEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { courses, coursesIntro, type Course } from "./data";
+import { courses, coursesIntro } from "./data";
 import { RevealText, useReducedMotionPref } from "./sectionFx";
 import CourseCard from "./CourseCard";
-import CourseModal from "./CourseModal";
 import { useLanguage } from "@/app/i18n";
 
 const DRAG_THRESHOLD = 6;
@@ -65,14 +64,8 @@ function useMouseDrag(onMove: (dx: number) => void, onStart: () => void, onEnd: 
 export default function Courses() {
   const desktop = useDesktop();
   const reduced = useReducedMotionPref();
-  const [open, setOpen] = useState<Course | null>(null);
 
-  return (
-    <>
-      {desktop && !reduced ? <PinnedCourses onOpen={setOpen} /> : <RailCourses onOpen={setOpen} />}
-      <AnimatePresence>{open && <CourseModal key="course" course={open} onClose={() => setOpen(null)} onSwitch={setOpen} />}</AnimatePresence>
-    </>
-  );
+  return desktop && !reduced ? <PinnedCourses /> : <RailCourses />;
 }
 
 function SlideButtons({ onPrev, onNext, canPrev, canNext }: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean }) {
@@ -126,7 +119,7 @@ function Outro() {
 }
 
 /* Desktop: page scroll moves the track sideways. Arrows and drag also work, by scrolling the page to the matching point. */
-function PinnedCourses({ onOpen }: { onOpen: (c: Course) => void }) {
+function PinnedCourses() {
   const { t } = useLanguage();
   const lenis = useLenis();
   const wrap = useRef<HTMLDivElement>(null);
@@ -215,7 +208,7 @@ function PinnedCourses({ onOpen }: { onOpen: (c: Course) => void }) {
           </div>
           {courses.map((c, i) => (
             <div key={c.id} data-slide className="flex shrink-0">
-              <CourseCard course={c} index={i} onOpen={() => onOpen(c)} />
+              <CourseCard course={c} index={i} />
             </div>
           ))}
           <div data-slide className="flex shrink-0">
@@ -234,7 +227,7 @@ function PinnedCourses({ onOpen }: { onOpen: (c: Course) => void }) {
 }
 
 /* Mobile and reduced motion: a swipe slider with arrows and mouse drag. */
-function RailCourses({ onOpen }: { onOpen: (c: Course) => void }) {
+function RailCourses() {
   const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const startLeft = useRef(0);
@@ -303,7 +296,7 @@ function RailCourses({ onOpen }: { onOpen: (c: Course) => void }) {
       >
         {courses.map((c, i) => (
           <div key={c.id} data-slide className="flex shrink-0">
-            <CourseCard course={c} index={i} onOpen={() => onOpen(c)} />
+            <CourseCard course={c} index={i} />
           </div>
         ))}
         <div data-slide className="flex shrink-0">
