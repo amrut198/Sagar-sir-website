@@ -7,23 +7,11 @@ import { usePathname } from "next/navigation";
 import { ArrowRightCircle, ChevronDown, Menu, X } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
 import { cn } from "@/lib/utils";
-import { ACCESS_COURSES_URL, headerMenus, type NavColumn, type NavLink, type Tone } from "@/lib/navigation";
+import { ACCESS_COURSES_URL, headerMenus, type NavColumn, type NavLink } from "@/lib/navigation";
 
-// Full class strings so Tailwind can see them: tinted tile + matching icon colour.
-const TONES: Record<Tone, { tile: string; icon: string }> = {
-  rose: { tile: "bg-rose-50 ring-rose-200/70", icon: "text-rose-600" },
-  red: { tile: "bg-red-50 ring-red-200/70", icon: "text-red-600" },
-  amber: { tile: "bg-amber-50 ring-amber-200/70", icon: "text-amber-600" },
-  orange: { tile: "bg-orange-50 ring-orange-200/70", icon: "text-orange-600" },
-  emerald: { tile: "bg-emerald-50 ring-emerald-200/70", icon: "text-emerald-600" },
-  teal: { tile: "bg-teal-50 ring-teal-200/70", icon: "text-teal-600" },
-  lime: { tile: "bg-lime-50 ring-lime-200/70", icon: "text-lime-700" },
-  sky: { tile: "bg-sky-50 ring-sky-200/70", icon: "text-sky-600" },
-  blue: { tile: "bg-blue-50 ring-blue-200/70", icon: "text-blue-600" },
-  violet: { tile: "bg-violet-50 ring-violet-200/70", icon: "text-violet-600" },
-  pink: { tile: "bg-pink-50 ring-pink-200/70", icon: "text-pink-600" },
-  slate: { tile: "bg-slate-100 ring-slate-200", icon: "text-slate-600" },
-};
+// One brand colour for every menu icon: a soft crimson tile that fills on hover.
+const iconTile = "bg-[#e5132b]/[0.07] ring-[#e5132b]/20 transition-colors group-hover/item:bg-[#e5132b] group-hover/item:ring-[#e5132b]";
+const iconGlyph = "text-[#e5132b] transition-colors group-hover/item:text-white";
 
 const triggerClass =
   "inline-flex h-8 w-max items-center justify-center rounded-md px-3 py-1 font-heading text-[0.9375rem] font-normal text-white/80 transition-colors hover:bg-white/10 hover:text-white [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5 [[data-theme=light]_&]:hover:text-slate-900";
@@ -49,9 +37,9 @@ function NavLinkItem({ item }: { item: NavLink }) {
   const Icon = item.icon;
   return (
     <li>
-      <Link href={item.href} className="grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-slate-900/[0.04]">
-        <div className={cn("relative flex size-9 items-center justify-center rounded-lg ring-1", TONES[item.tone].tile)}>
-          <Icon className={cn("size-[18px]", TONES[item.tone].icon)} strokeWidth={2} aria-hidden />
+      <Link href={item.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-slate-900/[0.04]">
+        <div className={cn("relative flex size-9 items-center justify-center rounded-lg ring-1", iconTile)}>
+          <Icon className={cn("size-[18px]", iconGlyph)} strokeWidth={2} aria-hidden />
         </div>
         <div className="space-y-0.5">
           <div className="font-heading text-sm font-normal text-slate-900">{t(item.name)}</div>
@@ -132,9 +120,9 @@ function MobileNav() {
                       const Icon = link.icon;
                       return (
                         <li key={link.href}>
-                          <Link href={link.href} className="grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2 transition-colors hover:bg-slate-100">
-                            <span className={cn("flex size-7 items-center justify-center rounded-md ring-1", TONES[link.tone].tile)}>
-                              <Icon className={cn("size-4", TONES[link.tone].icon)} aria-hidden />
+                          <Link href={link.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2 transition-colors hover:bg-slate-100">
+                            <span className={cn("flex size-7 items-center justify-center rounded-md ring-1", iconTile)}>
+                              <Icon className={cn("size-4", iconGlyph)} aria-hidden />
                             </span>
                             <span className="font-heading text-base font-normal">{t(link.name)}</span>
                           </Link>

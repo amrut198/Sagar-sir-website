@@ -39,13 +39,13 @@ export default function SeriesSections() {
       <Scene id="audience">
         <Audience />
       </Scene>
-      <Scene id="reviews">
+      <Scene id="reviews" className="!pb-0">
         <Reviews />
       </Scene>
-      <Scene id="case-studies">
+      <Scene id="case-studies" className="!pb-0">
         <CaseStudies />
       </Scene>
-      <Scene id="faq">
+      <Scene id="faq" className="!pb-0">
         <Faq />
       </Scene>
       <FinalCta />
