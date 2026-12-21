@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot"], allow: "/" },
       { userAgent: ["Bytespider", "CCBot"], disallow: "/" },
-      { userAgent: "*", allow: "/", disallow: ["/api/"] },
+      { userAgent: "*", allow: "/", disallow: ["/api/", "/cdn-cgi/"] },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };

@@ -1,6 +1,19 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
+const SITE_HOST = new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sagarbabar.com").host;
+
+// Old live-site URLs that still get Google impressions (GSC, Dec 2026).
+const legacyRedirects: [string, string][] = [
+  ["/business-canvas", "/courses/business-canvas"],
+  ["/course", "/courses"],
+  ["/all-courses", "/courses"],
+  ["/work.html", "/courses"],
+  ["/index.html", "/"],
+  ["/blog", "/blogs"],
+  ["/terms", "/terms-conditions"],
+];
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -28,6 +41,21 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      ...(SITE_HOST.startsWith("www.")
+        ? []
+        : [
+            {
+              source: "/:path*",
+              has: [{ type: "host" as const, value: `www.${SITE_HOST}` }],
+              destination: `https://${SITE_HOST}/:path*`,
+              permanent: true,
+            },
+          ]),
+      ...legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true })),
+    ];
   },
   async headers() {
     return [
