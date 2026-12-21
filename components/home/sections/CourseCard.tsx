@@ -50,11 +50,18 @@ export default function CourseCard({ course, index, onOpen }: { course: Course; 
             <motion.h3 layoutId={`course-title-${course.id}`} className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-bone">
               {t(course.title)}
             </motion.h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-bone/75 sm:text-[15px]">{t(course.logline)}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
+            <p className="mt-3 max-w-md text-base leading-relaxed text-bone/75">{t(course.logline)}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
               <span className="flex min-h-11 items-center gap-2 rounded-md bg-bone px-5 text-sm font-bold text-ink transition group-hover:bg-white">
                 ▶ {t("View Course")}
               </span>
+              <span className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold text-bone">{course.price}</span>
+                {course.mrp && <s className="text-sm text-mist">{course.mrp}</s>}
+              </span>
+              {course.badge && (
+                <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-bone backdrop-blur">{t(course.badge)}</span>
+              )}
             </div>
           </div>
         </div>

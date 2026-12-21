@@ -28,6 +28,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 90],
   },
   experimental: {
     // lucide-react and recharts are optimized by default; motion is not.

@@ -7,7 +7,7 @@ import { EASE, RevealText, useFinePointer } from "./sectionFx";
 import { RailButtons } from "./Rail";
 import { useLanguage } from "@/app/i18n";
 
-const GLYPHS = ["★", "AI", "5K", "200M", "SME"];
+const GLYPHS = ["★", "AI", "5K", "IBM", "मराठी"];
 
 export function PosterBackdrop({ palette, children, className = "" }: { palette: Palette; children?: ReactNode; className?: string }) {
   return (
@@ -41,7 +41,7 @@ export default function Excellence() {
     <section aria-labelledby="excellence-title" className="relative z-10 -mt-10 pb-10 sm:mt-16">
       <div className="gutter mb-4 flex items-end justify-between">
         <RevealText as="h2" text={t("Trusted Excellence")} className="text-lg font-semibold tracking-tight text-bone sm:text-2xl" />
-        <span className="hidden text-xs text-smoke sm:block">{t("Credentials that back every lesson")}</span>
+        <span className="hidden text-base text-mist sm:block">{t("Credentials that back every lesson")}</span>
       </div>
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : "drag"}>
@@ -75,7 +75,7 @@ export default function Excellence() {
                     <span className="font-display text-2xl leading-none tracking-wide text-bone transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">
                       {t(item.title)}
                     </span>
-                    <span className="mt-1 text-xs text-mist opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
+                    <span className="mt-1 text-sm text-mist opacity-100 transition duration-500 lg:translate-y-2 lg:opacity-0 lg:group-hover:translate-y-0 lg:group-hover:opacity-100">
                       {t(item.sub)}
                     </span>
                   </div>

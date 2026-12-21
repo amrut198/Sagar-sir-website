@@ -17,7 +17,7 @@ export default function Reviews() {
       <SectionHeading
         kicker={t("Rated by learners")}
         title={t("What Learners Say")}
-        aside={<p className="max-w-xs text-sm text-mist">{t(reviewsIntro)}</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(reviewsIntro)}</p>}
       />
       <div className="group/rail relative">
         <RailButtons rail={rail} />
@@ -43,7 +43,7 @@ export default function Reviews() {
                     </div>
                     <span aria-hidden className="font-serif text-6xl italic leading-none text-crimson-2/40">&ldquo;</span>
                   </div>
-                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-bone/85">{t(r.quote)}</p>
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-bone/85">{t(r.quote)}</p>
                   <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
                     {r.avatar ? (
                       <Image src={r.avatar} alt={t(r.name)} width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-crimson-2/40" />
@@ -53,7 +53,7 @@ export default function Reviews() {
                       </span>
                     )}
                     <div>
-                      <p className="text-sm font-semibold text-bone">{t(r.name)}</p>
+                      <p className="text-base font-semibold text-bone">{t(r.name)}</p>
                       <p className="text-[11px] uppercase tracking-[0.16em] text-mist">
                         {t(r.place)} · {t(r.business)}
                       </p>

@@ -3,14 +3,13 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
-import { ACCESS_URL, footer } from "./data";
 import { EASE, Magnetic, Particles } from "./sectionFx";
 import { useLanguage } from "@/app/i18n";
 
 const ctas = [
-  { label: "Explore Courses", href: "/courses", primary: true, cursor: "play" },
-  { label: "Apply for Mentorship", href: "/mentorship", cursor: "link" },
-  { label: "Access Courses", href: ACCESS_URL, cursor: "link" },
+  { label: "Start Business 1.0 for ₹999", href: "/courses/business-1.0", primary: true, cursor: "play" },
+  { label: "Find the right course", href: "/courses/which-course", cursor: "link" },
+  { label: "Join the free WhatsApp community", href: "/growth", cursor: "link" },
 ];
 
 export default function FinalCta() {
@@ -56,7 +55,9 @@ export default function FinalCta() {
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
         <p className="text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">SAGAR BABAR</p>
-        <p className="mt-4 text-sm leading-relaxed text-mist sm:text-base">{t(footer.blurb)}</p>
+        <p className="mt-4 text-base leading-relaxed text-mist">
+          {t("You don't need to fix everything at once. Choose the one problem that costs you the most money right now, and start there this week.")}
+        </p>
       </motion.div>
 
       <motion.div

@@ -8,7 +8,7 @@ export const profile = {
   intro:
     "I help entrepreneurs build businesses that last through clarity, systems, and disciplined execution, taught in simple Marathi.",
   portrait: {
-    src: "/images/sagar-blazer.png",
+    src: "/images/sagar-blazer.webp",
     width: 1134,
     height: 1387,
     alt: "Portrait of Sagar Babar",

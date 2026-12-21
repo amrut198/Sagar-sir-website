@@ -107,6 +107,7 @@ export default function SeriesHero() {
             width={profile.portrait.width}
             height={profile.portrait.height}
             sizes="(max-width: 1024px) 100vw, 54vw"
+            quality={90}
             alt={profile.portrait.alt}
             priority
             className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom lg:drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_55%,transparent_88%)] lg:[mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"

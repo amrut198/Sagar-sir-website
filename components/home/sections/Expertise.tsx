@@ -12,10 +12,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const HOVER_DELAY = 110;
 
 const photos = [
-  { src: "/images/sagar-sb3.png", width: 641, height: 486, position: "50% 30%" },
-  { src: "/images/course-s3.png", width: 1895, height: 830, position: "36% 25%" },
-  { src: "/images/course-s4.png", width: 1895, height: 830, position: "72% 30%" },
-  { src: "/images/course-s1.png", width: 1896, height: 830, position: "24% 35%" },
+  { src: "/images/sagar-office-team.webp", width: 1600, height: 1004, position: "30% 35%" },
+  { src: "/images/sagar-lounge.webp", width: 1600, height: 1004, position: "40% 40%" },
+  { src: "/images/course-s4.webp", width: 1895, height: 830, position: "72% 30%" },
+  { src: "/images/course-s1.webp", width: 1896, height: 830, position: "24% 35%" },
 ];
 
 export default function Expertise() {
@@ -36,7 +36,7 @@ export default function Expertise() {
       <SectionHeading
         kicker={t("4 Seasons")}
         title={t("Multi-Dimensional Expertise")}
-        aside={<p className="max-w-xs text-sm text-mist">{t("One person, four roles hover or tap each to see the story behind it.")}</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("One person, four roles hover or tap each to see the story behind it.")}</p>}
       />
 
       <div className="gutter relative" onPointerLeave={() => window.clearTimeout(hoverTimer.current)}>
@@ -123,7 +123,7 @@ export default function Expertise() {
                       >
                         <span className="flex flex-col gap-5 pb-2 pl-14 pt-5 md:flex-row md:items-start md:gap-10 md:pl-[5.5rem]">
                           <span className="relative block aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
-                            <Image src={photos[i].src} alt="" fill sizes="(max-width: 768px) 90vw, 380px" className="object-cover" style={{ objectPosition: photos[i].position }} />
+                            <Image src={photos[i].src} alt="" fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: photos[i].position }} />
                             <span className="absolute inset-0" style={{ background: s.palette.accent, mixBlendMode: "color", opacity: 0.3 }} />
                           </span>
                           <span className="block max-w-2xl">
@@ -131,7 +131,7 @@ export default function Expertise() {
                               {t("Season")} {pad(s.number)} · {t("Role")} {pad(s.number)} {t("of")} {pad(expertise.length)}
                             </span>
                             <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{t(s.description)}</span>
-                            <span className="mt-3 block text-[15px] leading-relaxed text-bone/70 sm:text-base">{t(s.detail)}</span>
+                            <span className="mt-3 block text-base leading-relaxed text-bone/70">{t(s.detail)}</span>
                             <span className="mt-5 flex flex-wrap gap-2">
                               {s.highlights.map((h, k) => (
                                 <motion.span

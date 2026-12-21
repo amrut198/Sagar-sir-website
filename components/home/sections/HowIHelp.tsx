@@ -34,7 +34,7 @@ export default function HowIHelp() {
               >
                 {i + 1}
               </span>
-              <div className="relative z-10 h-[85%] w-[190px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 sm:w-[230px]">
+              <div className="relative z-10 h-[85%] w-[210px] overflow-hidden rounded-lg shadow-[-12px_0_30px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 sm:w-[260px]">
                 <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                   <PosterBackdrop palette={pick.palette} />
                 </div>
@@ -42,7 +42,7 @@ export default function HowIHelp() {
                   <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-bone/70">{t(pick.label)}</span>
                   <div>
                     <p className="font-display sm:text-[2.1rem] text-[1.5rem] leading-[0.92] tracking-wide text-bone">{t(pick.title)}</p>
-                    <p className="mt-2 text-[12.5px] leading-snug text-mist">{t(pick.description)}</p>
+                    <p className="mt-2 text-sm leading-snug text-mist">{t(pick.description)}</p>
                   </div>
                 </div>
               </div>

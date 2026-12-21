@@ -92,12 +92,21 @@ export default function CourseModal({ course, onClose, onSwitch }: { course: Cou
           </div>
 
           <motion.div key={course.id} className="px-5 pb-12 sm:px-10" initial="hidden" animate="show" transition={{ staggerChildren: 0.08, delayChildren: 0.25 }}>
-            <motion.div variants={block} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-mist">
+            <motion.div variants={block} className="flex flex-wrap items-center gap-x-3 gap-y-2 text-base text-mist">
               <span className="font-semibold text-crimson-2">
                 {t("Course")} {String(idx + 1).padStart(2, "0")}
               </span>
               <span className="h-1 w-1 rounded-full bg-smoke" />
               <span>{t("In simple Marathi")}</span>
+              <span className="h-1 w-1 rounded-full bg-smoke" />
+              <span className="font-semibold text-bone">{course.price}</span>
+              {course.mrp && <s>{course.mrp}</s>}
+              {course.badge && (
+                <>
+                  <span className="h-1 w-1 rounded-full bg-smoke" />
+                  <span>{t(course.badge)}</span>
+                </>
+              )}
             </motion.div>
 
             <motion.p variants={block} className="mt-4 max-w-3xl text-lg leading-relaxed text-bone sm:text-xl">
@@ -141,7 +150,7 @@ export default function CourseModal({ course, onClose, onSwitch }: { course: Cou
                     <p className="font-display text-4xl leading-none" style={{ color: i === 0 ? course.palette.accent : undefined }}>
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <p className="mt-3 flex items-start gap-3 text-[15px] leading-relaxed text-bone/85">
+                    <p className="mt-3 flex items-start gap-3 text-base leading-relaxed text-bone/85">
                       <span className="text-crimson-2">✓</span>
                       {t(b)}
                     </p>

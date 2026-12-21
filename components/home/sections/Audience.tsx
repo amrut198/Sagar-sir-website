@@ -12,9 +12,9 @@ const icons: LucideIcon[] = [GraduationCap, Store, Landmark];
 const scale = ["Individuals", "Businesses", "Ecosystems"];
 const heights = ["lg:h-[400px]", "lg:h-[460px]", "lg:h-[520px]"];
 const ctas = [
-  { label: "Explore Courses", href: "/courses" },
+  { label: "Start Business 1.0", href: "/courses/business-1.0" },
   { label: "Apply for Mentorship", href: "/mentorship" },
-  { label: "Growth Community", href: "/growth" },
+  { label: "Talk to us", href: "/contact" },
 ];
 
 export default function Audience() {
@@ -23,7 +23,7 @@ export default function Audience() {
 
   return (
     <>
-      <SectionHeading kicker={t("3 Pathways")} title={t("Who I Work With")} aside={<p className="max-w-xs text-sm text-mist">{t(audienceIntro)}</p>} />
+      <SectionHeading kicker={t("3 Pathways")} title={t("Who I Work With")} aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(audienceIntro)}</p>} />
 
       <div className="gutter relative">
         <svg
@@ -158,7 +158,7 @@ function FlipCard({ index }: { index: number }) {
           <p className="relative mt-6 font-serif text-[clamp(1.5rem,2.1vw,2rem)] italic leading-[1.2] text-bone">&ldquo;{t(a.approach)}&rdquo;</p>
 
           <div className="relative mt-auto">
-            <p className="mb-4 text-xs leading-relaxed text-mist">
+            <p className="mb-4 text-base leading-relaxed text-mist">
               <span className="font-semibold text-bone/90">{t(a.title)}</span> {t(a.tagline)}
             </p>
             <Link

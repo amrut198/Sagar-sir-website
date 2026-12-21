@@ -55,8 +55,9 @@ export default function About() {
                 width={about.image.width}
                 height={about.image.height}
                 sizes="(max-width: 1024px) 90vw, 35vw"
+                quality={90}
                 alt={about.image.alt}
-                className="absolute inset-0 h-full w-full object-cover object-bottom"
+                className="absolute inset-0 h-full w-full object-cover object-top"
               />
               
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between">
@@ -80,7 +81,7 @@ export default function About() {
           >
             “{t(about.quote)}”
           </motion.p>
-          <p className="mt-4 text-sm text-mist">{t(about.quoteBy)}</p>
+          <p className="mt-4 text-base text-mist">{t(about.quoteBy)}</p>
 
           <motion.div
             className="mt-8 space-y-4"
@@ -92,7 +93,7 @@ export default function About() {
             {about.paragraphs.map((p) => (
               <motion.p
                 key={p}
-                className="max-w-2xl text-[15px] leading-relaxed text-bone/80 sm:text-base"
+                className="max-w-2xl text-base leading-relaxed text-bone/80"
                 variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } } }}
               >
                 {t(p)}

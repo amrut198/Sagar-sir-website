@@ -2,12 +2,15 @@ import SeriesRoot from "../SeriesRoot";
 import Scene from "./Scene";
 import Excellence from "./Excellence";
 import About from "./About";
+import Problem from "./Problem";
 import Expertise from "./Expertise";
 import HowIHelp from "./HowIHelp";
 import Stage from "./Stage";
 import Courses from "./Courses";
 import Audience from "./Audience";
 import Reviews from "./Reviews";
+import CaseStudies from "./CaseStudies";
+import Faq from "./Faq";
 import FinalCta from "./FinalCta";
 import Footer from "@/components/layout/Footer";
 
@@ -17,6 +20,9 @@ export default function SeriesSections() {
       <Excellence />
       <Scene id="about">
         <About />
+      </Scene>
+      <Scene id="problem">
+        <Problem />
       </Scene>
       <Scene id="expertise">
         <Expertise />
@@ -35,6 +41,12 @@ export default function SeriesSections() {
       </Scene>
       <Scene id="reviews">
         <Reviews />
+      </Scene>
+      <Scene id="case-studies">
+        <CaseStudies />
+      </Scene>
+      <Scene id="faq">
+        <Faq />
       </Scene>
       <FinalCta />
       <Footer />

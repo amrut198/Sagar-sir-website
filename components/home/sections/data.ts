@@ -24,28 +24,28 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
 
 /* Trusted Excellence */
 export const excellence = [
-  { title: "Top 100 Impact Leader", sub: "Recognised for impact", palette: crimson },
-  { title: "President, and Chief AI Officer", sub: "Comsense Technologies", palette: silver },
-  { title: "5000+ Learners Enrolled", sub: "Across all courses", palette: gold },
-  { title: "200M+ Professional", sub: "Across platforms", palette: rose },
-  { title: "Only Marathi SME Business Coach", sub: "In simple Marathi", palette: ember },
+  { title: "Top 100 Impact Leader", sub: "Recognised in 2021", palette: crimson },
+  { title: "President & Chief AI Officer", sub: "Co-founder, Comsense Technologies", palette: silver },
+  { title: "5,000+ Learners Mentored", sub: "Learners and entrepreneurs", palette: gold },
+  { title: "10 Years at IBM", sub: "In the USA and UK", palette: rose },
+  { title: "Marathi Business Coach", sub: "Courses in simple Marathi", palette: ember },
 ];
 
 /* About Sagar */
 export const about = {
   badge: { title: "Impact Leader", sub: "Top 100 - 2021" },
-  image: { src: "/images/sagar-sb3.png", width: 641, height: 486, alt: "Sagar Babar" },
+  image: { src: "/images/sagar-about.webp", width: 1100, height: 1099, alt: "Sagar Babar" },
   paragraphs: [
-    "Sagar Babar is a technology-driven entrepreneur, strategic business mentor, and Chief AI Officer at Comsense Technologies, leading innovation and long-term business strategy.",
-    "He works with entrepreneurs to enable sustainable growth through clarity, systems, and execution.",
+    "I grew up in Junnar, studied computer science at Pune University and spent about ten years with IBM in the USA and UK. Before that, I ran a retail shop on Tilak Road in Pune. It failed, and it taught me more than any degree.",
+    "Today I am co-founder, President and Chief AI Officer of Comsense Technologies, which works with 100+ clients in India, Singapore, Germany, South Africa and the USA. I teach Marathi business owners what I had to learn the hard way: how to pick the right idea, sell it, manage the cash, and keep the business standing.",
   ],
   counters: [
-    { value: 5000, suffix: "+", label: "Students Mentored" },
-    { value: 100, suffix: "+", label: "Speaking Platforms" },
-    { value: 200, suffix: "M+", label: "Digital Views" },
+    { value: 20, suffix: "+", label: "Years in business and tech" },
+    { value: 1698, suffix: "", label: "Enrolled in Business 1.0" },
+    { value: 100, suffix: "+", label: "Comsense clients" },
   ],
-  quote: "Entrepreneurship is not about speed or scale alone it is about building businesses that last.",
-  quoteBy: "As said by Sagar",
+  quote: "Entrepreneurship is not about speed or scale alone, it is about building businesses that last.",
+  quoteBy: "Sagar Babar",
 };
 
 /* Multi-Dimensional Expertise */
@@ -53,10 +53,10 @@ export const expertise = [
   {
     number: 1,
     title: "Entrepreneur",
-    description: "CEO of multiple ventures with real-world business-building experience.",
+    description: "Co-founded Comsense Technologies with fellow ex-IBMers in 2014.",
     detail:
-      "As President and Chief AI Officer at Comsense Technologies, Sagar leads innovation and long-term business strategy bringing hands-on experience of building and running ventures into everything he teaches.",
-    highlights: ["CEO of multiple ventures", "President & Chief AI Officer", "Technology-driven growth"],
+      "Comsense works in data, analytics, Salesforce, martech and AI, and serves 100+ clients across five countries. As President and Chief AI Officer, Sagar brings the experience of building and running a company into everything he teaches.",
+    highlights: ["Co-founder, Comsense Technologies", "President & Chief AI Officer", "100+ clients, 5 countries"],
     palette: crimson,
   },
   {
@@ -64,35 +64,35 @@ export const expertise = [
     title: "Business Coach",
     description: "Guides founders on fundamentals, funding, and growth.",
     detail:
-      "As the only Marathi SME Business Coach, he helps founders bring structure to growing businesses clear fundamentals, sound funding decisions and systems built for sustainable growth, explained in simple Marathi.",
-    highlights: ["Only Marathi SME Business Coach", "1-on-1 mentorship", "Fundamentals · Funding · Growth"],
+      "In the 6-month mentorship, small batches of owners work through their own numbers, team and sales with Sagar, in group sessions, one-on-one time and weekly reviews. Everything is explained in simple Marathi.",
+    highlights: ["6-month mentorship", "Small batches", "Fundamentals · Funding · Growth"],
     palette: gold,
   },
   {
     number: 3,
     title: "Educator",
-    description: "Mentored 5,000+ entrepreneurs in practical business skills.",
+    description: "Mentored 5,000+ learners and entrepreneurs in practical business skills.",
     detail:
-      "Through structured courses like Business 1.0, Sales & Marketing, Business Canvas and LinkedIn Growth, he turns real enterprise experience into practical, step-by-step learning that entrepreneurs apply directly to their businesses.",
-    highlights: ["5,000+ learners enrolled", "5 structured courses", "Taught in simple Marathi"],
+      "Through Business 1.0, Sales & Marketing, Business Canvas and the LinkedIn Playbook, he turns real enterprise experience into step-by-step lessons, with worksheets in Marathi and English that owners apply to their own business.",
+    highlights: ["5,000+ learners mentored", "1,698 in Business 1.0", "Taught in simple Marathi"],
     palette: ember,
   },
   {
     number: 4,
     title: "Speaker",
-    description: "Delivered 100+ talks on leadership and growth.",
+    description: "Delivered 100+ talks on entrepreneurship and growth.",
     detail:
-      "Recognised as a Top 100 Impact Leader (2021), Sagar has shared the stage with world-renowned leaders and carries his message on leadership, entrepreneurship and growth to a professional reach of 200M+.",
-    highlights: ["100+ talks delivered", "Top 100 Impact Leader · 2021", "200M+ professional"],
+      "From TiECon Pune 2025 to MachineCon in Singapore, Sagar speaks about building businesses that last, selling without discounts and how AI is changing small businesses. He also hosts the Marathi podcast Conversations That Matter.",
+    highlights: ["100+ talks", "TiECon Pune 2025", "Conversations That Matter podcast"],
     palette: rose,
   },
 ];
 
 /* How I Help */
 export const help = [
-  { title: "Entrepreneurial Mindset", description: "Enabling structured and sustainable growth across entrepreneurship and education.", palette: crimson },
-  { title: "Business Fundamentals", description: "Helping individuals and institutions bridge ideas with real-world application through practical learning and mentoring.", palette: gold },
-  { title: "Disciplined Execution", description: "Collaborating with academia and industry to build resilient enterprises and future-ready talent.", palette: ember },
+  { title: "Entrepreneurial Mindset", description: "Think like an owner, not a self-employed worker who is busy all day.", palette: crimson },
+  { title: "Business Fundamentals", description: "Pricing, cash flow, customers and team: the basics nobody taught you.", palette: gold },
+  { title: "Disciplined Execution", description: "The daily habits that turn a plan on paper into revenue.", palette: ember },
 ];
 
 /* How I Help the full "Top 10" row: the 3 pillars + real offerings from the live site */
@@ -100,13 +100,13 @@ export const helpCards = [
   { label: "The Mindset", ...help[0] },
   { label: "The Foundation", ...help[1] },
   { label: "The Execution", ...help[2] },
-  { label: "Personal guidance", title: "6-Month Mentorship", description: "Direct guidance for founders on fundamentals, funding, and growth.", palette: rose },
-  { label: "Idea to revenue", title: "Business 1.0", description: "Build a structured business from idea to ₹2 Crore revenue.", palette: crimson },
-  { label: "Revenue engine", title: "Sales & Marketing", description: "Predictable customer acquisition systems and actionable frameworks.", palette: gold },
-  { label: "Model clarity", title: "Business Canvas", description: "Validate your idea with a practical 9-step framework.", palette: silver },
-  { label: "Personal brand", title: "LinkedIn Growth", description: "Build a powerful personal brand and consistent B2B leads.", palette: rose },
-  { label: "At scale", title: "Institution Programs", description: "Structured entrepreneurship programs based on the Sagar Babar Course.", palette: ember },
-  { label: "In your language", title: "Simple Marathi", description: "Every course taught in simple, practical Marathi.", palette: crimson },
+  { label: "Personal guidance", title: "6-Month Mentorship", description: "Six sessions, one-on-one time and weekly reviews, in small batches.", palette: rose },
+  { label: "Idea to revenue", title: "Business 1.0", description: "15 modules from idea to a ₹2 crore business, for ₹999.", palette: crimson },
+  { label: "Revenue engine", title: "Sales & Marketing", description: "8 sales and 9 marketing topics for owners whose sales are stuck.", palette: gold },
+  { label: "Model clarity", title: "Business Canvas", description: "Put your whole business on one page before you spend money.", palette: silver },
+  { label: "Personal brand", title: "LinkedIn Playbook", description: "Build authority and get B2B clients, with a 7-day money-back guarantee.", palette: rose },
+  { label: "At scale", title: "Institution Programs", description: "Structured entrepreneurship programs for colleges and organisations.", palette: ember },
+  { label: "In your language", title: "Simple Marathi", description: "Lessons in simple Marathi, worksheets in Marathi and English.", palette: crimson },
 ];
 
 /* A Legacy of Global Recognition (from the live site's hero carousel) */
@@ -114,8 +114,8 @@ export const stage = {
   title: "A Legacy of Global Recognition",
   sub: "Sharing the Stage with World-Renowned Leaders",
   moments: [
-    { src: "/images/fadnavis-banner.png", width: 1896, height: 830, alt: "Sagar Babar on stage with Shri Devendra Fadnavis", caption: "With Shri Devendra Fadnavis" },
-    { src: "/images/hero-will-smith.jpg", width: 1896, height: 830, alt: "Sagar Babar with Will Smith", caption: "With Will Smith" },
+    { src: "/images/fadnavis-banner.webp", width: 1896, height: 830, alt: "Sagar Babar on stage with Shri Devendra Fadnavis", caption: "With Shri Devendra Fadnavis" },
+    { src: "/images/hero-will-smith.webp", width: 1896, height: 830, alt: "Sagar Babar with Will Smith", caption: "With Will Smith" },
   ],
 };
 
@@ -134,7 +134,7 @@ export const framework = {
 
 /* Who I Work With */
 export const audienceIntro =
-  "From aspiring entrepreneurs to established institutions, I provide structured pathways for sustainable growth and success.";
+  "Whether you are starting out, stuck at the same turnover, or teaching entrepreneurship to others, there is a clear first step.";
 export const audience = [
   {
     title: "Students, Aspiring Entrepreneurs & Startups",
@@ -158,72 +158,90 @@ export const audience = [
 
 /* Our Courses */
 export const coursesIntro =
-  "These courses are developed from real entrepreneurial and enterprise experience, refined through engagement with market leaders, experts, and institutions. Each course addresses a specific stage of the entrepreneurial and business journey.";
+  "Self-paced video courses in simple Marathi, with lifetime access and worksheets in Marathi and English. Each one covers a specific stage, from your first idea to steady sales.";
 export type Course = {
   id: string;
   title: string;
   logline: string;
   bullets: string[];
   href: string;
+  price: string;
+  mrp?: string;
+  badge?: string;
   palette: Palette;
-  image?: { src: string; width: number; height: number };
+  image?: { src: string; width: number; height: number; position?: string };
 };
 export const courses: Course[] = [
   {
     id: "business-1",
     title: "Business 1.0",
-    logline: "Build a structured business from idea to ₹2 Crore revenue",
-    bullets: ["Learn step-by-step business setup foundations", "Clear understanding of finance, operations & systems", "Frameworks to scale business sustainably"],
+    logline: "From zero to a ₹2 crore business, step by step, in simple Marathi",
+    bullets: ["15 modules: idea, market research, canvas, team, investment, cash flow, sales and more", "About 31 lessons with Marathi and English worksheets", "Cash-flow Excel template, checklists and a certificate"],
     href: "/courses/business-1.0",
+    price: "₹999",
+    mrp: "₹3,999",
+    badge: "1,698 enrolled",
     palette: crimson,
-    image: { src: "/images/course-s1.png", width: 1896, height: 830 },
+    image: { src: "/images/course-business-1.webp", width: 1800, height: 1800, position: "40% 20%" },
   },
   {
     id: "sales-marketing",
     title: "Sales & Marketing",
-    logline: "Master practical sales and marketing strategies that drive revenue",
-    bullets: ["Build predictable customer acquisition systems", "Understand channels, funnels, and customer psychology", "Boost conversions with actionable frameworks"],
+    logline: "For owners whose product is fine but whose sales are not",
+    bullets: ["8 sales topics: your funnel, objections, upselling, daily reporting", "9 marketing topics: local research, positioning, digital, branding", "Taught with examples from Maharashtra businesses"],
     href: "/courses/sales-marketing",
+    price: "₹2,999",
+    mrp: "₹16,499",
     palette: gold,
-    image: { src: "/images/course-s3.png", width: 1895, height: 830 },
+    image: { src: "/images/course-sales-marketing.webp", width: 1800, height: 1800, position: "50% 20%" },
   },
   {
     id: "ultimate-bundle",
     title: "Ultimate Bundle",
-    logline: "Complete business learning pathway All core modules together",
-    bullets: ["Integrates Business 1.0, Sales & Marketing and more", "Structured progression from startup basics to growth", "Best value path for serious business learners"],
+    logline: "Business 1.0, Sales & Marketing and Business Canvas together",
+    bullets: ["All three core courses in one purchase", "A clear order, from startup basics to growth", "The cheaper route if you plan to take more than one course"],
     href: "/courses/ultimate-business-bundle",
+    price: "₹3,499",
+    mrp: "₹23,999",
+    badge: "Best value",
     palette: silver,
-    image: { src: "/images/course-s4.png", width: 1895, height: 830 },
+    image: { src: "/images/course-bundle.webp", width: 1800, height: 1800, position: "50% 30%" },
   },
   {
     id: "business-canvas",
     title: "Business Canvas",
-    logline: "Design your business model with clarity Turn your idea into a structured plan",
-    bullets: ["Define your customer, value proposition & revenue streams", "Build a clear business model before execution", "Validate your idea with a practical 9-step framework"],
+    logline: "Put your whole business on one page before you spend money on it",
+    bullets: ["Define your customer, value proposition and revenue streams", "Build a clear business model before execution", "Validate your idea with a practical 9-step framework"],
     href: "/courses/business-canvas",
+    price: "₹499",
+    mrp: "₹2,499",
+    image: { src: "/images/course-canvas.webp", width: 1800, height: 1800, position: "50% 25%" },
     palette: ember,
   },
   {
     id: "linkedin-growth",
-    title: "LinkedIn Growth",
-    logline: "Build a powerful personal brand and generate consistent B2B leads",
-    bullets: ["Profile optimization for maximum visibility and authority", "Content strategies that drive engagement and inbound leads", "Network growth and relationship building frameworks"],
+    title: "LinkedIn Playbook",
+    logline: "Build your authority on LinkedIn and win B2B clients",
+    bullets: ["Foundation and positioning: your ideal client and profile", "Growth and content that brings inbound leads", "Advanced: Sales Navigator, ads and analytics"],
     href: "/courses/linkedin-growth",
+    price: "₹1,999",
+    mrp: "₹5,499",
+    image: { src: "/images/course-linkedin.webp", width: 1800, height: 1800, position: "60% 20%" },
+    badge: "7-day money-back",
     palette: rose,
   },
 ];
 
 /* What Learners Say */
-export const reviewsIntro = "Real experiences from entrepreneurs who transformed their businesses through structured learning";
+export const reviewsIntro = "Four learners, four very different businesses. Quoted word for word, with their permission.";
 export const reviews = [
   {
     name: "Rishikesh Mane",
     place: "Pune",
     business: "HR Consultancy",
-    avatar: "/images/avatar-rishikesh.png",
+    avatar: "/images/avatar-rishikesh.webp",
     quote:
-      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth—this isn't just teaching, it's real guidance.",
+      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
   },
   {
     name: "Rohan Deshmukh",
@@ -237,7 +255,7 @@ export const reviews = [
     name: "Datta Dhige",
     place: "Chikhli, Buldhana",
     business: "Organic Vegetables",
-    avatar: "/images/avatar-datta.png",
+    avatar: "/images/avatar-datta.webp",
     quote:
       "I have a business of selling organic vegetables. Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
   },
@@ -245,7 +263,7 @@ export const reviews = [
     name: "Vanita Kanade",
     place: "Pune",
     business: "Kitchen (Home Food Preparation)",
-    avatar: "/images/avatar-vanita.png",
+    avatar: "/images/avatar-vanita.webp",
     quote:
       "I run a home food business. Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
   },
@@ -255,3 +273,120 @@ export const reviews = [
 export const footer = {
   blurb: "Building strong businesses through clarity, discipline, and technology. Empowering entrepreneurs and institutions for sustainable growth.",
 };
+
+/* Why Most Small Businesses Stay Small */
+export const problem = {
+  intro:
+    "Most businesses in Maharashtra don't shut down because the owner was lazy. They shut down, or stay at the same turnover for years, because nobody taught the owner the basics.",
+  symptoms: [
+    { title: "Sales come and go", detail: "Some months are good, others are empty, and you never know why." },
+    { title: "Money is stuck, not in hand", detail: "Customers owe you, and suppliers want payment today." },
+    { title: "Priced by the shop next door", detail: "Now you work full days for a thin margin." },
+    { title: "Everything goes through you", detail: "If you take a week off, the business takes a week off." },
+    { title: "Marketing that fizzled out", detail: "You posted on Instagram for a month, nothing happened, you stopped." },
+    { title: "No clear next step", detail: "More staff, a loan, a second outlet or better marketing? You can't tell which comes first." },
+  ],
+  gapTitle: "And when you look for help, it isn't built for you.",
+  gap: [
+    "You find English courses built for Bengaluru startups, Hindi motivational videos, or blogs that list 50 business ideas without explaining how to run even one.",
+    "There is very little practical business teaching in Marathi that starts where you actually are: a small shop, a home kitchen, a service business, a farm, or a job you want to leave.",
+  ],
+  answer: "That is the gap Sagar works on. Not with motivation, but with methods, worksheets and examples from businesses you would recognise in your own town.",
+};
+
+/* Case Studies: founders from the podcast "Conversations That Matter" */
+export const caseStudiesIntro =
+  "Founders Sagar has interviewed on his Marathi podcast, Conversations That Matter, and what their journeys teach a business owner in Maharashtra.";
+export const caseStudies = [
+  {
+    id: "prasad-pradhaan",
+    name: "Dr. Prasad Pradhaan",
+    role: "Founder",
+    episode: "Episode 6",
+    before: "₹1 crore company",
+    after: "₹1,000 crore company",
+    headline: "Scaled a company from ₹1 crore to ₹1,000 crore",
+    story: "The conversation is about scale: what it takes to grow a company past its first crore, all the way to ₹1,000 crore, and what has to change in the business at each stage.",
+    lesson: "Useful if your business has crossed its first crore and you are wondering what has to change next.",
+    href: "/podcast/prasad-pradhaan-1-crore-to-1000-crore",
+    palette: gold,
+  },
+  {
+    id: "atul-shirodkar",
+    name: "Atul Shirodkar",
+    role: "First-generation entrepreneur",
+    episode: "Episode 3",
+    before: "Grew up in a slum",
+    after: "Real-estate entrepreneur",
+    headline: "From a slum to building a real-estate business",
+    story: "Atul is a first-generation founder. The journey runs from a slum to real estate, with no family business to start from.",
+    lesson: "For anyone who thinks business is only for families that already own one.",
+    href: "/podcast/atul-shirodkar-slum-to-real-estate",
+    palette: ember,
+  },
+  {
+    id: "sunil-kulkarni",
+    name: "Sunil Kulkarni",
+    role: "CEO, Fidel Softech",
+    episode: "Episode 4",
+    before: "Tech company in India",
+    after: "Listed, working with Japan",
+    headline: "Built a listed company that does business with Japan",
+    story: "Sunil leads Fidel Softech, a listed company. The conversation centres on what it takes to win and keep very demanding clients in Japan.",
+    lesson: "For service and technology businesses that want international clients.",
+    href: "/podcast/sunil-kulkarni-fidel-softech-japan-business",
+    palette: silver,
+  },
+  {
+    id: "vinod-jadhav",
+    name: "Vinod Jadhav",
+    role: "Entrepreneur",
+    episode: "On YouTube",
+    before: "13 years in a job",
+    after: "Own business",
+    headline: "Thirteen years in a job, then entrepreneur",
+    story: "Vinod spent thirteen years in a job and never let go of the idea of running a business. The episode is about making that switch.",
+    lesson: "For anyone in a job right now who is planning the exit.",
+    href: "/podcast/vinod-jadhav-job-to-entrepreneur",
+    palette: crimson,
+  },
+  {
+    id: "ashish-achlerkar",
+    name: "Ashish Achlerkar",
+    role: "Entrepreneur in the USA",
+    episode: "Episode 2",
+    before: "Ahilyanagar",
+    after: "Business in the USA",
+    headline: "From Nagar to building a business in the USA",
+    story: "Ashish's journey runs from Ahilyanagar to building a business in the United States.",
+    lesson: "For professionals working outside India who still think about starting something of their own.",
+    href: "/podcast/ashish-achlerkar-nagar-to-usa-entrepreneur",
+    palette: rose,
+  },
+];
+
+/* Common Questions */
+export const faqs: { q: string; a: string; link?: { label: string; href: string } }[] = [
+  {
+    q: "Is this really a business course in Marathi?",
+    a: "Yes. The lessons are in simple Marathi. Worksheets come in both Marathi and English.",
+  },
+  {
+    q: "I'm not from a business family. Can I still learn how to start a business?",
+    a: "Business 1.0 starts from the idea stage and assumes no business background. People running HR consultancies, agencies, home food businesses and organic farms have taken it.",
+  },
+  {
+    q: "How do I access a course after buying?",
+    a: "Courses are hosted on course.sagarbabar.com. After payment, log in with the Access Courses button at the top of any page. Recorded courses come with lifetime access.",
+  },
+  {
+    q: "Is there a refund?",
+    a: "The LinkedIn Playbook has a 7-day money-back guarantee. For the other courses, see the refund policy.",
+    link: { label: "Read the refund policy", href: "/refund-policy" },
+  },
+  {
+    q: "How does the mentorship work?",
+    a: "It runs for six months with six sessions: a four-hour group session plus about twenty minutes one-on-one for each participant, and weekly review calls with Sagar's team. Batches are kept small.",
+    link: { label: "See the format and apply", href: "/mentorship" },
+  },
+];

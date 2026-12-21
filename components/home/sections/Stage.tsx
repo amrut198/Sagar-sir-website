@@ -8,39 +8,39 @@ import { useLanguage } from "@/app/i18n";
 
 const moments = [
   {
-    id: "impact-leader",
-    laurel: "Impact Leader",
-    title: "Top 100 Impact Leader",
-    org: "2021",
-    detail: "Recognised as one of the Top 100 Impact Leaders of 2021.",
+    id: "medc",
+    laurel: "Policy",
+    title: "Head, AI & IT Sector",
+    org: "MEDC",
+    detail: "Maharashtra Economic Development Council, working on the state's AI and IT agenda.",
   },
   {
-    id: "comsense",
-    laurel: "Leadership",
-    title: "President & Chief AI Officer",
-    org: "Comsense Technologies",
-    detail: "Leading innovation and long-term business strategy.",
+    id: "tie",
+    laurel: "Ecosystem",
+    title: "Charter Member",
+    org: "TiE Pune",
+    detail: "And a speaker at TiECon Pune 2025.",
   },
   {
-    id: "learners",
-    laurel: "Learners",
-    title: "5,000+ Learners Enrolled",
-    org: "Sagar Babar Courses",
-    detail: "Mentored in practical business skills across every course.",
+    id: "gef",
+    laurel: "Community",
+    title: "Co-convenor",
+    org: "Global Entrepreneurs Forum",
+    detail: "Helping run a forum where entrepreneurs meet, learn and do business together.",
   },
   {
-    id: "reach",
-    laurel: "Reach",
-    title: "200M+ Professional",
-    org: "Across platforms",
-    detail: "Carrying the message of building businesses that last.",
+    id: "machinecon",
+    laurel: "Global stage",
+    title: "MachineCon Speaker",
+    org: "Singapore 2019",
+    detail: "Also a speaker at the MachineCon GCC Summit.",
   },
   {
-    id: "marathi",
-    laurel: "First of its kind",
-    title: "Only Marathi SME Business Coach",
-    org: "Marathi Entrepreneurship",
-    detail: "Practical business coaching for founders, in simple Marathi.",
+    id: "achievers",
+    laurel: "Recognition",
+    title: "Marathi Achiever",
+    org: "एका दिशेचा शोध",
+    detail: "One of 5 Marathi achievers at the book's 25th-edition launch.",
   },
 ];
 
@@ -60,7 +60,7 @@ export default function Stage() {
 
   return (
     <>
-      <SectionHeading kicker={t("Awards season")} title={t("Top Moments")} />
+      <SectionHeading kicker={t("Business ecosystem")} title={t("Top Moments")} />
 
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 [perspective:1400px]">
         {moments.map((a, i) => (
@@ -84,7 +84,7 @@ export default function Stage() {
                 </div>
                 <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-bone">{t(a.title)}</h3>
                 <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{t(a.org)}</p>
-                <p className="relative mt-4 text-[13px] leading-relaxed text-bone/70">{t(a.detail)}</p>
+                <p className="relative mt-4 text-base leading-relaxed text-bone/70">{t(a.detail)}</p>
               </article>
             </Tilt>
           </motion.div>
@@ -97,7 +97,7 @@ export default function Stage() {
           <h3 className="text-lg font-semibold text-bone sm:text-4xl">
             {t(stage.title)} <span className="text-mist">· {t("on stage")}</span>
           </h3>
-          <p className="text-xs text-smoke">{t(stage.sub)}</p>
+          <p className="text-base text-mist">{t(stage.sub)}</p>
         </div>
         <div className="gutter grid gap-4 md:grid-cols-2 [perspective:1400px]">
           {stage.moments.map((m, i) => (
@@ -115,6 +115,7 @@ export default function Stage() {
                     alt={m.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
+                    quality={90}
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
