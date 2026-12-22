@@ -1,0 +1,40 @@
+import SeriesRoot from "@/components/home/SeriesRoot";
+import Scene from "@/components/home/sections/Scene";
+import Reviews from "@/components/home/sections/Reviews";
+import ClosingCta from "@/components/shared/ClosingCta";
+import { COCases, COHero, CORecord } from "@/components/coach/COTop";
+import { COAsk, COChange, COCourses, COFaq, COMethod } from "@/components/coach/COMore";
+
+const sections = [
+  { id: "problems", el: <COCases /> },
+  { id: "record", el: <CORecord /> },
+  { id: "method", el: <COMethod /> },
+  { id: "can-and-cannot", el: <COChange /> },
+  { id: "ways", el: <COCourses /> },
+  { id: "learners", el: <div className="pt-24"><Reviews /></div> },
+  { id: "ask", el: <COAsk /> },
+  { id: "questions", el: <COFaq /> },
+];
+
+export default function BusinessCoachPage() {
+  return (
+    <SeriesRoot className="flex-1 bg-ink text-bone">
+      <main>
+        <COHero />
+        {sections.map((s) => (
+          <Scene key={s.id} id={s.id} className="scroll-mt-28 !py-0 sm:!py-0">
+            {s.el}
+          </Scene>
+        ))}
+        <ClosingCta
+          id="co-cta-title"
+          kicker="One step this month"
+          lead="Stay busy, or"
+          title="start growing."
+          primary={{ label: "Start Business 1.0 for ₹999", href: "/courses/business-1.0" }}
+          secondary={{ label: "Join the free community", href: "/growth" }}
+        />
+      </main>
+    </SeriesRoot>
+  );
+}
