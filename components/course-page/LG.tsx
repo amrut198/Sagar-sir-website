@@ -52,19 +52,19 @@ export function LGHero() {
   ];
 
   return (
-    <section aria-labelledby="lg-title" className="relative isolate overflow-hidden pb-16 pt-28 lg:pt-36">
+    <section aria-labelledby="lg-title" className="relative isolate overflow-hidden pb-16 pt-28">
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div className="min-w-0">
           <motion.p {...load(0)} className="flex items-center gap-3 text-sm font-semibold text-crimson-2">
             <span className="h-px w-8 shrink-0 bg-crimson-2" /> For owners who sell to businesses
           </motion.p>
           <motion.h1 {...load(0.08)} id="lg-title" className="mt-5 font-display text-[clamp(2.9rem,6.4vw,6rem)] leading-[0.88] tracking-wide text-bone">
-            {lgHero.title} <span className="font-serif text-[0.6em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">{lgHero.accent}</span>
+            {lgHero.title} <span className="font-serif text-[0.6em] normal-case italic leading-[1] tracking-normal text-crimson-2">{lgHero.accent}</span>
           </motion.h1>
-          <motion.p {...load(0.16)} className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
+          <motion.p {...load(0.16)} className="mt-4 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
             {lgHero.sub}
           </motion.p>
-          <motion.div {...load(0.24)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <motion.div {...load(0.24)} className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
               <a
                 href={lgEnrolUrl}
@@ -144,7 +144,7 @@ export function LGHero() {
 export function LGWhy() {
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="Why a business coach teaches LinkedIn" className="pt-20">
+    <section aria-label="Why a business coach teaches LinkedIn">
       <SectionHeading kicker={lgWhy.kicker} title={lgWhy.title} />
       <div className="gutter grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-stretch lg:gap-10">
         <motion.figure
