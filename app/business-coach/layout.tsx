@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import PageJsonLd from "@/components/seo/PageJsonLd";
-import { coFaqs } from "@/components/coach/data";
 import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
 
 const title = "Marathi Business Coach for Small Businesses | Sagar Babar";
@@ -16,10 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function BusinessCoachLayout({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <PageJsonLd path="/business-coach" name="Marathi Business Coach" description={description} faqs={coFaqs} />
-      {children}
-    </>
-  );
+  return children;
 }

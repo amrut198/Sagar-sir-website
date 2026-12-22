@@ -1,7 +1,9 @@
 import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import Reviews from "@/components/home/sections/Reviews";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { coFaqs } from "@/components/coach/data";
 import { COCases, COHero, CORecord } from "@/components/coach/COTop";
 import { COAsk, COChange, COCourses, COFaq, COMethod } from "@/components/coach/COMore";
 
@@ -19,6 +21,12 @@ const sections = [
 export default function BusinessCoachPage() {
   return (
     <SeriesRoot className="flex-1 bg-ink text-bone">
+      <PageJsonLd
+        path="/business-coach"
+        name="Marathi Business Coach"
+        description="Busy all day but not growing? Sagar Babar is a Marathi business coach for small business owners. Courses from ₹499, plus a 6-month mentorship program."
+        faqs={coFaqs}
+      />
       <main>
         <COHero />
         {sections.map((s) => (
