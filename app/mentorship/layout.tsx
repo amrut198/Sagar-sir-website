@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { absoluteUrl } from "@/lib/site-config";
+import PageJsonLd from "@/components/seo/PageJsonLd";
+import { mtFaqs } from "@/components/mentorship/data";
+import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
 
 const title = "6-Month Business Mentorship Program | Sagar Babar";
 const description =
@@ -10,9 +12,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: absoluteUrl("/mentorship") },
-  openGraph: { title, description, url: absoluteUrl("/mentorship") },
+  openGraph: { title, description, url: absoluteUrl("/mentorship"), images: [SHARE_IMAGE] },
 };
 
 export default function MentorshipLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <PageJsonLd path="/mentorship" name="Business Mentorship" description={description} faqs={mtFaqs} />
+      {children}
+    </>
+  );
 }

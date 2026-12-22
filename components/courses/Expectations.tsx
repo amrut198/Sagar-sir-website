@@ -40,7 +40,7 @@ export default function Expectations() {
                 Give you a sequence of basics in the right order, show you mistakes before you make them, and give you worksheets and templates that turn general advice into
                 decisions about your own business.
               </p>
-              <p className="mt-3 text-base leading-relaxed text-bone/85">Many owners find that one module, often cash flow or pricing, changes how they look at the whole business.</p>
+              <p className="mt-3 text-base leading-relaxed text-bone/85">One module, often cash flow or pricing, can change how you look at the whole business.</p>
             </motion.div>
             <motion.div {...reveal(0.08)} className="bg-ink-2 p-6 sm:p-7">
               <p className="flex items-center gap-3 text-lg font-semibold text-bone">
@@ -86,8 +86,7 @@ export default function Expectations() {
             It is whether the worksheets get filled in, and whether one or two new habits survive the first busy week after the course.
           </p>
           <p className="mt-6 border-t border-veil/10 pt-5 text-base font-semibold leading-relaxed text-crimson-2">
-            Owners who keep even a single habit, such as checking cash every Monday, tend to get far more from the course than owners who watch every lesson and change
-            nothing.
+            Keep even one habit, such as checking cash every Monday, and the course has already changed how you run the business.
           </p>
         </motion.div>
       </div>

@@ -9,7 +9,7 @@ export const bcHero = {
   kickerEn: "On paper first, in the market later.",
   title: "Business Model Canvas in Marathi:",
   accent: "check your idea on one page before you put money in",
-  sub: "The Business Canvas course walks you through the Business Model Canvas in simple Marathi, one block at a time. By the end, your customer, your offer, your costs and your income sit on a single page, and the weak spots show up before they cost you money.",
+  sub: "Find the weak spots in your plan while they are still cheap to fix. One block at a time, in simple Marathi, you put your customer, your offer, your costs and your income on a single page. Then you know what to change before you spend.",
 };
 
 export const bcTeacher = {
@@ -19,7 +19,7 @@ export const bcTeacher = {
     "The Business Model Canvas puts the questions every owner should answer onto one sheet: who buys, why they buy from you, how money comes in, and what it costs to stay open.",
     "It is Module 6 of Business 1.0. This course gives it a full, focused treatment for people who want to spend real time on it before a big decision.",
   ],
-  bio: "Sagar Babar studied BCS and MCS at Pune University, worked about ten years with IBM in the USA and UK, and co-founded Comsense Technologies. He teaches in Marathi because that is how most business owners in Maharashtra think about their business.",
+  bio: "Sagar Babar co-founded Comsense Technologies after a career at IBM. He teaches in Marathi because that is how most business owners in Maharashtra think about their business.",
   stats: [
     { n: "10", unit: "yrs", label: "with IBM, USA and UK" },
     { n: "100+", unit: "", label: "Comsense clients" },
@@ -206,7 +206,7 @@ export const moments = [
 
 export const bcQuote = {
   quote:
-    "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth this isn't just teaching, it's real guidance.",
+    "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
   name: "Rishikesh Mane",
   business: "HR Consultancy",
   avatar: "/images/avatar-rishikesh.webp",

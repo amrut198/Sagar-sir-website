@@ -159,7 +159,7 @@ export const fits = [
 
 export const lgQuote = {
   quote:
-    "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. Highly recommended for anyone looking to grow their service business!",
+    "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
   name: "Rohan Deshmukh",
   business: "Digital Marketing Agency",
 };
@@ -189,7 +189,7 @@ export const lgFaqs: Faq[] = [
     link: { label: "See Sales & Marketing", href: "/courses/sales-marketing" },
   },
   {
-    q: "I have a company page already. Do I still need a LinkedIn personal branding course?",
+    q: "I have a company page already. Do I still need this course?",
     a: "Keep it, but put your energy into your personal profile first. Buyers usually want to know the person behind the business before they trust the company.",
   },
   {
@@ -201,7 +201,7 @@ export const lgFaqs: Faq[] = [
     a: "That depends on your industry and how often you post. Treat the first eight to twelve weeks as building the habit and the profile. Judge it by conversations started, not by likes.",
   },
   {
-    q: "Does it guarantee LinkedIn lead generation for my business in India?",
+    q: "Does it guarantee leads for my business?",
     a: "No. LinkedIn results depend on your offer, your market and your consistency. The course gives you the method; doing it is up to you.",
   },
   {

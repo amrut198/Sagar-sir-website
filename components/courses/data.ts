@@ -47,7 +47,7 @@ export const courseDetails: CourseDetail[] = [
     problem: "An idea or business that lives only in the owner's head.",
     outcome: {
       label: "After it you can",
-      text: "Put your customer, offer, channels, revenue, resources and costs on one page, and spot the weakest part of your plan before it costs money.",
+      text: "See your whole plan on one page, from who buys to what it costs, and spot the weakest part of your plan before it costs money.",
     },
     cta: "View course",
   },
@@ -71,7 +71,7 @@ export const courseDetails: CourseDetail[] = [
       label: "What's in it",
       text: "Business Canvas, Business 1.0 and Sales & Marketing, taken in a set order.",
     },
-    note: "₹998 less than buying the three separately at today's prices.",
+    note: "You save ₹998 against today's single-course prices.",
     cta: "View bundle",
   },
 ];
@@ -84,7 +84,7 @@ export const courseFaqs = [
   },
   {
     q: "Is every online business course here in Marathi?",
-    a: "Business 1.0, Sales & Marketing and Business Canvas are taught in Marathi, and so is the Bundle that combines them.",
+    a: "Yes for Business Canvas, Business 1.0 and Sales & Marketing, and so for the Bundle too.",
   },
   {
     q: "Can I pay once and keep access?",
@@ -92,7 +92,7 @@ export const courseFaqs = [
   },
   {
     q: "Do you offer refunds?",
-    a: "LinkedIn Playbook has a 7-day money-back guarantee. For other courses, see the refund policy.",
+    a: "You can return the LinkedIn Playbook within 7 days. The rules for everything else are in the refund policy.",
     link: { label: "Read the refund policy", href: "/refund-policy" },
   },
   {
@@ -101,19 +101,19 @@ export const courseFaqs = [
   },
   {
     q: "Do I get a certificate?",
-    a: "Business 1.0 includes a certificate of completion.",
+    a: "Yes, with Business 1.0, once you complete it.",
   },
   {
     q: "Can I watch on my phone?",
-    a: "The lessons are online videos and can be watched on a phone with an internet connection.",
+    a: "Yes. The lessons are online videos, so any phone with internet will do.",
   },
   {
     q: "Do I need any business background?",
-    a: "No. The courses are written for people who have never studied business. If you can manage a WhatsApp group and a calculator, you can follow them.",
+    a: "No. The courses are written for people who have never studied business. If WhatsApp and a calculator don't scare you, neither will these.",
   },
   {
     q: "I live in a village or small town. Are these courses for me?",
-    a: "Yes. Cash, customers and pricing work the same way in a taluka as in a city, and the examples include rural and small-town businesses.",
+    a: "Yes. Customers bargain and pay late in villages too, and some of the examples come from rural and small-town businesses.",
   },
   {
     q: "Will a course guarantee my business grows?",

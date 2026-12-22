@@ -41,7 +41,7 @@ export default function Faq({
             <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.28em] text-crimson-2">{t("Still deciding?")}</p>
             <h3 className="mt-2 font-display text-[2.2rem] leading-[0.95] tracking-wide text-paper">{t("Find your first step")}</h3>
             <p className="mt-3 text-base leading-relaxed text-paper/75">
-              {t("The course chooser asks a few questions about your business and points you to the right start.")}
+              {t("Answer three quick questions about your business and see which course to start with.")}
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <Link

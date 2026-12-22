@@ -14,3 +14,5 @@ export const SOCIAL_PROFILES = {
 export function absoluteUrl(path: string): string {
   return path === "/" ? SITE_URL : `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
+
+export const SHARE_IMAGE = { url: absoluteUrl("/og-sagar-babar.jpg"), width: 1200, height: 630, alt: "Sagar Babar with his team" };

@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import BackToTop from "@/components/layout/BackToTop";
 import { LanguageProvider } from "@/app/i18n";
+import { SHARE_IMAGE, SITE_URL } from "@/lib/site-config";
 import { themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -32,9 +33,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Sagar Babar – Marathi Entrepreneurship & Business Coach",
+  metadataBase: new URL(SITE_URL),
+  title: "Sagar Babar | Marathi Business Coach and Courses",
   description:
-    "Learn how to start and grow a business with Sagar Babar’s courses, mentoring, and business tools. Perfect for beginners, business owners, and entrepreneurs.",
+    "Learn to start and grow a business in simple Marathi with Sagar Babar. Courses from ₹499, six-month mentorship and a free WhatsApp community.",
+  openGraph: { images: [SHARE_IMAGE] },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

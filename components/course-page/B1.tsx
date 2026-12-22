@@ -303,7 +303,7 @@ export function B1Voices() {
 export function B1Faq() {
   return (
     <section aria-label="Course questions" className="pt-24">
-      <Faq items={page.faqs} kicker="Before you buy" title="Course Questions" intro="Answers to what people ask most before they buy Business 1.0." />
+      <Faq items={page.faqs} kicker="Before you buy" title="Course Questions" intro="What new owners want to know before they spend ₹999." />
     </section>
   );
 }

@@ -82,8 +82,8 @@ export default function CoursesIntro() {
           </motion.h1>
 
           <motion.p {...rise(0.16)} className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
-            Each course on this page deals with one real problem a small business owner faces: starting right, planning clearly, getting customers, or being found by business
-            buyers. Short lessons, worksheets you fill in for your own business, and examples from shops, services and small units across Maharashtra.
+            Pick the problem that costs you most: starting right, planning clearly, getting customers, or being found by business buyers. You get short lessons, worksheets for
+            your own business, and examples from shops, services and small units across Maharashtra. Courses start at ₹499.
           </motion.p>
 
           <motion.dl {...rise(0.24)} className="mt-7 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl bg-veil/10">

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { absoluteUrl } from "@/lib/site-config";
+import PageJsonLd from "@/components/seo/PageJsonLd";
+import { wcFaqs } from "@/components/course-page/which-course";
+import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
 
 const title = "Which Business Course to Choose? | Sagar Babar";
 const description =
@@ -10,9 +12,14 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: absoluteUrl("/courses/which-course") },
-  openGraph: { title, description, url: absoluteUrl("/courses/which-course") },
+  openGraph: { title, description, url: absoluteUrl("/courses/which-course"), images: [SHARE_IMAGE] },
 };
 
 export default function WhichCourseLayout({ children }: { children: ReactNode }) {
-  return children;
+  return (
+    <>
+      <PageJsonLd path="/courses/which-course" name="Which Course to Choose" description={description} parent={{ name: "Courses", path: "/courses" }} faqs={wcFaqs} />
+      {children}
+    </>
+  );
 }

@@ -355,7 +355,7 @@ const features = [
     icon: Timer,
     kicker: "Short lessons",
     title: "Watch between customers, not on a free afternoon",
-    text: "Business 1.0 is about 31 lessons in around three hours. Owners can watch a lesson between customers or before closing time.",
+    text: "Business 1.0 is about 31 lessons in around three hours. Fit one in while the shop is quiet, or after you pull the shutter down.",
     facts: [
       ["About 31 lessons", "in short parts you can watch on a phone"],
       ["Simple Marathi", "every term explained with an everyday example"],
@@ -366,7 +366,7 @@ const features = [
     icon: PenLine,
     kicker: "Worksheets",
     title: "Every lesson ends with something about your business",
-    text: "Each stage ends with something to fill in about your shop, service or unit, so you apply every lesson to your own business, not a textbook case.",
+    text: "After each stage you stop watching and start writing: your customer, your costs, your week. Every lesson lands on your own business.",
     facts: [
       ["Marathi and English", "worksheets for each stage"],
       ["Printed book ₹99", "the 76-page worksheet book for buyers"],
@@ -377,9 +377,9 @@ const features = [
     icon: LayoutGrid,
     kicker: "Templates you keep",
     title: "Your whole business on one page, and your cash every week",
-    text: "Business 1.0 includes a canvas template and an Excel cash-flow sheet that many owners keep using long after the course.",
+    text: "A canvas template to see the plan, and an Excel sheet to see the money. Both are yours to use after the last lesson.",
     facts: [
-      ["Canvas template", "customer, offer, channels, revenue, resources and costs"],
+      ["Canvas template", "who buys, what you sell, how it reaches them and what it costs"],
       ["Excel cash-flow sheet", "update it weekly with your own numbers"],
     ],
     preview: <CanvasPreview />,
@@ -563,14 +563,14 @@ const plans = [
     features: ["15 modules, about 31 lessons", "Worksheets in Marathi and English", "Canvas and Excel cash-flow templates", "Checklists and certificate", "Email and WhatsApp support", "Lifetime access"],
     href: page.enrolUrl,
   },
-  { id: "ultimate-bundle", tag: "Best value", features: ["Business Canvas + Business 1.0 + Sales & Marketing", "Taken in a set order", "₹998 less than buying the three separately", "Printed worksheet book ₹249"], href: "/courses#all-courses" },
+  { id: "ultimate-bundle", tag: "Best value", features: ["Business Canvas + Business 1.0 + Sales & Marketing", "Taken in a set order", "Saves ₹998 on the single prices", "Printed worksheet book ₹249"], href: "/courses#all-courses" },
 ];
 
 export function B1Plans() {
   const { reduced } = useRise();
   return (
     <section id="pricing" aria-label="Pricing" className="scroll-mt-40 pt-24">
-      <SectionHeading kicker="Plans and pricing" title="One Payment. No Subscription." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Pay once on course.sagarbabar.com. The checkout shows the current price before you pay.</p>} />
+      <SectionHeading kicker="Plans and pricing" title="One Payment. No Subscription." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Pay once on course.sagarbabar.com. You see the final price at checkout first.</p>} />
       <div className="gutter grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-center">
         {plans.map((p, i) => {
           const c = byId(p.id);

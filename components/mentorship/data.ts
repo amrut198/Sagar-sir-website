@@ -9,7 +9,7 @@ export const mtHero = {
   kickerEn: "Stop making every decision alone.",
   title: "A Business Mentorship Program:",
   accent: "six months of guided growth",
-  sub: "For owners who have outgrown courses and need someone to look at their actual numbers, question their decisions and hold them to a plan. Group sessions with Sagar, one-on-one time for your business, and weekly reviews by his team. Small batch, so everyone gets attention.",
+  sub: "You have outgrown courses. Now you need someone to look at your actual numbers, question your decisions and check every week that things got done. Group sessions with Sagar, one-on-one time for your business, and weekly reviews by his team, in a small batch.",
   glance: [
     { n: "6", unit: "months", label: "Program length" },
     { n: "6", unit: "sessions", label: "4-hour group sessions with Sagar" },
@@ -27,7 +27,7 @@ export const mentor = {
     { laurel: "Founder", title: "Comsense Technologies", org: "Co-founder", detail: "Now working with 100+ clients across India, Singapore, Germany, South Africa and the USA." },
     { laurel: "Policy", title: "Head, AI & IT Sector", org: "MEDC", detail: "Maharashtra Economic Development Council." },
     { laurel: "Ecosystem", title: "Charter Member", org: "TiE Pune", detail: "Part of Pune's founder and investor network." },
-    { laurel: "Community", title: "Co-convenor", org: "Global Entrepreneurs Forum", detail: "A forum where entrepreneurs meet, learn and do business together." },
+    { laurel: "Community", title: "Co-convenor", org: "Global Entrepreneurs Forum", detail: "He helps convene this network of entrepreneurs." },
   ],
 };
 
@@ -114,13 +114,13 @@ export const mostOut = [
 
 export const voices = [
   {
-    quote: "Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided me clear mentorship and direction for growing my business. Heartfelt thanks!",
+    quote: "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
     name: "Vanita Kanade",
     business: "Home Food Business",
     avatar: "/images/avatar-vanita.webp",
   },
   {
-    quote: "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth this isn't just teaching, it's real guidance.",
+    quote: "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
     name: "Rishikesh Mane",
     business: "HR Consultancy",
     avatar: "/images/avatar-rishikesh.webp",

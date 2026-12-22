@@ -9,7 +9,7 @@ export const ubHero = {
   kickerEn: "Not one course, three. In one order.",
   title: "Start It, Plan It, Sell It:",
   accent: "one business course bundle, three courses, one price",
-  sub: "The 3-in-1 Ultimate Business Bundle puts three core courses together: Business Canvas to plan the business on one page, Business 1.0 to build its foundations, and Sales & Marketing to bring in customers. All taught in simple Marathi, for the stretch from idea to ₹2 crore turnover.",
+  sub: "Plan the business on one page, build its foundations, then bring in customers. Business Canvas, Business 1.0 and Sales & Marketing together cost ₹3,499, which is ₹998 less than buying them one by one. All in simple Marathi, for the stretch from idea to ₹2 crore turnover.",
 };
 
 /* The bundle's three courses, in the order to take them. */
@@ -117,7 +117,7 @@ export const notIncluded = [
 
 export const ubQuote = {
   quote:
-    "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth this isn't just teaching, it's real guidance.",
+    "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
   name: "Rishikesh Mane",
   business: "HR Consultancy",
   avatar: "/images/avatar-rishikesh.webp",
@@ -139,7 +139,7 @@ export const ubFaqs: Faq[] = [
     q: "How long will all three take me?",
     a: "The videos themselves are a few hours in total. The six-week plan assumes about an hour on most weekday evenings, plus some weekend time for research and worksheets. Owners in a busy season can stretch it to ten or twelve weeks, as long as the order stays the same.",
   },
-  { q: "Can I watch on my phone?", a: "The courses are online video lessons, so they can be watched on a phone with an internet connection. For the worksheets and the cash-flow sheet, a laptop or the printed worksheet book is easier." },
-  { q: "Do I get a certificate?", a: "Business 1.0 includes a certificate of completion." },
+  { q: "Can I watch on my phone?", a: "The courses are online video lessons, so yes, on any phone with internet. For the worksheets and the cash-flow sheet, a laptop or the printed worksheet book is easier." },
+  { q: "Do I get a certificate?", a: "Yes, for the Business 1.0 part of the bundle." },
   { q: "What about refunds?", a: "See the refund policy.", link: { label: "Read the refund policy", href: "/refund-policy" } },
 ];

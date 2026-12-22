@@ -458,7 +458,7 @@ export function UBPrice() {
             </motion.span>
           </div>
           <p className="mt-6 text-sm leading-relaxed text-mist">
-            The saving is against today&apos;s single-course prices. The {price.list} shown on the course platform is the combined list price.
+            The saving is against today&apos;s single-course prices. The {price.list} shown on the course platform is the bundle&apos;s own list price.
           </p>
         </div>
         <p className="mt-4 text-sm text-mist">{price.book}</p>

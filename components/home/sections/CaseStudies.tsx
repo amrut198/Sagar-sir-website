@@ -202,7 +202,7 @@ export default function CaseStudies() {
 
       <div className="gutter mt-6 flex flex-wrap items-center justify-between gap-4">
         <p className="max-w-3xl text-base leading-relaxed text-mist">
-          {t("These founders are podcast guests, not course students. Learner case studies, with numbers the owners approve, are being written.")}
+          {t("These founders are podcast guests, not course students.")}
         </p>
         <Link href="/podcast" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-veil/25 px-5 text-sm font-bold text-bone transition hover:border-bone">
           {t("Hear all episodes")} →

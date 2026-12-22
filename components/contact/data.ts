@@ -33,7 +33,7 @@ export const routes: { question: string; place: string; href?: string; subject: 
 export const answersDirectly = [
   "Course access, login and payment questions for courses on course.sagarbabar.com",
   "Which course suits your stage of business",
-  "Mentorship batch dates, the application process and fees once they are confirmed",
+  "Mentorship batch dates, the application process and fees",
 ];
 
 export const goesToSagar = [

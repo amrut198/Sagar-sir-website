@@ -35,8 +35,8 @@ export const about = {
   badge: { title: "Impact Leader", sub: "Top 100 - 2021" },
   image: { src: "/images/sagar-about.webp", width: 1100, height: 1099, alt: "Sagar Babar" },
   paragraphs: [
-    "I grew up in Junnar, studied computer science at Pune University and spent about ten years with IBM in the USA and UK. Before that, I ran a retail shop on Tilak Road in Pune. It failed, and it taught me more than any degree.",
-    "Today I am co-founder, President and Chief AI Officer of Comsense Technologies, which works with 100+ clients in India, Singapore, Germany, South Africa and the USA. I teach Marathi business owners what I had to learn the hard way: how to pick the right idea, sell it, manage the cash, and keep the business standing.",
+    "I grew up in Junnar, studied computer science at Pune University and then worked for IBM in America and Britain for close to a decade. IBM also sponsored my Executive MBA in Germany.",
+    "Today I am co-founder, President and Chief AI Officer of Comsense Technologies, a data and AI company with 100+ clients in five countries. I teach Marathi business owners the basics nobody taught them: how to pick the right idea, sell it, manage the cash, and keep the business standing.",
   ],
   counters: [
     { value: 20, suffix: "+", label: "Years in business and tech" },
@@ -63,7 +63,7 @@ export const expertise = [
     title: "Business Coach",
     description: "Guides founders on fundamentals, funding, and growth.",
     detail:
-      "In the 6-month mentorship, small batches of owners work through their own numbers, team and sales with Sagar, in group sessions, one-on-one time and weekly reviews. Everything is explained in simple Marathi.",
+      "In the 6-month mentorship, small batches of owners work through their own numbers, team and sales with Sagar, together as a group, alone with him, and in a call with his team every week. Everything is explained in simple Marathi.",
     highlights: ["6-month mentorship", "Small batches", "Fundamentals · Funding · Growth"],
     palette: gold,
   },
@@ -138,27 +138,27 @@ export const audienceIntro =
 export const audience = [
   {
     title: "Students, Aspiring Entrepreneurs & Startups",
-    tagline: "Building the Right Foundation Early",
-    approach: "Introducing entrepreneurship as a skill and responsibility, not just an idea",
+    tagline: "Start Right, Before You Spend",
+    approach: "Test the idea, talk to real customers and plan the money before you leave a job or take a loan",
     palette: ember,
   },
   {
     title: "Small Business Owners & Entrepreneurs",
-    tagline: "Bringing Structure to Growing Businesses",
-    approach: "Applying the Sagar Babar Course to live business challenges",
+    tagline: "Get Past the Same Turnover",
+    approach: "Fix the cash, the follow-ups and the team, so the business can run a day without you",
     palette: gold,
   },
   {
     title: "Institutions, Academia & Ecosystem Partners",
-    tagline: "Build Entrepreneurial Capacity at Scale",
-    approach: "Designing structured entrepreneurship programs based on the Sagar Babar Course",
+    tagline: "Teach Business to Your Students",
+    approach: "Entrepreneurship programs for colleges and organisations, built on the Sagar Babar course",
     palette: rose,
   },
 ];
 
 /* Our Courses */
 export const coursesIntro =
-  "Self-paced video courses in simple Marathi, with lifetime access and worksheets in Marathi and English. Each one covers a specific stage, from your first idea to steady sales.";
+  "Self-paced video courses in simple Marathi, with worksheets you fill in for your own business. Each one covers a specific stage, from your first idea to steady sales.";
 export type Course = {
   id: string;
   title: string;
@@ -233,7 +233,7 @@ export const courses: Course[] = [
 ];
 
 /* What Learners Say */
-export const reviewsIntro = "Four learners, four very different businesses. Quoted word for word, with their permission.";
+export const reviewsIntro = "An HR consultancy, an agency, an organic farm and a home kitchen. Four learners on what changed for them.";
 export const reviews = [
   {
     name: "Rishikesh Mane",
@@ -241,7 +241,7 @@ export const reviews = [
     business: "HR Consultancy",
     avatar: "/images/avatar-rishikesh.webp",
     quote:
-      "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
+      "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.",
   },
   {
     name: "Rohan Deshmukh",
@@ -249,7 +249,7 @@ export const reviews = [
     business: "Digital Marketing Agency",
     avatar: null,
     quote:
-      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
+      "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
   },
   {
     name: "Datta Dhige",
@@ -257,7 +257,7 @@ export const reviews = [
     business: "Organic Vegetables",
     avatar: "/images/avatar-datta.webp",
     quote:
-      "I have a business of selling organic vegetables. Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
+      "I have a business of selling organic vegetables. Sagar Sir's course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
   },
   {
     name: "Vanita Kanade",
@@ -265,7 +265,7 @@ export const reviews = [
     business: "Kitchen (Home Food Preparation)",
     avatar: "/images/avatar-vanita.webp",
     quote:
-      "I run a home food business. Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
+      "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
   },
 ];
 
@@ -291,7 +291,7 @@ export const problem = {
     "You find English courses built for Bengaluru startups, Hindi motivational videos, or blogs that list 50 business ideas without explaining how to run even one.",
     "There is very little practical business teaching in Marathi that starts where you actually are: a small shop, a home kitchen, a service business, a farm, or a job you want to leave.",
   ],
-  answer: "That is the gap Sagar works on. Not with motivation, but with methods, worksheets and examples from businesses you would recognise in your own town.",
+  answer: "That is the gap Sagar works on. You get a method, a worksheet to fill in, and examples from businesses you would recognise in your own town.",
 };
 
 /* Case Studies: founders from the podcast "Conversations That Matter" */
@@ -377,11 +377,11 @@ export const faqs: { q: string; a: string; link?: { label: string; href: string 
   },
   {
     q: "How do I access a course after buying?",
-    a: "Courses are hosted on course.sagarbabar.com. After payment, log in with the Access Courses button at the top of any page. Recorded courses come with lifetime access.",
+    a: "Courses are hosted on course.sagarbabar.com. After payment, log in with the Access Courses button at the top of any page. Business 1.0 comes with lifetime access.",
   },
   {
     q: "Is there a refund?",
-    a: "The LinkedIn Playbook has a 7-day money-back guarantee. For the other courses, see the refund policy.",
+    a: "Yes for the LinkedIn Playbook: you have 7 days to ask for your money back. Terms for the other courses are in the refund policy.",
     link: { label: "Read the refund policy", href: "/refund-policy" },
   },
   {

@@ -9,7 +9,7 @@ export const smHero = {
   kickerEn: "\"The business is good, but customers aren't growing.\"",
   title: "Sales & Marketing Course in Marathi:",
   accent: "get customers, close sales, repeat",
-  sub: "A practical course for owners who have a good product or service but not enough paying customers. One module on selling, one on marketing, both built around how business happens in Maharashtra today: word of mouth, WhatsApp, the local market, and more and more, Google and Instagram.",
+  sub: "Good product, too few paying customers? Learn to follow up on time, answer \"too costly\" without cutting your price, and run marketing on a small budget. Two modules, 17 topics, built around how people buy in Maharashtra: word of mouth, WhatsApp, the local market, Google and Instagram.",
 };
 
 /* A short enquiry played out in the hero phone. The follow-ups are the course's own example. */
@@ -145,7 +145,7 @@ export const smAfterPay = [
 
 export const smQuote = {
   quote:
-    "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. Highly recommended for anyone looking to grow their service business!",
+    "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
   highlights: ["practical and result-oriented", "a new perspective"],
   name: "Rohan Deshmukh",
   business: "Digital Marketing Agency",

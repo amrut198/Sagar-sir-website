@@ -7,7 +7,7 @@ import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/se
 const points: { title: string; text: string; icon: LucideIcon; span: string }[] = [
   {
     title: "Short lessons",
-    text: "Business 1.0, for example, is about 31 lessons in around three hours. Owners can watch a lesson between customers or before closing time, rather than needing a free afternoon.",
+    text: "No long lectures. In Business 1.0, for example, about 31 lessons fit into three hours, so one lesson is over before the next customer walks in.",
     icon: Timer,
     span: "lg:col-span-3",
   },
@@ -19,13 +19,13 @@ const points: { title: string; text: string; icon: LucideIcon; span: string }[] 
   },
   {
     title: "Worksheets about your own business",
-    text: "Each stage ends with something to fill in about your shop, service or unit. The worksheets come in English and Marathi in Business 1.0.",
+    text: "You answer questions about your own shop, service or unit, not somebody else's. In Business 1.0 you can write in English or Marathi.",
     icon: PenLine,
     span: "lg:col-span-2",
   },
   {
     title: "Templates you keep",
-    text: "Business 1.0 includes a canvas template and an Excel cash-flow sheet that many owners keep using long after the course.",
+    text: "Business 1.0 leaves you with two working files: a one-page canvas for the plan and an Excel sheet for the cash.",
     icon: FileSpreadsheet,
     span: "lg:col-span-2",
   },

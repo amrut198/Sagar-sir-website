@@ -7,11 +7,10 @@ import { ArrowRight } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 const road = [
-  { place: "Junnar and Pune", text: "I grew up in Junnar and studied BCS and MCS at Pune University." },
-  { place: "Tilak Road, Pune", text: "My first business, a retail shop, failed.", stress: true },
+  { place: "Junnar and Pune", text: "Junnar is home. Pune University is where I did my BCS and MCS." },
   { place: "IBM, USA and UK", text: "About ten years with IBM, and an Executive MBA from Steinbeis in Germany, sponsored by IBM." },
-  { place: "Comsense Technologies", text: "Co-founder, now President and Chief AI Officer. 100+ clients across India, Singapore, Germany, South Africa and the USA." },
-  { place: "Today", text: "Head of the AI and IT sector at MEDC, charter member of TiE Pune, and co-convenor of the Global Entrepreneurs Forum." },
+  { place: "Comsense Technologies", text: "The company I co-founded and now lead as President and Chief AI Officer. 100+ clients, five countries." },
+  { place: "Today", text: "I also lead AI and IT at MEDC, and give time to TiE Pune and the Global Entrepreneurs Forum." },
 ];
 
 export default function WhoTeaches() {
@@ -90,7 +89,7 @@ export default function WhoTeaches() {
                 <motion.span
                   aria-hidden
                   className={`relative mt-1 grid size-7 place-items-center rounded-full font-display text-sm leading-none ${
-                    r.stress ? "bg-crimson text-white ring-4 ring-crimson/20" : "border border-veil/25 bg-ink text-mist"
+                    i === road.length - 1 ? "bg-crimson text-white ring-4 ring-crimson/20" : "border border-veil/25 bg-ink text-mist"
                   }`}
                   variants={{ hidden: { scale: reduced ? 1 : 0 }, show: { scale: 1, transition: { duration: 0.45, ease: EASE } } }}
                 >
@@ -98,7 +97,7 @@ export default function WhoTeaches() {
                 </motion.span>
                 <motion.div variants={{ hidden: { opacity: 0, x: reduced ? 0 : 20 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, delay: 0.1, ease: EASE } } }}>
                   <p className="font-display text-2xl leading-none tracking-wide text-bone">{r.place}</p>
-                  <p className={`mt-1.5 max-w-[60ch] text-base leading-relaxed ${r.stress ? "font-semibold text-crimson-2" : "text-mist"}`}>{r.text}</p>
+                  <p className={`mt-1.5 max-w-[60ch] text-base leading-relaxed ${i === road.length - 1 ? "font-semibold text-bone" : "text-mist"}`}>{r.text}</p>
                 </motion.div>
               </motion.li>
             ))}

@@ -78,7 +78,7 @@ export const habits = [
 ];
 
 export const vanita = {
-  quote: "Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided me clear mentorship and direction for growing my business. Heartfelt thanks!",
+  quote: "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
   name: "Vanita Kanade",
   business: "Home Food Business",
   avatar: "/images/avatar-vanita.webp",

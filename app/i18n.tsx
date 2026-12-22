@@ -53,8 +53,8 @@ const mr: Record<string, string> = {
   Entrepreneur: "उद्योजक",
   Educator: "शिक्षक",
   Speaker: "वक्ता",
-  "I help entrepreneurs build businesses that last through clarity, systems, and disciplined execution, taught in simple Marathi.":
-    "मी उद्योजकांना टिकाऊ व्यवसाय उभारण्यास मदत करतो स्पष्टता, प्रणाली आणि शिस्तबद्ध अंमलबजावणीद्वारे, सरळ मराठीत शिकवतो.",
+  "I teach Marathi business owners how to get customers, control cash and build a team, in simple Marathi. Start with one course for ₹999.":
+    "ग्राहक कसे मिळवायचे, पैसा कसा सांभाळायचा आणि टीम कशी उभी करायची, हे मी मराठी व्यवसाय मालकांना सरळ मराठीत शिकवतो. सुरुवात ₹999 च्या एका कोर्सपासून करा.",
   "Explore Courses": "अभ्यासक्रम पहा",
   "1-on-1 Mentorship": "1-ऑन-1 मार्गदर्शन",
   "Access Courses": "अभ्यासक्रम अनुसरण करा",
@@ -252,15 +252,14 @@ const mr: Record<string, string> = {
   Ecosystems: "परिसंस्था",
   Pathway: "मार्ग",
   "Students, Aspiring Entrepreneurs & Startups": "विद्यार्थी, उत्साही उद्योजक आणि स्टार्टअप्स",
-  "Building the Right Foundation Early": "लवकर योग्य पाया तयार करा",
-  "Introducing entrepreneurship as a skill and responsibility, not just an idea": "उद्योजकता केवळ कल्पना नाही एक कौशल्य आणि जबाबदारी म्हणून ओळख",
+  "Start Right, Before You Spend": "सुरुवात योग्य करा, खर्च करण्याआधी",
+  "Test the idea, talk to real customers and plan the money before you leave a job or take a loan": "नोकरी सोडण्याआधी किंवा कर्ज घेण्याआधी कल्पना तपासा, खऱ्या ग्राहकांशी बोला आणि पैशाचं नियोजन करा",
   "Small Business Owners & Entrepreneurs": "लहान व्यवसाय मालक आणि उद्योजक",
-  "Bringing Structure to Growing Businesses": "वाढत्या व्यवसायाला संरचना देणे",
-  "Applying the Sagar Babar Course to live business challenges": "सागर बाबर कोर्स थेट व्यवसाय आव्हानांवर लागू करणे",
+  "Get Past the Same Turnover": "त्याच उलाढालीच्या पुढे जा",
+  "Fix the cash, the follow-ups and the team, so the business can run a day without you": "पैसा, फॉलो-अप आणि टीम नीट करा, म्हणजे व्यवसाय एक दिवस तुमच्याशिवायही चालेल",
   "Institutions, Academia & Ecosystem Partners": "संस्था, शिक्षणजगत आणि परिसंस्था भागीदार",
-  "Build Entrepreneurial Capacity at Scale": "मोठ्या प्रमाणावर उद्योजकीय क्षमता निर्माण करा",
-  "Designing structured entrepreneurship programs based on the Sagar Babar Course":
-    "सागर बाबर कोर्सवर आधारित संरचित उद्योजकता कार्यक्रमांची रचना",
+  "Teach Business to Your Students": "तुमच्या विद्यार्थ्यांना व्यवसाय शिकवा",
+  "Entrepreneurship programs for colleges and organisations, built on the Sagar Babar course": "महाविद्यालये आणि संस्थांसाठी सागर बाबर कोर्सवर आधारित उद्योजकता कार्यक्रम",
   Approach: "दृष्टिकोन",
   "Hover to see the approach": "दृष्टिकोन पाहण्यासाठी होवर करा",
   "Tap to see the approach": "दृष्टिकोन पाहण्यासाठी टॅप करा",
@@ -277,21 +276,21 @@ const mr: Record<string, string> = {
   "Rishikesh Mane": "ऋषिकेश माने",
   Pune: "पुणे",
   "HR Consultancy": "एचआर कन्सल्टन्सी",
-  "Sagar course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth—this isn't just teaching, it's real guidance.":
+  "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.":
     "सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकूरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले. वाढीसाठी स्पष्ट दृष्टी मिळाली हे केवळ शिकवणे नाही, तर खरे मार्गदर्शन आहे.",
   "Rohan Deshmukh": "रोहन देशमुख",
   Mumbai: "मुंबई",
   "Digital Marketing Agency": "डिजिटल मार्केटिंग एजन्सी",
-  "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!":
+  "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!":
     "या अभ्यासक्रमातील धोरणे व्यावहारिक आणि परिणामकारक आहेत. माझी एजन्सी वाढवण्याचा प्रयत्न करताना मी अडचणीत होतो, पण सागर यांनी दिलेल्या फ्रेमवर्कमुळे मला एक नवी दृष्टी मिळाली. मराठी मजकूरामुळे क्लिष्ट व्यवसाय संकल्पना समजणे आणखी सोपे झाले. सेवा व्यवसाय वाढवू इच्छिणाऱ्या प्रत्येकासाठी खूप शिफारस करतो!",
   "Datta Dhige": "दत्त ढिगे",
   "Chikhli, Buldhana": "चिखली, बुलढाणा",
   "Organic Vegetables": "ऑरगॅनिक भाज्या",
-  "I have a business of selling organic vegetables. Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!":
+  "I have a business of selling organic vegetables. Sagar Sir's course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!":
     "माझा ऑरगॅनिक भाज्यांचा व्यवसाय आहे. सागर यांचा अभ्यासक्रम सोपा, व्यावहारिक आणि मराठीत समजण्यासाठी सोपा आहे. खऱ्या जीवनातील उदाहरणांमुळे प्रत्येक गोष्ट स्पष्ट झाली, आणि हे ज्ञान वापरल्याने माझ्या व्यवसायाला थेट फायदा झाला. खूप शिफारस करतो!",
   "Vanita Kanade": "वनिता कानडे",
   "Kitchen (Home Food Preparation)": "घरगुती खाद्य व्यवसाय",
-  "I run a home food business. Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!":
+  "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!":
     "मी घरगुती खाद्य व्यवसाय चालवते. पंजाबी पार्श्वभूमी असूनही, सागर यांचा अभ्यासक्रम मला सविस्तर आणि समजण्यासाठी सोपा वाटला. व्यवसाय वाढवण्यासाठी स्पष्ट मार्गदर्शन आणि दिशा मिळाली. मनापासून आभार!",
 
   /* ---------- final cta + footer ---------- */

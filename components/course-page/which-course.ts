@@ -8,8 +8,8 @@ export const wcHero = {
   kickerMr: "आधी प्रश्न ओळखा, मग कोर्स निवडा.",
   kickerEn: "Name the problem first, then pick the course.",
   title: "Which Business Course to Choose?",
-  accent: "find the one right for you",
-  sub: "Buying the wrong course wastes money, and more importantly, it wastes the few evenings a busy owner has for learning. Answer three questions honestly, look at the examples that sound like you, and you will know where to start, or whether a course is the right step at all.",
+  accent: "Find yours in three questions",
+  sub: "The wrong course wastes your money and the few free evenings you have. Answer three questions honestly and you will know where to start, or whether you need a course at all.",
 };
 
 /* Mentorship has no page yet, so it is described here instead of linked. */

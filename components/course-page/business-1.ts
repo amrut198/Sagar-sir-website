@@ -8,10 +8,10 @@ export const business1: CoursePage = {
   enrolUrl: "https://course.sagarbabar.com/courses/How-to-start-business-670e02c79bdcdb5ec721dd0e-670e02c79bdcdb5ec721dd0e",
   hero: {
     kickerMr: "व्यवसाय सुरू करायचा आहे, पण सुरुवात कुठून करू? हा व्यवसाय कसा सुरू करावा कोर्स त्यासाठीच आहे.",
-    kickerEn: "Want to start a business but don't know where to begin? This course is for exactly that.",
+    kickerEn: "Want to start a business, but not sure where to begin?",
     title: "How to Start a Business: Business 1.0,",
     accent: "from zero to ₹2 crore",
-    sub: "How to start a business, step by step: this course in simple Marathi takes you from \"I have an idea\" to a business that pays its own bills. 15 modules. Worksheets you fill in about your own business. A cash-flow sheet you can keep using long after the last video.",
+    sub: "Go from \"I have an idea\" to a business that pays its own bills. 15 modules in simple Marathi, worksheets about your own business, and a cash-flow sheet you can keep using long after the last video.",
     priceNote: "One-time payment · Lifetime access",
     enrolLabel: "START BUSINESS 1.0 FOR ₹999",
   },
@@ -19,9 +19,9 @@ export const business1: CoursePage = {
     kicker: "Who is teaching you",
     title: "Learn Business From a Founder Who Built One",
     paragraphs: [
-      "I am Sagar Babar. I grew up in Junnar, studied BCS and MCS at Pune University, and spent about ten years with IBM in the USA and the UK. IBM sponsored my Executive MBA from Steinbeis in Germany.",
-      "I co-founded Comsense Technologies with other ex-IBMers. Today it works with 100+ clients across India, Singapore, Germany, South Africa and the USA.",
-      "I am its President and Chief AI Officer. I also head the AI and IT sector at MEDC (Maharashtra Economic Development Council), I am a charter member of TiE Pune, and I am co-convenor of the Global Entrepreneurs Forum.",
+      "I am Sagar Babar, from Junnar. After BCS and MCS at Pune University I worked for IBM for about a decade, in the USA and the UK. IBM also paid for my Executive MBA in Germany, at Steinbeis.",
+      "I co-founded Comsense Technologies with other ex-IBMers. Today it has 100+ clients in five countries, from India to the USA.",
+      "I am its President and Chief AI Officer. Outside the company I head AI and IT at the Maharashtra Economic Development Council (MEDC), and I am active in TiE Pune and the Global Entrepreneurs Forum.",
       "None of that is useful to you unless I can explain business in the language you think in. So Business 1.0 is taught in simple Marathi. When I use a word like \"niche\" or \"cash flow\", I stop and explain it with an example from a shop, a service or a small unit.",
     ],
     chips: ["10 years at IBM, USA and UK", "Co-founder, Comsense Technologies", "President & Chief AI Officer, Comsense", "Head, AI & IT sector, MEDC", "Charter member, TiE Pune", "Co-convenor, Global Entrepreneurs Forum"],
@@ -42,7 +42,7 @@ export const business1: CoursePage = {
   studyPlan: {
     kicker: "A three-week way to study it",
     title: "Watch in an Afternoon, Apply in Three Weeks",
-    intro: "You can watch the whole course in an afternoon, but the worksheets are where the value is. A pace that works for many working owners:",
+    intro: "You can watch the whole course in an afternoon, but the worksheets are where the value is. A pace you can keep while running a business:",
     weeks: [
       { label: "Week 1", title: "Modules 1 to 5 · Idea to Vision", text: "Watch two short lessons each evening. Spend the weekend on market research: speak to at least ten possible customers in person or on the phone." },
       { label: "Week 2", title: "Modules 6 to 10 · Canvas to Technology", text: "Fill in the canvas on Monday. Build your start-up budget mid-week. On the weekend, enter real numbers in the cash-flow template." },
@@ -62,19 +62,19 @@ export const business1: CoursePage = {
     title: "From People Who Took the Course",
     items: [
       {
-        quote: "Sagar course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
+        quote: "Sagar Sir's course is simple, practical, and easy to understand in Marathi. The real-life examples made everything clear, and applying this knowledge has directly benefited my business. Highly recommended!",
         name: "Datta Dhige",
         business: "Organic Vegetables, Chikhli (Buldhana)",
         avatar: "/images/avatar-datta.webp",
       },
       {
-        quote: "Even with a Punjabi background, I found Sagar course detailed and easy to understand. It provided me clear mentorship and direction for growing my business. Heartfelt thanks!",
+        quote: "I run a home food business. Even with a Punjabi background, I found Sagar Sir's course detailed and easy to understand. It provided clear mentorship and direction for growing my business. Heartfelt thanks!",
         name: "Vanita Kanade",
         business: "Home Food Business",
         avatar: "/images/avatar-vanita.webp",
       },
     ],
-    note: "1,698 people have enrolled in Business 1.0 so far. On the course platform it is rated 5.0 (3 ratings).",
+    note: "1,698 people have enrolled in Business 1.0 so far.",
   },
   notFor: [
     { title: "Owners already above ₹2 crore with a working team.", text: "Most of this will feel basic. Mentorship is the better fit." },
@@ -82,8 +82,8 @@ export const business1: CoursePage = {
     { title: "Anyone who will not do the worksheets.", text: "Watching without applying gives you notes, not a better business." },
   ],
   faqs: [
-    { q: "I haven't studied business. Will I understand this?", a: "Yes. That is who it is for. Every term is explained in Marathi with an everyday example. If you can manage a WhatsApp group, you can follow this course." },
-    { q: "My business is in a village or small town. Is this only for Pune and Mumbai?", a: "No. Datta Dhige, quoted above, grows organic vegetables in Chikhli, Buldhana. Cash flow, customers and pricing work the same way in a taluka as in a city." },
+    { q: "I haven't studied business. Will I understand this?", a: "Yes. That is who it is for. Every term is explained in Marathi with an everyday example. If you can run a family WhatsApp group, you can do this." },
+    { q: "My business is in a village or small town. Is this only for Pune and Mumbai?", a: "No. Datta Dhige, quoted above, grows organic vegetables in Chikhli, Buldhana. Late payments and price bargaining are the same in Chikhli and in Pune." },
     { q: "I already run a business. Is this too basic for me?", a: "Below ₹2 crore, usually not. The Cash Flow, Sales, Team Building and Execution modules deal with problems many running businesses carry for years." },
     { q: "₹999 for a recorded course. Will I actually finish it?", a: "It is about three hours in short lessons. The three-week plan above is one way to pace it. The worksheets keep you moving, because each one is about your own business, not a textbook case." },
     {
@@ -91,7 +91,7 @@ export const business1: CoursePage = {
       a: "No course can promise that, and I won't. \"Zero to ₹2 crore\" is the stage this course is built for. Whether you get there depends on your market, your effort and your decisions.",
       link: { label: "Read the disclaimer", href: "/disclaimer" },
     },
-    { q: "Is this how to start a business course really in Marathi?", a: "Yes. Taught in Marathi, with worksheets in both Marathi and English." },
+    { q: "Is the whole course in Marathi?", a: "Yes. Taught in Marathi, with worksheets in both Marathi and English." },
     { q: "How do I get help if I'm stuck?", a: "Email and WhatsApp support is included for course questions. Mentorship is the next step for personal guidance." },
     { q: "How long do I have access?", a: "Lifetime. Come back to the Investment module when you are ready to borrow, or the Team module when you are about to hire." },
     { q: "What about refunds?", a: "Refund rules are on the refund policy page.", link: { label: "Read the refund policy", href: "/refund-policy" } },
@@ -116,7 +116,7 @@ export const modules = [
   { title: "Niche", covers: "Choosing one specific group of customers you can serve better than the shop next door.", does: "Describe your main customer in one paragraph: age, place, what they buy, how they decide.", prevents: "The \"everyone is my customer\" problem, which usually means no one is." },
   { title: "Vision", covers: "Writing down where the business should be in three and five years, in numbers.", does: "Set a turnover figure, a team size and the owner's role for each year.", prevents: "A vision that is only a slogan on the board outside the shop." },
   { title: "Business Canvas", covers: "Your whole business on one page: who you serve, what you offer, how money comes in and where it goes.", does: "Fill in the canvas template that comes with the course.", prevents: "Discovering six months in that a key cost or channel was never planned." },
-  { title: "Team Building", covers: "When to hire the first person and what to hand over first.", does: "List every task you did last week and mark which ones someone else could learn in a month.", prevents: "The owner becoming the bottleneck in his own business." },
+  { title: "Team Building", covers: "When to hire the first person and what to hand over first.", does: "List every task you did last week and mark which ones someone else could learn in a month.", prevents: "The owner becoming the bottleneck in their own business." },
   { title: "Investment", covers: "How much money you really need, and where it can come from: savings, family, bank loans or government schemes.", does: "Build a simple start-up budget with a buffer for slow months.", prevents: "Borrowing more than the business can repay." },
   { title: "Cash Flow", covers: "Money in, money out, credit you give and credit you take.", does: "Enter your own numbers in the Excel cash-flow template and update it weekly.", prevents: "The surprise of an empty account in a month when sales looked good." },
   { title: "Technology", covers: "Simple tools for billing, payments, customer records and WhatsApp communication.", does: "Choose one tool for each job and drop the rest.", prevents: "Paying for software nobody in the business actually opens." },

@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import SeriesHeroSection from "@/components/home/SeriesHeroSection";
 import SeriesSections from "@/components/home/sections/SeriesSections";
 import HomeJsonLd from "@/components/home/HomeJsonLd";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

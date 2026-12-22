@@ -29,7 +29,7 @@ export default function SalesMarketingPage() {
           id="sm-cta-title"
           lead="More enquiries. More of them paying."
           title="Every month."
-          primary={{ label: "Enrol in Sales & Marketing", href: smEnrolUrl, external: true }}
+          primary={{ label: "Start Sales & Marketing for ₹2,999", href: smEnrolUrl, external: true }}
           secondary={{ label: "Get the bundle", href: "/courses#all-courses" }}
         />
       </main>
