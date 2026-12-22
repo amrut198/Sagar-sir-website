@@ -19,7 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/business-coach"), changeFrequency: "monthly", priority: 0.9 },
     { url: absoluteUrl("/business-coach/pune"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/growth"), changeFrequency: "monthly", priority: 0.8 },
+    { url: absoluteUrl("/business-coach-for-women"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/case-studies"), changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/gallery"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
     ...legalDocs.map((d) => ({ url: absoluteUrl(`/${d.slug}`), changeFrequency: "yearly" as const, priority: 0.3 })),
   ];

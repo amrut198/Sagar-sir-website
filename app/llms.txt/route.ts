@@ -17,7 +17,9 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [Programs](${SITE_URL}/programs): Mentorship, free community, team programs and workshops compared.
 - [Marathi business coach](${SITE_URL}/business-coach): How Sagar works with small business owners.
 - [Business coach in Pune](${SITE_URL}/business-coach/pune): Coaching for Pune and Pimpri-Chinchwad owners, by area.
+- [Business coach for women](${SITE_URL}/business-coach-for-women): Pricing, orders and records for women running home and small businesses.
 - [Case studies](${SITE_URL}/case-studies): Founder journeys from the podcast, and course learners in their own words.
+- [Gallery](${SITE_URL}/gallery): Photos from workshops, the Dubai conclave, college visits, the MEA Expo and meetings.
 - [Growth Community](${SITE_URL}/growth): Free Marathi business WhatsApp community.
 - [Contact](${SITE_URL}/contact): Course support, speaking, institutions and media.
 
