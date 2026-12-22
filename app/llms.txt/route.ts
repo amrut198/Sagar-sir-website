@@ -14,6 +14,7 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [Which course to choose](${SITE_URL}/courses/which-course): Three questions that point to the right course.
 - [Printed worksheet books](${SITE_URL}/courses/worksheet-books): Paper workbooks for course buyers.
 - [Mentorship](${SITE_URL}/mentorship): Six-month mentorship for owners of running businesses, by application.
+- [Programs](${SITE_URL}/programs): Mentorship, free community, team programs and workshops compared.
 - [Growth Community](${SITE_URL}/growth): Free Marathi business WhatsApp community.
 - [Contact](${SITE_URL}/contact): Course support, speaking, institutions and media.
 
