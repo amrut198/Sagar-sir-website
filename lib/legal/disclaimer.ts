@@ -100,7 +100,7 @@ export const disclaimer: LegalDoc = {
         },
         {
           "type": "p",
-          "text": "**Example:** our [proprietorship vs partnership](/compare/proprietorship-vs-partnership) guide explains the general difference between the two. Before you sign a partnership deed, have a lawyer or CA read it with your actual partner, capital and profit share in mind."
+          "text": "**Example:** a page may explain the general difference between a proprietorship and a partnership. Before you sign a partnership deed, have a lawyer or CA read it with your actual partner, capital and profit share in mind."
         }
       ]
     },
