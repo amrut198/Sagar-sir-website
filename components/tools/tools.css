@@ -1,0 +1,29 @@
+.tool-prose { color: var(--mist); font-size: 1rem; line-height: 1.75; }
+.tool-prose h2 { color: var(--bone); font-family: var(--font-series-display), Impact, sans-serif; font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 400; letter-spacing: 0.025em; line-height: 0.98; margin-top: 3.25rem; scroll-margin-top: 7rem; }
+.tool-prose > h2:first-child { margin-top: 0; }
+.tool-prose h3 { color: var(--bone); font-size: 1.125rem; font-weight: 600; line-height: 1.4; margin-top: 2rem; }
+.tool-prose p { margin-top: 1.1rem; }
+.tool-prose ul, .tool-prose ol { margin-top: 1.1rem; padding-left: 1.4rem; }
+.tool-prose ul { list-style: disc; }
+.tool-prose ol { list-style: decimal; }
+.tool-prose li { margin-top: 0.5rem; }
+.tool-prose li::marker { color: var(--crimson-2); }
+.tool-prose strong { color: var(--bone); font-weight: 600; }
+.tool-prose a { color: var(--bone); text-decoration: underline; text-decoration-color: var(--crimson-2); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.tool-prose a:hover { color: var(--crimson-2); }
+.tool-prose blockquote { border-left: 2px solid var(--color-crimson); color: var(--bone); margin-top: 1.5rem; padding-left: 1.25rem; }
+.tool-prose blockquote p:first-child { margin-top: 0; }
+main[lang="mr"] .tool-prose h2, main[lang="mr"] .tool-title { font-family: var(--font-series-sans), system-ui, sans-serif; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+main[lang="mr"] .tool-prose h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+main[lang="mr"] .tool-title { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+.tool-table { margin-top: 1.75rem; overflow-x: auto; }
+.tool-table table { border-collapse: collapse; font-size: 1rem; line-height: 1.5; min-width: 100%; }
+.tool-table caption { caption-side: top; color: var(--mist); font-size: 0.875rem; padding-bottom: 0.75rem; text-align: left; }
+.tool-table th, .tool-table td { border-bottom: 1px solid color-mix(in oklab, var(--veil) 15%, transparent); color: var(--mist); font-weight: 400; padding: 0.7rem 1.25rem 0.7rem 0; text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+.tool-table thead th { border-bottom: 2px solid var(--bone); color: var(--bone); font-weight: 600; }
+.tool-table tbody th { color: var(--bone); font-weight: 500; }
+/* Bebas Neue has no Marathi letters, and letter spacing pulls Marathi words apart. */
+main[lang="mr"] section > div h2.font-display { font-family: var(--font-series-sans), system-ui, sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 700; letter-spacing: 0; line-height: 1.45; }
+main[lang="mr"] .uppercase { letter-spacing: 0.02em !important; }
+main[lang="mr"] section > div > div > div.uppercase { font-size: 0.875rem; }
+main[lang="mr"] h2[id$="cta-title"] { font-family: var(--font-series-sans), system-ui, sans-serif; font-size: clamp(2rem, 5vw, 4rem) !important; font-weight: 700; letter-spacing: 0 !important; line-height: 1.4; }

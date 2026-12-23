@@ -6,6 +6,11 @@
     "dev": "npm run blog:build && next dev",
     "build": "npm run blog:push && npm run blog:pull && npm run blog:build && next build",
     "start": "next start",
+    "test:tools": "tsx --test tests/tools/*.test.ts",
+    "test:templates": "tsx --test tests/templates/*.test.ts",
+    "test:ai": "tsx --test tests/ai/*.test.ts",
+    "test:problems": "tsx --test tests/problems/*.test.ts",
+    "test:licences": "tsx --test tests/licences/*.test.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
@@ -21,6 +26,7 @@
     "@radix-ui/react-slot": "^1.5.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "docx": "^9.19.0",
     "lenis": "^1.3.4",
     "lucide-react": "^1.94.0",
     "motion": "^15.0.3",
@@ -29,7 +35,8 @@
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
     "tailwind-merge": "^3.7.3",
-    "tw-animate-css": "^1.5.0"
+    "tw-animate-css": "^1.5.0",
+    "write-excel-file": "^4.1.23"
   },
   "devDependencies": {
     "@astrojs/react": "^4.4.2",

@@ -1,3 +1,5 @@
+import { templates } from "@/components/templates/registry";
+import { tools } from "@/components/tools/registry";
 import { blogPosts } from "@/lib/blog-posts";
 import { CONTACT_EMAIL, COURSE_PLATFORM_URL, SITE_URL, SOCIAL_PROFILES } from "@/lib/site-config";
 
@@ -33,6 +35,9 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [Business finance in Marathi](${SITE_URL}/topics/finance): Profit and cash, pricing, break-even, working capital, three decisions and six monthly figures, each with a worked example.
 - [Team management in Marathi](${SITE_URL}/topics/team): When to hire, how to test a candidate, the first 30 days, pay, why people leave, delegation in four steps and a 20-minute weekly meeting.
 - [Business systems in Marathi](${SITE_URL}/topics/operations): The three-day test, a nine-step sample SOP, a closing checklist, reorder levels, quality checks, suppliers, complaints and a weekly dashboard.
+- [AI for small business in Marathi](${SITE_URL}/topics/ai-for-business): Write a first AI request for one of seven daily jobs, check a message for private details, five limits and a 30-day plan.
+- [Business problems and solutions](${SITE_URL}/problems): Nine complaints that owners have, up to three questions to the likely cause, a cost ranking and a dated 14-day plan.
+- [Business licences in Maharashtra](${SITE_URL}/licences): A checklist by trade, place, workers and sales, with fees, last dates and official websites for 20 papers.
 - [Entrepreneur mindset in Marathi](${SITE_URL}/topics/mindset): Three weekly habits, turning fear into a list of risks, a loss limit, leaving a job, a decision diary, the owner's week and learning from a setback.
 - [Idea stage](${SITE_URL}/stages/idea-stage): How to test a business idea before spending: what counts as proof, three small tests, a cost sheet, break-even, a two-month plan and when to stop, change or go.
 - [₹0 to ₹10 lakh stage](${SITE_URL}/stages/0-to-10-lakh): Separate business and home money, a sample weekly cash sheet, pricing one unit, credit rules, the owner's salary, bringing customers back and a four-week plan.
@@ -50,6 +55,16 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [About](${SITE_URL}/about): Sagar Babar in his own words, from Junnar and IBM to Comsense and teaching in Marathi.
 - [Growth Community](${SITE_URL}/growth): Free Marathi business WhatsApp community.
 - [Contact](${SITE_URL}/contact): Course support, speaking, institutions and media.
+
+## Free tools
+
+- [All tools](${SITE_URL}/tools): Free calculators for small businesses in Maharashtra, no sign-up.
+${tools.map((t) => `- [${t.name}](${SITE_URL}/tools/${t.slug}): ${t.short}`).join("\n")}
+
+## Free templates
+
+- [All templates](${SITE_URL}/templates): Business papers to fill in and download in Word, Excel or PDF, no sign-up.
+${templates.map((t) => `- [${t.name}](${SITE_URL}/templates/${t.slug}): ${t.short}`).join("\n")}
 
 ## Blog
 

@@ -1,0 +1,26 @@
+/* The article under a template: every heading stands on the left and its text runs beside it. */
+.tp-row { border-top: 1px solid color-mix(in oklab, var(--veil) 18%, transparent); padding: 2.5rem 0; }
+.tp-row > h2 { margin: 0 0 1rem; font-size: clamp(1.9rem, 2.5vw, 2.35rem); line-height: 1; text-wrap: balance; }
+.tp-row > div > :first-child { margin-top: 0; }
+.tp-row .tool-table { margin-top: 1.25rem; }
+@media (min-width: 1024px) {
+  .tp-row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); gap: 0 2.5rem; padding: 3rem 0; }
+  .tp-row > h2 { position: sticky; top: 7rem; align-self: start; }
+}
+/* Steps carry a large number. */
+.tp-row ol { counter-reset: step; list-style: none; padding: 0; }
+.tp-row ol > li { counter-increment: step; margin: 0; padding: 1rem 0 1rem 3.4rem; position: relative; border-top: 1px solid color-mix(in oklab, var(--veil) 12%, transparent); }
+.tp-row ol > li:first-child { border-top: 0; padding-top: 0; }
+.tp-row ol > li::before { color: var(--crimson-2); content: counter(step); font-family: var(--font-series-display), Impact, sans-serif; font-size: 2.4rem; left: 0; line-height: 1; position: absolute; top: 0.95rem; }
+.tp-row ol > li:first-child::before { top: 0; }
+/* A worked example sits on its own panel. */
+.tp-example { background: var(--ink-2); border: 1px solid color-mix(in oklab, var(--veil) 14%, transparent); border-left: 4px solid var(--color-crimson); border-radius: 1rem; display: block; margin: 0.5rem 0 3rem; padding: 1.75rem 1.5rem; }
+.tp-example > h2 { position: static; }
+@media (min-width: 1024px) { .tp-example { padding: 2.5rem 2.75rem; } .tp-example > div { max-width: 46rem; } }
+/* Mistakes: two columns of ruled notes, the mistake itself on its own line. */
+.tp-mistakes { display: block; }
+.tp-mistakes > h2 { position: static; }
+.tp-mistakes ul { display: grid; gap: 0 2.5rem; list-style: none; padding: 0; }
+.tp-mistakes ul > li { border-top: 1px solid color-mix(in oklab, var(--veil) 14%, transparent); margin: 0; padding: 1.1rem 0; }
+.tp-mistakes ul > li > strong:first-child { display: block; font-size: 1.125rem; line-height: 1.4; margin-bottom: 0.25rem; }
+@media (min-width: 768px) { .tp-mistakes ul { grid-template-columns: 1fr 1fr; } }
