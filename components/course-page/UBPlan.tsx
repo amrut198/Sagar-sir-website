@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { ArrowRight, Briefcase, CalendarDays, ClipboardList, Home, LayoutGrid, LineChart, Store, Wallet, X } from "lucide-react";
 import { crimson, ember, gold } from "@/components/home/sections/data";

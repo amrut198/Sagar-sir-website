@@ -62,7 +62,7 @@ export function SPTakeaway() {
       <SectionHeading kicker="After the applause" title="What Your People Go Home With" aside={<p className="max-w-md text-base leading-relaxed text-mist">People clap for an inspiring talk and forget it by the weekend. Three things in every session help it last longer.</p>} />
       <div className="lg:mx-auto lg:max-w-5xl">
         <motion.div {...rise(0, 40)} className="relative h-72 overflow-hidden sm:h-[26rem] lg:h-[33rem] lg:rounded-2xl">
-          <Image src="/images/gallery/reci-05.webp" alt="Sagar Babar speaking at Nutan Incubation Centre" fill sizes="(max-width: 1024px) 110vw, 64rem" quality={90} className="object-cover object-[50%_18%]" />
+          <Image src="/images/gallery/reci-05.webp" alt="Sagar Babar speaking at Nutan Incubation Centre" fill sizes="(max-width: 1024px) 96vw, 64rem" quality={90} className="object-cover object-[50%_18%]" />
         </motion.div>
       </div>
       <motion.div {...rise(0.1)} className="gutter">

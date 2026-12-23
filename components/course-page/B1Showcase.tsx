@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { animate, motion, useInView } from "motion/react";
 import { ArrowDown, ArrowRight, BadgeCheck, Check, Circle, LayoutGrid, Pause, PenLine, Play, Timer } from "lucide-react";
 import { courses } from "@/components/home/sections/data";

@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.PORT ?? 3000);
 const baseURL = `http://localhost:${PORT}`;
 
-// Next 16 allows one `next dev` per project folder, so locally reuse the running dev server.
+// Tests run against the built site in out/, or against a server that is already running on this port.
 export default defineConfig({
   testDir: "./tests",
   testMatch: "**/*.spec.ts",
@@ -14,7 +14,8 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx next dev -p ${PORT}`,
+    command: "npm start",
+    env: { PORT: String(PORT) },
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

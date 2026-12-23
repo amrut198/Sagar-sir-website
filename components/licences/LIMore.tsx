@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, Check, HandHelping, Search } from "lucide-react";
 import { CourseArt } from "@/components/home/sections/CoursePoster";

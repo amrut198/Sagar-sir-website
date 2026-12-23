@@ -1,7 +1,7 @@
 // Legal / policy page layout, cloned from hostcloud.in's legal-document: hero, sticky
 // "On this page" contents and a block renderer. Colours follow THEME.md tokens.
 import { Fragment, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ChevronDown, ShieldCheck } from "lucide-react";
 import type { LegalBlock, LegalDoc } from "@/lib/legal/types";
 import { legalDocs } from "@/lib/legal";

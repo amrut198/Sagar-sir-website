@@ -24,7 +24,7 @@ export default function HealthCheck() {
     <section aria-label="A five-minute health check for your business">
       <SectionHeading kicker={t("Before you buy any course")} title={t("A Five-Minute Health Check")} aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Answer yes or no to each one. If you say no to three or more, begin with the basics.")}</p>} />
       <div className="relative isolate overflow-hidden bg-[#07070a]">
-        <Image src="/images/msme/stock.webp" alt="" fill sizes="(max-width: 1024px) 250vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/stock.webp" alt="" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/45" />
         <ul className="gutter grid gap-5 py-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 lg:pb-16 lg:pt-0">
           {checks.map((c, k) => (

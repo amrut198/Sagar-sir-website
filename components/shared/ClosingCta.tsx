@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRightCircle } from "lucide-react";
 import { EASE, Magnetic, Particles, useReducedMotionPref } from "@/components/home/sections/sectionFx";

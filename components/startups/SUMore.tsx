@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Play } from "lucide-react";
 import { EASE, SectionHeading } from "@/components/home/sections/sectionFx";
@@ -37,7 +37,7 @@ export function SUNumbers() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#101116] text-paper ring-1 ring-white/10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative h-56 sm:h-72 lg:h-auto">
-            <Image src="/images/msme/figures.webp" alt="" fill sizes="(max-width: 1024px) 110vw, 60vw" quality={90} className="object-cover object-[12%_50%]" />
+            <Image src="/images/msme/figures.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[12%_50%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#101116] to-transparent to-40% lg:bg-gradient-to-l" />
           </div>
           <div className="p-5 sm:p-8 lg:p-10">
@@ -88,7 +88,7 @@ export function SUFunding() {
     const fit = f.suits.includes(m);
     return (
       <li key={f.name} className={`relative isolate flex min-h-[19rem] flex-col lg:min-h-[20rem] justify-end overflow-hidden rounded-2xl p-5 text-paper transition-shadow duration-300 ${fit ? "ring-[3px] ring-[#d9b46a]" : "ring-1 ring-white/10"}`}>
-        <Image src={f.img} alt="" fill sizes="(max-width: 640px) 120vw, (max-width: 1024px) 70vw, 45vw" quality={90} style={{ objectPosition: f.pos }} className={`-z-20 object-cover transition duration-700 ${fit ? "" : "brightness-[0.85] grayscale-[0.7]"}`} />
+        <Image src={f.img} alt="" fill sizes="(max-width: 640px) 96vw, (max-width: 1024px) 70vw, 45vw" quality={90} style={{ objectPosition: f.pos }} className={`-z-20 object-cover transition duration-700 ${fit ? "" : "brightness-[0.85] grayscale-[0.7]"}`} />
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black from-20% via-black/70 via-50% to-transparent to-85%" />
         {fit && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#d9b46a] px-3 py-1.5 text-sm font-bold text-[#0b0a0d]">
@@ -149,7 +149,7 @@ export function SUMentor() {
       <SectionHeading kicker="Who is mentoring you" title="A Founder, Not a Fund" />
       <div className="gutter grid gap-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
         <motion.div {...rise(0, 40)} className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:aspect-[4/3] lg:aspect-square">
-          <Image src="/images/course-linkedin.webp" alt="Sagar Babar at the Comsense office" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} className="object-cover object-[45%_20%]" />
+          <Image src="/images/course-linkedin.webp" alt="Sagar Babar at the Comsense office" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[45%_20%]" />
         </motion.div>
         <motion.div {...rise(0.1)}>
           <p className="font-serif text-[clamp(1.6rem,2.6vw,2.5rem)] italic leading-tight text-bone">I have sat on your side of the table: splitting roles with co-founders, and finding the first client.</p>

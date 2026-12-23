@@ -56,7 +56,7 @@ export function STContents() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="overflow-hidden rounded-2xl bg-paper text-[#0b0a0d] ring-1 ring-black/10 lg:grid lg:grid-cols-2">
           <div className="relative h-72 sm:h-96 lg:h-auto">
-            <Image src="/images/gallery/people-11.webp" alt="Sagar Babar listening to Kamlesh Patel across a desk" fill sizes="(max-width: 1024px) 130vw, 75vw" quality={90} className="object-cover object-[50%_40%]" />
+            <Image src="/images/gallery/people-11.webp" alt="Sagar Babar listening to Kamlesh Patel across a desk" fill sizes="(max-width: 1024px) 96vw, 75vw" quality={90} className="object-cover object-[50%_40%]" />
           </div>
           <div className="p-6 sm:p-10 lg:p-12">
             <h2 className="font-display text-[clamp(2.4rem,4.4vw,4.6rem)] leading-[0.9] tracking-wide">What You Will Find in a Full Story</h2>
@@ -89,7 +89,7 @@ export function STInterview() {
     <section aria-label="Questions we ask every owner" className="pt-16 lg:pt-24">
       <div className="relative">
         <div className="relative h-80 overflow-hidden sm:h-[28rem] lg:h-[38rem]">
-          <Image src="/images/course-s1.webp" alt="Sagar Babar interviewing a guest on stage" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="object-cover object-[50%_30%]" />
+          <Image src="/images/course-s1.webp" alt="Sagar Babar interviewing a guest on stage" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[50%_30%]" />
           <div aria-hidden className="absolute -inset-px bg-gradient-to-t from-ink from-2% via-transparent to-transparent" />
         </div>
         <div className="gutter relative -mt-14 lg:-mt-48">
@@ -120,7 +120,7 @@ export function STExample() {
     <section aria-label="An example of using someone else's story" className="pt-16 lg:pt-24">
       <div className="gutter lg:flow-root">
         <motion.div {...rise(0, 40)} className="relative mb-7 h-64 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-80 lg:float-right lg:mb-8 lg:ml-14 lg:h-[27rem] lg:w-[46%]">
-          <Image src="/images/msme/press.webp" alt="An old green press in a workshop" fill sizes="(max-width: 1024px) 110vw, 55vw" quality={90} className="object-cover" />
+          <Image src="/images/msme/press.webp" alt="An old green press in a workshop" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} className="object-cover" />
         </motion.div>
         <motion.h2 {...rise()} className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.92] tracking-wide text-bone">Using a Story From Another Trade</motion.h2>
         <motion.div {...rise(0.08)} className="mt-5 space-y-4 text-base leading-[1.8] text-mist lg:text-lg">

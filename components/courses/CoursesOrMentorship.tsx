@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, MessageCircle, PlayCircle, UsersRound } from "lucide-react";
 import { crimson } from "@/components/home/sections/data";

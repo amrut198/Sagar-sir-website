@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, CalendarClock, HandCoins, Percent, UserMinus, UserPlus, type LucideIcon } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -43,7 +43,7 @@ export function TCPlaces() {
                 </dl>
               </div>
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-45%" />
                 <p className="absolute bottom-5 left-6 font-display text-[clamp(3rem,5vw,4.6rem)] leading-none tracking-wide text-paper">{c.fig}</p>
               </div>
@@ -69,7 +69,7 @@ export function TCTalk() {
       <SectionHeading kicker="The talk you keep postponing" title="How to Ask a Big Client to Pay Sooner" />
       <motion.figure {...rise(0, 40)}>
         <div className="relative h-60 overflow-hidden sm:h-96 lg:h-[min(27rem,54vh)]">
-          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 190vw, 100vw" quality={90} className="object-cover object-[24%_25%] sm:object-[50%_20%]" />
+          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 137vw, 100vw" quality={90} className="object-cover object-[24%_25%] sm:object-[50%_20%]" />
         </div>
         <figcaption className="gutter mt-3 text-sm text-mist">Sagar in conversation on stage at MEDC</figcaption>
       </motion.figure>

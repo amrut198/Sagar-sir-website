@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -25,7 +25,7 @@ export function GARooms() {
           <motion.li key={r.title} {...rise(k * 0.07, 40)}>
             <article className={`rounded-sm bg-paper p-3 pb-6 text-[#0b0a0d] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-black/10 transition duration-500 hover:rotate-0 ${r.tilt}`}>
               <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
-                <Image src={`/images/gallery/${r.img}.webp`} alt="" fill sizes="(max-width: 640px) 130vw, 45vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
+                <Image src={`/images/gallery/${r.img}.webp`} alt="" fill sizes="(max-width: 640px) 96vw, 45vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
               </div>
               <h3 className="mt-4 px-2 font-serif text-3xl italic leading-none">{r.title}</h3>
               <p className="mt-3 px-2 text-base leading-[1.65] text-black/80">{r.text}</p>
@@ -53,7 +53,7 @@ export function GACarry() {
         {carry.map((c, k) => (
           <motion.article key={c.head} {...rise(k * 0.08, 40)}>
             <div className={`relative h-52 overflow-hidden ring-1 ring-white/10 sm:h-72 lg:h-[24rem] ${k === 0 ? "lg:rounded-l-2xl" : k === 2 ? "lg:rounded-r-2xl" : ""} max-lg:rounded-2xl`}>
-              <Image src="/images/gallery/satara-02.webp" alt={k === 1 ? "A full hall of students in Satara, seen from the stage" : ""} fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
+              <Image src="/images/gallery/satara-02.webp" alt={k === 1 ? "A full hall of students in Satara, seen from the stage" : ""} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
             </div>
             <div className="lg:pr-8">
               <h3 className="mt-5 text-xl font-semibold leading-snug text-bone lg:text-2xl">{c.head}</h3>
@@ -114,7 +114,7 @@ export function GAHost() {
     <section aria-label="Bring a session to your college" className="pt-16 lg:pt-24">
       <motion.div {...rise(0, 40)} className="gutter relative">
         <div className="relative h-72 overflow-hidden rounded-2xl sm:h-[28rem] lg:h-[46rem]">
-          <Image src="/images/gallery/reci-06.webp" alt="Visitors walking through a college lab with students at work" fill sizes="(max-width: 1024px) 130vw, 96vw" quality={90} className="object-cover object-[50%_35%]" />
+          <Image src="/images/gallery/reci-06.webp" alt="Visitors walking through a college lab with students at work" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover object-[50%_35%]" />
         </div>
         <div className="mt-6 bg-ink lg:absolute lg:-bottom-0.5 lg:right-[calc(var(--gutter)-2px)] lg:mt-0 lg:w-[56%] lg:rounded-tl-3xl lg:pl-12 lg:pt-10">
           <h2 className="font-display text-[clamp(2.4rem,4.8vw,4.8rem)] leading-[0.9] tracking-wide text-bone">Bring a Session to Your College</h2>

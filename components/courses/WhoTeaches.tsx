@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";

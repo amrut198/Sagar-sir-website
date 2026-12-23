@@ -46,7 +46,7 @@ export function SUReasons() {
         {reasons.map((r, k) => (
           <motion.article key={r.head} {...rise(0, 40)} className="grid lg:grid-cols-2 lg:items-center">
             <div className={`relative h-60 overflow-hidden sm:h-80 lg:h-[25rem] ${k % 2 ? "lg:order-2" : ""}`}>
-              <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 120vw, 60vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
+              <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
             </div>
             <div className="gutter pt-6 lg:px-16 lg:pt-0 xl:px-20">
               <h3 className="font-display text-[clamp(2.1rem,3.2vw,3.2rem)] leading-[0.95] tracking-wide text-bone">{r.head}</h3>
@@ -123,7 +123,7 @@ export function SUCofounders() {
   return (
     <section aria-label="Agree with your co-founder" className="pt-16 lg:pt-24">
       <motion.div {...rise(0, 40)} className="relative isolate flex min-h-[24rem] items-end overflow-hidden text-paper lg:min-h-[32rem]">
-        <Image src="/images/gallery/conclave-01.webp" alt="Two guests talking on stage at the Global Entrepreneurs Conclave in Dubai" fill sizes="(max-width: 1024px) 190vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_25%]" />
+        <Image src="/images/gallery/conclave-01.webp" alt="Two guests talking on stage at the Global Entrepreneurs Conclave in Dubai" fill sizes="(max-width: 1024px) 137vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_25%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] via-[#07070a]/45 to-transparent" />
         <div className="gutter pb-8 lg:pb-12">
           <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">Starting With a Friend?</h2>
@@ -161,7 +161,7 @@ export function SUInvestors() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="overflow-hidden rounded-2xl bg-[#0e0e13] text-paper ring-1 ring-white/10">
           <div className="relative h-56 sm:h-80 lg:h-[23rem]">
-            <Image src="/images/gallery/conclave-06.webp" alt="Three guests on a panel at the Global Entrepreneurs Conclave in Dubai" fill sizes="(max-width: 1024px) 130vw, 96vw" quality={90} className="object-cover object-[50%_42%]" />
+            <Image src="/images/gallery/conclave-06.webp" alt="Three guests on a panel at the Global Entrepreneurs Conclave in Dubai" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover object-[50%_42%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0e0e13] via-[#0e0e13]/20 via-45% to-transparent" />
           </div>
           <div className="px-5 pb-5 sm:px-8 sm:pb-8 lg:px-12 lg:pb-10">

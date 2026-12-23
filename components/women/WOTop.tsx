@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ChevronDown, ChevronUp, RotateCcw } from "lucide-react";
 import { EASE, useReducedMotionPref } from "@/components/home/sections/sectionFx";
@@ -110,7 +110,7 @@ export function WOReasons() {
       <div aria-hidden className="relative h-[19rem] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[64%]">
         {reasons.map((r, k) => (
           <div key={r.title} className={`absolute inset-0 ${reduced ? "" : "transition-opacity duration-700"} ${k === i ? "opacity-100" : "opacity-0"}`}>
-            <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 120vw, 70vw" quality={90} style={{ objectPosition: r.pos }} className={`object-cover ${reduced ? "" : "transition-transform duration-[2.5s] ease-out"} ${k === i ? "scale-100" : "scale-110"}`} />
+            <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} style={{ objectPosition: r.pos }} className={`object-cover ${reduced ? "" : "transition-transform duration-[2.5s] ease-out"} ${k === i ? "scale-100" : "scale-110"}`} />
           </div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-60% lg:bg-[linear-gradient(to_right,#07070a_2%,rgba(7,7,10,0.72)_34%,rgba(7,7,10,0.05)_80%)]" />
@@ -202,7 +202,7 @@ export function WOEarn() {
     <section aria-labelledby="earn-title" className="pt-16 lg:pt-24">
       <div className="relative isolate flex flex-col justify-between overflow-hidden bg-[#040303] text-paper lg:min-h-[100svh]">
         <motion.div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[25rem] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[55%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" initial={{ scale: reduced ? 1 : 1.1 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 2.2, ease: EASE }}>
-          <Image src="/images/women/candles.webp" alt="" fill sizes="(max-width: 1024px) 110vw, 58vw" quality={90} className="object-cover object-[50%_100%]" />
+          <Image src="/images/women/candles.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 58vw" quality={90} className="object-cover object-[50%_100%]" />
         </motion.div>
         <div aria-hidden className="absolute inset-0 -z-10 transition-opacity duration-700" style={{ opacity: loss ? 1 : 0, background: "radial-gradient(80% 90% at 0% 40%, rgba(179,15,34,0.5), transparent 75%)" }} />
         <div aria-hidden className="absolute inset-0 -z-10 lg:hidden" style={{ background: "linear-gradient(to bottom, rgba(4,3,3,0.7) 0, transparent 9rem)" }} />

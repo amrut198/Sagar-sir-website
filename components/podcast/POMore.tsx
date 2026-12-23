@@ -49,7 +49,7 @@ export function POTeam() {
       <SectionHeading kicker="In your next meeting" title="Play It for Your Team" />
       <div className="gutter grid gap-7 lg:grid-cols-2 lg:items-center lg:gap-14">
         <motion.figure {...rise(0, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 lg:aspect-[5/4]">
-          <Image src="/images/gallery/podcast-01.webp" alt="Sagar Babar with podcast guests Vikram Gaikwad and Ankush Asbe" fill sizes="(max-width: 1024px) 140vw, 80vw" quality={90} className="object-cover object-[42%_50%]" />
+          <Image src="/images/gallery/podcast-01.webp" alt="Sagar Babar with podcast guests Vikram Gaikwad and Ankush Asbe" fill sizes="(max-width: 1024px) 101vw, 80vw" quality={90} className="object-cover object-[42%_50%]" />
           <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent p-5 pt-16 text-base font-semibold">After a recording, with Vikram Gaikwad and Ankush Asbe</figcaption>
         </motion.figure>
         <ol>

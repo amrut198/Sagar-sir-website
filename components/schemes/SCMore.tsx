@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -33,7 +33,7 @@ export function SCPapers() {
       <SectionHeading kicker="One folder, ready before the form" title="Collect These First" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Collecting papers takes longer than filling the form. Put the originals and two photocopies of each in one folder, and look at the scheme’s own list before you go.</p>} />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[20rem] overflow-hidden rounded-2xl sm:min-h-[26rem]">
-          <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk of papers" fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} className="object-cover object-[52%_50%]" />
+          <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk of papers" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[52%_50%]" />
         </motion.div>
         <ol className="grid content-center gap-x-10 sm:grid-cols-2">
           {papers.map(([k, v], i) => (
@@ -127,7 +127,7 @@ export function SCFirst() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[60%]">
-            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 200vw, 100vw" quality={90} className="object-cover object-[60%_25%] lg:object-[64%_25%]" />
+            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[60%_25%] lg:object-[64%_25%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-l lg:to-55%" />
           </div>
           <div className="px-6 pb-8 sm:px-9 lg:ml-[48%] lg:py-12 lg:pr-12">

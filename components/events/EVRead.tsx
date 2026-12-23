@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
@@ -28,7 +28,7 @@ export function EVFirst() {
       <div className="gutter grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] lg:items-center lg:gap-12">
         <div className="grid gap-8 lg:gap-14">{[0, 1].map(cell)}</div>
         <motion.div {...rise(0, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10 max-lg:order-first lg:aspect-[4/5]">
-          <Image src="/images/gallery/reci-07.webp" alt="Students and teachers listening to a session at NMIET, March 2026" fill sizes="(max-width: 1024px) 110vw, 70vw" quality={90} className="object-cover object-[40%_60%]" />
+          <Image src="/images/gallery/reci-07.webp" alt="Students and teachers listening to a session at NMIET, March 2026" fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} className="object-cover object-[40%_60%]" />
         </motion.div>
         <div className="grid gap-8 lg:gap-14">{[2, 3].map(cell)}</div>
       </div>

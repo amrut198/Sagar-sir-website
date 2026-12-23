@@ -59,3 +59,6 @@ next-env.d.ts
 /public/blog-covers/
 /public/blog-thumbs/
 /public/blog-images/
+
+# photo sizes (made by scripts/make-images.mjs)
+/.image-cache/

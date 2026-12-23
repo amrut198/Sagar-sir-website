@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -122,7 +122,7 @@ export function SCExample() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="grid overflow-hidden rounded-2xl ring-1 ring-veil/10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative isolate flex min-h-[26rem] flex-col justify-end p-6 text-paper sm:p-9">
-            <Image src="/images/women/tiffin.webp" alt="A steel tiffin plate with sabzi, roti and rice" fill sizes="(max-width: 1024px) 160vw, 75vw" quality={90} className="-z-20 object-cover object-[36%_40%]" />
+            <Image src="/images/women/tiffin.webp" alt="A steel tiffin plate with sabzi, roti and rice" fill sizes="(max-width: 1024px) 115vw, 75vw" quality={90} className="-z-20 object-cover object-[36%_40%]" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-35% via-[#07070a]/75 via-60% to-transparent to-90%" />
             <p className="font-display text-[4.6rem] leading-none tracking-wide">₹6 lakh</p>
             <dl className="mt-3">

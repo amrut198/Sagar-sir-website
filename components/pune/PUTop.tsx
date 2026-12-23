@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { animate, motion, useInView } from "motion/react";
 import { ArrowRight, Coffee, Factory, House, Store, type LucideIcon } from "lucide-react";
 import { crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";
@@ -33,7 +33,7 @@ export function PUHero() {
           transition={{ duration: 1.2, ease: EASE }}
         >
           <motion.div className="absolute inset-0" initial={{ scale: reduced ? 1 : 1.18 }} animate={{ scale: 1 }} transition={{ duration: reduced ? 0 : 5, ease: [0.16, 1, 0.3, 1] }}>
-            <Image src="/images/sagar-lounge.webp" alt="Sagar Babar in his office, with the city behind him" fill priority sizes="(max-width: 1024px) 160vw, 80vw" quality={90} className="object-cover object-[20%_50%]" />
+            <Image src="/images/sagar-lounge.webp" alt="Sagar Babar in his office, with the city behind him" fill priority sizes="(max-width: 1024px) 115vw, 80vw" quality={90} className="object-cover object-[20%_50%]" />
           </motion.div>
           <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/70 to-transparent" />
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-2 bg-crimson" />

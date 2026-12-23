@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -79,7 +79,7 @@ export function MCWho() {
       <ul className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {people.map((p, i) => (
           <motion.li key={p.k} {...rise(i * 0.08, 40)} className="relative isolate flex min-h-[29rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[32rem]">
-            <Image src={p.img} alt="" fill sizes="(max-width: 640px) 160vw, (max-width: 1024px) 90vw, 55vw" quality={90} style={{ objectPosition: p.pos }} className="-z-20 object-cover" />
+            <Image src={p.img} alt="" fill sizes="(max-width: 640px) 115vw, (max-width: 1024px) 90vw, 55vw" quality={90} style={{ objectPosition: p.pos }} className="-z-20 object-cover" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-28% via-[#07070a]/75 via-50% to-transparent to-74%" />
             <h3 className="font-display text-[clamp(2.3rem,2.9vw,2.8rem)] leading-[0.92] tracking-wide">{p.k}</h3>
             <p className="mt-2.5 text-base leading-snug text-paper/90 lg:min-h-[8.4rem]">{p.v}</p>
@@ -152,7 +152,7 @@ export function MCTeacher() {
           </motion.figure>
         </div>
         <motion.div {...rise(0.08, 40)} className="relative min-h-[24rem] overflow-hidden rounded-2xl max-lg:order-first sm:min-h-[30rem]">
-          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
+          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
         </motion.div>
       </div>
     </section>
@@ -179,7 +179,7 @@ export function MCReady() {
       <SectionHeading kicker="On the table, next to the tea" title="Keep Four Things Ready" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">If you come with your own figures, you leave with answers about your own shop. If you only listen, you leave with notes about somebody else’s. None of these needs a computer.</p>} />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[20rem] overflow-hidden rounded-2xl sm:min-h-[26rem]">
-          <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk of papers" fill sizes="(max-width: 1024px) 130vw, 70vw" quality={90} className="object-cover object-[50%_50%]" />
+          <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk of papers" fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} className="object-cover object-[50%_50%]" />
         </motion.div>
         <ul>
           {ready.map((r) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import Faq from "@/components/home/sections/Faq";
@@ -54,7 +54,7 @@ export function DIBank() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-64 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[68%]">
-            <Image src="/images/women/masala.webp" alt="Turmeric, chilli and whole spices on a dark table" fill sizes="(max-width: 1024px) 130vw, 90vw" quality={90} className="object-cover object-[50%_45%]" />
+            <Image src="/images/women/masala.webp" alt="Turmeric, chilli and whole spices on a dark table" fill sizes="(max-width: 1024px) 96vw, 90vw" quality={90} className="object-cover object-[50%_45%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-r lg:via-[#0b0a0d]/55 lg:via-28% lg:to-60%" />
           </div>
           <div className="px-6 pb-8 pt-1 sm:px-9 lg:min-h-[27rem] lg:w-[54%] lg:py-12 lg:pl-12 lg:pr-6">
@@ -135,7 +135,7 @@ export function DIMyths() {
       <SectionHeading kicker="What you will hear at the tea stall" title="Four Sentences Not to Believe" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[22rem] overflow-hidden rounded-2xl sm:min-h-[28rem]">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 210vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 151vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
         </motion.div>
         <ul>
           {myths.map((m) => (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { animate, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { courses, type Course } from "@/components/home/sections/data";

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown, Calculator, CalendarCheck, ChefHat, DoorOpen, Eye, Handshake, MessagesSquare, Phone, Store, UserCheck, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -64,7 +64,7 @@ export function TEHero() {
     <section aria-labelledby="te-title" className="relative isolate overflow-hidden">
       <motion.div className="relative -z-10 mt-20 h-80 sm:h-[30rem] lg:absolute lg:right-0 lg:top-0 lg:mt-0 lg:h-[min(46rem,88svh)] lg:w-[72%] lg:[mask-image:linear-gradient(to_right,transparent,black_38%)]" initial={{ opacity: 0, scale: reduced ? 1 : 1.06 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease: EASE }}>
         <div className="absolute inset-0 [mask-image:linear-gradient(to_top,transparent,black_38%)]">
-          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office, with staff working at their desks behind him" fill preload sizes="(max-width: 1024px) 150vw, 75vw" quality={90} className="object-cover object-[38%_20%] lg:object-[50%_20%]" />
+          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office, with staff working at their desks behind him" fill preload sizes="(max-width: 1024px) 108vw, 75vw" quality={90} className="object-cover object-[38%_20%] lg:object-[50%_20%]" />
           <span aria-hidden className="absolute inset-0 bg-black/25 light:bg-transparent" />
         </div>
       </motion.div>
@@ -149,7 +149,7 @@ export function TERole() {
         slides={role.map((r, i) => (
           <motion.article key={r.k} className="group relative aspect-[4/5] w-[84vw] shrink-0 overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] hover:ring-white/25 sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[46vw] xl:w-[42vw]" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px -10% 0px 0px" }} transition={{ duration: 0.9, ease: EASE }}>
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]">
-              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
+              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
             </div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/65 via-35% to-black/20" />
             <span aria-hidden className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
@@ -259,7 +259,7 @@ export function TESalary() {
     <section aria-label="Salary and incentives" className="pt-20 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
         <motion.figure {...rise(0, 40)} className="relative isolate aspect-[4/5] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 sm:aspect-square lg:order-last">
-          <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit" fill sizes="(max-width: 1024px) 120vw, 55vw" quality={90} className="-z-10 object-cover object-[50%_10%]" />
+          <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} className="-z-10 object-cover object-[50%_10%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] via-[#07070a]/80 via-35% to-transparent to-70%" />
           <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
             <span className="block text-base font-semibold text-paper/90">Example: a salesman at a building materials shop</span>

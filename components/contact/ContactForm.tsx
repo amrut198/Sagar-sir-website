@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, ArrowRight, Check, CheckCircle2, Copy, Mail } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";

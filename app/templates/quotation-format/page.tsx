@@ -1,6 +1,6 @@
 import QuotationApp from "@/components/templates/apps/QuotationApp";
 import TemplatePage, { templateMetadata } from "@/components/templates/TemplatePage";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 
 const slug = "quotation-format";
 const description = "Fill in a quotation format in Marathi or English and download it in Word, Excel or PDF. Items, GST, validity, payment terms and total in words. Free.";

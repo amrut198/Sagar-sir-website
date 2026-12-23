@@ -54,7 +54,7 @@ export function GLHero() {
         </div>
 
         <motion.div {...rise(0.16)} className="relative isolate flex min-h-[31rem] flex-col justify-end overflow-hidden rounded-2xl text-paper lg:min-h-[min(38rem,80svh)]">
-          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill preload sizes="(max-width: 1024px) 230vw, 130vw" quality={90} className="-z-20 object-cover object-[21%_20%]" />
+          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill preload sizes="(max-width: 1024px) 166vw, 130vw" quality={90} className="-z-20 object-cover object-[21%_20%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-22% via-[#07070a]/80 via-44% to-transparent to-66%" />
           <div aria-live="polite" className="p-6 sm:p-8">
             <p className="font-display text-[clamp(2.6rem,4vw,3.6rem)] leading-[0.92] tracking-wide">{t.k}</p>
@@ -86,7 +86,7 @@ export function GLMonth() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="overflow-hidden rounded-2xl ring-1 ring-veil/10">
           <div className="relative h-56 sm:h-72 lg:h-[17rem]">
-            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries on a plate" fill sizes="(max-width: 1024px) 130vw, 96vw" quality={90} className="object-cover object-[50%_46%]" />
+            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries on a plate" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover object-[50%_46%]" />
           </div>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-5">
             {month.map((m, i) => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";

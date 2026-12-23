@@ -83,7 +83,7 @@ export function IDSigns() {
           </motion.dl>
         </div>
         <motion.div {...rise(0.1, 40)} className="relative aspect-[4/5] overflow-hidden rounded-2xl sm:aspect-[16/10] lg:aspect-auto lg:min-h-[30rem]">
-          <Image src="/images/sagar-about.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} className="object-cover object-[45%_30%]" />
+          <Image src="/images/sagar-about.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[45%_30%]" />
         </motion.div>
       </div>
     </section>
@@ -201,7 +201,7 @@ export function IDTests() {
                 </dl>
               </div>
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={t.img} alt="" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} style={{ objectPosition: t.pos }} className="-z-20 object-cover" />
+                <Image src={t.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: t.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-50%" />
                 <p className="absolute bottom-5 left-6 font-display text-[clamp(3rem,5vw,4.6rem)] leading-none tracking-wide text-paper">{t.figure}</p>
               </div>

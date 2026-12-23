@@ -33,7 +33,7 @@ export function MAHero() {
     <section aria-labelledby="ma-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07070a] text-paper">
       <div className="absolute inset-0 -z-10">
         {searches.map((x, k) => (
-          <Image key={x.q} src={x.img} alt="" fill preload={k === 0} loading={k === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 220vw, 105vw" quality={90} style={{ objectPosition: x.pos }} className={`object-cover transition duration-1000 ease-out ${k === shown ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
+          <Image key={x.q} src={x.img} alt="" fill preload={k === 0} loading={k === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 158vw, 105vw" quality={90} style={{ objectPosition: x.pos }} className={`object-cover transition duration-1000 ease-out ${k === shown ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/35 via-55% to-[#07070a]/45" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#07070a] to-transparent" />
@@ -78,7 +78,7 @@ export function MAFocus() {
         </motion.div>
         <motion.div {...rise(0.1, 40)} className="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[34rem] lg:p-9">
           <motion.div className="absolute inset-0 -z-10" initial={{ filter: reduced ? "blur(0px)" : "blur(16px)" }} whileInView={{ filter: "blur(0px)" }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1.3, delay: reduced ? 0 : 0.4 }}>
-            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries, in sharp focus" fill sizes="(max-width: 1024px) 130vw, 75vw" quality={90} className="object-cover object-[50%_60%]" />
+            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries, in sharp focus" fill sizes="(max-width: 1024px) 96vw, 75vw" quality={90} className="object-cover object-[50%_60%]" />
           </motion.div>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 via-[#07070a]/40 via-45% to-transparent" />
           {brackets.map((b) => (
@@ -233,7 +233,7 @@ export function MAWhatsApp() {
           <motion.li key={s.t} {...rise(k * 0.08, 40)} className={s.w}>
             <div className="overflow-hidden bg-blaze-deep p-2 text-white" style={bubble}>
               <div className={`relative overflow-hidden rounded-[1.1rem] ${k === 0 ? "h-60 lg:h-96" : k === 1 ? "h-56 lg:h-72" : "h-56 lg:h-80"}`}>
-                <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 120vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
+                <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
               </div>
               <p className="px-3 pb-2 pt-3 text-lg font-semibold leading-snug">{s.t}</p>
               <p className="px-3 pb-2 text-right text-sm text-white/85">{s.at}</p>

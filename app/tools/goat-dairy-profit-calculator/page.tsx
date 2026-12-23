@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import Livestock from "@/components/tools/calculators/Livestock";
 import { Table } from "@/components/tools/Prose";
 import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";

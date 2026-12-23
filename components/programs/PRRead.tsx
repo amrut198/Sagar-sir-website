@@ -14,7 +14,7 @@ export function PRWorkshop() {
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative h-64 sm:h-96 lg:h-[30rem]">
           <div className="absolute inset-0 overflow-hidden rounded-2xl [clip-path:polygon(0_0,56%_0,44%_100%,0_100%)]">
-            <Image src="/images/gallery/satara-06.webp" alt="A speaker addressing a hall of students" fill sizes="(max-width: 1024px) 150vw, 96vw" quality={90} className="object-cover object-[20%_50%]" />
+            <Image src="/images/gallery/satara-06.webp" alt="A speaker addressing a hall of students" fill sizes="(max-width: 1024px) 108vw, 96vw" quality={90} className="object-cover object-[20%_50%]" />
           </div>
           <div className="absolute inset-0 overflow-hidden rounded-2xl [clip-path:polygon(57%_0,100%_0,100%_100%,45%_100%)]">
             <div className="absolute inset-y-0 right-0 w-[56%]">
@@ -96,7 +96,7 @@ export function PRLimits() {
             </dl>
           </motion.div>
           <motion.div {...rise(0.08, 40)} className="relative h-96 overflow-hidden rounded-2xl lg:h-full lg:min-h-[40rem] lg:rounded-none">
-            <Image src="/images/course-linkedin.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 110vw, 60vw" quality={90} className="object-cover object-[45%_20%]" />
+            <Image src="/images/course-linkedin.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[45%_20%]" />
           </motion.div>
           <motion.div {...rise(0.14)} className="lg:py-16">
             <h3 className="font-serif text-[clamp(1.7rem,2.3vw,2.2rem)] italic leading-tight text-crimson-2">Is the fee worth it?</h3>

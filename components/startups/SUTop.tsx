@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
@@ -16,7 +16,7 @@ export function SUHero() {
   return (
     <section aria-labelledby="startup-title" className="relative isolate overflow-hidden bg-[#0b0a0d] text-paper lg:flex lg:min-h-[100svh] lg:items-center">
       <div className="relative h-[24rem] sm:h-[32rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[62%]">
-        <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill preload sizes="(max-width: 1024px) 110vw, 70vw" quality={90} className="object-cover object-[50%_18%] lg:object-[50%_20%]" />
+        <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill preload sizes="(max-width: 1024px) 96vw, 70vw" quality={90} className="object-cover object-[50%_18%] lg:object-[50%_20%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:-left-px lg:bg-gradient-to-r lg:from-3% lg:to-50%" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 hidden h-1/4 bg-gradient-to-t from-[#0b0a0d] to-transparent lg:block" />
       </div>
@@ -69,7 +69,7 @@ export function SUProof() {
       <div className="gutter grid gap-3 lg:grid-cols-2 lg:gap-4">
         {proof.map((p, k) => (
           <motion.div key={p.name} {...rise(k * 0.12, 40)} className="relative isolate flex min-h-[37rem] flex-col justify-end overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 lg:min-h-[41rem]">
-            <Image src={p.img} alt="" fill sizes="(max-width: 1024px) 190vw, 95vw" quality={90} style={{ objectPosition: p.pos }} className={`-z-20 object-cover ${k ? "" : "contrast-110 grayscale"}`} />
+            <Image src={p.img} alt="" fill sizes="(max-width: 1024px) 137vw, 95vw" quality={90} style={{ objectPosition: p.pos }} className={`-z-20 object-cover ${k ? "" : "contrast-110 grayscale"}`} />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black from-25% via-black/80 via-50% to-transparent to-80%" />
             <div className="p-5 sm:p-8">
               <h3 className="font-display text-[clamp(3rem,4.6vw,4.6rem)] leading-[0.88] tracking-wide">{p.name}</h3>
@@ -107,7 +107,7 @@ export function SUWeeks() {
         {weeks.map((w, k) => (
           <motion.li key={w.head} {...rise(k * 0.08, 40)} className="overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10">
             <div className="relative h-44 overflow-hidden lg:h-52">
-              <Image src={w.img} alt="" fill sizes="(max-width: 640px) 110vw, (max-width: 1024px) 60vw, 40vw" style={{ objectPosition: w.pos }} className="object-cover" />
+              <Image src={w.img} alt="" fill sizes="(max-width: 640px) 96vw, (max-width: 1024px) 60vw, 40vw" style={{ objectPosition: w.pos }} className="object-cover" />
               <span className="absolute left-4 top-4 rounded-full bg-black/75 px-3.5 py-1.5 text-sm font-bold text-paper">Week {k + 1}</span>
             </div>
             <div className="p-5">

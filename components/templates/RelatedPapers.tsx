@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { useInView } from "motion/react";
 import MiniPaper from "./MiniPaper";
 import { templateBySlug } from "./registry";

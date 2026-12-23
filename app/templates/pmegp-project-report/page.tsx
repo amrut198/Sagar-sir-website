@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import PmegpReportApp from "@/components/templates/apps/PmegpReportApp";
 import TemplatePage, { templateMetadata } from "@/components/templates/TemplatePage";
 import { Table } from "@/components/tools/Prose";

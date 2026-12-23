@@ -19,7 +19,7 @@ export function SMCount() {
       <SectionHeading kicker="Five minutes, before you pay" title="Is Sales Really Your Problem?" aside={<p className="max-w-md text-base leading-relaxed text-mist">Count last week’s enquiries and last week’s paying customers. Write the two numbers next to each other.</p>} />
       <div className="gutter grid gap-8 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative h-72 [clip-path:polygon(0_0,100%_0,62%_66%,62%_100%,38%_100%,38%_66%)] sm:h-96 lg:h-[36rem]">
-          <Image src="/images/gallery/conclave-02.webp" alt="A full hall of people at an event" fill sizes="(max-width: 1024px) 150vw, 75vw" quality={90} className="object-cover object-[60%_60%]" />
+          <Image src="/images/gallery/conclave-02.webp" alt="A full hall of people at an event" fill sizes="(max-width: 1024px) 108vw, 75vw" quality={90} className="object-cover object-[60%_60%]" />
         </motion.div>
         <ol className="grid content-between gap-7">
           {counts.map((c, k) => (
@@ -58,7 +58,7 @@ export function SMSkip() {
           </dl>
         </motion.div>
         <motion.div {...rise(0.1, 40)} className="relative h-96 overflow-hidden max-lg:order-first sm:h-[32rem] lg:h-[40rem] lg:rounded-l-2xl">
-          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar outdoors in a light blue blazer" fill sizes="(max-width: 1024px) 110vw, 60vw" quality={90} className="object-cover object-[50%_20%]" />
+          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar outdoors in a light blue blazer" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[50%_20%]" />
         </motion.div>
       </div>
     </section>

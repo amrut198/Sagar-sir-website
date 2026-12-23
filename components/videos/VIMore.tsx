@@ -75,7 +75,7 @@ export function VIWeeks() {
     <section aria-labelledby="vi-weeks-title" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-[19rem] sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window above the city" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[22%_30%] lg:object-[0%_30%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window above the city" fill sizes="(max-width: 1024px) 96vw, 100vw" quality={90} className="object-cover object-[22%_30%] lg:object-[0%_30%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-50% lg:bg-gradient-to-l lg:via-[#07070a]/85 lg:via-50% lg:to-75%" />
         </div>
         <div className="gutter relative -mt-14 pb-10 lg:mt-0 lg:grid lg:min-h-[46rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:py-16">

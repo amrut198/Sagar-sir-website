@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { AlertCircle, ArrowRight, Briefcase, CalendarCheck, Eye, MessagesSquare, Factory, IndianRupee, MapPin, Check, Clock, Handshake, MessageSquare, Phone, Rocket, ShieldCheck, Sparkles, ThumbsUp, User, UserPlus, X } from "lucide-react";
 import { crimson, ember, gold, rose } from "@/components/home/sections/data";

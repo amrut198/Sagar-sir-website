@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { CourseArt, PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -28,7 +28,7 @@ export function SHGrowing() {
       <Opening n={4}>you have a few staff and more customers than you can follow up yourself. Cash disappears into stock, credit and salaries. You work longer hours than when you began.</Opening>
       <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-72 sm:h-96 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 160vw, 100vw" quality={90} className="object-cover object-[28%_30%] lg:object-[50%_24%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 115vw, 100vw" quality={90} className="object-cover object-[28%_30%] lg:object-[50%_24%]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-45% lg:bg-gradient-to-l lg:from-25% lg:via-[#07070a]/80 lg:via-50% lg:to-75%" />
         </div>
         <div className="gutter pb-9 lg:flex lg:min-h-[32rem] lg:items-center lg:justify-end lg:py-14">
@@ -88,7 +88,7 @@ export function SHLarge() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[58%]">
-            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with his team at work behind him" fill sizes="(max-width: 1024px) 130vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
+            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with his team at work behind him" fill sizes="(max-width: 1024px) 96vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-l lg:to-55%" />
           </div>
           <div className="px-6 pb-8 sm:px-9 lg:ml-[48%] lg:py-11 lg:pr-12">
@@ -119,7 +119,7 @@ export function SHLarge() {
         {guides.map((g, i) => (
           <motion.li key={g.href} {...rise(i * 0.1, 50)}>
             <Link href={g.href} className={`group relative isolate flex h-[22rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 transition hover:ring-[#ff3d5a] ${g.h}`}>
-              <Image src={g.img} alt="" fill sizes="(max-width: 1024px) 110vw, 40vw" quality={90} style={{ objectPosition: g.pos }} className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={g.img} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: g.pos }} className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-12% via-[#07070a]/70 via-36% to-transparent to-62%" />
               <h4 className="font-display text-[clamp(2.4rem,3.4vw,3.2rem)] leading-[0.92] tracking-wide">{g.k}</h4>
               <p className="mt-1.5 flex items-end justify-between gap-3 text-base leading-snug text-paper/90">{g.v} <ArrowUpRight className="size-6 shrink-0" aria-hidden /></p>
@@ -212,7 +212,7 @@ export function SHFree() {
             return (
               <motion.li key={id} {...rise(i * 0.08, 40)}>
                 <Link href={c.href} className="group relative flex h-[23rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper ring-1 ring-white/10 transition hover:ring-[#ff3d5a] sm:h-full sm:min-h-[27rem]">
-                  <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"><CourseArt course={c} sizes="(max-width: 640px) 110vw, 45vw" /></span>
+                  <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"><CourseArt course={c} sizes="(max-width: 640px) 96vw, 45vw" /></span>
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] from-10% via-[#07070a]/70 via-38% to-transparent to-62%" />
                   <span className="relative font-display text-[2.2rem] leading-[0.92] tracking-wide">{c.title}</span>
                   <span className="relative mt-1 text-2xl font-bold">{c.price}</span>

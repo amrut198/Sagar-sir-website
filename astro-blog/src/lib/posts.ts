@@ -15,6 +15,7 @@ export type Post = {
   readTime: string;
   image: string;
   thumb: string;
+  thumbSet?: string;
   order: number;
 };
 
@@ -24,7 +25,9 @@ const all = Object.entries(files).map(([file, raw]) => {
   const { data, body } = parseFrontmatter(raw);
   const time = Date.parse(`${data.date} UTC`);
   if (!data.slug || !data.title || Number.isNaN(time)) throw new Error(`${file}: needs a slug, a title and a date such as "23 December 2026"`);
+  const made = (path: string) => existsSync(new URL(`../../public${path}`, import.meta.url)) || existsSync(`astro-blog/public${path}`);
   const thumb = `/blog-thumbs/${data.slug}.webp`;
+  const small = `/blog-thumbs/${data.slug}-640.webp`;
   const post: Post = {
     slug: data.slug,
     title: data.title,
@@ -37,7 +40,8 @@ const all = Object.entries(files).map(([file, raw]) => {
     readTime: data.readTime,
     image: data.image,
     // The cover has words on it and is used for sharing; pages show the photo without words when there is one.
-    thumb: existsSync(new URL(`../../public${thumb}`, import.meta.url)) || existsSync(`astro-blog/public${thumb}`) ? thumb : data.image,
+    thumb: made(thumb) ? thumb : data.image,
+    thumbSet: made(thumb) && made(small) ? `${small} 640w, ${thumb} 1200w` : undefined,
     order: Number(data.order) || 0,
   };
   return { post, body };

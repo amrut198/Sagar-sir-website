@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useInView } from "motion/react";
 import { ArrowRight, Building2, CalendarClock, Check, CirclePlay, GraduationCap, Lightbulb, MessagesSquare, Presentation, RotateCcw, UserRoundCheck, UsersRound, Wrench, type LucideIcon } from "lucide-react";
 import { crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";
@@ -65,7 +65,7 @@ export function PRHero() {
               >
                 <div className="absolute inset-0 -skew-x-[7deg] overflow-hidden bg-[#0b0a0d]">
                   <div className="absolute inset-y-0 left-1/2 h-full max-w-none" style={{ aspectRatio: w.ratio, transform: `translateX(-${w.face}%) skewX(7deg)` }}>
-                    <Image src={p.photo} alt="" fill {...(k === 0 ? { priority: true } : { loading: "eager" as const })} sizes="(max-width: 1024px) 150vw, 100vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-50 grayscale"}`} />
+                    <Image src={p.photo} alt="" fill {...(k === 0 ? { priority: true } : { loading: "eager" as const })} sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-50 grayscale"}`} />
                   </div>
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/40 via-35% to-transparent" />
                   <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1.5 origin-left bg-crimson transition-transform duration-700 ${on ? "scale-x-100" : "scale-x-0"}`} />

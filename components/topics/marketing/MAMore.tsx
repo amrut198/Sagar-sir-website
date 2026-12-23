@@ -83,7 +83,7 @@ export function MACost() {
   return (
     <section aria-label="What each enquiry costs" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/gallery/reci-07.webp" alt="" fill sizes="(max-width: 1024px) 250vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_60%]" />
+        <Image src="/images/gallery/reci-07.webp" alt="" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_60%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/85" />
         <div className="gutter py-14 lg:py-24">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
@@ -133,7 +133,7 @@ export function MACard() {
     <section aria-label="What a customer is worth over time" className="pt-16 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden rounded-2xl px-4 py-12 sm:px-12 lg:py-20">
-          <Image src="/images/women/hands.webp" alt="Hands decorated with mehndi" fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} className="-z-20 object-cover object-[50%_45%]" />
+          <Image src="/images/women/hands.webp" alt="Hands decorated with mehndi" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-20 object-cover object-[50%_45%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/30" />
           <div className="rounded-2xl bg-paper p-5 text-[#0b0a0d] shadow-[0_40px_70px_-20px_rgba(0,0,0,0.9)] sm:p-8 lg:-rotate-2">
             <p className="flex items-baseline justify-between gap-4">
@@ -193,7 +193,7 @@ export function MARefer() {
       <SectionHeading kicker="Word of mouth, on purpose" title="Put the Words in Their Hands" />
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative isolate flex min-h-[38rem] items-end justify-center overflow-hidden rounded-2xl p-4 ring-1 ring-white/10 sm:p-8 lg:min-h-[40rem] lg:items-center lg:justify-end lg:p-16">
-          <Image src="/images/women/mehndi.webp" alt="Two hands with mehndi, held open together" fill sizes="(max-width: 1024px) 110vw, 96vw" quality={90} className="-z-20 object-cover object-[50%_42%] lg:object-[50%_52%]" />
+          <Image src="/images/women/mehndi.webp" alt="Two hands with mehndi, held open together" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="-z-20 object-cover object-[50%_42%] lg:object-[50%_52%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/70 to-transparent to-50% lg:bg-gradient-to-l lg:from-[#07070a]/75" />
           <div className="w-full max-w-lg rounded-2xl rounded-br-sm bg-paper p-6 text-[#0b0a0d] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] lg:p-8">
             <p className="text-sm font-semibold text-black/60">A message your customer can forward</p>
@@ -243,7 +243,7 @@ export function MABrand() {
           {same ? "Show the five looks again" : "Give it one look"}
         </button>
         <div className="relative isolate overflow-hidden rounded-2xl p-4 ring-1 ring-white/10 sm:p-8 lg:p-12">
-        <Image src="/images/women/dinner.webp" alt="" fill sizes="(max-width: 1024px) 230vw, 96vw" quality={90} className="-z-10 object-cover" />
+        <Image src="/images/women/dinner.webp" alt="" fill sizes="(max-width: 1024px) 166vw, 96vw" quality={90} className="-z-10 object-cover" />
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-6">
           {items.map((it, k) => (
             <li key={it.at} className={`relative flex flex-col items-center justify-center overflow-hidden p-5 text-center shadow-[0_26px_44px_-10px_rgba(0,0,0,0.9)] ring-1 ring-black/30 transition-colors duration-700 ${k === 0 || k === 4 ? "col-span-2" : ""} ${it.cls} ${same ? "bg-[#b30f22] text-paper" : mixed[k].box}`}>
@@ -279,7 +279,7 @@ export function MAShelf() {
   return (
     <section aria-label="Studying competitors" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/msme/racks.webp" alt="" fill sizes="(max-width: 1024px) 260vw, 100vw" quality={90} className="-z-20 object-cover object-[60%_40%]" />
+        <Image src="/images/msme/racks.webp" alt="" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover object-[60%_40%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-[#07070a]/85 via-[#07070a]/60 to-[#07070a]/85" />
         <div className="gutter pt-14 lg:pt-24">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
@@ -325,7 +325,7 @@ export function MARecipes() {
   return (
     <section aria-label="A four-week marketing plan" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden">
-        <Image src="/images/women/masala.webp" alt="Spices spread over a dark table" fill sizes="(max-width: 1024px) 300vw, 100vw" quality={90} className="-z-10 object-cover" />
+        <Image src="/images/women/masala.webp" alt="Spices spread over a dark table" fill sizes="(max-width: 1024px) 216vw, 100vw" quality={90} className="-z-10 object-cover" />
         <div className="gutter py-12 lg:py-20">
           <motion.div {...rise()} className="max-w-3xl bg-[#07070a] p-6 text-paper sm:p-9">
             <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">Four Weeks, One Hour Each</h2>
@@ -369,7 +369,7 @@ export function MASkip() {
       <ul className="gutter grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
         {skips.map((s, k) => (
           <motion.li key={s.t} {...rise((k % 3) * 0.06, 30)} className={`relative isolate flex min-h-60 flex-col justify-between overflow-hidden rounded-xl bg-[#07070a] p-5 text-paper ring-1 ring-white/10 last:sm:col-span-2 lg:min-h-72 lg:p-6 ${s.s} ${k === 6 ? "lg:!col-span-6" : ""}`}>
-            <Image src={`/images/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 110vw, 52vw" quality={90} className="-z-20 object-cover grayscale" />
+            <Image src={`/images/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 52vw" quality={90} className="-z-20 object-cover grayscale" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/60" />
             <h3 className="max-w-md text-lg font-semibold leading-[1.35]">{s.t}</h3>
             <span aria-hidden className="mt-6 flex items-end justify-between gap-4">

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { Check, ChevronDown, Copy } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -102,7 +102,7 @@ export function DIVisit() {
                 </div>
               </div>
               <div className="relative min-h-[16rem] max-lg:order-first sm:min-h-[20rem]">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 150vw, 70vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
+                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 108vw, 70vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
               </div>
             </motion.article>
           </li>

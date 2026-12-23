@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -68,7 +68,7 @@ export function SEGroup({ index }: { index: number }) {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-60 sm:h-80 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-            <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 140vw, 96vw" quality={90} style={{ objectPosition: g.pos }} className="object-cover" />
+            <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 101vw, 96vw" quality={90} style={{ objectPosition: g.pos }} className="object-cover" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-55% lg:via-[#0b0a0d]/65 lg:via-32% lg:to-66%" />
           </div>
           <div className="px-6 pb-7 sm:px-9 lg:grid lg:min-h-[27rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12 lg:p-10">

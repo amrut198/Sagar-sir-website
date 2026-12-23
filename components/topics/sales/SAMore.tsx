@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Check, PhoneMissed, Plus } from "lucide-react";
 import Faq from "@/components/home/sections/Faq";
@@ -181,7 +181,7 @@ export function SATeam() {
       <SectionHeading kicker="When somebody sells for you" title="Know Their Day Without Watching Them" />
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative h-72 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-96 lg:h-[34rem]">
-          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office with two colleagues at their desks" fill sizes="(max-width: 1024px) 170vw, 96vw" quality={90} className="object-cover object-[45%_15%]" />
+          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office with two colleagues at their desks" fill sizes="(max-width: 1024px) 122vw, 96vw" quality={90} className="object-cover object-[45%_15%]" />
         </motion.div>
         <ul className="relative -mt-10 grid gap-4 px-4 sm:px-8 lg:-mt-40 lg:grid-cols-3 lg:gap-8 lg:px-14 lg:pb-8">
           {notes.map((n, k) => (
@@ -217,7 +217,7 @@ export function SAB2B() {
     <section aria-label="Selling to businesses" className="pt-16 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden rounded-2xl px-5 py-10 sm:px-12 lg:py-14">
-          <Image src="/images/msme/reports.webp" alt="" fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} className="-z-20 object-cover" />
+          <Image src="/images/msme/reports.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-20 object-cover" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/55" />
           <div className="bg-paper p-6 text-[#0b0a0d] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:p-9 lg:rotate-1">
             <p className="flex items-baseline justify-between gap-4 border-b-2 border-black pb-2">
@@ -330,7 +330,7 @@ export function SAMissed() {
   return (
     <section aria-label="Common sales mistakes" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/msme/dark-desk.webp" alt="" fill sizes="(max-width: 1024px) 260vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/dark-desk.webp" alt="" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/45" />
         <div className="gutter grid gap-9 py-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
@@ -373,7 +373,7 @@ export function SAHealth() {
   const [on, setOn] = useState<string[]>([]);
   const n = on.length;
   const word = n === 0 ? "Choose the lines that are true in your business today." : n <= 8 ? "You can grow from the people who already come to you. Fix the missing ones before you spend on more marketing." : n < 12 ? "Your selling is in good health. Work on the last few." : "Everything is in place. Now bring in more people.";
-  const photo = { src: "/images/msme/stock.webp", fill: true, sizes: "(max-width: 1024px) 200vw, 100vw", quality: 90 } as const;
+  const photo = { src: "/images/msme/stock.webp", fill: true, sizes: "(max-width: 1024px) 144vw, 100vw", quality: 90 } as const;
   return (
     <section aria-label="How healthy is your selling" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">

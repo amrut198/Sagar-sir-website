@@ -72,7 +72,7 @@ export function TNRepair() {
       <SectionHeading kicker="A modular kitchen factory, an example" title="A ₹6,000 Repair Waited Two Days" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">The factory sells ₹4.2 crore a year with 38 people and four managers. The owner had gone to meet a customer in another city. Nobody did anything wrong, and that is the problem.</p>} />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative isolate min-h-[24rem] overflow-hidden rounded-2xl sm:min-h-[30rem]">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 190vw, 75vw" quality={90} className="-z-20 object-cover object-[24%_40%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 137vw, 75vw" quality={90} className="-z-20 object-cover object-[24%_40%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 via-[#07070a]/30 via-35% to-transparent to-55%" />
           <div className="absolute inset-x-6 bottom-6 text-paper sm:inset-x-8 sm:bottom-8">
             <p className="font-display text-[clamp(3.4rem,5.4vw,4.6rem)] leading-none tracking-wide">₹1.35 lakh</p>
@@ -116,7 +116,7 @@ export function TNTitles() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[58%]">
-            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with his team at work behind him" fill sizes="(max-width: 1024px) 130vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
+            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with his team at work behind him" fill sizes="(max-width: 1024px) 96vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-l lg:to-55%" />
           </div>
           <ul className="px-6 pb-8 sm:px-9 lg:ml-[48%] lg:py-10 lg:pr-12">

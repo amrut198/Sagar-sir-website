@@ -27,7 +27,7 @@ export function ABArticle() {
           <p className={para}>I also learned what I did not know. I could work well inside a big system that somebody else had built. Building one from nothing was a different skill, and I did not have it yet.</p>
           <figure className="my-7 break-inside-avoid">
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl ring-1 ring-white/10">
-              <Image src="/images/gallery/podcast-01.webp" alt="Sagar Babar with podcast guests Vikram Gaikwad and Ankush Asbe" fill sizes="(max-width: 768px) 130vw, 45vw" quality={90} className="object-cover object-[25%_50%]" />
+              <Image src="/images/gallery/podcast-01.webp" alt="Sagar Babar with podcast guests Vikram Gaikwad and Ankush Asbe" fill sizes="(max-width: 768px) 96vw, 45vw" quality={90} className="object-cover object-[25%_50%]" />
             </div>
             <figcaption className="mt-2 text-sm text-mist">After a podcast recording with Vikram Gaikwad and Ankush Asbe.</figcaption>
           </figure>

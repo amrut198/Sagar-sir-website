@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
@@ -51,7 +51,7 @@ export function VIStaff() {
       <SectionHeading kicker="For your team" title="Train New Staff With Them" />
       <div className="grid gap-7 lg:grid-cols-2 lg:gap-0">
         <motion.div {...rise(0, 40)} className="relative h-72 sm:h-96 lg:h-auto lg:min-h-[34rem]">
-          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar at the office with his team" fill sizes="(max-width: 1024px) 130vw, 70vw" quality={90} className="object-cover object-[30%_20%] lg:[clip-path:polygon(0_0,100%_0,82%_100%,0_100%)]" />
+          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar at the office with his team" fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} className="object-cover object-[30%_20%] lg:[clip-path:polygon(0_0,100%_0,82%_100%,0_100%)]" />
         </motion.div>
         <div className="gutter lg:pl-4">
           <p className="max-w-xl text-base leading-[1.75] text-mist">Training a new person usually means explaining the same things again and again. Short Marathi videos can take some of that load off you. This is a simple way to do it.</p>

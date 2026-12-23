@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import PosterRail from "@/components/course-page/PosterRail";
@@ -29,7 +29,7 @@ const numbers = [
 export function SENumbers() {
   const slides: ReactNode[] = numbers.map((x) => (
     <article key={x.k} className="relative isolate flex h-[27rem] w-[80vw] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 sm:w-[24rem] sm:p-8 lg:h-[min(32rem,68vh)] lg:w-[26rem]">
-      <Image src={x.img} alt="" fill sizes="(max-width: 1024px) 160vw, 58rem" quality={90} style={{ objectPosition: x.pos }} className="pointer-events-none -z-20 object-cover" />
+      <Image src={x.img} alt="" fill sizes="(max-width: 1024px) 115vw, 58rem" quality={90} style={{ objectPosition: x.pos }} className="pointer-events-none -z-20 object-cover" />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-26% via-[#07070a]/75 via-50% to-transparent to-72%" />
       <h3 className="font-display text-[clamp(2.4rem,3.2vw,3rem)] leading-[0.92] tracking-wide">{x.k}</h3>
       <ol className="mt-3">
@@ -63,7 +63,7 @@ export function SECash() {
           <li key={c.k} className="lg:sticky" style={{ top: `${6 + i * 1.1}rem` }}>
             <motion.article {...rise(0, 40)} className="grid overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:min-h-[27rem] lg:grid-cols-2">
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 to-transparent to-65%" />
                 <p className="absolute inset-x-6 bottom-5 text-paper sm:inset-x-9 sm:bottom-7"><span className="block font-display text-[clamp(2.8rem,4.6vw,4.4rem)] leading-[0.92] tracking-wide">{c.fig}</span><span className="mt-1 block text-lg">{c.figK}</span></p>
               </div>
@@ -105,7 +105,7 @@ export function SECeiling() {
       <SectionHeading kicker="Hard work, same income" title="When the Trade Itself Has a Ceiling" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">You work more every year and earn about the same. Often nothing is wrong with you. The way the business earns has a limit, and one change can lift it.</p>} />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[22rem] overflow-hidden rounded-2xl sm:min-h-[28rem]">
-          <Image src="/images/women/sewing.webp" alt="Hands guiding white cloth through a sewing machine" fill sizes="(max-width: 1024px) 150vw, 90vw" quality={90} className="object-cover object-[52%_50%]" />
+          <Image src="/images/women/sewing.webp" alt="Hands guiding white cloth through a sewing machine" fill sizes="(max-width: 1024px) 108vw, 90vw" quality={90} className="object-cover object-[52%_50%]" />
         </motion.div>
         <ul>
           {changes.map((c) => (
@@ -138,7 +138,7 @@ export function SEMove() {
       <SectionHeading kicker="A kirana owner opening a restaurant" title="Before You Enter a New Trade" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Success in one trade gives you courage for the next. The courage moves with you, and the knowledge only partly. Answer these five first.</p>} />
       <motion.figure {...rise(0, 40)}>
         <div className="relative h-60 overflow-hidden sm:h-96 lg:h-[min(28rem,56vh)]">
-          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 190vw, 100vw" quality={90} className="object-cover object-[24%_25%] sm:object-[50%_20%]" />
+          <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 137vw, 100vw" quality={90} className="object-cover object-[24%_25%] sm:object-[50%_20%]" />
         </div>
         <figcaption className="gutter mt-3 text-sm text-mist">Sagar in conversation on stage at MEDC</figcaption>
       </motion.figure>
@@ -207,7 +207,7 @@ export function SEHelp() {
             </div>
           </div>
           <div className="relative min-h-[20rem] sm:min-h-[26rem]">
-            <CourseArt course={c} sizes="(max-width: 1024px) 110vw, 50vw" />
+            <CourseArt course={c} sizes="(max-width: 1024px) 96vw, 50vw" />
           </div>
         </div>
       </motion.div>

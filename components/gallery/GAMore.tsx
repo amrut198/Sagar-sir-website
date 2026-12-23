@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { crimson, ember, gold, rose } from "@/components/home/sections/data";
@@ -37,7 +37,7 @@ export function GAColleges() {
         {tile(reci.talk, "col-span-1 lg:col-span-3", "(max-width: 1024px) 60vw, 30vw")}
         {tile(reci.lab, "col-span-1 lg:col-span-4", "(max-width: 1024px) 70vw, 34vw")}
         {tile(reci.hall, "col-span-2 lg:col-span-5", "(max-width: 1024px) 100vw, 45vw")}
-        {tile(reci.students, "col-span-2 lg:col-span-12", "(max-width: 1024px) 200vw, 100vw", true)}
+        {tile(reci.students, "col-span-2 lg:col-span-12", "(max-width: 1024px) 144vw, 100vw", true)}
         {tile(reci.joshi, "col-span-2 lg:col-span-4", "(max-width: 1024px) 100vw, 40vw")}
         {tile(reci.nmiet, "col-span-1 lg:col-span-4", third)}
         {tile(reci.pawar, "col-span-1 lg:col-span-4", third)}
@@ -104,7 +104,7 @@ export function GAStrip() {
       <DragRail label="Expo, podcast and guest visit photos">
         {more.map((p) => (
           <div key={p.id} className="h-[19rem] max-w-[86vw] sm:h-[26rem] lg:h-[clamp(24rem,62vh,38rem)]" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
-            <PhotoTile photo={p} album="more" cursor="drag" sizes="(max-width: 640px) 110vw, 70vw" className="h-full" />
+            <PhotoTile photo={p} album="more" cursor="drag" sizes="(max-width: 640px) 96vw, 70vw" className="h-full" />
           </div>
         ))}
       </DragRail>
@@ -120,7 +120,7 @@ export function GANext() {
     <section aria-labelledby="ga-next-title" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a]">
         <div className="absolute inset-x-0 top-0 -z-10 h-[24rem] lg:h-[88%]">
-          <Image src="/images/gallery/conclave-02.webp" alt="" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="object-cover object-[50%_60%]" />
+          <Image src="/images/gallery/conclave-02.webp" alt="" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[50%_60%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/60 to-[#07070a]/40" />
         </div>
         <div className="gutter pb-10 pt-32 lg:pb-14 lg:pt-[26vh]">

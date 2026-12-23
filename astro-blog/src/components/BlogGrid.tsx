@@ -43,7 +43,7 @@ export default function BlogGrid({ posts, categories }: { posts: Post[]; categor
   return (
     <div className="gutter">
       <a href={`/blogs/${lead.slug}`} className="group grid overflow-hidden rounded-2xl border border-veil/15 bg-ink-2 transition-colors hover:border-veil/40 lg:grid-cols-2">
-        <span className="block overflow-hidden"><img src={lead.thumb} alt="" width={1200} height={675} fetchPriority="high" className="aspect-video size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></span>
+        <span className="block overflow-hidden"><img src={lead.thumb} srcSet={lead.thumbSet} sizes="(max-width: 1024px) 80vw, 60vw" alt="" width={1200} height={675} fetchPriority="high" className="aspect-video size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></span>
         <span className="flex flex-col p-6 sm:p-9">
           <Tag p={lead} />
           <span className="mt-4 block font-display text-[clamp(2rem,3.4vw,3.1rem)] leading-[0.95] tracking-wide text-bone transition-colors group-hover:text-crimson-2">{lead.title}</span>
@@ -72,7 +72,7 @@ export default function BlogGrid({ posts, categories }: { posts: Post[]; categor
         {cards.slice((now - 1) * PAGE_SIZE, now * PAGE_SIZE).map((p) => (
           <li key={p.slug}>
             <a href={`/blogs/${p.slug}`} className="group flex h-full flex-col rounded-2xl border border-veil/15 bg-ink-2 p-4 transition-colors hover:border-veil/40 sm:p-5">
-              <span className="block overflow-hidden rounded-lg"><img src={p.thumb} alt="" width={1200} height={675} loading="lazy" decoding="async" className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></span>
+              <span className="block overflow-hidden rounded-lg"><img src={p.thumb} srcSet={p.thumbSet} sizes="(max-width: 640px) 80vw, 30vw" alt="" width={1200} height={675} loading="lazy" decoding="async" className="aspect-video w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></span>
               <span className="mt-5 block"><Tag p={p} /></span>
               <span className="mt-2.5 block text-lg font-semibold leading-snug text-bone transition-colors group-hover:text-crimson-2">{p.title}</span>
               <span className="mt-2.5 line-clamp-3 text-base leading-relaxed text-mist">{p.excerpt}</span>

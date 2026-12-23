@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Ban, BookOpen, CalendarClock, Check, Mail, MessageCircle, PlayCircle, Repeat, X } from "lucide-react";
 import { crimson } from "@/components/home/sections/data";

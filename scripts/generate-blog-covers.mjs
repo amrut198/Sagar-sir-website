@@ -72,4 +72,6 @@ if (todo.length) {
   }
   await browser.close();
 }
+// Phones get a smaller copy of the thumbnail.
+for (const [slug] of covers) await sharp(file(`blog-thumbs/${slug}`)).resize(640).webp({ quality: 72, effort: 6 }).toFile(file(`blog-thumbs/${slug}-640`));
 console.log(`${todo.length} picture(s) drawn, ${jobs.length} in total.`);

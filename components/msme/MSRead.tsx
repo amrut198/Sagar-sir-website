@@ -22,7 +22,7 @@ export function MSStages() {
         {stages.map((s) => (
           <motion.li key={s.size} {...rise(0, 30)} className="overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:flex lg:min-h-[13.5rem]">
             <div className={`relative h-44 shrink-0 lg:h-auto ${s.w}`}>
-              <Image src={`/images/msme/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 110vw, 60vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
+              <Image src={`/images/msme/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
             </div>
             <div className="p-5 sm:p-7 lg:self-center">
               <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none tracking-wide text-bone">{s.size}</h3>
@@ -51,7 +51,7 @@ export function MSReport() {
   return (
     <section aria-label="A monthly report" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a]">
-        <Image src="/images/msme/calculator.webp" alt="" fill sizes="(max-width: 1024px) 200vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/calculator.webp" alt="" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/75" />
         <div className="gutter grid gap-8 py-12 text-paper lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
@@ -88,7 +88,7 @@ export function MSPrice() {
       <SectionHeading kicker="At the yearly rate meeting" title="When a Big Buyer Wants It Cheaper" aside={<p className="max-w-md text-base leading-relaxed text-mist">Large companies often ask suppliers to reduce prices every year, while material, power and wages keep going up. These four things help you hold your ground.</p>} />
       <div className="gutter relative">
         <motion.div {...rise(0, 40)} className="relative h-64 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-96 lg:absolute lg:inset-y-0 lg:left-[var(--gutter)] lg:h-auto lg:w-[46%]">
-          <Image src="/images/msme/press.webp" alt="An old green press in a workshop" fill sizes="(max-width: 1024px) 110vw, 60vw" quality={90} className="object-cover" />
+          <Image src="/images/msme/press.webp" alt="An old green press in a workshop" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover" />
         </motion.div>
         <ul className="relative mt-4 grid gap-3 lg:mt-0 lg:py-10">
           {guard.map((g, k) => (

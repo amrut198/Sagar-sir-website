@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -41,7 +41,7 @@ export function SAHero() {
   return (
     <section aria-labelledby="sa-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:items-end">
       <div className="relative h-[40svh] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-        <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, listening" fill preload sizes="(max-width: 1024px) 260vw, 130vw" quality={90} className="object-cover object-[64%_30%] lg:object-[92%_20%]" />
+        <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, listening" fill preload sizes="(max-width: 1024px) 187vw, 130vw" quality={90} className="object-cover object-[64%_30%] lg:object-[92%_20%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-35% lg:from-20% lg:to-75%" />
         <div aria-hidden className="absolute inset-y-0 right-0 hidden w-2/5 bg-gradient-to-l from-[#07070a]/90 to-transparent lg:block" />
         <div aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#07070a]/80 to-transparent" />
@@ -104,7 +104,7 @@ export function SAStuck() {
           <motion.li key={s.see} {...rise((k % 3) * 0.07, 40)} className={`${k === 0 ? "sm:col-span-2" : ""} ${s.cls}`}>
             <Link href={s.href} className="group block">
               <span className={`relative block overflow-hidden rounded-2xl ring-1 ring-white/10 ${s.h}`}>
-                <Image src={s.img} alt="" fill sizes={k < 2 ? "(max-width: 1024px) 130vw, 62vw" : "(max-width: 1024px) 110vw, 45vw"} quality={90} style={{ objectPosition: s.pos }} className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${k === 1 ? "brightness-150" : ""}`} />
+                <Image src={s.img} alt="" fill sizes={k < 2 ? "(max-width: 1024px) 96vw, 62vw" : "(max-width: 1024px) 96vw, 45vw"} quality={90} style={{ objectPosition: s.pos }} className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${k === 1 ? "brightness-150" : ""}`} />
               </span>
               <h3 className={`mt-4 font-display leading-[0.95] tracking-wide text-bone ${k < 2 ? "text-[clamp(2rem,3.4vw,3.4rem)]" : "text-[clamp(2rem,2.4vw,2.4rem)]"}`}>{s.see}</h3>
               <span className="mt-2 block max-w-lg text-base leading-relaxed text-mist">{s.cause}</span>
@@ -148,7 +148,7 @@ export function SATally() {
   return (
     <section aria-label="Where the customers went" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/msme/workshop.webp" alt="" fill sizes="(max-width: 1024px) 280vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/workshop.webp" alt="" fill sizes="(max-width: 1024px) 202vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/80" />
         <div className="gutter py-14 lg:py-24">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
@@ -248,7 +248,7 @@ export function SAStills() {
           <motion.li key={s.en} {...rise((k % 2) * 0.08, 40)} className={k === 0 ? "lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:items-end lg:gap-10" : ""}>
             <div className="bg-black py-5 ring-1 ring-white/10 sm:py-7">
               <div className={`relative isolate flex items-end justify-center overflow-hidden ${k === 0 ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[16/9]"}`}>
-                <Image src={s.img} alt="" fill sizes={k === 0 ? "(max-width: 1024px) 180vw, 75vw" : "(max-width: 1024px) 120vw, 60vw"} quality={90} style={{ objectPosition: s.pos }} className="-z-10 object-cover" />
+                <Image src={s.img} alt="" fill sizes={k === 0 ? "(max-width: 1024px) 130vw, 75vw" : "(max-width: 1024px) 96vw, 60vw"} quality={90} style={{ objectPosition: s.pos }} className="-z-10 object-cover" />
                 <span aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-gradient-to-t from-black/75 to-transparent" />
                 <h3 lang={lang} className={`px-3 pb-4 text-center font-bold leading-tight text-[#d9b46a] [text-shadow:0_2px_6px_#000,0_0_2px_#000] sm:pb-6 ${k === 0 ? "text-[clamp(2rem,4.2vw,4rem)]" : "text-[clamp(1.6rem,2.5vw,2.4rem)]"}`}>{lang === "mr" ? s.mr : s.en}</h3>
               </div>

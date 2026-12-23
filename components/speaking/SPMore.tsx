@@ -74,7 +74,7 @@ export function SPSteps() {
       <SectionHeading kicker="For organisers" title="From Request to Stage" />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative h-[13rem] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-[18rem] lg:h-auto lg:aspect-[1280/364]">
-          <Image src="/images/gallery/reci-08.webp" alt="Students and guests together after a session at NMIET, March 2026" fill sizes="(max-width: 1024px) 200vw, 96vw" quality={90} className="object-cover" />
+          <Image src="/images/gallery/reci-08.webp" alt="Students and guests together after a session at NMIET, March 2026" fill sizes="(max-width: 1024px) 144vw, 96vw" quality={90} className="object-cover" />
         </div>
       </motion.div>
       <div className="gutter relative mt-8 lg:mt-10">

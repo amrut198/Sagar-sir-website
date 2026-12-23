@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ChartNoAxesColumn, NotebookPen, Package, RotateCw, type LucideIcon } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -18,7 +18,7 @@ export function OPQuality() {
   return (
     <section aria-label="Quality checks" className="pt-20 lg:pt-24">
       <div className="relative h-64 sm:h-96 lg:h-[30rem]">
-        <Image src="/images/msme/welding.webp" alt="A welder at work, with sparks flying across a dark workshop" fill sizes="(max-width: 640px) 120vw, 100vw" quality={90} className="object-cover object-[50%_55%]" />
+        <Image src="/images/msme/welding.webp" alt="A welder at work, with sparks flying across a dark workshop" fill sizes="(max-width: 640px) 96vw, 100vw" quality={90} className="object-cover object-[50%_55%]" />
       </div>
       <div className="gutter mt-8 grid gap-8 lg:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
@@ -64,7 +64,7 @@ export function OPSuppliers() {
           <div>
             <figure>
               <div className="relative aspect-[16/10]">
-                <Image src="/images/gallery/conclave-01.webp" alt="Sagar Babar listening to another speaker on stage" fill sizes="(max-width: 1024px) 120vw, 48vw" quality={90} className="object-cover object-[60%_45%]" />
+                <Image src="/images/gallery/conclave-01.webp" alt="Sagar Babar listening to another speaker on stage" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[60%_45%]" />
               </div>
               <figcaption className="mt-2 text-sm text-mist">Sagar in a conversation on stage, Global Entrepreneurs Conclave, Dubai.</figcaption>
             </figure>
@@ -204,7 +204,7 @@ export function OPDashboard() {
         </div>
         <div className="flex flex-col">
           <div className="relative h-72 sm:h-96 lg:h-auto lg:min-h-[24rem] lg:flex-1">
-            <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 110vw, 48vw" quality={90} className="object-cover object-[50%_25%]" />
+            <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[50%_25%]" />
           </div>
           <h3 className="mt-6 text-lg font-semibold text-bone">How to read this one</h3>
           <p className="mt-2 text-base leading-relaxed text-bone/85">Sales went up and the money received went down, so customers now owe ₹12,800 more than last week. Four orders were late, against one. The owner has two jobs for Monday: call the people who owe him, and find out what happened to those four orders.</p>
@@ -224,7 +224,7 @@ export function OPBranch() {
       <SectionHeading kicker="Before you open a second one" title="Can the First Run Alone?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">A second branch doubles your problems before it doubles your profit. If two or three of these are missing, put them right first.</p>} />
       <div className="gutter grid gap-4 lg:grid-cols-2 lg:gap-6">
         <motion.div {...rise(0, 40)} className="relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper sm:p-9 lg:min-h-[38rem]">
-          <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit" fill sizes="(max-width: 1024px) 120vw, 60vw" quality={90} className="-z-10 object-cover object-[50%_12%]" />
+          <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-10 object-cover object-[50%_12%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 via-28% to-transparent to-60%" />
           <h3 className="font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-[0.9] tracking-wide">Your first branch</h3>
           <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/90">It should open, sell, collect and close for a week while your phone stays quiet. That week is the best proof that you are ready.</p>

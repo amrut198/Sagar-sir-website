@@ -3,14 +3,6 @@
 @source "../**/*.{astro,tsx,ts}";
 @source "../../../components/layout/*.tsx";
 
-:root {
-  --font-inter: "Inter Variable";
-  --font-manrope: "Manrope Variable";
-  --font-series-display: "Bebas Neue";
-  --font-series-sans: "Inter Variable";
-  --font-series-serif: "Instrument Serif";
-}
-
 /* The article body comes from Markdown, so it is styled by element. Sizes follow THEME.md: 16-18px copy in Inter, Bebas Neue headings. */
 .article {
   color: color-mix(in oklab, var(--bone) 86%, transparent);

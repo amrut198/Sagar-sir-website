@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { ArrowRight, Banknote, Boxes, CalendarClock, Check, CircleAlert, Clock3, HandCoins, Landmark, ListChecks, MessageCircle, Minus, Percent, PiggyBank, ReceiptText, Scale, Trash2, TriangleAlert, UserRound, Wallet, type LucideIcon } from "lucide-react";
 import { useDesktopLayout } from "@/components/home/fx";
@@ -78,7 +78,7 @@ export function FIHero() {
           ))}
           <a href="#four-questions" className="group relative block aspect-[4/5] overflow-hidden rounded-2xl text-paper ring-1 ring-white/15 transition duration-500 hover:ring-white/30 lg:aspect-[3/4]">
             <span className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
-              <Image src="/images/course-linkedin.webp" alt="Sagar Babar in the office" fill preload sizes="(max-width: 1024px) 120vw, 48vw" quality={90} className="object-cover object-[36%_30%]" />
+              <Image src="/images/course-linkedin.webp" alt="Sagar Babar in the office" fill preload sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[36%_30%]" />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/80 via-40% to-transparent to-75%" />
               <span aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/80 to-transparent" />
             </span>
@@ -117,7 +117,7 @@ export function FIFour() {
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <figure className="lg:sticky lg:top-28 lg:self-start">
           <motion.div className="relative aspect-[16/11] overflow-hidden rounded-2xl ring-1 ring-white/10 lg:aspect-[4/5]" initial={{ clipPath: reduced ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)" }} whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: 1.1, ease: EASE }}>
-            <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling, arms folded" fill sizes="(max-width: 1024px) 120vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
+            <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling, arms folded" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
           </motion.div>
           <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-veil/10 pt-4">
             <span className="font-display text-2xl leading-none tracking-wide text-bone">Sagar Babar</span>
@@ -335,7 +335,7 @@ function QuestionCard({ d, i, n, progress, stack }: { d: Question; i: number; n:
     <li className="lg:sticky" style={{ top: `calc(6.5rem + ${i * 1.4}rem)` }}>
       <motion.article style={stack ? { scale, transformOrigin: "50% 0%" } : undefined} className="relative grid overflow-hidden rounded-2xl bg-[#0b0a0d] ring-1 ring-white/10 lg:h-[min(36rem,calc(100svh-9rem))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:shadow-[0_-24px_50px_-20px_rgba(0,0,0,0.7)]">
         <div className="relative h-[23rem] overflow-hidden lg:order-last lg:h-auto">
-          <Image src={d.img.src} alt={d.img.alt} fill sizes="(max-width: 1024px) 220vw, 90vw" quality={90} className="object-cover" style={{ objectPosition: d.img.pos }} />
+          <Image src={d.img.src} alt={d.img.alt} fill sizes="(max-width: 1024px) 158vw, 90vw" quality={90} className="object-cover" style={{ objectPosition: d.img.pos }} />
           <span aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(to top, #07070a 0%, ${d.palette.from}e6 28%, transparent 62%)` }} />
           <div className="absolute inset-x-0 bottom-0 p-5 text-paper sm:p-7">
             <p className="text-sm font-semibold text-paper/85">{d.over}</p>
@@ -411,7 +411,7 @@ export function FIDecisions() {
             <div className="relative z-10 h-[90%] min-w-0 flex-1 overflow-hidden rounded-xl bg-[#07070a] text-paper ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 lg:shadow-[-12px_0_30px_rgba(0,0,0,0.6)]">
               <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
                 <span className="absolute inset-x-0 top-0 h-[74%]">
-                  <Image src={`/images/${d.img}.webp`} alt="" fill sizes="(max-width: 1024px) 110vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: d.pos }} />
+                  <Image src={`/images/${d.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: d.pos }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/60 via-25% to-transparent to-55%" />
                 </span>
               </span>

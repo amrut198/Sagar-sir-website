@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { Building2, FileCheck, MessagesSquare, NotebookPen, UserCheck, UserCog, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -53,7 +53,7 @@ export function MIDecide() {
           </motion.div>
           <motion.div {...rise(0, 40)} className="mt-7 grid overflow-hidden rounded-2xl ring-1 ring-veil/10 lg:mt-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <div className="relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden p-6 text-paper sm:p-8">
-              <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 270vw, 115vw" quality={90} className="-z-20 object-cover object-[65%_50%]" />
+              <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 194vw, 115vw" quality={90} className="-z-20 object-cover object-[65%_50%]" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-12% via-[#07070a]/75 via-36% to-transparent to-62%" />
               <p className="text-base font-semibold text-paper/90">An example from a small restaurant</p>
               <p className="mt-1 font-display text-[clamp(3rem,4.7vw,4.6rem)] leading-[0.9] tracking-wide">₹120 to ₹135</p>
@@ -135,7 +135,7 @@ export function MIWeek() {
         </div>
         <motion.div {...rise(0.1, 40)} className="flex flex-col">
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-auto lg:min-h-[24rem] lg:flex-1">
-            <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 110vw, 48vw" quality={90} className="object-cover object-[50%_22%]" />
+            <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[50%_22%]" />
           </div>
           <p className="mt-5 text-base leading-relaxed text-mist"><span className="font-semibold text-bone">The list is uncomfortable, and that is why it helps.</span> Two hours of planning in a week of seventy explains why the same problems keep coming back. This owner protects four hours a week for planning and hands over two kinds of admin work. Within three months there is less firefighting, because problems are noticed earlier.</p>
         </motion.div>

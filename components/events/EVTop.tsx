@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { crimson } from "@/components/home/sections/data";
@@ -25,7 +25,7 @@ export function EVHero() {
     <section aria-labelledby="events-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-end">
       <div className="relative h-[19rem] sm:h-[26rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
         <motion.div className="absolute inset-0" initial={{ scale: reduced ? 1 : 1.08 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }}>
-          <Image src={photo("conclave-02")} alt="A full hall of founders at the Global Entrepreneurs Conclave in Dubai" fill preload sizes="(max-width: 1024px) 150vw, 100vw" quality={90} className="object-cover object-[40%_60%]" />
+          <Image src={photo("conclave-02")} alt="A full hall of founders at the Global Entrepreneurs Conclave in Dubai" fill preload sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[40%_60%]" />
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-60% lg:from-10% lg:via-[#07070a]/75 lg:via-50% lg:to-[#07070a]/20 lg:to-100%" />
       </div>
@@ -118,7 +118,7 @@ export function EVFormats() {
         {formats.map((f, k) => (
           <li key={f.name} className={`relative h-[21rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:h-full lg:min-w-0 lg:basis-0 ${k === i ? "lg:grow-[3]" : "lg:grow"}`}>
             <button type="button" aria-pressed={k === i} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)} className="absolute inset-0 size-full text-left max-lg:pointer-events-none">
-              <Image src={photo(f.img)} alt="" fill sizes="(max-width: 1024px) 120vw, 55vw" quality={90} style={{ objectPosition: f.pos }} className="object-cover" />
+              <Image src={photo(f.img)} alt="" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} style={{ objectPosition: f.pos }} className="object-cover" />
               <span aria-hidden className={`absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10 transition-colors duration-500 ${k === i ? "" : "lg:bg-black/35"}`} />
               <span className="absolute inset-x-0 bottom-0 block p-5 xl:p-7">
                 <span className={`block font-display leading-[0.9] tracking-wide ${k === i ? "text-[clamp(2.6rem,4.6vw,4.6rem)] lg:whitespace-nowrap" : "text-[2.6rem] lg:text-[clamp(1.6rem,2.6vw,2.8rem)]"}`}>{f.name}</span>
@@ -153,7 +153,7 @@ export function EVPast() {
         {past.map((p, k) => (
           <motion.div key={p.place} {...rise((k % 3) * 0.08, 40)} className={`h-[17rem] sm:h-[22rem] lg:h-auto lg:min-h-[18rem] ${p.span}`}>
             <Link href={p.href} className="group relative block size-full overflow-hidden rounded-2xl text-paper ring-1 ring-white/10">
-              <Image src={photo(p.img)} alt={`${p.place}: ${p.line}`} fill sizes={k % 3 ? "(max-width: 1024px) 110vw, 42vw" : "(max-width: 1024px) 110vw, 96vw"} quality={90} style={{ objectPosition: p.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+              <Image src={photo(p.img)} alt={`${p.place}: ${p.line}`} fill sizes={k % 3 ? "(max-width: 1024px) 96vw, 42vw" : "(max-width: 1024px) 96vw, 96vw"} quality={90} style={{ objectPosition: p.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-transparent" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 lg:p-7">
                 <span>

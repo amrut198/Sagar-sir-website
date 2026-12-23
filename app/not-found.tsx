@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowUpRight, GraduationCap, House, LogIn, Mail, UserRound, type LucideIcon } from "lucide-react";
 import SeriesRoot from "@/components/home/SeriesRoot";
 

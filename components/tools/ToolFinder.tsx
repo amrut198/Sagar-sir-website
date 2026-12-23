@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight, Search } from "lucide-react";
 import { groups, tools } from "./registry";
 

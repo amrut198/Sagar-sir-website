@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { useLanguage } from "@/app/i18n";
 import CurrentYear from "@/components/layout/CurrentYear";
 import { ACCESS_COURSES_URL, footerGroups, socialLinks } from "@/lib/navigation";
@@ -43,8 +43,8 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-6">
           <div className="space-y-6 md:col-span-2">
             <Link href="/" aria-label="go home" className="block size-fit">
-              <Image src="/logo-white.png" alt="Sagar Babar" width={868} height={324} className="h-16 w-auto light:hidden" />
-              <Image src="/logo-black.png" alt="Sagar Babar" width={793} height={315} className="hidden h-16 w-auto light:block" />
+              <Image src="/images/logo-white-small.webp" alt="Sagar Babar" width={868} height={324} className="h-16 w-auto light:hidden" />
+              <Image src="/images/logo-black-small.webp" alt="Sagar Babar" width={793} height={315} className="hidden h-16 w-auto light:block" />
             </Link>
 
             <p className={`text-balance text-base ${MUTED}`}>

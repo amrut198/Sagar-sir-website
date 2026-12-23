@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { Check } from "lucide-react";
 import { CourseArt } from "@/components/home/sections/CoursePoster";
 import { courses } from "@/components/home/sections/data";

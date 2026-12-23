@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { animate, motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
 import { BookOpen, Check, ClipboardCheck, EyeOff, Info, Play, RotateCw, Target, Timer, TrendingDown, UserCog, Users } from "lucide-react";
 import { crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";

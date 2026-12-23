@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -18,7 +18,7 @@ export function MIHero() {
     <section aria-labelledby="mi-title" className="relative">
       <motion.figure className="relative mt-20 h-[17rem] sm:h-[26rem] lg:h-[max(20rem,calc(100svh-21.5rem))]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, ease: EASE }}>
         <div className="absolute inset-0 overflow-hidden [mask-image:linear-gradient(to_top,transparent_4%,black_48%)]">
-          <Image src="/images/course-s1.webp" alt="Sagar Babar laughing in conversation on an MEDC stage" fill preload sizes="(max-width: 1024px) 190vw, 100vw" quality={90} className="object-cover object-[24%_30%] sm:object-[50%_24%]" />
+          <Image src="/images/course-s1.webp" alt="Sagar Babar laughing in conversation on an MEDC stage" fill preload sizes="(max-width: 1024px) 137vw, 100vw" quality={90} className="object-cover object-[24%_30%] sm:object-[50%_24%]" />
         </div>
       </motion.figure>
       <div className="gutter relative -mt-10 sm:-mt-16">
@@ -93,7 +93,7 @@ export function MIFear() {
       <SectionHeading kicker="Ten minutes and a sheet of paper" title="“I Am Scared to Start”" />
       <div className="gutter grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
         <motion.div {...rise(0, 30)} className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9] lg:sticky lg:top-28 lg:aspect-[4/5] lg:self-start">
-          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar standing in a garden" fill sizes="(max-width: 1024px) 110vw, 40vw" quality={90} className="object-cover object-[52%_16%]" />
+          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar standing in a garden" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[52%_16%]" />
         </motion.div>
         <div>
           <motion.p {...rise()} className="max-w-2xl text-base leading-relaxed text-mist">
@@ -138,7 +138,7 @@ export function MILimit() {
       <SectionHeading kicker="An example from Thane" title="Decide What You Can Afford to Lose" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Most people ask how much they can make. Try the other question first: how much can I lose and still be fine? Careful people often start the same month they answer it.</p>} />
       <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-72 sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[68%]">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 130vw, 80vw" quality={90} className="object-cover object-[25%_30%] lg:object-[0%_40%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 96vw, 80vw" quality={90} className="object-cover object-[25%_30%] lg:object-[0%_40%]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-40% lg:bg-[linear-gradient(to_right,#07070a,transparent_34%)]" />
         </div>
         <div className="gutter pb-12 pt-2 lg:w-[46%] lg:py-20 lg:pr-0">

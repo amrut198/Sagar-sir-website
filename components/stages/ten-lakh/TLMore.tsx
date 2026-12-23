@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, BellRing, Check, Hand, NotebookPen, Timer, UserCheck, Wallet, type LucideIcon } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -64,7 +64,7 @@ export function TLSalary() {
           </motion.div>
         </div>
         <motion.div {...rise(0.1, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9] lg:aspect-auto lg:min-h-[34rem]">
-          <Image src="/images/course-bundle.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 110vw, 48vw" quality={90} className="object-cover object-[34%_35%]" />
+          <Image src="/images/course-bundle.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[34%_35%]" />
         </motion.div>
       </div>
     </section>
@@ -90,7 +90,7 @@ export function TLBack() {
         slides={back.map((r, i) => (
           <article key={r.k} className="group relative aspect-[4/5] w-[84vw] shrink-0 overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25 sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[44vw] xl:w-[40vw]">
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
-              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
+              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
             </div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 via-38% to-black/10" />
             <span aria-hidden className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold sm:right-7 sm:top-7">{String(i + 1).padStart(2, "0")}</span>
@@ -181,7 +181,7 @@ export function TLNext() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#07070a] text-paper">
           <div className="relative h-64 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[68%]">
-            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office, with staff at work behind him" fill sizes="(max-width: 1024px) 140vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
+            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office, with staff at work behind him" fill sizes="(max-width: 1024px) 101vw, 75vw" quality={90} className="object-cover object-[34%_20%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-40% lg:bg-[linear-gradient(to_left,#07070a_2%,rgba(7,7,10,0.7)_28%,transparent_58%)]" />
           </div>
           <div className="p-6 sm:p-9 lg:ml-auto lg:w-[47%] lg:py-12 lg:pr-12">
@@ -225,7 +225,7 @@ export function TLCourse() {
             <Link href="/courses/business-1.0" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-blaze-deep">VIEW THE COURSE <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
           <div className="relative h-72 sm:h-96 lg:h-auto">
-            <Image src="/images/sagar-about.webp" alt="" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} className="object-cover object-[45%_25%]" />
+            <Image src="/images/sagar-about.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[45%_25%]" />
           </div>
         </motion.div>
         <motion.figure {...rise()} className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">

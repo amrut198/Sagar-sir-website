@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import PanchayatNocApp from "@/components/templates/apps/PanchayatNocApp";
 import TemplatePage, { templateMetadata } from "@/components/templates/TemplatePage";
 import { Table } from "@/components/tools/Prose";

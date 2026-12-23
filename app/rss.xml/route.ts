@@ -1,6 +1,8 @@
 import { blogPosts } from "@/lib/blog-posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
+export const dynamic = "force-static";
+
 type FeedItem = { title: string; path: string; description: string; published: string };
 
 const items: FeedItem[] = blogPosts;

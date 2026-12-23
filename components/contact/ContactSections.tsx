@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowRightCircle, Plus, ShieldAlert, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";

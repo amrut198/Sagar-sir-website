@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
@@ -16,7 +16,7 @@ export function OPHero() {
   return (
     <section aria-labelledby="op-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:h-[clamp(44rem,100svh,58rem)]">
       <motion.div className="relative mt-20 h-80 [clip-path:polygon(0_0,100%_0,100%_78%,0_100%)] sm:h-[30rem] lg:absolute lg:inset-y-0 lg:right-0 lg:mt-0 lg:h-auto lg:w-[62%] lg:[clip-path:polygon(34%_0,100%_0,100%_100%,0_100%)]" initial={{ opacity: 0, x: reduced ? 0 : 80 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1.2, ease: EASE }}>
-        <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting back in a chair by the window" fill preload sizes="(max-width: 1024px) 150vw, 90vw" quality={90} className="object-cover object-[16%_40%] lg:object-[8%_50%]" />
+        <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting back in a chair by the window" fill preload sizes="(max-width: 1024px) 108vw, 90vw" quality={90} className="object-cover object-[16%_40%] lg:object-[8%_50%]" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#07070a]/70 to-transparent to-25%" />
       </motion.div>
       <motion.span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] origin-top bg-crimson [clip-path:polygon(34%_0,34.7%_0,0.7%_100%,0_100%)] lg:block" initial={{ opacity: 0, scaleY: reduced ? 1 : 0 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ duration: 1.1, delay: reduced ? 0 : 0.5, ease: EASE }} />
@@ -63,7 +63,7 @@ export function OPTest() {
       <div className="gutter">
         <div className="relative overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper ring-1 ring-white/10">
           <div className="relative h-56 sm:h-80 lg:h-[24rem]">
-            <div className="absolute inset-y-0 left-[-28%] w-[128%]"><Image src="/images/course-s4.webp" alt="Sagar Babar at his desk with his hands folded" fill sizes="(max-width: 1024px) 200vw, 125vw" quality={90} className="object-cover object-[61%_18%]" /></div>
+            <div className="absolute inset-y-0 left-[-28%] w-[128%]"><Image src="/images/course-s4.webp" alt="Sagar Babar at his desk with his hands folded" fill sizes="(max-width: 1024px) 144vw, 125vw" quality={90} className="object-cover object-[61%_18%]" /></div>
             <div aria-hidden className="absolute inset-0 grid grid-cols-3">
               {testDays.map((d, i) => (
                 <motion.span key={d.d} className={`border-white/30 ${i ? "border-l" : ""} ${d.shade}`} initial={{ opacity: reduced ? 1 : 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 1, delay: reduced ? 0 : 0.3 + i * 0.35 }} />
@@ -206,7 +206,7 @@ export function OPChecklist() {
     <section aria-label="A closing checklist" className="mt-20 bg-[#0c0906] text-paper lg:mt-24">
       <div className="relative lg:min-h-[46rem]">
         <div className="relative h-64 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[44%]">
-          <Image src="/images/msme/chair.webp" alt="An empty chair in a dark room, with the last light coming through a door" fill sizes="(max-width: 1024px) 110vw, 48vw" quality={90} className="object-cover object-[50%_62%]" />
+          <Image src="/images/msme/chair.webp" alt="An empty chair in a dark room, with the last light coming through a door" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[50%_62%]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0c0906] to-transparent to-35% lg:bg-gradient-to-l" />
         </div>
         <div className="gutter relative flex pb-14 pt-6 lg:min-h-[46rem] lg:items-center lg:justify-end lg:py-20">

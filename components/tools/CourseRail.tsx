@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { CourseArt } from "@/components/home/sections/CoursePoster";
 import { courses } from "@/components/home/sections/data";
 import { ubEnrolUrl } from "@/components/course-page/bundle";

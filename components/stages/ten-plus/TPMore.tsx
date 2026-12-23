@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -28,7 +28,7 @@ export function TPTeam() {
       <div className="gutter">
         <ol className="grid gap-px overflow-hidden rounded-2xl bg-veil/10 sm:grid-cols-2 lg:grid-cols-3">
           <li aria-hidden className="relative min-h-[18rem] sm:min-h-[20rem]">
-            <Image src="/images/sagar-office-team.webp" alt="" fill sizes="(max-width: 640px) 160vw, (max-width: 1024px) 90vw, 60vw" quality={90} className="object-cover object-[30%_20%]" />
+            <Image src="/images/sagar-office-team.webp" alt="" fill sizes="(max-width: 640px) 115vw, (max-width: 1024px) 90vw, 60vw" quality={90} className="object-cover object-[30%_20%]" />
           </li>
           {agenda.map((a, i) => (
             <motion.li key={a.k} {...rise(i * 0.06)} className="group flex flex-col bg-ink-2 p-6 transition-colors duration-500 hover:bg-ink-3 sm:p-7">
@@ -58,7 +58,7 @@ export function TPPlan() {
       <SectionHeading kicker="The owner’s own homework" title="Three Years on One Page" />
       <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-72 sm:h-[26rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 160vw, 100vw" quality={90} className="object-cover object-[28%_30%] lg:object-[50%_22%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 115vw, 100vw" quality={90} className="object-cover object-[28%_30%] lg:object-[50%_22%]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-50% lg:from-25% lg:via-[#07070a]/85 lg:via-45% lg:to-70%" />
         </div>
         <div className="gutter pb-10 lg:flex lg:min-h-[46rem] lg:flex-col lg:justify-end lg:pb-14">
@@ -95,7 +95,7 @@ export function TPFamily() {
       <motion.ol {...rise(0, 40)} className="gutter flex flex-col gap-3 lg:h-[31rem] lg:flex-row">
         {years.map((s, i) => (
           <li key={s.k} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} className={`relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none lg:min-h-0 lg:basis-0 ${on === i ? "lg:grow-[2.6]" : "lg:grow"}`}>
-            <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
+            <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-28% via-[#07070a]/80 via-46% to-transparent to-66%" />
             <div className="p-6">
               <p className="w-max rounded bg-crimson px-2.5 py-0.5 text-base font-semibold text-white">{s.y}</p>
@@ -182,7 +182,7 @@ export function TPHelp() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-64 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[66%]">
-            <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 200vw, 100vw" quality={90} className="object-cover object-[22%_30%]" />
+            <Image src="/images/course-s1.webp" alt="Sagar Babar in conversation on an MEDC stage" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[22%_30%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-l lg:to-60%" />
           </div>
           <div className="px-6 pb-8 pt-2 sm:px-9 lg:ml-[52%] lg:py-14 lg:pr-12">

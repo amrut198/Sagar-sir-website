@@ -46,7 +46,7 @@ export default function DIHero() {
 
         <motion.div {...rise(0.2)} className="overflow-hidden rounded-2xl ring-1 ring-veil/15">
           <div className="relative h-56 sm:h-72 lg:h-[min(17rem,34svh)]">
-            <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk" fill preload sizes="(max-width: 1024px) 110vw, 60vw" quality={90} className="object-cover object-[50%_24%]" />
+            <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk" fill preload sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[50%_24%]" />
           </div>
           <div aria-live="polite" className="bg-crimson p-6 text-white sm:p-8">
             <p className="text-lg font-semibold">{o.name} office{o.old ? `, earlier ${o.old}` : ""}</p>

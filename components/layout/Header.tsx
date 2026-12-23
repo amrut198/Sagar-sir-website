@@ -2,11 +2,10 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { usePathname } from "next/navigation";
 import { ArrowRightCircle, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
-import { cn } from "@/lib/utils";
 import { onModeChange, setMode, useMode } from "@/lib/theme";
 import { ACCESS_COURSES_URL, headerMenus, type NavColumn, type NavLink } from "@/lib/navigation";
 
@@ -21,9 +20,9 @@ const triggerClass =
 function LangToggle({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLanguage();
   const seg = (active: boolean) =>
-    cn("rounded-full px-2.5 py-1 font-heading text-xs font-normal transition", active ? "bg-[#e5132b] text-white" : "text-current opacity-70 hover:opacity-100");
+    `rounded-full px-2.5 py-1 font-heading text-xs font-normal transition ${active ? "bg-[#e5132b] text-white" : "text-current opacity-70 hover:opacity-100"}`;
   return (
-    <div className={cn("flex items-center rounded-full border p-0.5", className)} role="group" aria-label="Language">
+    <div className={`flex items-center rounded-full border p-0.5 ${className}`} role="group" aria-label="Language">
       <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} className={seg(lang === "en")}>
         EN
       </button>
@@ -34,7 +33,7 @@ function LangToggle({ className = "" }: { className?: string }) {
   );
 }
 
-function ThemeToggle({ className = "" }: { className?: string }) {
+function ThemeToggle({ className = "size-9" }: { className?: string }) {
   const { t } = useLanguage();
   const mode = useMode();
   const next = mode === "light" ? "dark" : "light";
@@ -44,11 +43,11 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       onClick={() => setMode(next)}
       aria-label={t(next === "light" ? "Switch to light mode" : "Switch to dark mode")}
       title={t(next === "light" ? "Light mode" : "Dark mode")}
-      className={cn(
-        "grid size-9 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:bg-white/10",
+      className={[
+        "grid place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:bg-white/10",
         "[[data-theme=light]_&]:border-slate-300 [[data-theme=light]_&]:bg-transparent [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5",
         className,
-      )}
+        ].join(" ")}
     >
       {mode === "light" ? <Moon className="size-4" aria-hidden /> : <Sun className="size-4" aria-hidden />}
     </button>
@@ -61,7 +60,7 @@ function NavLinkItem({ item, tone }: { item: NavLink; tone: string }) {
   return (
     <li>
       <Link href={item.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 rounded-lg p-2 transition-colors hover:bg-veil/[0.06]">
-        <div className={cn("relative flex size-9 items-center justify-center rounded-full", tone)}>
+        <div className={`relative flex size-9 items-center justify-center rounded-full ${tone}`}>
           <Icon className="size-[18px]" strokeWidth={2} aria-hidden />
         </div>
         <div className="space-y-0.5">
@@ -144,7 +143,7 @@ function MobileNav() {
                       return (
                         <li key={link.href}>
                           <Link href={link.href} className="group/item grid grid-cols-[auto_1fr] items-center gap-2.5 px-4 py-2 transition-colors hover:bg-veil/[0.06]">
-                            <span className={cn("flex size-8 items-center justify-center rounded-full", iconClass(ci, row))}>
+                            <span className={`flex size-8 items-center justify-center rounded-full ${iconClass(ci, row)}`}>
                               <Icon className="size-4" strokeWidth={2} aria-hidden />
                             </span>
                             <span className="font-heading text-base font-normal">{t(link.name)}</span>
@@ -257,12 +256,12 @@ export default function Header() {
   return (
     <header id="site-header" className="sb-header-frost font-heading pointer-events-none fixed inset-x-0 top-0 z-[70] border-white/10 px-4 lg:border-b lg:px-14">
       <div
-        className={cn(
+        className={[
           "group/nav pointer-events-auto relative z-[70] mx-auto h-14 w-full max-w-[95%] lg:h-20",
           "transition-[height,background-color,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "max-lg:mt-4 max-lg:rounded-2xl max-lg:shadow-sm",
-          "max-lg:has-[:checked]:h-[calc(100vh-2rem)] max-lg:has-[:checked]:overflow-hidden max-lg:has-[:checked]:rounded-2xl max-lg:has-[:checked]:bg-ink-2 max-lg:has-[:checked]:shadow-lg",
-        )}
+          "max-lg:has-[:checked]:h-[calc(100vh-2rem)] max-lg:has-[:checked]:overflow-hidden max-lg:has-[:checked]:bg-ink-2 max-lg:has-[:checked]:shadow-lg",
+        ].join(" ")}
       >
         <input type="checkbox" id="mobile-nav-toggle" aria-label="Toggle navigation menu" className="peer sr-only !absolute lg:hidden" />
 
@@ -270,7 +269,7 @@ export default function Header() {
           <div className="relative flex items-center justify-between max-lg:h-14 max-lg:flex-wrap lg:h-full">
             <Link href="/" aria-label="home" className="flex shrink-0 items-center">
               <Image
-                src="/logo-white.png"
+                src="/images/logo-white-small.webp"
                 alt="Sagar Babar"
                 width={868}
                 height={324}
@@ -278,7 +277,7 @@ export default function Header() {
                 className="sb-logo-white h-9 w-auto lg:h-12 [[data-theme=light]_&]:hidden"
               />
               <Image
-                src="/logo-black.png"
+                src="/images/logo-black-small.webp"
                 alt="Sagar Babar"
                 width={868}
                 height={324}

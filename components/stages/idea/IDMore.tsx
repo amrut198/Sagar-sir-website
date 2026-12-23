@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
@@ -121,7 +121,7 @@ export function IDNext() {
       <SectionHeading kicker="Stage 2: ₹0 to ₹10 lakh" title="After the First Ten Customers" />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative h-64 overflow-hidden rounded-2xl sm:h-96 lg:h-[min(30rem,60vh)]">
-          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 150vw, 96vw" quality={90} className="object-cover object-[25%_30%] lg:object-[50%_32%]" />
+          <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by a window" fill sizes="(max-width: 1024px) 108vw, 96vw" quality={90} className="object-cover object-[25%_30%] lg:object-[50%_32%]" />
         </div>
       </motion.div>
       <ul className="gutter mt-8 grid gap-x-10 gap-y-7 lg:grid-cols-3">

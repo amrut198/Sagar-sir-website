@@ -1,0 +1,5 @@
+/* The Next.js pages. The blog imports globals.css by itself, so it does not carry the classes of every page. */
+@import "./globals.css";
+@source "./**/*.tsx";
+@source "../components/**/*.{ts,tsx}";
+@source "../lib/**/*.{ts,tsx}";

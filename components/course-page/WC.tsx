@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Mail, RotateCcw, User, UserCheck, Users } from "lucide-react";
 import { courses, crimson } from "@/components/home/sections/data";

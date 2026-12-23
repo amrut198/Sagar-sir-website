@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, CalendarCheck, HandCoins, Repeat, Tag, TentTree, TrendingDown, UserMinus, type LucideIcon } from "lucide-react";
 import { crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";

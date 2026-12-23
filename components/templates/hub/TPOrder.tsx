@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { useInView } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import MiniPaper from "../MiniPaper";

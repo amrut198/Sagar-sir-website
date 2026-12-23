@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";

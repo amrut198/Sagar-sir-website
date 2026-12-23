@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion, useInView } from "motion/react";
 import { Check } from "lucide-react";
 import { courses } from "@/components/home/sections/data";

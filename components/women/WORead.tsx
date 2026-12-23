@@ -54,7 +54,7 @@ export function WOGroup() {
     <section aria-label="Running a bachat gat business" className="pt-16 lg:pt-28">
       <div className="gutter relative lg:min-h-[44rem]">
         <motion.div {...rise(0, 40)} className="relative h-80 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-[30rem] lg:absolute lg:right-[var(--gutter)] lg:top-0 lg:h-full lg:w-[38%]">
-          <Image src="/images/women/mehndi.webp" alt="Two hands with mehndi, held open together" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} className="object-cover object-[50%_45%]" />
+          <Image src="/images/women/mehndi.webp" alt="Two hands with mehndi, held open together" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[50%_45%]" />
         </motion.div>
         <div className="relative mt-7 lg:mt-0 lg:w-[72%] lg:pt-10">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">For self-help groups</p>

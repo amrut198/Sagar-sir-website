@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Check, Mail, RotateCcw, X } from "lucide-react";
 import { gold } from "@/components/home/sections/data";
@@ -160,7 +160,7 @@ export function EVHost() {
     <section aria-labelledby="ev-host-title" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-[15rem] sm:h-[22rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-          <Image src="/images/gallery/reci-02.webp" alt="The launch of the Rural Entrepreneur's Connect Initiative on stage" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[50%_45%]" />
+          <Image src="/images/gallery/reci-02.webp" alt="The launch of the Rural Entrepreneur's Connect Initiative on stage" fill sizes="(max-width: 1024px) 96vw, 100vw" quality={90} className="object-cover object-[50%_45%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent lg:from-[#07070a] lg:from-25% lg:via-[#07070a]/85 lg:via-60% lg:to-[#07070a]/20" />
         </div>
         <motion.div {...rise()} className="gutter relative -mt-8 pb-10 lg:mt-0 lg:pb-16 lg:pt-[20rem]">

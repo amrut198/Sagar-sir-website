@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight, Check, CloudFog, Dices, Layers, RotateCw, Timer, X, type LucideIcon } from "lucide-react";
 import { courses, crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";

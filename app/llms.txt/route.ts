@@ -3,6 +3,8 @@ import { tools } from "@/components/tools/registry";
 import { blogPosts } from "@/lib/blog-posts";
 import { CONTACT_EMAIL, COURSE_PLATFORM_URL, SITE_URL, SOCIAL_PROFILES } from "@/lib/site-config";
 
+export const dynamic = "force-static";
+
 // llms.txt (https://llmstxt.org): a plain-text guide for AI assistants. List only pages that exist.
 const body = `# Sagar Babar
 

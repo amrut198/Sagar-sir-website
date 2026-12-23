@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ArrowUpRight, CalendarCheck, ChartNoAxesColumn, Check, FileText, Hourglass, ListChecks, LogOut, MessageCircleWarning, Trophy, X } from "lucide-react";
 import { Tile, useCycle } from "@/components/growth/GTop";
@@ -47,7 +47,7 @@ export function TEWhy() {
       <div className="gutter mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
         <motion.div {...rise(0, 40)} className="relative mx-auto h-80 w-full max-w-md sm:h-[26rem] lg:order-2 lg:h-[33rem] lg:max-w-none">
           <span aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.5),rgba(229,19,43,0.14)_55%,transparent)] light:opacity-50" />
-          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 110vw, 42vw" quality={90} className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_2%,black_35%)]" />
+          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 42vw" quality={90} className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_2%,black_35%)]" />
         </motion.div>
         <ul className="grid content-center gap-6 sm:grid-cols-3 lg:order-1 lg:grid-cols-1 lg:gap-9">{[0, 1, 2].map((i) => <Reason key={i} i={i} />)}</ul>
         <ul className="grid content-center gap-6 sm:grid-cols-3 lg:order-3 lg:grid-cols-1 lg:gap-9">{[3, 4, 5].map((i) => <Reason key={i} i={i} right />)}</ul>
@@ -103,7 +103,7 @@ export function TEDelegate() {
               <motion.div id={`te-abc-${a.l}`} inert={!on} className="overflow-hidden" initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} transition={{ duration: reduced ? 0 : 0.55, ease: EASE }}>
                 <div className="flex flex-col gap-5 pb-8 md:flex-row md:items-center md:gap-10 md:pl-[5.5rem]">
                   <div className="relative aspect-[16/10] w-full max-w-md shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15 lg:max-w-[27rem]">
-                    <Image src={`/images/${a.img}.webp`} alt={a.alt} fill sizes="(max-width: 768px) 120vw, 760px" quality={90} className="object-cover" style={{ objectPosition: a.pos }} />
+                    <Image src={`/images/${a.img}.webp`} alt={a.alt} fill sizes="(max-width: 768px) 96vw, 760px" quality={90} className="object-cover" style={{ objectPosition: a.pos }} />
                   </div>
                   <div className="max-w-2xl">
                     <p className="inline-flex rounded px-2.5 py-1 text-sm font-bold text-[#0b0a0d]" style={{ background: c }}>{a.tag}</p>

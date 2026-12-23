@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Mic } from "lucide-react";
 import { caseStudies, caseStudiesIntro } from "./data";

@@ -1,17 +1,12 @@
 ---
 // The site's own header, footer and theme around every blog page, plus the SEO tags.
-import "@fontsource-variable/inter";
-import "@fontsource-variable/manrope";
-import "@fontsource/bebas-neue/latin-400.css";
-import "@fontsource/instrument-serif/latin-400.css";
-import "@fontsource/instrument-serif/latin-400-italic.css";
 import "@blog/styles/blog.css";
 import { SiteFooter, SiteHeader } from "@blog/components/SiteChrome";
 import { SITE_NAME, SITE_URL, SOCIAL_PROFILES, absoluteUrl } from "@/lib/site-config";
 import { themeInitScript } from "@/lib/theme";
 
-type Props = { path: string; preload?: string; title: string; description: string; image?: string; type?: "website" | "article"; published?: string; section?: string; graph: object[] };
-const { path, preload, title, description, image = "/og-sagar-babar.jpg", type = "website", published, section, graph } = Astro.props;
+type Props = { path: string; preload?: string; preloadSet?: string; preloadSizes?: string; title: string; description: string; image?: string; type?: "website" | "article"; published?: string; section?: string; graph: object[] };
+const { path, preload, preloadSet, preloadSizes, title, description, image = "/og-sagar-babar.jpg", type = "website", published, section, graph } = Astro.props;
 const url = absoluteUrl(path);
 const img = absoluteUrl(image);
 const person = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL, sameAs: Object.values(SOCIAL_PROFILES) };
@@ -29,7 +24,9 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [per
     <link rel="canonical" href={url} />
     <link rel="alternate" hreflang="en-IN" href={url} />
     <link rel="alternate" hreflang="x-default" href={url} />
-    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
+    <link rel="preload" href="/fonts/inter-1.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bebas-neue-1.woff2" as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" as="image" href={preload} imagesrcset={preloadSet} imagesizes={preloadSizes} fetchpriority="high" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} blog`} href="/rss.xml" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />

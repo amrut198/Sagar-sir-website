@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import GstInvoiceApp from "@/components/templates/apps/GstInvoiceApp";
 import TemplatePage, { templateMetadata } from "@/components/templates/TemplatePage";
 import { Table } from "@/components/tools/Prose";

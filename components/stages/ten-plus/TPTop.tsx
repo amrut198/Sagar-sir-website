@@ -146,7 +146,7 @@ export function TPDepartments() {
           <li key={c.k} className="lg:sticky" style={{ top: `${6 + i * 1.1}rem` }}>
             <motion.article {...rise(0, 40)} className="grid overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:min-h-[27rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 110vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-50%" />
                 <p className="absolute bottom-5 left-6 text-paper"><span className="block font-display text-[4.6rem] leading-none tracking-wide">{c.fig}</span><span className="block text-base">a year on the money it uses</span></p>
               </div>
@@ -196,7 +196,7 @@ export function TPCapital() {
             <p className="mt-2 max-w-2xl text-base leading-relaxed text-paper/85">New money rarely earns as much as the old money did, so do not trust the ₹60 lakh fully. Ask the hotel head to show how it would still work at half of that. If it does, begin with one van and fifty lakh.</p>
           </div>
           <div className="relative min-h-[18rem] sm:min-h-[24rem]">
-            <Image src="/images/course-bundle.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} className="object-cover object-[36%_28%]" />
+            <Image src="/images/course-bundle.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[36%_28%]" />
           </div>
         </div>
       </motion.div>

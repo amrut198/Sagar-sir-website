@@ -5,6 +5,8 @@ import { legalDocs } from "@/lib/legal";
 import { templates } from "@/components/templates/registry";
 import { tools } from "@/components/tools/registry";
 
+export const dynamic = "force-static";
+
 // Only pages that exist go here; add each page as it is built.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

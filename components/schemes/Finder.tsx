@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
 import { crimson, ember, gold, rose } from "@/components/home/sections/data";

@@ -10,7 +10,7 @@ const graph = [
   { "@type": "Blog", "@id": `${absoluteUrl("/blogs")}#blog`, name: `${SITE_NAME} Blog`, description, url: absoluteUrl("/blogs"), publisher: { "@id": `${SITE_URL}/#person` }, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: absoluteUrl(`/blogs/${p.slug}`), datePublished: p.iso })) },
 ];
 ---
-<Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} preload={posts[0].thumb} graph={graph}>
+<Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} preload={posts[0].thumb} preloadSet={posts[0].thumbSet} preloadSizes="(max-width: 1024px) 80vw, 60vw" graph={graph}>
   <main class="pb-20 pt-28 lg:pt-36">
     <header class="gutter mb-10 text-center lg:mb-12">
       <h1 class="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">The Sagar Babar <span class="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">blog</span></h1>

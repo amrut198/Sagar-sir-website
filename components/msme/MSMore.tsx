@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
 import { crimson, gold } from "@/components/home/sections/data";
@@ -82,7 +82,7 @@ export function MSWhy() {
       <SectionHeading kicker="Your coach" title="He Runs One Himself" />
       <div className="gutter grid grid-cols-2 gap-3 text-paper lg:grid-cols-[2.3fr_1fr_1fr]">
         <motion.div {...rise(0, 40)} className="relative isolate col-span-2 flex min-h-[34rem] flex-col justify-end overflow-hidden rounded-3xl p-5 sm:p-8 lg:col-span-1 lg:min-h-[min(36rem,74vh)] lg:p-10">
-          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with the team at work behind" fill sizes="(max-width: 1024px) 200vw, 70vw" quality={90} className="-z-20 object-cover object-[27%_0%] lg:object-[40%_10%]" />
+          <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in the office, with the team at work behind" fill sizes="(max-width: 1024px) 144vw, 70vw" quality={90} className="-z-20 object-cover object-[27%_0%] lg:object-[40%_10%]" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-15% via-[#07070a]/75 via-45% to-transparent to-70%" />
           <h3 className="font-display text-[clamp(2.4rem,4.4vw,4.6rem)] leading-[0.9] tracking-wide">100+ clients in five countries</h3>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-paper/90">Sagar co-founded Comsense Technologies in 2014. At that size, written processes, monthly reports and clear limits do the checking. Your unit in Bhosari or your trading firm in Nashik needs the same three habits, in a smaller size.</p>

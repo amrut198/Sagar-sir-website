@@ -91,7 +91,7 @@ export function TCYears() {
           {col("Last year", "a", "₹6.4 lakh", false)}
           {col("This year", "b", "₹3 lakh", true)}
           <div className="relative min-h-[18rem] md:col-span-2 lg:col-span-1">
-            <Image src="/images/course-business-1.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 110vw, 40vw" quality={90} className="object-cover object-[46%_22%]" />
+            <Image src="/images/course-business-1.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[46%_22%]" />
           </div>
         </div>
       </motion.div>

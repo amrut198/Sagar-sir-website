@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Play } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
@@ -16,7 +16,7 @@ export function ABHero() {
   return (
     <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-end">
       <div className="relative h-[25rem] sm:h-[32rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-        <Image src="/images/sagar-office-team.webp" alt="Sagar Babar at the Comsense office, with his team at work behind him" fill preload sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="object-cover object-[27%_0%] lg:object-[0%_8%]" />
+        <Image src="/images/sagar-office-team.webp" alt="Sagar Babar at the Comsense office, with his team at work behind him" fill preload sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[27%_0%] lg:object-[0%_8%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-40% lg:to-55%" />
         <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(270deg,rgba(7,7,10,0.92)_12%,rgba(7,7,10,0.7)_42%,transparent_64%)] lg:block" />
         <div aria-hidden className="absolute inset-x-0 top-0 hidden h-28 bg-gradient-to-b from-[#07070a]/75 to-transparent lg:block" />
@@ -70,7 +70,7 @@ export function ABJourney() {
           <div className="relative h-[20rem] overflow-hidden sm:h-[27rem] lg:h-full">
             <AnimatePresence initial={false}>
               <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0, scale: reduced ? 1 : 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.7, ease: EASE }}>
-                <Image src={j.img} alt={j.alt} fill sizes="(max-width: 1024px) 110vw, 58vw" quality={90} style={{ objectPosition: j.pos }} className="object-cover" />
+                <Image src={j.img} alt={j.alt} fill sizes="(max-width: 1024px) 96vw, 58vw" quality={90} style={{ objectPosition: j.pos }} className="object-cover" />
               </motion.div>
             </AnimatePresence>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0e0e13] to-transparent to-30% lg:bg-gradient-to-l lg:to-25%" />
@@ -118,7 +118,7 @@ export function ABWhy() {
       <SectionHeading kicker="Why I teach" title="Nobody Had Taught Them Cash Flow" />
       <div className="gutter grid gap-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10 lg:aspect-[16/11]">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, ready to record a lesson" fill sizes="(max-width: 1024px) 170vw, 95vw" quality={90} className="object-cover object-[64%_50%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, ready to record a lesson" fill sizes="(max-width: 1024px) 122vw, 95vw" quality={90} className="object-cover object-[64%_50%]" />
         </motion.div>
         <motion.div {...rise(0.1)}>
           <p className="font-serif text-[clamp(1.6rem,2.4vw,2.3rem)] italic leading-tight text-bone">Every time I went home, I met owners who had learned their trade well.</p>

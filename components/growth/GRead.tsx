@@ -19,7 +19,7 @@ export function GTwo() {
         {people.map((p, k) => (
           <motion.article key={p.head} {...rise(0, 30)} className={`grid gap-6 lg:items-center lg:gap-14 ${k ? "lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)]" : "lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]"}`}>
             <div className={`relative h-60 overflow-hidden sm:h-80 lg:h-[24rem] ${k ? "lg:order-2 lg:rounded-l-full" : "lg:rounded-r-full"}`}>
-              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} className="object-cover" />
+              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover" />
             </div>
             <div className={k ? "gutter lg:pr-0" : "gutter lg:pl-0"}>
               <h3 className="font-display text-[clamp(2.1rem,3.4vw,3.4rem)] leading-[0.95] tracking-wide text-bone">{p.head}</h3>
@@ -48,7 +48,7 @@ export function GSafe() {
     <section aria-label="Staying safe in WhatsApp groups" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-60 sm:h-80 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[42%]">
-          <Image src="/images/msme/figures.webp" alt="A calculator on a dark table" fill sizes="(max-width: 1024px) 130vw, 80vw" quality={90} className="object-cover object-[12%_45%] lg:[mask-image:linear-gradient(to_right,black_80%,transparent)]" />
+          <Image src="/images/msme/figures.webp" alt="A calculator on a dark table" fill sizes="(max-width: 1024px) 96vw, 80vw" quality={90} className="object-cover object-[12%_45%] lg:[mask-image:linear-gradient(to_right,black_80%,transparent)]" />
         </div>
         <div className="gutter grid py-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:py-20">
           <motion.div {...rise()} className="lg:col-start-2">

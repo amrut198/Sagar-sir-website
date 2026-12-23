@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { ChoiceField } from "@/components/tools/ui";

@@ -111,7 +111,7 @@ export function MEKit() {
       <div className="gutter grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-4">
         {kitPhotos.map((p, k) => (
           <motion.a key={p.file} {...rise((k % 2) * 0.08, 40)} href={p.file} download className={`group relative h-[18rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 sm:h-[24rem] lg:h-[27rem] ${p.span}`}>
-            <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1024px) 130vw, 60vw" quality={90} style={{ objectPosition: p.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
+            <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: p.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent to-50%" />
             <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 lg:p-7">
               <span className="font-display text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[0.9] tracking-wide">{p.name}</span>

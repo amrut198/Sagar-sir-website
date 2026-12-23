@@ -57,7 +57,7 @@ These are CSS variables in `app/globals.css`, exposed as Tailwind colours. Dark 
 
 **Aliases kept for older code:** `blaze` = crimson, `coal` / `coal-2` / `coal-3` and `ash` (fixed dark values, not used in components).
 
-**Legacy tokens from the earlier WebVeda theme:** `primary` `#071a34` (navy), `primary-foreground` `#ffffff` and `accent` `#4169e1` (royal blue). Only `components/ui/button.tsx` uses them, and that button isn't used on any page. Replace them with crimson or ink before using it, or remove them.
+**Legacy tokens from the earlier WebVeda theme:** `primary` `#071a34` (navy), `primary-foreground` `#ffffff` and `accent` `#4169e1` (royal blue). Nothing uses them any more.
 
 ### 1.3 Light and dark mode
 
@@ -148,18 +148,13 @@ The gradient repeats exactly at 50%, so the loop is seamless. Keep that symmetry
 
 | Tailwind class | Font | Weights loaded | Loaded in | Used for |
 |---|---|---|---|---|
-| `font-sans` (default body) | **Manrope** | variable | `app/layout.tsx` | Default site text outside the homepage design |
-| `font-heading` | **Inter** | 400, 500, 700 | `app/layout.tsx` | **Header and footer** (all text) |
-| `font-display` | **Bebas Neue** | 400 | `SeriesRoot.tsx` | Homepage headlines, section titles, big numbers. All caps by design |
-| (inside `.series-root`) | **Inter** | 300–800 | `SeriesRoot.tsx` | Homepage body text (`--font-series-sans`) |
-| `font-serif` (inside `.series-root`) | **Instrument Serif** | 400, normal and italic | `SeriesRoot.tsx` | Quotes and editorial accents on the homepage |
-| `font-poster` | Anton | 400 | `app/layout.tsx` | **Not used anywhere.** Loaded on every page; remove to save a download |
-| `font-brush` | Kaushan Script | 400 | `app/layout.tsx` | **Not used anywhere.** Loaded on every page; remove to save a download |
+| `font-sans` (default body), `font-heading` | **Inter** | 300–800 | `app/fonts.css` | All body text, header and footer |
+| `font-display` | **Bebas Neue** | 400 | `app/fonts.css` | Headlines, section titles, big numbers. All caps by design |
+| `font-serif` (inside `.series-root`) | **Instrument Serif** | 400, normal and italic | `app/fonts.css` | Quotes and editorial accents |
 
 **Notes:**
-- All fonts load through `next/font/google` (self-hosted, no layout shift) with Latin subsets only.
+- The font files are in `public/fonts`, trimmed to Latin letters and punctuation. The site and the blog share them. The ₹ sign has its own tiny font inside `app/fonts.css`. Give a changed file a new number, because browsers keep the old one for a year.
 - **Marathi:** none of these fonts include Devanagari, so Marathi text falls back to the device's system font. When Marathi pages are built, add `Noto Sans Devanagari` or `Mukta` with `subsets: ["devanagari"]`.
-- **Inter is loaded twice:** in the root layout (`--font-inter`, 3 weights) and in `SeriesRoot` (`--font-series-sans`, 6 weights). They could be merged into one.
 
 ### 2.2 Header type scale (Inter, weight 400, sentence case, no bold)
 
@@ -283,7 +278,6 @@ The body scale follows `Problem.tsx`: 16px copy, 18px card titles, intros up to 
 | **Slider controls** | 44–48px round arrow buttons with a `veil` 25% border, thin progress bar (crimson for Courses, gold `#d9b46a` for the on-stage slider) |
 | **FAQ item** | Rounded card per question with a big number; the open card gets a crimson left bar and a filled crimson `+` button. Answers stay in the HTML when closed |
 | **Legal page** (`LegalDocument`) | Cloned from hostcloud.in's legal layout. Crimson chip with shield icon, Bebas title `clamp(2.8rem,7vw,5rem)`, "Last updated" in `smoke`, intro in `mist`; numbered sections (Inter 20–24px semibold, `bone`) with 16px `mist` body, crimson bullets and numbers, tables with `veil` borders; sticky "On this page" list on the right (desktop) or a collapsible list (mobile); closing buttons and "Other policies" links. Content lives in `lib/legal/*.ts`, generated from the drafts in `content/pages/` |
-| **shadcn `Button`** (`components/ui/button.tsx`) | Variants `default` (crimson), `secondary`, `outline`, `ghost`, `link`; sizes `sm` / `default` / `lg` / `icon`. Not used on any page yet |
 
 ---
 

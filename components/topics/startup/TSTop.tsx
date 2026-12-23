@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
@@ -20,10 +20,10 @@ export function TSHero() {
   return (
     <section aria-labelledby="ts-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:items-end">
       <div className="relative h-[46svh] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-        <Image src="/images/msme/night-chair.webp" alt="An empty chair in a dark room" fill preload sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="object-cover object-[62%_50%] brightness-150 lg:object-[50%_40%]" />
+        <Image src="/images/msme/night-chair.webp" alt="An empty chair in a dark room" fill preload sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[62%_50%] brightness-150 lg:object-[50%_40%]" />
         <motion.div className="absolute inset-0" initial={{ clipPath: reduced ? OPEN : CLOSED }} animate={{ clipPath: OPEN }} transition={sweep}>
           <div className="absolute inset-y-0 left-[16%] w-full">
-            <Image src="/images/women/sewing.webp" alt="Hands guiding white cloth through a sewing machine" fill preload sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="object-cover object-[52%_50%]" />
+            <Image src="/images/women/sewing.webp" alt="Hands guiding white cloth through a sewing machine" fill preload sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[52%_50%]" />
           </div>
         </motion.div>
         <motion.span aria-hidden className="absolute inset-0 bg-crimson" initial={{ clipPath: reduced ? EDGE_OPEN : EDGE_CLOSED }} animate={{ clipPath: EDGE_OPEN }} transition={sweep} />
@@ -96,7 +96,7 @@ export function TSIdeas() {
           return (
             <motion.li key={d.name} {...rise(0, 30)}>
               <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-[#07070a] ring-1 ring-white/10">
-                <Image src={d.img} alt="" fill sizes="(max-width: 1024px) 120vw, 45vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
+                <Image src={d.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
                 <div aria-hidden className="absolute inset-0 grid grid-cols-5 grid-rows-4 gap-[3px]">
                   {d.s.flatMap((n, row) =>
                     Array.from({ length: 5 }, (_, col) => (
@@ -155,7 +155,7 @@ export function TSTwenty() {
     <section aria-label="Talk to twenty customers" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-64 sm:h-96 lg:absolute lg:inset-x-0 lg:top-0 lg:-z-10 lg:h-[34rem]">
-          <Image src="/images/gallery/conclave-05.webp" alt="People meeting and talking at an event" fill sizes="(max-width: 1024px) 150vw, 100vw" quality={90} className="object-cover object-[50%_25%]" />
+          <Image src="/images/gallery/conclave-05.webp" alt="People meeting and talking at an event" fill sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[50%_25%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/20 to-transparent" />
         </div>
         <div className="gutter relative pb-14 pt-6 lg:pb-20 lg:pt-[17rem]">
@@ -203,7 +203,7 @@ export function TSTickets() {
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-6">
         <motion.div {...rise(0, 40)}>
           <div className="relative isolate overflow-hidden rounded-2xl bg-[#07070a] p-3 pb-60 ring-1 ring-white/10 sm:p-5 sm:pb-72">
-            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries on a white plate" fill sizes="(max-width: 1024px) 160vw, 66vw" quality={90} className="-z-10 object-cover object-[50%_70%]" />
+            <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries on a white plate" fill sizes="(max-width: 1024px) 115vw, 66vw" quality={90} className="-z-10 object-cover object-[50%_70%]" />
             <div aria-hidden>{rail(orders)}</div>
           </div>
           <h3 className="mt-5 font-display text-[clamp(2rem,3vw,3rem)] leading-none tracking-wide text-bone">If thirty orders come</h3>
@@ -211,7 +211,7 @@ export function TSTickets() {
         </motion.div>
         <motion.div {...rise(0.1, 40)} className="flex flex-col">
           <div className="relative isolate min-h-64 flex-1 overflow-hidden rounded-2xl bg-[#07070a] p-3 ring-1 ring-white/10 sm:p-5">
-            <Image src="/images/women/slice.webp" alt="One slice of chocolate cake" fill sizes="(max-width: 1024px) 160vw, 60vw" quality={90} className="-z-10 object-cover object-[55%_50%]" />
+            <Image src="/images/women/slice.webp" alt="One slice of chocolate cake" fill sizes="(max-width: 1024px) 115vw, 60vw" quality={90} className="-z-10 object-cover object-[55%_50%]" />
             <div aria-hidden>{rail(orders.slice(0, 3))}</div>
           </div>
           <h3 className="mt-5 font-display text-[clamp(2rem,3vw,3rem)] leading-none tracking-wide text-bone">If only three come</h3>
@@ -243,7 +243,7 @@ export function TSNine() {
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative mx-auto aspect-[2000/1397] overflow-hidden rounded-2xl ring-1 ring-white/10 lg:max-h-[80vh] lg:w-full">
           <div className="absolute left-0 top-1/2 aspect-[2000/1397] w-full -translate-y-1/2">
-            <Image src="/images/women/thali.webp" alt="A thali with nine bowls, seen from above" fill sizes="(max-width: 1024px) 110vw, 96vw" quality={90} className="object-cover" />
+            <Image src="/images/women/thali.webp" alt="A thali with nine bowls, seen from above" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover" />
             {boxes.map((b, i) => (
               <span key={b.k} aria-hidden className="absolute grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-[#07070a] text-sm font-bold text-paper ring-2 ring-paper sm:size-11" style={{ left: `${b.x}%`, top: `${b.y}%` }}>
                 {i + 1}

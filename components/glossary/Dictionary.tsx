@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { ArrowRight, Plus, Search } from "lucide-react";
 import { useLanguage } from "@/app/i18n";
 import { SectionHeading } from "@/components/home/sections/sectionFx";

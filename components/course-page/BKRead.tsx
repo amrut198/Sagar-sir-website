@@ -66,7 +66,7 @@ export function BKOthers() {
           <p className="mt-3 text-base leading-[1.75] text-mist">There is space for notes from ten customers, a line about what you want to be known for, a study of two competitors, and a marketing plan for four weeks.</p>
         </motion.div>
         <motion.div {...rise(0.06, 40)} className="relative h-96 overflow-hidden rounded-2xl ring-1 ring-white/10 max-lg:order-first lg:h-[34rem]">
-          <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 110vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
+          <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
         </motion.div>
         <motion.div {...rise(0.12)}>
           <h2 className="font-display text-[clamp(2.1rem,3.4vw,3.4rem)] leading-[0.95] tracking-wide text-bone">In the Bundle Book</h2>

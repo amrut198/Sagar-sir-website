@@ -64,7 +64,7 @@ export function OCSigns() {
       <SectionHeading kicker="One to five people work with you" title="They Ask for You by Name" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <motion.div {...rise(0, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9] lg:aspect-auto lg:min-h-[31rem]">
-          <Image src="/images/course-linkedin.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 110vw, 48vw" quality={90} className="object-cover object-[42%_18%]" />
+          <Image src="/images/course-linkedin.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[42%_18%]" />
         </motion.div>
         <div className="lg:py-2">
           <motion.p {...rise()} className="font-serif text-[clamp(1.8rem,3.4vw,3rem)] italic leading-[1.12] text-bone">“The business is growing, and so are my problems.”</motion.p>

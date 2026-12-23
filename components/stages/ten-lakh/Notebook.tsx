@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { EASE, SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
 
-const hand = Kalam({ subsets: ["latin"], weight: ["400", "700"], display: "swap" });
+const hand = Kalam({ subsets: ["latin"], weight: ["400", "700"], display: "swap", preload: false });
 
 const rows = [
   { w: "1", open: "12,000", inn: "11,500", out: "9,000", close: "14,500", owed: "4,000" },

@@ -24,7 +24,7 @@ export function PUDetail() {
           {areas.map((a, k) => (
             <motion.article key={a.name} {...rise(0, 30)} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_15rem_minmax(0,1fr)] lg:items-center lg:gap-12">
               <div className="relative h-48 overflow-hidden rounded-2xl ring-1 ring-white/10 lg:order-2 lg:h-60">
-                <Image src={a.img} alt="" fill sizes="(max-width: 1024px) 110vw, 24rem" quality={90} style={{ objectPosition: a.pos }} className="object-cover" />
+                <Image src={a.img} alt="" fill sizes="(max-width: 1024px) 96vw, 24rem" quality={90} style={{ objectPosition: a.pos }} className="object-cover" />
               </div>
               <div className={k % 2 ? "lg:order-3" : "lg:order-1 lg:text-right"}>
                 <h3 className="font-display text-[clamp(2rem,2.9vw,2.9rem)] leading-none tracking-wide text-bone">{a.name}</h3>
@@ -58,7 +58,7 @@ export function PUMonths() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl text-paper ring-1 ring-white/10">
           <div className="relative h-80 sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
-            <Image src="/images/course-bundle.webp" alt="Sagar Babar sitting by a window above the city" fill sizes="(max-width: 1024px) 110vw, 96vw" quality={90} className="object-cover object-[50%_20%] lg:object-[50%_38%]" />
+            <Image src="/images/course-bundle.webp" alt="Sagar Babar sitting by a window above the city" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover object-[50%_20%] lg:object-[50%_38%]" />
           </div>
           <div className="bg-[#0b1119] lg:flex lg:h-[38rem] lg:gap-3 lg:bg-transparent lg:p-3">
             {months.map((m, k) => (

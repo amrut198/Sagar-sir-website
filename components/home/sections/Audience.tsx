@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { GraduationCap, Landmark, RotateCw, Store, type LucideIcon } from "lucide-react";
 import { audience, audienceIntro } from "./data";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/shared/SiteLink";
 import SeriesRoot from "@/components/home/SeriesRoot";
 import Faq from "@/components/home/sections/Faq";
 import PageJsonLd from "@/components/seo/PageJsonLd";

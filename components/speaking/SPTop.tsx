@@ -27,7 +27,7 @@ export function SPHero() {
   return (
     <section aria-labelledby="speaking-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-end">
       <div className="relative h-[24rem] sm:h-[30rem] lg:absolute lg:inset-x-0 lg:top-0 lg:-z-10 lg:h-[78svh]">
-        <Image src="/images/course-s1.webp" alt="Sagar Babar holding a microphone, in conversation on stage at an MEDC event" fill preload sizes="(max-width: 1024px) 250vw, 115vw" quality={90} className="object-cover object-[21%_20%] lg:object-[50%_10%]" />
+        <Image src="/images/course-s1.webp" alt="Sagar Babar holding a microphone, in conversation on stage at an MEDC event" fill preload sizes="(max-width: 1024px) 180vw, 115vw" quality={90} className="object-cover object-[21%_20%] lg:object-[50%_10%]" />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-45%" />
         <div aria-hidden className="absolute inset-x-0 top-0 hidden h-32 bg-gradient-to-b from-[#07070a]/70 to-transparent lg:block" />
       </div>
