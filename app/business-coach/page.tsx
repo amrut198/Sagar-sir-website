@@ -3,17 +3,21 @@ import Scene from "@/components/home/sections/Scene";
 import Reviews from "@/components/home/sections/Reviews";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { COJob, COMarathi, COStart } from "@/components/coach/CORead";
 import { coFaqs } from "@/components/coach/data";
 import { COCases, COHero, CORecord } from "@/components/coach/COTop";
 import { COAsk, COChange, COCourses, COFaq, COMethod } from "@/components/coach/COMore";
 
 const sections = [
   { id: "problems", el: <COCases /> },
+  { id: "what-a-coach-does", el: <COJob /> },
   { id: "record", el: <CORecord /> },
   { id: "method", el: <COMethod /> },
   { id: "can-and-cannot", el: <COChange /> },
+  { id: "why-marathi", el: <COMarathi /> },
   { id: "ways", el: <COCourses /> },
   { id: "learners", el: <div className="pt-24"><Reviews /></div> },
+  { id: "where-to-start", el: <COStart /> },
   { id: "ask", el: <COAsk /> },
   { id: "questions", el: <COFaq /> },
 ];

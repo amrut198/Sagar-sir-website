@@ -5,6 +5,7 @@ import ClosingCta from "@/components/shared/ClosingCta";
 import { gaFaqs } from "@/components/gallery/data";
 import { GAConclave, GAHero, GAPeople } from "@/components/gallery/GATop";
 import { GAColleges, GAFaq, GANext, GASatara, GAStrip } from "@/components/gallery/GAMore";
+import { GACare, GACarry, GAHost, GARooms } from "@/components/gallery/GARead";
 import { PhotoViewer } from "@/components/gallery/Viewer";
 import { description } from "./meta";
 
@@ -12,9 +13,13 @@ const sections = [
   { id: "people", el: <GAPeople /> },
   { id: "conclave", el: <GAConclave /> },
   { id: "colleges", el: <GAColleges /> },
+  { id: "host", el: <GAHost /> },
   { id: "satara", el: <GASatara /> },
+  { id: "who-comes", el: <GARooms /> },
   { id: "more", el: <GAStrip /> },
   { id: "next", el: <GANext /> },
+  { id: "prepare", el: <GACarry /> },
+  { id: "photo-care", el: <GACare /> },
   { id: "questions", el: <GAFaq /> },
 ];
 

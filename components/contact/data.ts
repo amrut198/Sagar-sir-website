@@ -138,6 +138,9 @@ export const honest: { q: string; a: string; link?: { label: string; href: strin
     a: "Each course page answers common questions about language, access and refunds in its own FAQ.",
     link: { label: "See all courses", href: "/courses" },
   },
+  { q: "I want to sell my product to Sagar’s audience. Is that possible?", a: "Write to us with “Partnership” in the subject and tell us what the product does for a small business owner. We work only with offers that are useful to Marathi business owners, so please explain that part first." },
+  { q: "Can I write in Marathi?", a: "Yes. Write in Marathi, English or a mix of both, the way you would send a WhatsApp message. Please keep the course name, the payment date and the UTR number clear, because those are what we search for." },
+  { q: "Which message gets answered first?", a: "Course access and payment problems. Somebody who has paid and cannot open the lessons should not have to wait behind other questions. After that we answer course and mentorship questions, and then event, media and partnership requests." },
 ];
 
 export const safety = [

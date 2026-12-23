@@ -7,6 +7,8 @@ import { ArrowDown, ArrowRight, BadgeCheck, Check, Circle, LayoutGrid, Pause, Pe
 import { courses } from "@/components/home/sections/data";
 import { EASE, Magnetic, SectionHeading, Tilt, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import { useLanguage } from "@/app/i18n";
+import { PlayerProvider, Screen, usePlayVideo } from "@/components/videos/Player";
+import { fifteen } from "@/components/videos/data";
 import { ACCESS_URL, business1 as page, modules } from "./business-1";
 
 const byId = (id: string) => courses.find((c) => c.id === id)!;
@@ -47,7 +49,7 @@ function Count({ to, prefix = "", suffix = "", delay = 0.4 }: { to: number; pref
 }
 
 /* A product-style window used for the interface mock-ups. */
-function Window({ url, children, className = "" }: { url: string; children: ReactNode; className?: string }) {
+function Window({ url, badge = "Preview", children, className = "" }: { url: string; badge?: string; children: ReactNode; className?: string }) {
   return (
     <div className={`overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/15 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)] ${className}`}>
       <div className="flex items-center gap-3 border-b border-veil/10 px-4 py-3">
@@ -57,7 +59,7 @@ function Window({ url, children, className = "" }: { url: string; children: Reac
           <span className="size-2.5 rounded-full bg-veil/25" />
         </span>
         <span className="mx-auto truncate rounded-md bg-veil/[0.06] px-3 py-1 text-[11px] text-smoke">{url}</span>
-        <span className="rounded-full bg-crimson-2/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-crimson-2">Preview</span>
+        <span className="rounded-full bg-crimson-2/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-crimson-2">{badge}</span>
       </div>
       {children}
     </div>
@@ -287,25 +289,36 @@ export function B1QuickAnswer() {
 }
 
 /* 4. How the course is built: alternating feature rows, each with an interface preview. */
-function LessonPreview() {
+const lessons = ["Cash flow", "Standing out", "Marketing"].map((word) => fifteen.find((f) => f.word === word)!.video);
+
+function LessonVideos() {
+  const [now, setNow] = useState(lessons[0]);
+  const play = usePlayVideo("b1-lesson");
   return (
-    <Window url="Lesson player">
-      <div className="p-5">
-        <div className="grid aspect-video place-items-center rounded-xl bg-[radial-gradient(80%_80%_at_30%_20%,#6e0d1d,#0b0a0d)] ring-1 ring-white/10">
-          <span className="grid size-14 place-items-center rounded-full bg-white/90 text-[#0b0a0d]">
-            <Play className="size-6 fill-current" aria-hidden />
-          </span>
-        </div>
-        <ul className="mt-4 space-y-2 text-sm">
-          {["Who is your real customer?", "20 conversations before spending", "What do they pay today?"].map((t, i) => (
-            <li key={t} className="flex items-center justify-between gap-3 rounded-lg bg-veil/[0.04] px-3 py-2 text-bone/85">
-              <span className="flex items-center gap-2">
-                <Play className="size-3 fill-current text-crimson-2" aria-hidden /> {t}
-              </span>
-              <span className="text-xs text-smoke">Part {i + 1}</span>
+    <Window url="youtube.com/@Sagarbabar_" badge="Free">
+      <div className="p-4 sm:p-5">
+        <Screen slot="b1-lesson" video={now} sizes="(max-width: 1024px) 100vw, 50vw" className="!rounded-xl" />
+        <ul className="mt-4 space-y-2">
+          {lessons.map((l) => (
+            <li key={l.id}>
+              <button
+                type="button"
+                aria-pressed={l.id === now.id}
+                onClick={() => {
+                  setNow(l);
+                  play(l.id);
+                }}
+                className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2 text-left text-base transition ${l.id === now.id ? "bg-crimson-2/10 font-semibold text-bone ring-1 ring-crimson-2/40" : "bg-veil/[0.04] text-bone/85 hover:bg-veil/[0.09]"}`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Play className="size-3.5 shrink-0 fill-current text-crimson-2" aria-hidden /> {l.title}
+                </span>
+                <span className="text-sm tabular-nums text-mist">{l.len}</span>
+              </button>
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-sm leading-relaxed text-mist">Free videos from Sagar&rsquo;s YouTube channel, so you can see how he teaches. The course lessons are separate and open after you join.</p>
       </div>
     </Window>
   );
@@ -360,7 +373,11 @@ const features = [
       ["About 31 lessons", "in short parts you can watch on a phone"],
       ["Simple Marathi", "every term explained with an everyday example"],
     ],
-    preview: <LessonPreview />,
+    preview: (
+      <PlayerProvider>
+        <LessonVideos />
+      </PlayerProvider>
+    ),
   },
   {
     icon: PenLine,

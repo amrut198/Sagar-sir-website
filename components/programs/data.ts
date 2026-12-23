@@ -123,4 +123,7 @@ export const prFaqs: Faq[] = [
   { q: "Do you arrange loans or investors?", a: "No. None of the programs provide finance. For tax and legal matters, please work with your CA or lawyer." },
   { q: "Will you guarantee my turnover?", a: "No, and be careful with anyone who does. The work is measured against the goals you set at the start." },
   { q: "How do I judge any business coach, not only Sagar?", a: "Ask whether they have run a business, how many people are in a batch, what happens between sessions, and the total cost in writing. If they promise a fixed income, walk away." },
+  { q: "What if none of these is right for me yet?", a: "Then do not buy anything. Read the free posts in the community for a few weeks and write down your sales every day in the meantime. When you can say in one sentence what is troubling the business, come back to this page and choosing will take you five minutes." },
+  { q: "Can my partner and I learn together?", a: "For the courses, sit together and fill in the worksheets as one business. For the mentorship, write to us before you apply and tell us who will attend." },
+  { q: "How do I explain this expense to my family?", a: "Show them the problem in rupees first, and then the fee. Tell them what you will do differently each month, and agree on a date when you will all look at the result together." },
 ];

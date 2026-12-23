@@ -2,6 +2,7 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { PUDetail, PUFamily, PUMonths } from "@/components/pune/PURead";
 import { puneFaqs } from "@/components/pune/data";
 import { PUAreas, PUCafe, PUHero } from "@/components/pune/PUTop";
 import { PUFaq, PUMistakes, PUProof, PUSearch, PUStaff, PUWays } from "@/components/pune/PUMore";
@@ -9,11 +10,14 @@ import { description } from "./meta";
 
 const sections = [
   { id: "areas", el: <PUAreas /> },
+  { id: "area-by-area", el: <PUDetail /> },
   { id: "break-even", el: <PUCafe /> },
   { id: "google", el: <PUSearch /> },
   { id: "staff", el: <PUStaff /> },
   { id: "habits", el: <PUMistakes /> },
   { id: "pune-proof", el: <PUProof /> },
+  { id: "family-shop", el: <PUFamily /> },
+  { id: "first-three-months", el: <PUMonths /> },
   { id: "ways", el: <PUWays /> },
   { id: "questions", el: <PUFaq /> },
 ];

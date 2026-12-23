@@ -308,7 +308,7 @@ export const caseStudies = [
     headline: "Scaled a company from ₹1 crore to ₹1,000 crore",
     story: "The conversation is about scale: what it takes to grow a company past its first crore, all the way to ₹1,000 crore, and what has to change in the business at each stage.",
     lesson: "Useful if your business has crossed its first crore and you are wondering what has to change next.",
-    href: "/podcast/prasad-pradhaan-1-crore-to-1000-crore",
+    href: "/podcast#ep-KmK1s3d32Gc",
     palette: gold,
   },
   {
@@ -321,7 +321,7 @@ export const caseStudies = [
     headline: "From a slum to building a real-estate business",
     story: "Atul is a first-generation founder. The journey runs from a slum to real estate, with no family business to start from.",
     lesson: "For anyone who thinks business is only for families that already own one.",
-    href: "/podcast/atul-shirodkar-slum-to-real-estate",
+    href: "/podcast#ep-MNBSxvriNJg",
     palette: ember,
   },
   {
@@ -334,7 +334,7 @@ export const caseStudies = [
     headline: "Built a listed company that does business with Japan",
     story: "Sunil leads Fidel Softech, a listed company. The conversation centres on what it takes to win and keep very demanding clients in Japan.",
     lesson: "For service and technology businesses that want international clients.",
-    href: "/podcast/sunil-kulkarni-fidel-softech-japan-business",
+    href: "/podcast#ep-Th8L-mwMXKM",
     palette: silver,
   },
   {
@@ -347,7 +347,7 @@ export const caseStudies = [
     headline: "Thirteen years in a job, then entrepreneur",
     story: "Vinod spent thirteen years in a job and never let go of the idea of running a business. The episode is about making that switch.",
     lesson: "For anyone in a job right now who is planning the exit.",
-    href: "/podcast/vinod-jadhav-job-to-entrepreneur",
+    href: "/podcast#ep-WWqDrADNlZE",
     palette: crimson,
   },
   {
@@ -360,7 +360,7 @@ export const caseStudies = [
     headline: "From Nagar to building a business in the USA",
     story: "Ashish's journey runs from Ahilyanagar to building a business in the United States.",
     lesson: "For professionals working outside India who still think about starting something of their own.",
-    href: "/podcast/ashish-achlerkar-nagar-to-usa-entrepreneur",
+    href: "/podcast#ep-N7OJhneW2BA",
     palette: rose,
   },
 ];
@@ -388,5 +388,9 @@ export const faqs: { q: string; a: string; link?: { label: string; href: string 
     q: "How does the mentorship work?",
     a: "It runs for six months with six sessions: a four-hour group session plus about twenty minutes one-on-one for each participant, and weekly review calls with Sagar's team. Batches are kept small.",
     link: { label: "See the format and apply", href: "/mentorship" },
+  },
+  {
+    q: "How much time do I need every week?",
+    a: "About an hour on most evenings is enough for a course. You can stop and continue whenever the shop is busy, because the lessons are recorded.",
   },
 ];

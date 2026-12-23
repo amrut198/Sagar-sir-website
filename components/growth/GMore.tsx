@@ -359,7 +359,7 @@ export function GHabits() {
   const palettes = [crimson, gold, silver, ember, rose];
   return (
     <section aria-label="How to get the most out of the community" className="pt-24">
-      <SectionHeading kicker="5 habits" title="A Community Only Helps if You Use It" />
+      <SectionHeading kicker="5 habits" title="A Community Only Helps if You Use It" aside={<p className="max-w-md text-base leading-relaxed text-mist">Most of us save useful messages and never open them again. These habits take a few minutes, and they fit into the gap between two customers.</p>} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto pb-6 pt-2">
           {habits.map((h, i) => (

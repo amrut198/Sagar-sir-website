@@ -159,7 +159,7 @@ export function STFounders() {
   const hues = [ember.accent, crimson.accent, gold.accent, rose.accent, "var(--bone)"];
   return (
     <section aria-label="Founders from the podcast" className="pt-24">
-      <SectionHeading kicker="5 podcast guests" title="Where They Began. Where They Reached." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Founders Sagar has interviewed on Conversations That Matter. Guests, not course students.</p>} />
+      <SectionHeading kicker="5 podcast guests" title="Where They Began. Where They Reached." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Founders Sagar has interviewed on Conversations That Matter. They are guests on the show and did not take his course. Their journeys are useful because each one had to make a hard choice early on.</p>} />
       <ol>
         {founders.map((f, k) => (
           <motion.li key={f.name} className="group relative overflow-hidden border-t border-veil/15 last:border-b" initial="off" whileInView="on" viewport={{ once: true, amount: 0.55 }}>
@@ -211,7 +211,7 @@ export function STRead() {
   const palettes = [crimson, gold, ember, rose, silver];
   return (
     <section aria-label="How to use a success story" className="pt-24">
-      <SectionHeading kicker="Top 5 · while you read" title="Turn Their Story Into Your Next Step" />
+      <SectionHeading kicker="Top 5 · while you read" title="Turn Their Story Into Your Next Step" aside={<p className="max-w-md text-base leading-relaxed text-mist">It is pleasant to read about somebody else’s success, and easy to forget it by evening. Keep these five questions next to you while you read, and you will come away with something to do.</p>} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter mb-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto">
           {readIt.map((c, i) => (

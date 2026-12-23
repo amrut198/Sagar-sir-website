@@ -134,4 +134,5 @@ export const bkFaqs: Faq[] = [
   { q: "Can I use it as a business planning workbook in Marathi?", a: "Of course. Write in whichever language you think in. The point is clarity for you, not neat handwriting for anyone else." },
   { q: "Is a plain notebook just as good?", a: "A plain notebook works if you are disciplined about following the lessons. The printed book saves you from drawing tables and remembering every question, and keeps everything in the course order." },
   { q: "What about refunds?", a: "See the refund policy.", link: { label: "Read the refund policy", href: "/refund-policy" } },
+  { q: "My handwriting is bad. Does it matter?", a: "No. Nobody is going to mark it. If you can read it after six months, it is good enough. Use a pencil for the numbers, because they will change." },
 ];

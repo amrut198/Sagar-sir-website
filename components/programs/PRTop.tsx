@@ -200,7 +200,7 @@ export function PRPrograms() {
   const spans = ["lg:col-span-7 lg:row-span-2 min-h-[46rem] sm:min-h-[52rem] lg:min-h-[34rem]", "lg:col-span-5", "lg:col-span-5", "lg:col-span-12"];
   return (
     <section aria-label="The four programs" className="pt-24">
-      <SectionHeading kicker="4 programs" title="What You Get, and What It Asks of You" />
+      <SectionHeading kicker="4 programs" title="What You Get, and What It Asks of You" aside={<p className="max-w-md text-base leading-relaxed text-mist">Every program needs something from you as well, mostly time and honest numbers. Check that part before you look at the price.</p>} />
       <ul className="gutter grid grid-cols-1 gap-3 lg:grid-cols-12">
         {programs.map((p, k) => {
           const { palette, icon: Icon } = look[p.id];

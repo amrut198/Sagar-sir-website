@@ -3,6 +3,7 @@ import Faq from "@/components/home/sections/Faq";
 import ContactHero from "@/components/contact/ContactHero";
 import ContactForm from "@/components/contact/ContactForm";
 import { AfterYouWrite, FakeAccounts, FixProblems, QuestionRoutes, WhatToInclude } from "@/components/contact/ContactSections";
+import { SampleLetters } from "@/components/contact/ContactLetters";
 import { honest } from "@/components/contact/data";
 
 export default function ContactPage() {
@@ -13,6 +14,7 @@ export default function ContactPage() {
         <ContactForm />
         <QuestionRoutes />
         <WhatToInclude />
+        <SampleLetters />
         <FixProblems />
         <section aria-label="Honest answers" className="pt-16">
           <Faq items={honest} kicker="Before you write" title="Honest Answers" intro="Straight answers to what people ask before they contact us." />

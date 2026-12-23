@@ -142,4 +142,7 @@ export const ubFaqs: Faq[] = [
   { q: "Can I watch on my phone?", a: "The courses are online video lessons, so yes, on any phone with internet. For the worksheets and the cash-flow sheet, a laptop or the printed worksheet book is easier." },
   { q: "Do I get a certificate?", a: "Yes, for the Business 1.0 part of the bundle." },
   { q: "What about refunds?", a: "See the refund policy.", link: { label: "Read the refund policy", href: "/refund-policy" } },
+  { q: "I will probably finish only two of the three. Is the bundle still worth it?", a: "It depends on which two. Business 1.0 and Sales & Marketing cost ₹3,998 separately, so the bundle is ₹499 cheaper. Business Canvas and Business 1.0 cost only ₹1,498 together, so in that case buy those two." },
+  { q: "My busy season is starting. Should I wait?", a: "You can stretch the six weeks to ten or twelve. Keep the order the same: canvas first, then Business 1.0, then Sales & Marketing. Do one lesson and its worksheet at a time, and do not start the next course until the last one has changed something in your business." },
+  { q: "Is mentorship included in the bundle?", a: "No. Mentorship is a separate six-month program with its own application. The LinkedIn Playbook and the printed worksheet books are also sold separately." },
 ];

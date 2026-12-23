@@ -1,17 +1,21 @@
 import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { PRLimits, PRShelves, PRWorkshop } from "@/components/programs/PRRead";
 import { PRFinder, PRHero, PRPrograms, PRSplit } from "@/components/programs/PRTop";
 import { PRFaq, PRLadder, PROwners, PRPrepare, PRStory } from "@/components/programs/PRMore";
 
 const sections = [
   { id: "course-or-program", el: <PRSplit /> },
   { id: "all-programs", el: <PRPrograms /> },
+  { id: "workshop-or-mentorship", el: <PRWorkshop /> },
   { id: "finder", el: <PRFinder /> },
   { id: "steps", el: <PRLadder /> },
+  { id: "by-size", el: <PRShelves /> },
   { id: "example", el: <PRStory /> },
   { id: "other-owners", el: <PROwners /> },
   { id: "prepare", el: <PRPrepare /> },
+  { id: "limits", el: <PRLimits /> },
   { id: "questions", el: <PRFaq /> },
 ];
 

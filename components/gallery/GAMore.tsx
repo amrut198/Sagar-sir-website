@@ -25,7 +25,7 @@ export function GAColleges() {
   const third = "(max-width: 1024px) 70vw, 40vw";
   return (
     <section aria-label="Rural Entrepreneur's Connect Initiative and college visits" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="RECI India Foundation" title="Inside the Colleges" />
+      <SectionHeading kicker="RECI India Foundation" title="Inside the Colleges" aside={<p className="max-w-md text-base leading-relaxed text-mist">The Rural Entrepreneur’s Connect Initiative takes business learning to students outside the big cities. In March 2026 the team was at NMIET, where agreements were signed and students filled the hall.</p>} />
       <div className="gutter grid auto-rows-[15rem] grid-cols-2 gap-3 sm:auto-rows-[19rem] lg:auto-rows-[clamp(15rem,20vw,21rem)] lg:grid-cols-12 lg:gap-4">
         {tile(reci.launch, "col-span-2 lg:col-span-7 lg:row-span-2", "(max-width: 1024px) 100vw, 60vw", true)}
         <motion.div {...rise(0.08, 40)} className="relative col-span-2 flex flex-col justify-end overflow-hidden rounded-2xl p-5 ring-1 ring-white/10 sm:p-7 lg:col-span-5">
@@ -53,7 +53,7 @@ export function GASatara() {
   const now = satara[i];
   return (
     <section aria-label="One workshop day in Satara" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="17 January 2026" title="One Day in Satara" aside={<p className="max-w-md text-base leading-relaxed text-mist">A one-day workshop on the entrepreneurship mindset, at Yashavantrao Chavan Institute of Science.</p>} />
+      <SectionHeading kicker="17 January 2026" title="One Day in Satara" aside={<p className="max-w-md text-base leading-relaxed text-mist">A one-day workshop on the entrepreneurship mindset, at Yashavantrao Chavan Institute of Science. Scroll through it in the order it happened, from the first guests taking their seats to the afternoon session.</p>} />
       <div className="gutter lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-12">
         <div className="hidden lg:block">
           <div aria-hidden className="sticky top-[24vh] flex h-[56vh] flex-col justify-center">
@@ -100,7 +100,7 @@ export function GASatara() {
 export function GAStrip() {
   return (
     <section aria-label="Expo, podcast and guest visits" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="MEA Expo, podcast and guest visits" title="Everyone Who Stopped to Talk" />
+      <SectionHeading kicker="MEA Expo, podcast and guest visits" title="Everyone Who Stopped to Talk" aside={<p className="max-w-md text-base leading-relaxed text-mist">An expo puts owners, suppliers and service providers under one roof for a few days. Drag the strip to see the people who came to the stand, along with a few visits further from home.</p>} />
       <DragRail label="Expo, podcast and guest visit photos">
         {more.map((p) => (
           <div key={p.id} className="h-[19rem] max-w-[86vw] sm:h-[26rem] lg:h-[clamp(24rem,62vh,38rem)]" style={{ aspectRatio: `${p.w} / ${p.h}` }}>

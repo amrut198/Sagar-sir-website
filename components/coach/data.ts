@@ -62,4 +62,8 @@ export const coFaqs: Faq[] = [
   { q: "How will I know the coaching is working?", a: "In three or four months you should be able to say last month's sales, cash received and dues without looking them up. Some regular work should be happening without you, and you should have changed at least one price, credit rule or process." },
   { q: "Do you guarantee results?", a: "No. You get methods, tools and straight feedback, including \"this idea will not work\". The result depends on your market and on how regularly you apply them." },
   { q: "What do you expect from me?", a: "Your real numbers, time for the worksheets, and the patience to change one thing at a time." },
+  { q: "Can I really start with a small amount?", a: "Yes, and I would suggest it. You can test any coach with a low-cost course before you pay for a long programme. Business Canvas is ₹499. The WhatsApp community, the podcast and the YouTube videos cost nothing." },
+  { q: "How is the mentorship different from a course?", a: "A course teaches you the method, and you apply it on your own. The mentorship adds a regular review of your own numbers and decisions, with one-on-one time in every session and a call from the team each week." },
+  { q: "Who will I actually talk to?", a: "Sagar leads the group sessions and the one-on-one time. His team makes the weekly calls and helps with course access and questions." },
+  { q: "Can I bring a problem that is about family and not only business?", a: "If it affects the business, yes. Who decides, who gets paid and who takes over later are business questions too." },
 ];

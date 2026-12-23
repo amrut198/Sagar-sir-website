@@ -1,6 +1,7 @@
 import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { GSafe, GTwo } from "@/components/growth/GRead";
 import { joinAnchor } from "@/components/growth/data";
 import { GGet, GHero, GNoise, GPosts, GWhy } from "@/components/growth/GTop";
 import { GFaq, GHabits, GMembers, GPodcast, GScam, GSteps, GWeek } from "@/components/growth/GMore";
@@ -13,9 +14,11 @@ const sections = [
   { id: "why", el: <GWhy /> },
   { id: "safe-or-scam", el: <GScam /> },
   { id: "who-joins", el: <GMembers /> },
+  { id: "home-and-job", el: <GTwo /> },
   { id: "first-week", el: <GWeek /> },
   { id: "podcast", el: <GPodcast /> },
   { id: "habits", el: <GHabits /> },
+  { id: "stay-safe", el: <GSafe /> },
   { id: "free-to-paid", el: <GSteps /> },
   { id: "questions", el: <GFaq /> },
 ];

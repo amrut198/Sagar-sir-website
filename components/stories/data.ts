@@ -55,4 +55,9 @@ export const stFaqs: Faq[] = [
   { q: "My result is small. Can I still be featured?", a: "Yes. A tiffin service that goes from 15 to 30 regular customers is a useful story. So is a change that did not work, if you can say why." },
   { q: "Can I give the interview in Marathi?", a: "Yes. Tell it in the language you run your business in, and the story is written from that." },
   { q: "Course or mentorship: what should I start with?", a: "If you can apply worksheets on your own, start with a course. If you need someone to look at your numbers every week, look at the mentorship.", link: { label: "Compare all programs", href: "/programs" } },
+  { q: "Can I talk to an owner from one of these stories?", a: "Only if that owner has agreed. Some are happy to speak to other learners, and some prefer to keep it private. Write to us with the name and what you want to ask, and we will check with them." },
+  { q: "Why do some stories have no turnover figure?", a: "Many owners do not want their turnover on the internet, and that is reasonable. In that case the story uses something else they are comfortable with, such as the number of regular customers or the size of the team." },
+  { q: "How recent are the stories?", a: "Every full case study will carry the date of the interview, so you can see how old the information is." },
+  { q: "What should I send if I have no proper records?", a: "A sales notebook, a monthly total or a count of regular customers is enough to begin the conversation. If you have nothing written down for the earlier period, tell us that too, and the story will say it." },
+  { q: "Which story should I read first?", a: "Choose by stage before trade. A tiffin service and a consultancy that both earn ₹5 lakh a year usually have more in common than two consultancies of very different sizes." },
 ];

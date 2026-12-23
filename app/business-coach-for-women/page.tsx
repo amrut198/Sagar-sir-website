@@ -2,6 +2,7 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
+import { WOFirstMonth, WOForgotten, WOGroup } from "@/components/women/WORead";
 import { woFaqs } from "@/components/women/data";
 import { WOEarn, WOHero, WOReasons } from "@/components/women/WOTop";
 import { WOAdvance, WOCourse, WODay, WOFaq, WOJudge, WOMonths, WOStages } from "@/components/women/WOMore";
@@ -10,12 +11,15 @@ import { description } from "./meta";
 const sections = [
   { id: "reasons", el: <WOReasons /> },
   { id: "earn", el: <WOEarn /> },
+  { id: "forgotten-costs", el: <WOForgotten /> },
   { id: "advance", el: <WOAdvance /> },
   { id: "your-day", el: <WODay /> },
   { id: "stages", el: <WOStages /> },
   { id: "first-90-days", el: <WOMonths /> },
+  { id: "bachat-gat", el: <WOGroup /> },
   { id: "before-you-pay", el: <WOJudge /> },
   { id: "course", el: <WOCourse /> },
+  { id: "first-month", el: <WOFirstMonth /> },
   { id: "questions", el: <WOFaq /> },
 ];
 

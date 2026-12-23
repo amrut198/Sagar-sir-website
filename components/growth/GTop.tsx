@@ -24,7 +24,7 @@ export function useRise() {
   };
 }
 
-function useCycle(length: number, ms: number) {
+export function useCycle(length: number, ms: number) {
   const reduced = useReducedMotionPref();
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -106,7 +106,7 @@ export function GHero() {
 }
 
 /* 2. What you get: one large poster tile with a live example, then the rest of the promise around it. */
-function Tile({ palette, icon: Icon, title, text, className = "", delay = 0, children }: { palette: Palette; icon: LucideIcon; title: string; text: string; className?: string; delay?: number; children?: ReactNode }) {
+export function Tile({ palette, icon: Icon, title, text, className = "", delay = 0, children }: { palette: Palette; icon: LucideIcon; title: string; text: string; className?: string; delay?: number; children?: ReactNode }) {
   const { rise } = useRise();
   return (
     <motion.li {...rise(delay)} className={`group relative flex min-h-56 flex-col overflow-hidden rounded-2xl p-6 ring-1 ring-white/10 ${className}`}>
@@ -132,7 +132,7 @@ export function GGet() {
   const reduced = useReducedMotionPref();
   return (
     <section aria-label="What you get" className="pt-20">
-      <SectionHeading kicker="What gets shared" title="What You Get" />
+      <SectionHeading kicker="What gets shared" title="What You Get" aside={<p className="max-w-md text-base leading-relaxed text-mist">A handful of messages a week, in simple Marathi, written so that you can read one between two customers.</p>} />
       <ul className="gutter grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
         <Tile palette={crimson} icon={Target} title="Business strategies" text="One idea at a time on sales, cash flow, pricing or hiring. Written for owners who have five minutes between customers." className="min-h-[26rem] sm:col-span-2 lg:col-span-6 lg:row-span-2">
           <div aria-hidden className="relative mt-6 h-40">

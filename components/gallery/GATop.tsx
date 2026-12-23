@@ -67,7 +67,7 @@ export function GAPeople() {
   const reduced = useReducedMotionPref();
   return (
     <section aria-label="People Sagar has met" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="12 meetings" title="People He Has Met" aside={<p className="max-w-md text-base leading-relaxed text-mist">Leaders from business, public life and film. Open any photo to see it in full.</p>} />
+      <SectionHeading kicker="12 meetings" title="People He Has Met" aside={<p className="max-w-md text-base leading-relaxed text-mist">Leaders from business, public life and film, photographed at events in India, Europe and the USA. Open any photo to see it in full, and use the arrows to go to the next one.</p>} />
       <ul className="gutter grid grid-flow-dense auto-rows-[17rem] grid-cols-2 gap-3 sm:auto-rows-[22rem] lg:auto-rows-[clamp(20rem,29vw,30rem)] lg:grid-cols-4 lg:gap-4">
         {people.map((p, i) => {
           const wide = p.w > p.h;
@@ -98,7 +98,7 @@ export function GAConclave() {
   const tall = p.h > p.w;
   return (
     <section aria-label="Global Entrepreneurs Conclave, Dubai" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Dubai, 2025" title="Global Entrepreneurs Conclave" aside={<p className="max-w-md text-base leading-relaxed text-mist">Founders from different countries in one hall, talking about growth, trade and partnerships.</p>} />
+      <SectionHeading kicker="Dubai, 2025" title="Global Entrepreneurs Conclave" aside={<p className="max-w-md text-base leading-relaxed text-mist">Founders from different countries in one hall, talking about growth, trade and partnerships. For an owner from Maharashtra it is a chance to hear how people run similar businesses in other markets. Choose a photo below to see it large.</p>} />
       <div className="relative overflow-hidden bg-black text-paper">
         <div className="relative aspect-[4/3] sm:aspect-video lg:aspect-auto lg:h-[min(56vw,58svh)]">
           <AnimatePresence initial={false}>

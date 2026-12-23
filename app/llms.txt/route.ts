@@ -17,9 +17,23 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [Programs](${SITE_URL}/programs): Mentorship, free community, team programs and workshops compared.
 - [Marathi business coach](${SITE_URL}/business-coach): How Sagar works with small business owners.
 - [Business coach in Pune](${SITE_URL}/business-coach/pune): Coaching for Pune and Pimpri-Chinchwad owners, by area.
+- [Business coach for MSMEs](${SITE_URL}/business-coach-for-msme): Systems, second line and cash control for owners whose business depends on them.
 - [Business coach for women](${SITE_URL}/business-coach-for-women): Pricing, orders and records for women running home and small businesses.
+- [Startup mentor](${SITE_URL}/business-coach-for-startups): Validation steps, a four-week test, unit economics and funding trade-offs for first-time founders.
+- [Startup in Marathi](${SITE_URL}/topics/startup): Six steps from choosing an idea to the first 90 days, with a sample budget, legal structures and registrations.
+- [Sales in Marathi](${SITE_URL}/topics/sales): Find where buyers drop off, follow-up dates, replies to five common objections, discounts, scripts and weekly numbers.
+- [Marketing in Marathi](${SITE_URL}/topics/marketing): Google listing, reviews, WhatsApp, Instagram, cost per enquiry, referrals and a four-week plan that costs nothing.
+- [Business finance in Marathi](${SITE_URL}/topics/finance): Profit and cash, pricing, break-even, working capital, three decisions and six monthly figures, each with a worked example.
+- [Team management in Marathi](${SITE_URL}/topics/team): When to hire, how to test a candidate, the first 30 days, pay, why people leave, delegation in four steps and a 20-minute weekly meeting.
+- [Business systems in Marathi](${SITE_URL}/topics/operations): The three-day test, a nine-step sample SOP, a closing checklist, reorder levels, quality checks, suppliers, complaints and a weekly dashboard.
 - [Case studies](${SITE_URL}/case-studies): Founder journeys from the podcast, and course learners in their own words.
 - [Gallery](${SITE_URL}/gallery): Photos from workshops, the Dubai conclave, college visits, the MEA Expo and meetings.
+- [Videos](${SITE_URL}/videos): Free Marathi business videos from YouTube, sorted by problem, topic and business stage.
+- [Podcast](${SITE_URL}/podcast): Conversations That Matter, founders from Maharashtra in Marathi, searchable by guest and theme.
+- [Events](${SITE_URL}/events): The next confirmed business event, past events, and how to host a session.
+- [Speaking](${SITE_URL}/speaking): Seven talk outlines, formats and a booking form for colleges, associations and companies.
+- [Media](${SITE_URL}/media): Checked bios, a fact sheet, press photos and interviews for journalists and podcast hosts.
+- [About](${SITE_URL}/about): Sagar Babar in his own words, from Junnar and IBM to Comsense and teaching in Marathi.
 - [Growth Community](${SITE_URL}/growth): Free Marathi business WhatsApp community.
 - [Contact](${SITE_URL}/contact): Course support, speaking, institutions and media.
 

@@ -119,4 +119,8 @@ export const wcFaqs: Faq[] = [
     a: "The lessons are short videos, which helps on slower connections. Watching in the early morning or late night, when networks are less busy, often works better. The printed worksheet books are useful if you prefer working on paper.",
   },
   { q: "I'm still confused about which business course to choose.", a: "Write to contact@sagarbabar.com with your business type, city and turnover range, and we'll point you to the right place.", link: { label: "Contact page", href: "/contact" } },
+  { q: "Do I need to pay for a course on day one?", a: "No. If you are only exploring, watch the free videos on YouTube and join the free Growth Community. Think about a course when you have been going round in circles with free material for some weeks and still do not know what to do first." },
+  { q: "I plan to take a loan. Which course should I do first?", a: "Business 1.0. Its Investment and Cash Flow lessons help you work out how much you really need and how you will repay it. Your CA or the bank will still have to help you with the project report." },
+  { q: "How much time do I need every week?", a: "About an hour on most evenings for two weeks is enough for Business 1.0, including the worksheets. If that is not possible this month, choose Business Canvas, which is shorter, and leave the bigger course for a quieter season." },
+  { q: "Should my partner take the same course?", a: "If you both take decisions, yes. Watch it together and fill in one set of worksheets, so that you argue about real numbers." },
 ];

@@ -10,6 +10,7 @@ import Courses from "./Courses";
 import Audience from "./Audience";
 import Reviews from "./Reviews";
 import CaseStudies from "./CaseStudies";
+import HealthCheck from "./HealthCheck";
 import Faq from "./Faq";
 import FinalCta from "./FinalCta";
 
@@ -43,6 +44,9 @@ export default function SeriesSections() {
       </Scene>
       <Scene id="case-studies" className="!pb-0">
         <CaseStudies />
+      </Scene>
+      <Scene id="health-check" className="!pb-0">
+        <HealthCheck />
       </Scene>
       <Scene id="faq" className="!pb-0">
         <Faq />

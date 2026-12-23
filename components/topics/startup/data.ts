@@ -1,0 +1,14 @@
+/* Copy from content/pages/topics-startup.md. The Nashik scores, bakery test and cloud kitchen budget are samples and are labelled so on the page.
+   Left out until confirmed: the GST turnover figures, and links to tools, templates, licence and scheme pages the site does not have yet. */
+import type { Faq } from "@/components/course-page/types";
+
+export const tsFaqs: Faq[] = [
+  { q: "What is a startup? Is my small business one?", a: "In everyday use, a startup is a new business built to grow quickly, often around a product that can reach many people. Most small businesses aim for a steady profit from the beginning. Both need paying customers before anything else.", link: { label: "Building a fast-growing startup? See the startup mentor page", href: "/business-coach-for-startups" } },
+  { q: "How much money do I need to start?", a: "Add your one-time cost and six months of running cost. A tutor working from home may need very little, while the cloud kitchen on this page needs ₹6.4 lakh. Get two quotes for each big item in your own town, because rates differ a lot." },
+  { q: "Should I register a company first?", a: "Usually no. Most small businesses start as a proprietorship and take Udyam, Shop Act or GST registration when they need it. Speak to a CA before you decide on tax or legal matters." },
+  { q: "Should I quit my job to start?", a: "Find your first paying customers while you still have a salary, on weekends if needed. Leave when the business has shown that it can pay at least your basic household costs, and when your family knows the plan." },
+  { q: "Which government schemes can help me start?", a: "In Maharashtra, CMEGP gives a subsidy of 15% to 35% of the project cost, up to a limit. PMEGP is a central scheme with a subsidy and a loan for new units, and you cannot take it if you have already used PMEGP or CMEGP. Mudra loans come through banks without collateral. All of them need a proper project report. The rules change, so check the official portal on the day you apply." },
+  { q: "Can I start with only my savings?", a: "Many first businesses in Maharashtra begin with the owner’s savings and some help from the family. It works when everyone at home knows how much money is at risk and for how long. Write that amount down and do not cross it without talking to them again." },
+  { q: "I live in a small town. Will this work for me?", a: "Yes. Rent is usually lower, and people know each other, so word travels faster. Your market is smaller, so check that enough people will buy from you again and again." },
+  { q: "Is there a free way to start learning?", a: "Yes. Join the free Growth Community on WhatsApp and watch the videos on this site. When you want the full order with worksheets, look at Business 1.0.", link: { label: "Join the free community", href: "/growth" } },
+];

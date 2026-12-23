@@ -100,4 +100,7 @@ export const growthFaqs: Faq[] = [
   { q: "Can I invite my friends or staff?", a: "Yes, if they are interested in business. Share this page rather than adding people directly, so everyone joins by choice." },
   { q: "I joined, but the messages are too many for me.", a: "Mute the community and read it once a day. If it is still too much, you can leave and rejoin later from this page." },
   { q: "I'm not on WhatsApp much. Is there another way to stay updated?", a: "Yes. Follow @sagarbabar on Instagram, or subscribe to @Sagarbabar_ on YouTube." },
+  { q: "What should I do in the first week after I join?", a: "Pick one post and try it in your business the same day. Listen to one podcast episode that is close to your situation. Before Sunday, write down one small change you will make next week, such as calling a customer who owes you money." },
+  { q: "Is it a channel, a group or a community?", a: "A channel only sends you updates. In a group everybody can post. A WhatsApp community can hold announcements along with smaller groups. Ours is a community, and you can mute it at any time." },
+  { q: "Will the posts help a very small business?", a: "Yes. They are written for owners who handle most of the work themselves. If you sell from a stall or from home, change the example to suit your own product." },
 ];

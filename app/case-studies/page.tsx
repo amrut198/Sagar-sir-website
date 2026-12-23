@@ -4,13 +4,18 @@ import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
 import { stFaqs } from "@/components/stories/data";
 import { STFaq, STFeatured, STFounders, STHero, STLearners, STRead, STRules } from "@/components/stories/ST";
+import { STContents, STEarn, STExample, STInterview } from "@/components/stories/STMore";
 import { description } from "./meta";
 
 const sections = [
   { id: "learners", el: <STLearners /> },
+  { id: "how-they-earn", el: <STEarn /> },
   { id: "founders", el: <STFounders /> },
   { id: "use-it", el: <STRead /> },
+  { id: "example", el: <STExample /> },
+  { id: "contents", el: <STContents /> },
   { id: "rules", el: <STRules /> },
+  { id: "interview", el: <STInterview /> },
   { id: "featured", el: <STFeatured /> },
   { id: "questions", el: <STFaq /> },
 ];

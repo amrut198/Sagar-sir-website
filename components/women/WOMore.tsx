@@ -104,7 +104,7 @@ export function WODay() {
   const panel = "relative isolate flex h-[17rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper sm:h-[20rem] lg:h-[min(36rem,70vh)] lg:min-h-[27rem] lg:p-6";
   return (
     <section aria-label="Fitting the business around family time" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Two full jobs, one day" title="Your Day, With a Closing Time" />
+      <SectionHeading kicker="Two full jobs, one day" title="Your Day, With a Closing Time" aside={<p className="max-w-md text-base leading-relaxed text-mist">Most women who work from home manage two full jobs. If customers can reach you at any minute, neither job ever ends. A few fixed timings give you your evening back.</p>} />
       <ol className="gutter grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.15fr_2fr]">
         {day.map((d, k) => (
           <motion.li key={d.when} {...rise(k * 0.07, 40)} className={panel}>
@@ -164,7 +164,7 @@ export function WOMonths() {
   const palettes: Palette[] = [crimson, gold, rose];
   return (
     <section aria-label="Your first 90 days" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="30 minutes a day" title="Your First 90 Days" />
+      <SectionHeading kicker="30 minutes a day" title="Your First 90 Days" aside={<p className="max-w-md text-base leading-relaxed text-mist">Half an hour a day is enough to move through these three months. If one month has a wedding or exams in it, take longer and carry on from the same place.</p>} />
       <ol className="gutter grid gap-4 lg:grid-cols-3">
         {months.map((m, k) => (
           <motion.li key={m.when} {...rise(k * 0.1, 50)} className="relative flex flex-col gap-6 overflow-hidden rounded-3xl p-6 text-paper ring-1 ring-white/10 sm:p-8">

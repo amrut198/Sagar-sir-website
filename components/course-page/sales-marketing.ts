@@ -186,4 +186,7 @@ export const smFaqs: Faq[] = [
   },
   { q: "Is it in Marathi?", a: "Yes, taught in Marathi." },
   { q: "What about refunds?", a: "See the refund policy.", link: { label: "Read the refund policy", href: "/refund-policy" } },
+  { q: "What should I do on the first day?", a: "Start the daily report, even before you finish the first lesson. Take a notebook and write today’s enquiries, how many you answered, how many quotes you sent and how many people paid. Do it again tomorrow." },
+  { q: "How do I ask for referrals without feeling awkward?", a: "Ask right after the customer has thanked you for something. One simple line works: “If you know someone who needs this, please give them my number.” Do it with every happy customer for a month and count how many new people call." },
+  { q: "What if a customer says no after three messages?", a: "Thank them, note the reason, and stop. Keep the number for your next seasonal offer. After a month, the reasons in your notebook will tell you what to change." },
 ];
