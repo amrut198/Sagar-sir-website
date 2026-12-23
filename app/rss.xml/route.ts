@@ -1,9 +1,9 @@
+import { blogPosts } from "@/lib/blog-posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site-config";
 
 type FeedItem = { title: string; path: string; description: string; published: string };
 
-// Add a blog post or podcast episode here when its page goes live (published: ISO date).
-const items: FeedItem[] = [];
+const items: FeedItem[] = blogPosts;
 
 const escapeXml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");

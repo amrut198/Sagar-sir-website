@@ -49,3 +49,13 @@ next-env.d.ts
 # planning docs (local only)
 /docs/
 /content/
+
+# blog build output (made by npm run blog:build)
+/astro-blog/node_modules/
+/astro-blog/dist/
+/astro-blog/.astro/
+/public/_astro/
+/public/blog-static/
+/public/blog-covers/
+/public/blog-thumbs/
+/public/blog-images/

@@ -1,3 +1,4 @@
+import { blogPosts } from "@/lib/blog-posts";
 import type { MetadataRoute } from "next";
 import { SITE_URL, absoluteUrl } from "@/lib/site-config";
 import { legalDocs } from "@/lib/legal";
@@ -37,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/media"), changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/about"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/contact"), changeFrequency: "yearly", priority: 0.6 },
+    { url: absoluteUrl("/blogs"), lastModified: blogPosts[0].published, changeFrequency: "weekly", priority: 0.8 },
+    ...blogPosts.map((p) => ({ url: absoluteUrl(p.path), lastModified: p.published, changeFrequency: "monthly" as const, priority: 0.7 })),
     ...legalDocs.map((d) => ({ url: absoluteUrl(`/${d.slug}`), changeFrequency: "yearly" as const, priority: 0.3 })),
   ];
 }

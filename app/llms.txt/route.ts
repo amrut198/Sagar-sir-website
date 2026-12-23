@@ -1,3 +1,4 @@
+import { blogPosts } from "@/lib/blog-posts";
 import { CONTACT_EMAIL, COURSE_PLATFORM_URL, SITE_URL, SOCIAL_PROFILES } from "@/lib/site-config";
 
 // llms.txt (https://llmstxt.org): a plain-text guide for AI assistants. List only pages that exist.
@@ -36,6 +37,10 @@ Sagar studied at Pune University, worked about ten years at IBM in the USA and U
 - [About](${SITE_URL}/about): Sagar Babar in his own words, from Junnar and IBM to Comsense and teaching in Marathi.
 - [Growth Community](${SITE_URL}/growth): Free Marathi business WhatsApp community.
 - [Contact](${SITE_URL}/contact): Course support, speaking, institutions and media.
+
+## Blog
+
+${blogPosts.map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.description}`).join("\n")}
 
 ## Courses (taught in Marathi, sold on ${COURSE_PLATFORM_URL})
 

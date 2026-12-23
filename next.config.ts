@@ -58,8 +58,18 @@ const nextConfig: NextConfig = {
       ...legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true })),
     ];
   },
+  // The blog is a separate Astro build, copied into public/ by scripts/merge-astro-blog.mjs.
+  async rewrites() {
+    return [
+      { source: "/blogs", destination: "/blog-static/index.html" },
+      { source: "/blogs/api/posts.json", destination: "/blog-static/posts/api/posts.json" },
+      { source: "/blogs/:slug([a-z0-9-]+).md", destination: "/blog-static/raw/:slug.md" },
+      { source: "/blogs/:slug([a-z0-9-]+)", destination: "/blog-static/posts/:slug.html" },
+    ];
+  },
   async headers() {
     return [
+      { source: "/blog-static/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/:path*", headers: securityHeaders },
       {
         source: "/:all*(svg|jpg|jpeg|png|webp|avif|ico|woff|woff2)",

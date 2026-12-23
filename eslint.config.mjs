@@ -11,6 +11,10 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "astro-blog/dist/**",
+    "astro-blog/.astro/**",
+    "public/_astro/**",
+    "public/blog-static/**",
     "next-env.d.ts",
   ]),
 ]);

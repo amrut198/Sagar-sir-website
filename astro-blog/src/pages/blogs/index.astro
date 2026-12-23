@@ -1,0 +1,38 @@
+---
+import BlogGrid from "@blog/components/BlogGrid";
+import Layout from "@blog/layouts/Layout.astro";
+import { categories, posts } from "@blog/lib/posts";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config";
+
+const description = "The Sagar Babar blog: schemes, payment rules, tax dates and tools explained in plain words for small business owners in Maharashtra.";
+const graph = [
+  { "@type": "BreadcrumbList", itemListElement: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })) },
+  { "@type": "Blog", "@id": `${absoluteUrl("/blogs")}#blog`, name: `${SITE_NAME} Blog`, description, url: absoluteUrl("/blogs"), publisher: { "@id": `${SITE_URL}/#person` }, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: absoluteUrl(`/blogs/${p.slug}`), datePublished: p.iso })) },
+];
+---
+<Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} preload={posts[0].thumb} graph={graph}>
+  <main class="pb-20 pt-28 lg:pt-36">
+    <header class="gutter mb-10 text-center lg:mb-12">
+      <h1 class="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">The Sagar Babar <span class="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">blog</span></h1>
+      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-mist">A rule changes, a scheme opens, a buyer does not pay. We read the notices and the reports, and tell you what it means for a small business in Maharashtra. Every article lists its sources, so that you can check them yourself.</p>
+    </header>
+    <BlogGrid client:load posts={posts} categories={categories} />
+    <section class="gutter mt-20" aria-labelledby="all-articles">
+      <div class="border-t-2 border-bone pt-6 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+        <h2 id="all-articles" class="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">All articles by topic</h2>
+        <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:mt-1">
+          {categories.map((c) => (
+            <div>
+              <h3 class="text-lg font-semibold text-bone">{c.title}</h3>
+              <ul class="mt-2">
+                {posts.filter((p) => p.category.slug === c.slug).map((p) => (
+                  <li class="border-t border-veil/15 py-3"><a class="text-base leading-snug text-mist hover:text-crimson-2" href={`/blogs/${p.slug}`}>{p.title}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
