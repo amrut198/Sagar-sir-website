@@ -215,7 +215,7 @@ html[lang="mr"] .mr-type figcaption .font-serif {
 html[lang="mr"] .mr-type .font-display.leading-\[0\.8\] {
   line-height: 0.8 !important;
 }
-html[lang="mr"] .mr-type h1#gallery-title {
+html[lang="mr"] .mr-type :is(h1#gallery-title, h1#speaking-title) {
   font-size: clamp(3.2rem, 8.6vw, 8.6rem);
 }
 html[lang="mr"] .mr-type .hero-line {

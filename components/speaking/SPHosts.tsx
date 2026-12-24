@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
+import { useLanguage } from "@/app/i18n";
 import { useTopic } from "./SPTop";
 
 const hosts = [
@@ -68,6 +69,7 @@ const hosts = [
 
 /* 8. Who is inviting him: a real audience fills the band. Pressing another host opens that photo as a circle from the spot that was pressed, and a bright card holds the advice. */
 export function SPHosts() {
+  const { t } = useLanguage();
   const { rise, reduced } = useRise();
   const { setTopic } = useTopic();
   const band = useRef<HTMLDivElement>(null);
@@ -87,8 +89,8 @@ export function SPHosts() {
   const photo = (i: number) => <Image src={hosts[i].src} alt={hosts[i].alt} fill sizes="100vw" quality={90} className={`object-cover ${hosts[i].at}`} />;
 
   return (
-    <section aria-label="Advice for each kind of host" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Who is inviting him?" title="What Works for Your Audience" aside={<p className="max-w-md text-base leading-relaxed text-mist">Choose your kind of event. The photo, the advice and the talk we would start with all change with it.</p>} />
+    <section aria-label={t("Advice for each kind of host")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="Who is inviting him?" title="What Works for Your Audience" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Choose your kind of event. The photo, the advice and the talk we would start with all change with it.")}</p>} />
       <motion.div {...rise(0, 40)} className="relative isolate bg-[#07070a] text-paper lg:min-h-[48rem]">
         <div ref={band} className="relative h-[21rem] overflow-hidden sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
           <div aria-hidden className="absolute inset-0">{photo(now.under)}</div>
@@ -104,7 +106,7 @@ export function SPHosts() {
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-45% lg:bg-gradient-to-r lg:from-black/85 lg:from-5% lg:via-black/45 lg:via-45% lg:to-transparent lg:to-80%" />
         </div>
         <div className="gutter relative grid gap-6 max-lg:-mt-10 lg:min-h-[48rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,31rem)] lg:items-center lg:gap-14 lg:py-12">
-          <div role="group" aria-label="Who is inviting him?" className="flex flex-col items-start lg:gap-1">
+          <div role="group" aria-label={t("Who is inviting him?")} className="flex flex-col items-start lg:gap-1">
             {hosts.map((h, i) => (
               <button
                 key={h.name}
@@ -113,31 +115,31 @@ export function SPHosts() {
                 onClick={(e) => pick(i, e)}
                 className={`min-h-12 py-1 text-left font-display text-[clamp(2rem,4.6vw,4.4rem)] leading-[0.95] tracking-wide transition-[color,padding] duration-500 lg:py-2 ${i === now.i ? "text-paper underline decoration-[#ff3d5a] decoration-4 underline-offset-[0.14em] lg:pl-6" : "text-paper/65 hover:text-paper"}`}
               >
-                {h.name}
+                {t(h.name)}
               </button>
             ))}
           </div>
           <div aria-live="polite" className="grid rounded-2xl bg-paper text-[#0b0a0d]">
             {hosts.map((h, i) => (
               <div key={h.name} className={`col-start-1 row-start-1 flex flex-col p-6 transition-opacity duration-500 sm:p-8 ${i === now.i ? "opacity-100 delay-300" : "invisible opacity-0"}`}>
-                <h3 className="text-balance font-display text-[clamp(2.1rem,3vw,2.9rem)] leading-[0.92] tracking-wide">{h.head}</h3>
-                {h.text.map((t) => (
-                  <p key={t} className="mt-3.5 text-base leading-[1.65] text-[#57555e]">
-                    {t}
+                <h3 className="text-balance font-display text-[clamp(2.1rem,3vw,2.9rem)] leading-[0.92] tracking-wide">{t(h.head)}</h3>
+                {h.text.map((para) => (
+                  <p key={para} className="mt-3.5 text-base leading-[1.65] text-[#57555e]">
+                    {t(para)}
                   </p>
                 ))}
                 <dl className="mt-auto pt-5 text-base leading-snug">
                   <div className="flex gap-4 border-t border-black/15 py-3">
-                    <dt className="w-24 shrink-0 text-[#57555e]">Start with</dt>
-                    <dd className="font-semibold">{h.talk}</dd>
+                    <dt className="w-24 shrink-0 text-[#57555e]">{t("Start with")}</dt>
+                    <dd className="font-semibold">{t(h.talk)}</dd>
                   </div>
                   <div className="flex gap-4 border-t border-black/15 py-3">
-                    <dt className="w-24 shrink-0 text-[#57555e]">Best as</dt>
-                    <dd className="font-semibold">{h.format}</dd>
+                    <dt className="w-24 shrink-0 text-[#57555e]">{t("Best as")}</dt>
+                    <dd className="font-semibold">{t(h.format)}</dd>
                   </div>
                 </dl>
                 <a href="#booking" onClick={() => setTopic(h.talk)} className="mt-3 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-crimson px-6 text-base font-bold text-white transition hover:bg-blaze-deep">
-                  {h.ask} <ArrowRight className="size-4 shrink-0" aria-hidden />
+                  {t(h.ask)} <ArrowRight className="size-4 shrink-0" aria-hidden />
                 </a>
               </div>
             ))}

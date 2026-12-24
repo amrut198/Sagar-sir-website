@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
 import { Play, Shuffle } from "lucide-react";
 import { useReducedMotionPref } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { COLS, filters, posters, ROWS, type Filter, type Poster } from "./posters";
 import { useCinema } from "./VICinema";
@@ -15,6 +16,7 @@ const lettering = ["HAWqseDSg8A", "WWqDrADNlZE"];
 const mod = (n: number, m: number) => ((n % m) + m) % m;
 
 export function Face({ p }: { p: Poster }) {
+  const { t } = useLanguage();
   const size = "text-[length:calc(var(--tw)*0.15)] leading-[0.9] tracking-wide font-display";
   const len = (
     <span className="flex items-center gap-[0.4em] font-semibold text-[length:max(11px,calc(var(--tw)*0.055))]">
@@ -26,14 +28,14 @@ export function Face({ p }: { p: Poster }) {
       <Image src={p.src} alt={photoAlt(p.src)} fill sizes="(max-width: 700px) 50vw, 20vw" quality={90} draggable={false} className={`object-cover object-[50%_8%] transition-transform duration-700 ${lettering.includes(p.video.id) ? "origin-[100%_12%] scale-[1.24] group-hover:scale-[1.29]" : "group-hover:scale-[1.05]"}`} />
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/50 via-25% to-transparent to-55%" />
       <span className="absolute inset-x-[7%] bottom-[5%] flex flex-col gap-[0.4em] text-paper">
-        <span className={size}>{p.title}</span>
+        <span className={size}>{t(p.title)}</span>
         {len}
       </span>
     </>
   ) : (
     <>
       <span className={`absolute inset-x-[7%] top-[5.5%] z-10 flex flex-col gap-[0.4em] ${p.dark ? "text-[#0b0a0d]" : "text-paper"}`}>
-        <span className={size}>{p.title}</span>
+        <span className={size}>{t(p.title)}</span>
         {len}
       </span>
       <span className="absolute inset-x-0 bottom-0 h-[70%] origin-bottom transition-transform duration-700 group-hover:scale-[1.06]">
@@ -45,6 +47,7 @@ export function Face({ p }: { p: Poster }) {
 
 /* The gallery is the page: a wall of posters without edges that drifts, and moves any way it is dragged. A subject calls its posters forward into rows. */
 export function VIGallery() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const open = useCinema();
   const [filter, setFilter] = useState<Filter>("All");
@@ -263,7 +266,7 @@ export function VIGallery() {
                 s.y += window.innerHeight * 0.4 - r.top - r.height / 2;
               } else s.rail += window.innerWidth / 2 - r.left - r.width / 2;
             }}
-            aria-label={`Play video: ${p.video.title} (${p.video.len})`}
+            aria-label={`${t("Play video:")} ${t(p.video.title)} (${p.video.len})`}
             style={{ backgroundColor: p.bg }}
             className="group absolute left-0 top-0 aspect-[1/1.32] w-(--tw) origin-top-left overflow-hidden rounded-2xl text-left transition-opacity duration-500 will-change-transform focus-visible:!-outline-offset-4"
           >
@@ -272,13 +275,13 @@ export function VIGallery() {
         ))}
       </div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-10 h-32 bg-gradient-to-b from-ink via-ink/75 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink from-55% to-transparent pt-24 lg:from-45% lg:pt-32">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-ink from-72% to-transparent pt-24 lg:from-58% lg:pt-32">
         <div ref={panel} className="gutter flex flex-col gap-4 pb-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10 lg:pb-9">
           <h1 id="videos-title" className="shrink-0">
-            <span className="block text-base font-semibold text-crimson-2">Sagar Babar on YouTube, in Marathi</span>{" "}
-            <span className="mt-1.5 block text-balance font-display text-[clamp(2.9rem,5.4vw,5.6rem)] uppercase leading-[0.86] tracking-wide text-bone">One problem at a time</span>
+            <span className="block text-base font-semibold text-crimson-2">{t("Sagar Babar on YouTube, in Marathi")}</span>{" "}
+            <span className="mt-1.5 block text-balance font-display text-[clamp(2.9rem,5.4vw,5.6rem)] uppercase leading-[0.86] tracking-wide text-bone">{t("One problem at a time")}</span>
           </h1>
-          <div role="group" aria-label="Choose a subject" className="rail pointer-events-auto -mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) lg:mx-0 lg:flex-wrap lg:justify-end lg:px-0">
+          <div role="group" aria-label={t("Choose a subject")} className="rail pointer-events-auto -mx-(--gutter) flex gap-2 overflow-x-auto px-(--gutter) lg:mx-0 lg:flex-wrap lg:justify-end lg:px-0">
             {filters.map((f) => (
               <button
                 key={f}
@@ -287,17 +290,17 @@ export function VIGallery() {
                 onClick={(e) => choose(f, e.timeStamp)}
                 className={`min-h-12 shrink-0 rounded-full px-5 text-base font-semibold transition-colors ${f === filter ? "bg-crimson text-white" : "bg-ink-3 text-bone hover:bg-bone hover:text-ink"}`}
               >
-                {f}
+                {t(f)}
               </button>
             ))}
             <button type="button" onClick={() => open({ video: matches[Math.floor(Math.random() * matches.length)].video, list: matches })} className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full border border-veil/30 px-5 text-base font-semibold text-bone transition-colors hover:border-bone">
-              <Shuffle className="size-4" aria-hidden /> Surprise me
+              <Shuffle className="size-4" aria-hidden /> {t("Surprise me")}
             </button>
           </div>
         </div>
       </div>
       <p aria-live="polite" className="sr-only">
-        {matches.length} videos
+        {matches.length} {t("videos")}
       </p>
     </section>
   );

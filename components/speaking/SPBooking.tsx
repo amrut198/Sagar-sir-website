@@ -8,6 +8,7 @@ import { crimson } from "@/components/home/sections/data";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
+import { useLanguage } from "@/app/i18n";
 import { CONTACT_EMAIL } from "@/lib/site-config";
 import { formats, languages, topics } from "./data";
 import { useTopic } from "./SPTop";
@@ -36,15 +37,16 @@ function validate(v: typeof empty) {
 const box = "mt-2 block min-h-12 w-full rounded-xl border bg-ink px-4 py-3 text-base text-bone placeholder:text-smoke transition focus:outline-none focus:ring-2 focus:border-crimson-2 focus:ring-crimson-2/25";
 
 function Field({ id, label, optional, error, wide, children }: { id: string; label: string; optional?: boolean; error?: string; wide?: boolean; children: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className={wide ? "sm:col-span-2" : ""}>
       <label htmlFor={`sp-${id}`} className="text-base font-semibold text-bone">
-        {label} {optional && <span className="font-normal text-mist">(optional)</span>}
+        {t(label)} {optional && <span className="font-normal text-mist">({t("optional")})</span>}
       </label>
       {children}
       {error && (
         <p id={`sp-${id}-error`} className="mt-2 text-sm text-crimson-2">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>
@@ -53,6 +55,7 @@ function Field({ id, label, optional, error, wide, children }: { id: string; lab
 
 /* 7. Booking: the organiser's own event poster fills in while they type. The site has no mail server, so the request opens in their email app. */
 export function SPBooking() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const { topic, setTopic } = useTopic();
   const [v, setV] = useState(empty);
@@ -120,8 +123,8 @@ export function SPBooking() {
   };
 
   return (
-    <section aria-label="Send a speaking request" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Send a request" title="Put Him on Your Poster" aside={<p className="max-w-md text-base leading-relaxed text-mist">Fill in your event and watch the poster change.</p>} />
+    <section aria-label={t("Send a speaking request")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="Send a request" title="Put Him on Your Poster" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Fill in your event and watch the poster change.")}</p>} />
       <motion.div {...rise(0, 40)} className="gutter grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-[34rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 lg:max-h-[calc(100svh-9rem)]">
@@ -129,53 +132,59 @@ export function SPBooking() {
             <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-contain object-[100%_100%] pl-[22%] pt-[26%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#09070a] from-12% via-[#09070a]/50 via-40% to-transparent to-65%" />
             <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
-              <p className="line-clamp-2 break-words text-lg font-semibold leading-snug sm:text-xl">{v.event || "Your event name"}</p>
+              <p className="line-clamp-2 break-words text-lg font-semibold leading-snug sm:text-xl">{v.event || t("Your event name")}</p>
               <div>
-                <p className="line-clamp-4 font-display text-[clamp(2.4rem,4.4vw,4.4rem)] leading-[0.88] tracking-wide">{topic === CUSTOM ? "Your own topic" : topic}</p>
-                <p className="mt-3 font-serif text-2xl italic text-[#d9b46a] sm:text-3xl">with Sagar Babar</p>
+                <p className="line-clamp-4 font-display text-[clamp(2.4rem,4.4vw,4.4rem)] leading-[0.88] tracking-wide">{t(topic === CUSTOM ? "Your own topic" : topic)}</p>
+                <p className="mt-3 font-serif text-2xl italic text-[#d9b46a] sm:text-3xl">{t("with Sagar Babar")}</p>
                 <p className="mt-3 line-clamp-2 break-words border-t border-white/25 pt-3 text-base font-semibold leading-snug sm:text-lg">
-                  {v.date || "Your date"}, {v.city || "your city"}
+                  {v.date || t("Your date")}, {v.city || t("your city")}
                 </p>
               </div>
             </div>
           </div>
-          <p className="mx-auto mt-3 max-w-[34rem] text-sm leading-relaxed text-mist">A preview only. The talk is confirmed after our team replies.</p>
+          <p className="mx-auto mt-3 max-w-[34rem] text-sm leading-relaxed text-mist">{t("A preview only. The talk is confirmed after our team replies.")}</p>
         </div>
 
         <form noValidate onSubmit={submit} className="grid content-start gap-5 rounded-2xl bg-ink-2 p-5 ring-1 ring-veil/10 sm:grid-cols-2 sm:p-8">
           <Field id="event" label="Event name" error={err("event")} wide>
-            <input {...bind("event", 80)} placeholder="Annual meet of our association" />
+            <input {...bind("event", 80)} placeholder={t("Annual meet of our association")} />
           </Field>
           <Field id="date" label="Date or month" error={err("date")}>
-            <input {...bind("date", 40)} placeholder="14 February 2027" />
+            <input {...bind("date", 40)} placeholder={t("14 February 2027")} />
           </Field>
           <Field id="city" label="City and venue, or online" error={err("city")}>
-            <input {...bind("city", 60)} placeholder="Nashik" />
+            <input {...bind("city", 60)} placeholder={t("Nashik")} />
           </Field>
           <Field id="audience" label="Who will be there?" error={err("audience")}>
-            <input {...bind("audience")} placeholder="Shop owners, first-year students" />
+            <input {...bind("audience")} placeholder={t("Shop owners, first-year students")} />
           </Field>
           <Field id="size" label="How many people?" optional>
             <input {...bind("size", 20)} inputMode="numeric" placeholder="150" />
           </Field>
           <Field id="topic" label="Talk" wide>
             <select id="sp-topic" name="topic" value={topic} onChange={(e) => { setTopic(e.target.value); setSent(null); }} className={`${box} border-veil/20`}>
-              {[...topics.map((t) => t.title), CUSTOM].map((t) => (
-                <option key={t}>{t}</option>
+              {[...topics.map((x) => x.title), CUSTOM].map((x) => (
+                <option key={x} value={x}>
+                  {t(x)}
+                </option>
               ))}
             </select>
           </Field>
           <Field id="format" label="Format">
             <select {...bind("format")}>
               {formats.map((f) => (
-                <option key={f.name}>{f.name}</option>
+                <option key={f.name} value={f.name}>
+                  {t(f.name)}
+                </option>
               ))}
             </select>
           </Field>
           <Field id="language" label="Language">
             <select {...bind("language")}>
               {languages.map((l) => (
-                <option key={l}>{l}</option>
+                <option key={l} value={l}>
+                  {t(l)}
+                </option>
               ))}
             </select>
           </Field>
@@ -196,18 +205,18 @@ export function SPBooking() {
           </Field>
           <div className="sm:col-span-2">
             <button type="submit" className="inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-crimson px-8 text-base font-bold text-white transition hover:bg-blaze-deep sm:w-auto">
-              <Mail className="size-5" aria-hidden /> Open my request in email
+              <Mail className="size-5" aria-hidden /> {t("Open my request in email")}
             </button>
             <div aria-live="polite">
               {sent ? (
                 <div className="mt-5 border-t border-veil/15 pt-5 text-base leading-relaxed text-bone">
-                  <p>Your email app should open with the request ready. Press send there. If nothing opened, copy it and send it to {CONTACT_EMAIL}.</p>
+                  <p>{t("Your email app should open with the request ready. Press send there. If nothing opened, copy it and send it to {email}.").replace("{email}", CONTACT_EMAIL)}</p>
                   <button type="button" onClick={copy} className="mt-3 inline-flex min-h-12 items-center gap-2 rounded-full border border-veil/30 px-6 font-bold transition hover:border-bone">
-                    {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />} {copied ? "Copied" : "Copy the request"}
+                    {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />} {t(copied ? "Copied" : "Copy the request")}
                   </button>
                 </div>
               ) : (
-                <p className="mt-4 text-sm leading-relaxed text-mist">This opens your own email app, addressed to {CONTACT_EMAIL}.</p>
+                <p className="mt-4 text-sm leading-relaxed text-mist">{t("This opens your own email app, addressed to {email}.").replace("{email}", CONTACT_EMAIL)}</p>
               )}
             </div>
           </div>

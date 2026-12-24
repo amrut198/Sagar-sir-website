@@ -9,6 +9,7 @@ import Faq from "@/components/home/sections/Faq";
 import { useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
 import Link from "@/components/shared/SiteLink";
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { SOCIAL_PROFILES } from "@/lib/site-config";
 import { founders, stages, viFaqs, weeks, type Video } from "./data";
@@ -25,12 +26,13 @@ const STONE = { bg: "#d6d3cc", dark: true };
 const ink = (dark: boolean) => (dark ? "text-[#0b0a0d]" : "text-paper");
 
 function Head({ over, title, children, center = false }: { over: string; title: string; children?: ReactNode; center?: boolean }) {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
     <motion.div {...rise()} className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <h2>
-        <span className="block text-base font-semibold text-crimson-2">{over}</span>{" "}
-        <span className="mt-1.5 block text-balance font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide text-bone">{title}</span>
+        <span className="block text-base font-semibold text-crimson-2">{t(over)}</span>{" "}
+        <span className="mt-1.5 block text-balance font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide text-bone">{t(title)}</span>
       </h2>
       {children && <p className="mt-4 text-base leading-relaxed text-mist">{children}</p>}
     </motion.div>
@@ -38,6 +40,7 @@ function Head({ over, title, children, center = false }: { over: string; title: 
 }
 
 function PlayPill({ v, dark, label }: { v: Video; dark: boolean; label?: string }) {
+  const { t } = useLanguage();
   const open = useCinema();
   return (
     <button
@@ -47,8 +50,8 @@ function PlayPill({ v, dark, label }: { v: Video; dark: boolean; label?: string 
     >
       <Play className="size-3.5 shrink-0 fill-current" aria-hidden />
       <span>
-        {label && <span className="sr-only">{label} </span>}
-        {v.title} <span className="whitespace-nowrap font-normal opacity-75">{v.len}</span>
+        {label && <span className="sr-only">{t(label)} </span>}
+        {t(v.title)} <span className="whitespace-nowrap font-normal opacity-75">{v.len}</span>
       </span>
     </button>
   );
@@ -63,11 +66,12 @@ const stageLook = [
 
 /* 2. Four wide posters, two by two, one for each size of business. He stands at the right of each and the two videos are on the poster. */
 export function VIStages() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="What to watch first" className="gutter pt-16 lg:pt-28">
+    <section aria-label={t("What to watch first")} className="gutter pt-16 lg:pt-28">
       <Head over="Your sales in a year" title="What to Watch First">
-        Find your size. Each poster has two videos, in the order that helps most. If you are between two sizes, start with the smaller one and move up when it feels easy.
+        {t("Find your size. Each poster has two videos, in the order that helps most. If you are between two sizes, start with the smaller one and move up when it feels easy.")}
       </Head>
       <div className="mt-7 grid gap-3 lg:mt-10 lg:grid-cols-2 lg:gap-4">
         {stages.map((s, k) => {
@@ -77,8 +81,8 @@ export function VIStages() {
               <div aria-hidden className="absolute bottom-0 right-0 -z-10 h-[17rem] w-full origin-bottom transition-transform duration-700 group-hover:scale-[1.04] sm:right-[-3.5rem] sm:h-[21rem] sm:w-[23rem]">
                 <Image src={cut(look.id)} alt="" fill sizes="(max-width: 640px) 100vw, 400px" quality={90} className="object-contain object-bottom" />
               </div>
-              <h3 className="font-display text-[clamp(2.4rem,4.2vw,4rem)] leading-[0.88] tracking-wide">{s.name}</h3>
-              <p className="mt-3 text-base leading-relaxed sm:max-w-[56%]">{s.tip}</p>
+              <h3 className="font-display text-[clamp(2.4rem,4.2vw,4rem)] leading-[0.88] tracking-wide">{t(s.name)}</h3>
+              <p className="mt-3 text-base leading-relaxed sm:max-w-[56%]">{t(s.tip)}</p>
               <div className="mt-5 flex flex-col items-start gap-2 sm:mt-auto sm:max-w-[56%] sm:pt-5">
                 {s.videos.map((v, n) => (
                   <PlayPill key={v.id} v={v} dark={look.dark} label={n ? "Then" : "First"} />
@@ -113,14 +117,15 @@ const team = [
 
 /* 4. For the team: four posters from the wall, held like a hand of cards, one for each kind of work. The one you point at stands up straight. */
 export function VITeam() {
+  const { t } = useLanguage();
   const { rise, reduced } = useRise();
   const desktop = useDesktopLayout();
   const open = useCinema();
   return (
-    <section aria-label="Videos for your team" className="overflow-clip pt-20 lg:pt-32">
+    <section aria-label={t("Videos for your team")} className="overflow-clip pt-20 lg:pt-32">
       <div className="gutter">
         <Head center over="For your team" title="Who Should Watch Which?">
-          Training a new person usually means explaining the same things again and again. A short Marathi video can do the first part for you.
+          {t("Training a new person usually means explaining the same things again and again. A short Marathi video can do the first part for you.")}
         </Head>
       </div>
       <motion.ul {...rise(0, 60)} className="rail mt-9 flex snap-x gap-3 overflow-x-auto px-(--gutter) [--tw:15.5rem] lg:mt-12 lg:justify-center lg:gap-0 lg:overflow-visible lg:pb-10 lg:[--tw:min(20rem,22vw)]">
@@ -138,29 +143,29 @@ export function VITeam() {
               <button
                 type="button"
                 onClick={(e) => open({ video: p.video, from: e.currentTarget.getBoundingClientRect() })}
-                aria-label={`Play video: ${p.video.title} (${p.video.len})`}
+                aria-label={`${t("Play video:")} ${t(p.video.title)} (${p.video.len})`}
                 style={{ backgroundColor: p.bg }}
                 className="group relative block aspect-[1/1.32] w-full overflow-hidden rounded-2xl text-left ring-1 ring-black/20"
               >
                 <Face p={p} />
               </button>
-              <h3 className="mt-4 text-lg font-semibold leading-snug text-bone lg:px-4 lg:text-center">{r.who}</h3>
-              <p className="mt-1 text-base leading-snug text-mist lg:px-6 lg:text-center">{r.why}</p>
+              <h3 className="mt-4 text-lg font-semibold leading-snug text-bone lg:px-4 lg:text-center">{t(r.who)}</h3>
+              <p className="mt-1 text-base leading-snug text-mist lg:px-6 lg:text-center">{t(r.why)}</p>
             </motion.li>
           );
         })}
       </motion.ul>
       <div className="gutter mt-10 lg:mt-14">
         <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-          {team.map((t, k) => (
-            <motion.li key={t.head} {...rise(k * 0.06, 40)} style={{ backgroundColor: t.bg }} className={`rounded-2xl p-6 lg:min-h-[17rem] lg:p-7 ${ink(t.dark)}`}>
-              <h3 className="text-balance font-display text-[clamp(1.9rem,2.5vw,2.4rem)] leading-[0.92] tracking-wide">{t.head}</h3>
-              <p className="mt-3 text-base leading-relaxed">{t.text}</p>
+          {team.map((x, k) => (
+            <motion.li key={x.head} {...rise(k * 0.06, 40)} style={{ backgroundColor: x.bg }} className={`rounded-2xl p-6 lg:min-h-[17rem] lg:p-7 ${ink(x.dark)}`}>
+              <h3 className="text-balance font-display text-[clamp(1.9rem,2.5vw,2.4rem)] leading-[0.92] tracking-wide">{t(x.head)}</h3>
+              <p className="mt-3 text-base leading-relaxed">{t(x.text)}</p>
             </motion.li>
           ))}
         </ol>
         <motion.p {...rise()} className="mx-auto mt-8 max-w-4xl text-base leading-relaxed text-mist lg:mt-10 lg:text-center">
-          <strong className="text-bone">An example.</strong> A tiffin service in Thane has three delivery staff. On a slow afternoon each of them watches one video on customer service. At the briefing next morning they agree on two rules: call the customer if a delivery will be more than fifteen minutes late, and bring back the empty containers on the same trip. The video took ten minutes, and the two rules are still in use.
+          <strong className="text-bone">{t("An example.")}</strong> {t("A tiffin service in Thane has three delivery staff. On a slow afternoon each of them watches one video on customer service. At the briefing next morning they agree on two rules: call the customer if a delivery will be more than fifteen minutes late, and bring back the empty containers on the same trip. The video took ten minutes, and the two rules are still in use.")}
         </motion.p>
       </div>
     </section>
@@ -182,6 +187,7 @@ const pile = [
 
 /* 3. Four weeks as a pile of large posters. Throw the top one aside, like dragging the wall above, and the next week is under it. */
 export function VIWeeks() {
+  const { t } = useLanguage();
   const { rise, reduced } = useRise();
   const [top, setTop] = useState(0);
   const [leaving, setLeaving] = useState<{ k: number; dir: number } | null>(null);
@@ -193,20 +199,20 @@ export function VIWeeks() {
   const back = () => !leaving && setTop((t) => (t + weeks.length - 1) % weeks.length);
   const arrow = "grid size-12 place-items-center rounded-full border border-veil/30 text-bone transition-colors hover:border-bone";
   return (
-    <section aria-label="Your next four weeks" className="overflow-clip pt-20 lg:pt-32">
+    <section aria-label={t("Your next four weeks")} className="overflow-clip pt-20 lg:pt-32">
       <div className="gutter flex flex-wrap items-end justify-between gap-5">
         <Head over="About an hour a week" title="Your Next Four Weeks">
-          One video and one task a week. The example is a made-up stationery shop near a college in Kolhapur, whose owner follows the same plan.
+          {t("One video and one task a week. The example is a made-up stationery shop near a college in Kolhapur, whose owner follows the same plan.")}
         </Head>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={back} aria-label="Previous week" className={arrow}>
+          <button type="button" onClick={back} aria-label={t("Previous week")} className={arrow}>
             <ArrowLeft className="size-5" aria-hidden />
           </button>
-          <button type="button" onClick={() => next(-1)} aria-label="Next week" className={arrow}>
+          <button type="button" onClick={() => next(-1)} aria-label={t("Next week")} className={arrow}>
             <ArrowRight className="size-5" aria-hidden />
           </button>
           <p aria-live="polite" className="sr-only">
-            Week {top + 1} of 4
+            {t(`Week ${top + 1}`)} / 4
           </p>
         </div>
       </div>
@@ -242,12 +248,12 @@ export function VIWeeks() {
                   <Image src={cut(look.id)} alt="" fill sizes="(max-width: 1024px) 100vw, 540px" quality={90} draggable={false} className="object-contain object-bottom" />
                 </div>
                 <h3 className="font-display text-[clamp(2.8rem,4.6vw,4.6rem)] leading-[0.86] tracking-wide">
-                  <span className="opacity-80">Week {k + 1}</span> <span className="block">{w.topic}</span>
+                  <span className="opacity-80">{t(`Week ${k + 1}`)}</span> <span className="block">{t(w.topic)}</span>
                 </h3>
                 <div className="lg:max-w-[50%] xl:max-w-[54%]">
-                  <p className="mt-5 text-lg font-semibold leading-snug">{w.act}</p>
+                  <p className="mt-5 text-lg font-semibold leading-snug">{t(w.act)}</p>
                   <p className="mt-4 text-base leading-relaxed">
-                    <strong className="font-semibold">In the shop.</strong> {w.shop}
+                    <strong className="font-semibold">{t("In the shop.")}</strong> {t(w.shop)}
                   </p>
                   <div className="mt-6 flex">
                     <PlayPill v={w.video} dark={look.dark} />
@@ -272,6 +278,7 @@ const habits = [
 
 /* 5. After a video: five tall posters in a wave. As the page scrolls, neighbours slide past each other like the columns of the wall. */
 export function VIHabits() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
@@ -281,18 +288,18 @@ export function VIHabits() {
   const sinking = useTransform(scrollYProgress, [0, 1], [-40, 30]);
   const moves = desktop && !reduced;
   return (
-    <section aria-label="How to use a video" className="overflow-clip pt-20 lg:pt-32">
+    <section aria-label={t("How to use a video")} className="overflow-clip pt-20 lg:pt-32">
       <div className="gutter">
         <Head center over="The next ten minutes" title="Now Use What You Watched">
-          Most videos are forgotten by evening. Five small habits make one stay with you.
+          {t("Most videos are forgotten by evening. Five small habits make one stay with you.")}
         </Head>
       </div>
       <ul ref={row} className="rail mt-8 flex snap-x gap-3 overflow-x-auto px-(--gutter) lg:mt-20 lg:grid lg:grid-cols-5 lg:gap-4 lg:overflow-visible lg:pb-14">
         {habits.map((h, k) => (
           <motion.li key={h.word} style={moves ? { y: k % 2 ? rising : sinking } : undefined} className="flex w-[17.5rem] shrink-0 snap-center lg:w-auto">
             <motion.article {...rise(k * 0.06, 50)} style={{ backgroundColor: h.bg }} className={`group flex w-full flex-col overflow-hidden rounded-2xl ${ink(h.dark)}`}>
-              <h3 className="px-5 pt-5 font-display text-[clamp(2.2rem,2.9vw,2.9rem)] leading-[0.9] tracking-wide">{h.word}</h3>
-              <p className="px-5 pt-3 text-base leading-relaxed">{h.text}</p>
+              <h3 className="px-5 pt-5 font-display text-[clamp(2.2rem,2.9vw,2.9rem)] leading-[0.9] tracking-wide">{t(h.word)}</h3>
+              <p className="px-5 pt-3 text-base leading-relaxed">{t(h.text)}</p>
               <div className="relative mt-auto h-60 origin-bottom transition-transform duration-700 group-hover:scale-[1.06] lg:h-[17rem]">
                 <Image src={cut(h.id)} alt={photoAlt(cut(h.id))} fill sizes="(max-width: 1024px) 280px, 20vw" quality={90} className="object-cover object-top pt-4" />
               </div>
@@ -318,16 +325,17 @@ function Go({ children }: { children: ReactNode }) {
 
 /* 6. Where to go next: the podcast tile has guests moving past, the course and the mentorship are photo posters, and two flat tiles finish the wall. */
 export function VINext() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Podcast, courses and mentorship" className="gutter pt-20 lg:pt-32">
+    <section aria-label={t("Podcast, courses and mentorship")} className="gutter pt-20 lg:pt-32">
       <Head over="When you want more" title="Go Deeper" />
       <div className="mt-7 grid gap-3 lg:mt-10 lg:grid-cols-12 lg:gap-4">
         <motion.div {...rise(0, 50)} className="lg:col-span-7">
           <Link href="/podcast" className={`${tile} h-full min-h-[31rem] bg-[#6e0d1d] text-paper`}>
-            <span className={big}>An hour with a founder</span>
-            <span className="mt-3 block max-w-lg text-base leading-relaxed">Long stories in Marathi from people who have built something of their own. Good for a drive, or an evening after the shutters are down.</span>
-            <Go>Open the podcast</Go>
+            <span className={big}>{t("An hour with a founder")}</span>
+            <span className="mt-3 block max-w-lg text-base leading-relaxed">{t("Long stories in Marathi from people who have built something of their own. Good for a drive, or an evening after the shutters are down.")}</span>
+            <Go>{t("Open the podcast")}</Go>
             <span aria-hidden className="absolute inset-x-0 bottom-0 block overflow-hidden pb-6">
               <span className="flex w-max animate-marquee gap-3 pr-3 motion-reduce:animate-none">
                 {[...faces, ...faces].map((f, k) => (
@@ -343,25 +351,25 @@ export function VINext() {
           <Link href="/courses/business-1.0" className={`${tile} h-full min-h-[31rem] justify-end bg-[#0e0e13] text-paper`}>
             <Image src="/images/course-business-1.webp" alt={photoAlt("/images/course-business-1.webp")} fill sizes="(max-width: 1024px) 100vw, 42vw" quality={90} className="-z-10 object-cover object-[50%_15%] transition-transform duration-700 group-hover:scale-[1.04]" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 via-30% to-transparent to-70%" />
-            <span className={big}>The whole method, in order</span>
-            <span className="mt-3 block text-base leading-relaxed">Business 1.0 is about three hours, with worksheets. Choose it when the same problem keeps coming back after you have watched the videos.</span>
-            <Go>See Business 1.0</Go>
+            <span className={big}>{t("The whole method, in order")}</span>
+            <span className="mt-3 block text-base leading-relaxed">{t("Business 1.0 is about three hours, with worksheets. Choose it when the same problem keeps coming back after you have watched the videos.")}</span>
+            <Go>{t("See Business 1.0")}</Go>
           </Link>
         </motion.div>
         <motion.div {...rise(0, 50)} className="lg:col-span-5">
           <Link href="/mentorship" className={`${tile} h-full min-h-[26rem] justify-end bg-[#0e0e13] text-paper`}>
             <Image src="/images/course-s1.webp" alt={photoAlt("/images/course-s1.webp")} fill sizes="(max-width: 1024px) 100vw, 42vw" quality={90} className="-z-10 object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.04]" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 via-35% to-transparent to-75%" />
-            <span className={big}>Six months with a mentor</span>
-            <span className="mt-3 block text-base leading-relaxed">For a larger business where the trouble is with people and systems. A mentor looks at your own numbers, which no video can do.</span>
-            <Go>See the mentorship</Go>
+            <span className={big}>{t("Six months with a mentor")}</span>
+            <span className="mt-3 block text-base leading-relaxed">{t("For a larger business where the trouble is with people and systems. A mentor looks at your own numbers, which no video can do.")}</span>
+            <Go>{t("See the mentorship")}</Go>
           </Link>
         </motion.div>
         <motion.div {...rise(0.06, 50)} className="sm:max-lg:grid lg:col-span-4">
           <a href="mailto:contact@sagarbabar.com?subject=Video%20topic" className={`${tile} h-full min-h-[24rem] bg-paper text-[#0b0a0d]`}>
-            <span className={big}>Ask him to cover your problem</span>
-            <span className="mt-3 block text-base leading-relaxed">Write two or three lines to contact@sagarbabar.com. Say what business you run and which city you are in, so the example can be close to yours.</span>
-            <Go>Write to us</Go>
+            <span className={big}>{t("Ask him to cover your problem")}</span>
+            <span className="mt-3 block text-base leading-relaxed">{t("Write two or three lines to contact@sagarbabar.com. Say what business you run and which city you are in, so the example can be close to yours.")}</span>
+            <Go>{t("Write to us")}</Go>
             <span aria-hidden className="relative mt-auto block h-44 w-full">
               <Image src={cut("K-fVraCjXEY")} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" quality={90} className="!-bottom-8 !top-auto object-cover object-top" />
             </span>
@@ -369,10 +377,10 @@ export function VINext() {
         </motion.div>
         <motion.div {...rise(0.12, 50)} className="lg:col-span-3">
           <a href={SOCIAL_PROFILES.instagram} target="_blank" rel="noopener noreferrer" className={`${tile} h-full min-h-[18rem] justify-between bg-crimson text-white`}>
-            <span className={big}>Under a minute</span>
+            <span className={big}>{t("Under a minute")}</span>
             <span>
-              <span className="block text-base leading-relaxed">Quick reminders about money, mistakes and mindset, as reels on Instagram. If one interests you, look for the same topic on this page, where it is explained properly.</span>
-              <Go>Follow the reels</Go>
+              <span className="block text-base leading-relaxed">{t("Quick reminders about money, mistakes and mindset, as reels on Instagram. If one interests you, look for the same topic on this page, where it is explained properly.")}</span>
+              <Go>{t("Follow the reels")}</Go>
             </span>
           </a>
         </motion.div>
@@ -383,8 +391,9 @@ export function VINext() {
 
 /* The site's standard FAQ. */
 export function VIFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Questions about the videos" className="pt-16 lg:pt-24">
+    <section aria-label={t("Questions about the videos")} className="pt-16 lg:pt-24">
       <Faq items={viFaqs} kicker="Before you press play" title="Questions About the Videos" intro="What is free, what the course adds, and how to ask for a topic." />
     </section>
   );

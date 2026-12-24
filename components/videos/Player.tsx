@@ -6,6 +6,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { Play } from "lucide-react";
 import { EASE, useReducedMotionPref } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import type { Video } from "./data";
 
 type Playing = { slot: string; id: string } | null;
@@ -35,6 +36,7 @@ export const thumb = (id: string) => `/images/videos/${id}.webp`;
 
 /* YouTube loads only after Play is pressed. */
 export function Screen({ slot, video, sizes, preload = false, small = false, className = "" }: { slot: string; video: Video; sizes: string; preload?: boolean; small?: boolean; className?: string }) {
+  const { t } = useLanguage();
   const { playing, setPlaying } = useContext(PlayerContext);
   const reduced = useReducedMotionPref();
   const on = playing?.slot === slot && playing.id === video.id;
@@ -43,14 +45,14 @@ export function Screen({ slot, video, sizes, preload = false, small = false, cla
       {on ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0&playsinline=1`}
-          title={video.title}
+          title={t(video.title)}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
           className="absolute inset-0 size-full"
         />
       ) : (
-        <button type="button" onClick={() => setPlaying({ slot, id: video.id })} aria-label={`Play video: ${video.title} (${video.len})`} className="group absolute inset-0 size-full">
+        <button type="button" onClick={() => setPlaying({ slot, id: video.id })} aria-label={`${t("Play video:")} ${t(video.title)} (${video.len})`} className="group absolute inset-0 size-full">
           <AnimatePresence initial={false}>
             <motion.span key={video.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}>
               <Image src={thumb(video.id)} alt={photoAlt(thumb(video.id))} fill preload={preload} sizes={sizes} quality={90} draggable={false} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />

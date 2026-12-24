@@ -26,7 +26,7 @@ const sections = [
 
 export default function SpeakingPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/speaking" name="Speaking" description={description} faqs={spFaqs} />
       <main>
         <TopicProvider>

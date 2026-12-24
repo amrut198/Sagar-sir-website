@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useDesktopLayout } from "@/components/home/fx";
 import { SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 
 type Side = { head: string; text: string; bg: string; dark?: boolean; photo?: { src: string; alt: string; at: string } };
@@ -57,6 +58,7 @@ const moments: { when: string; ours: Side; yours: Side }[] = [
 ];
 
 function Half({ side, label, left }: { side: Side; label: string; left?: boolean }) {
+  const { t } = useLanguage();
   return (
     <article style={{ backgroundColor: side.bg }} className={`relative isolate flex h-full min-h-[21rem] flex-col justify-end overflow-hidden p-6 sm:p-9 lg:min-h-[27rem] lg:p-12 ${side.dark ? "text-[#0b0a0d]" : "text-paper"} ${left ? "max-lg:rounded-t-2xl lg:rounded-l-2xl" : "max-lg:rounded-b-2xl lg:rounded-r-2xl"} ${side.photo ? "max-lg:pt-60" : ""}`}>
       {side.photo && (
@@ -65,14 +67,15 @@ function Half({ side, label, left }: { side: Side; label: string; left?: boolean
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/70 via-40% to-transparent to-75%" />
         </>
       )}
-      <p className={`text-base font-semibold ${side.dark ? "text-crimson" : "text-paper/85"}`}>{label}</p>
-      <h3 className="mt-2 max-w-xl text-balance font-display text-[clamp(2.3rem,3.9vw,3.8rem)] leading-[0.9] tracking-wide">{side.head}</h3>
-      <p className={`mt-4 max-w-xl text-base leading-[1.7] ${side.dark ? "text-[#3d3b43]" : "text-paper/90"}`}>{side.text}</p>
+      <p className={`text-base font-semibold ${side.dark ? "text-crimson" : "text-paper/85"}`}>{t(label)}</p>
+      <h3 className="mt-2 max-w-xl text-balance font-display text-[clamp(2.3rem,3.9vw,3.8rem)] leading-[0.9] tracking-wide">{t(side.head)}</h3>
+      <p className={`mt-4 max-w-xl text-base leading-[1.7] ${side.dark ? "text-[#3d3b43]" : "text-paper/90"}`}>{t(side.text)}</p>
     </article>
   );
 }
 
 function Moment({ m }: { m: (typeof moments)[number] }) {
+  const { t } = useLanguage();
   const row = useRef<HTMLLIElement>(null);
   const desktop = useDesktopLayout();
   const reduced = useReducedMotionPref();
@@ -83,7 +86,7 @@ function Moment({ m }: { m: (typeof moments)[number] }) {
   const pop = useTransform(scrollYProgress, [0.82, 1], [0, 1]);
   return (
     <li ref={row} className="relative grid lg:grid-cols-2">
-      <p className="mb-3 font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] italic leading-tight text-crimson-2 lg:hidden">{m.when}</p>
+      <p className="mb-3 font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] italic leading-tight text-crimson-2 lg:hidden">{t(m.when)}</p>
       <motion.div style={moves ? { x: fromLeft } : undefined}>
         <Half side={m.ours} label="Our side" left />
       </motion.div>
@@ -92,7 +95,7 @@ function Moment({ m }: { m: (typeof moments)[number] }) {
       </motion.div>
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-9 hidden justify-center lg:flex">
         <motion.span style={moves ? { scale: pop, opacity: pop } : undefined} className="rounded-full bg-crimson px-6 py-3 text-lg font-semibold leading-none text-white">
-          {m.when}
+          {t(m.when)}
         </motion.span>
       </div>
     </li>
@@ -101,9 +104,10 @@ function Moment({ m }: { m: (typeof moments)[number] }) {
 
 /* 9. Planning together: what we do and what the host does come in from opposite edges and lock into one panel, once for each moment. */
 export function SPSides() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Planning the session together" className="overflow-clip pt-16 lg:pt-24">
-      <SectionHeading kicker="From our side to yours" title="How to Plan a Good Session" aside={<p className="max-w-md text-base leading-relaxed text-mist">A good session has two halves. This is what we bring, and what we ask of you in return.</p>} />
+    <section aria-label={t("Planning the session together")} className="overflow-clip pt-16 lg:pt-24">
+      <SectionHeading kicker="From our side to yours" title="How to Plan a Good Session" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("A good session has two halves. This is what we bring, and what we ask of you in return.")}</p>} />
       <ol className="gutter grid gap-9 lg:gap-5">
         {moments.map((m) => (
           <Moment key={m.when} m={m} />

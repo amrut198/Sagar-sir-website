@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Play, X } from "lucide-react";
 import { useReducedMotionPref } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import type { Video } from "./data";
 import { posterOf, posters, type Poster } from "./posters";
 
@@ -16,6 +17,7 @@ const frame = (r?: DOMRect) => (r ? `inset(${r.top}px ${window.innerWidth - r.ri
 
 /* The poster that was pressed opens until it fills the screen, and the video plays there. YouTube loads only at that moment. */
 export function CinemaProvider({ children }: { children: ReactNode }) {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const dialog = useRef<HTMLDialogElement>(null);
   const [show, setShow] = useState<Show | null>(null);
@@ -55,7 +57,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
       {children}
       <dialog
         ref={dialog}
-        aria-label={show?.video.title}
+        aria-label={show ? t(show.video.title) : undefined}
         onCancel={(e) => {
           e.preventDefault();
           close();
@@ -72,8 +74,8 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
             <div aria-hidden className="absolute inset-x-0 top-0 h-[70%] transition-colors duration-700" style={{ backgroundColor: poster && !poster.dark ? poster.bg : "#6e0d1d" }} />
             <div aria-hidden className="absolute inset-x-0 top-0 h-[70%] bg-gradient-to-b from-black/10 to-[#07070a]" />
             <div className="gutter relative flex items-center justify-between gap-4 pt-4 lg:pt-5">
-              <p className="text-base font-semibold">{at >= 0 ? `${at + 1} of ${list.length}` : ""}</p>
-              <button type="button" onClick={close} aria-label="Close the video" className={round}>
+              <p className="text-base font-semibold">{at >= 0 ? `${at + 1} / ${list.length}` : ""}</p>
+              <button type="button" onClick={close} aria-label={t("Close the video")} className={round}>
                 <X className="size-5" aria-hidden />
               </button>
             </div>
@@ -83,7 +85,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
                   <iframe
                     key={show.video.id}
                     src={`https://www.youtube-nocookie.com/embed/${show.video.id}?autoplay=1&rel=0&playsinline=1`}
-                    title={show.video.title}
+                    title={t(show.video.title)}
                     allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                     referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
@@ -92,20 +94,20 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
                 </div>
                 <div className="mt-4 flex items-center justify-between gap-5">
                   <h2 aria-live="polite" className="text-balance font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-[0.95] tracking-wide">
-                    {show.video.title}
+                    {t(show.video.title)}
                   </h2>
                   <div className="flex gap-2">
-                    <button type="button" onClick={() => go(-1)} aria-label="Previous video" className={round}>
+                    <button type="button" onClick={() => go(-1)} aria-label={t("Previous video")} className={round}>
                       <ArrowLeft className="size-5" aria-hidden />
                     </button>
-                    <button type="button" onClick={() => go(1)} aria-label="Next video" className={round}>
+                    <button type="button" onClick={() => go(1)} aria-label={t("Next video")} className={round}>
                       <ArrowRight className="size-5" aria-hidden />
                     </button>
                   </div>
                 </div>
               </div>
             </div>
-            <ul aria-label="Next videos" className="gutter rail relative flex shrink-0 gap-3 overflow-x-auto pb-5 lg:justify-center">
+            <ul aria-label={t("Next videos")} className="gutter rail relative flex shrink-0 gap-3 overflow-x-auto pb-5 lg:justify-center">
               {next.map((p) => (
                 <li key={p.video.id} className="shrink-0">
                   <button type="button" onClick={() => setShow({ ...show, from: undefined, video: p.video })} className="group flex w-60 items-center gap-3 rounded-xl bg-white/[0.07] p-2 text-left transition-colors hover:bg-white/15">
@@ -113,7 +115,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
                       <Image src={p.src} alt="" fill sizes="96px" className={p.photo ? "object-cover object-[50%_10%]" : "object-cover object-top pt-1"} />
                     </span>
                     <span className="min-w-0 text-sm font-semibold leading-snug">
-                      {p.title}
+                      {t(p.title)}
                       <span className="mt-0.5 flex items-center gap-1.5 font-normal text-haze">
                         <Play className="size-3 fill-current" aria-hidden /> {p.video.len}
                       </span>
@@ -131,12 +133,13 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
 
 /* A plain text button that opens a video in the cinema. */
 export function PlayLine({ v, className = "" }: { v: Video; className?: string }) {
+  const { t } = useLanguage();
   const open = useCinema();
   return (
     <button type="button" onClick={(e) => open({ video: v, from: e.currentTarget.getBoundingClientRect() })} className={`group flex min-h-11 items-start gap-3 text-left text-base font-semibold leading-snug ${className}`}>
       <Play className="mt-0.5 size-4 shrink-0 fill-crimson-2 text-crimson-2" aria-hidden />
       <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-crimson-2">
-        {v.title} <span className="whitespace-nowrap font-normal opacity-75">{v.len}</span>
+        {t(v.title)} <span className="whitespace-nowrap font-normal opacity-75">{v.len}</span>
       </span>
     </button>
   );
