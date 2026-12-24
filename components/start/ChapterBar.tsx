@@ -24,7 +24,7 @@ export default function ChapterBar() {
   }, [on]);
 
   return (
-    <nav aria-label={t("The five situations")} className="sticky top-[4.6rem] z-40 bg-ink max-lg:top-[4.9rem]">
+    <nav aria-label={t("The five situations")} className="below-header sticky top-[4.6rem] z-40 bg-ink max-lg:top-[4.9rem]">
       <ol ref={row} className="rail gutter relative flex overflow-x-auto border-y border-veil/15 lg:grid lg:grid-cols-5">
         {situations.map((s, i) => (
           <li key={s.id} data-id={s.id} className="shrink-0">

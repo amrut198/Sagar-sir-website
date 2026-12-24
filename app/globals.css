@@ -141,9 +141,6 @@ body {
       backdrop-filter: blur(12px);
     }
   }
-  #site-header {
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-  }
   #site-header[data-theme="light"] {
     background-color: rgb(255 255 255 / 0.9) !important;
     border-color: rgb(15 23 42 / 0.08);
@@ -172,6 +169,27 @@ body {
   #site-header[data-theme="light"] > div:not(:has(#mobile-nav-toggle:checked)) {
     background-color: rgb(255 255 255 / 0.9) !important;
     box-shadow: 0 8px 30px rgb(0 0 0 / 0.06);
+  }
+}
+
+/* The header slides away while the page scrolls down (see useHideOnScroll in Header.tsx). An open menu or keyboard focus keeps it.
+   Bars that stick below the header (.below-header) move up into its place. */
+#site-header {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+}
+html[data-header="away"] #site-header:not(:has(:focus-visible, #mobile-nav-toggle:checked, nav .group:hover)) {
+  translate: 0 calc(-100% - 2.5rem);
+}
+.below-header {
+  transition: top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-header="away"] .below-header {
+  top: var(--away-top, 0px);
+}
+@media (prefers-reduced-motion: reduce) {
+  #site-header,
+  .below-header {
+    transition: none;
   }
 }
 

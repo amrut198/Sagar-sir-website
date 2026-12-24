@@ -238,7 +238,7 @@ export function B1SectionNav() {
   }, []);
 
   return (
-    <nav aria-label={t("On this page")} className="sticky top-[4.75rem] z-40 flex justify-center px-4 lg:top-[5.5rem]">
+    <nav aria-label={t("On this page")} className="below-header sticky top-[4.75rem] z-40 [--away-top:0.75rem] flex justify-center px-4 lg:top-[5.5rem]">
       <ul className="rail flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink-2/85 p-1.5 ring-1 ring-veil/15 backdrop-blur-xl">
         {navItems.map((n) => (
           <li key={n.id}>

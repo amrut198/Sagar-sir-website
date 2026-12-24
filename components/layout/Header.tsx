@@ -192,7 +192,7 @@ function useHeaderTheme(pathname: string) {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const line = header.getBoundingClientRect().top + 44;
+      const line = 44;
       let light = document.documentElement.dataset.mode === "light";
       document.querySelectorAll<HTMLElement>("[data-nav-light]").forEach((el) => {
         const r = el.getBoundingClientRect();
@@ -212,6 +212,53 @@ function useHeaderTheme(pathname: string) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pathname]);
+}
+
+const IDLE = 2500;
+
+// In the first section the header stays. After it, scrolling down hides the header, scrolling up brings it back, and it leaves again
+// when the page rests. globals.css does the sliding and keeps the header in place while a menu is open.
+function useHideOnScroll(pathname: string) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const header = document.getElementById("site-header")!;
+    let last = window.scrollY;
+    let timer = 0;
+    const show = () => root.removeAttribute("data-header");
+    const hide = () => root.setAttribute("data-header", "away");
+    const heroEnd = () => {
+      const hero = [...document.querySelectorAll<HTMLElement>("main section, main header")].find((e) => e.offsetHeight > 0);
+      const end = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 0;
+      return Math.max(90, Math.min(end, window.innerHeight) - 90);
+    };
+    const rest = () => {
+      if (window.matchMedia("(hover: hover)").matches && header.matches(":hover")) timer = window.setTimeout(rest, IDLE);
+      else hide();
+    };
+    const onScroll = () => {
+      const y = Math.max(0, Math.min(window.scrollY, root.scrollHeight - window.innerHeight));
+      window.clearTimeout(timer);
+      if (y < heroEnd()) {
+        show();
+        last = y;
+        return;
+      }
+      if (Math.abs(y - last) >= 8) {
+        if (y > last) hide();
+        else show();
+        last = y;
+      }
+      if (!root.hasAttribute("data-header")) timer = window.setTimeout(rest, IDLE);
+    };
+    show();
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.clearTimeout(timer);
+      show();
     };
   }, [pathname]);
 }
@@ -251,6 +298,7 @@ export default function Header() {
   const pathname = usePathname();
   const { t } = useLanguage();
   useHeaderTheme(pathname);
+  useHideOnScroll(pathname);
   useNavAutoClose();
 
   return (
