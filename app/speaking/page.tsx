@@ -2,9 +2,11 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
-import { SPHandbook, SPPlanning, SPTakeaway } from "@/components/speaking/SPRead";
+import { SPApplause } from "@/components/speaking/SPApplause";
 import { spFaqs } from "@/components/speaking/data";
 import { SPBooking } from "@/components/speaking/SPBooking";
+import { SPHosts } from "@/components/speaking/SPHosts";
+import { SPSides } from "@/components/speaking/SPSides";
 import { SPFaq, SPLives, SPSteps, SPTime } from "@/components/speaking/SPMore";
 import { SPHero, SPTopics, SPWatch, TopicProvider } from "@/components/speaking/SPTop";
 import { description } from "./meta";
@@ -13,11 +15,11 @@ const sections = [
   { id: "watch", el: <SPWatch /> },
   { id: "topics", el: <SPTopics /> },
   { id: "speaker", el: <SPLives /> },
-  { id: "take-home", el: <SPTakeaway /> },
-  { id: "audiences", el: <SPHandbook /> },
+  { id: "take-home", el: <SPApplause /> },
+  { id: "audiences", el: <SPHosts /> },
   { id: "formats", el: <SPTime /> },
   { id: "steps", el: <SPSteps /> },
-  { id: "planning", el: <SPPlanning /> },
+  { id: "planning", el: <SPSides /> },
   { id: "booking", el: <SPBooking /> },
   { id: "questions", el: <SPFaq /> },
 ];
