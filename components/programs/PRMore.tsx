@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { useRef } from "react";
 import Image from "next/image";
@@ -17,11 +18,12 @@ import { ladder, owners, prepare, prFaqs, story } from "./data";
 
 /* 5. Five steps from free to mentorship: photo cards that pile up as you scroll, like the courses page. */
 export function PRLadder() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const palettes = [ember, gold, rose, silver, crimson];
   return (
-    <section aria-label="Five steps, from free to mentorship" className="pt-24">
-      <SectionHeading kicker="5 steps" title="Start Free. Climb Only When You Must." aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Move up when a problem appears that the last step couldn&apos;t solve. Skipping steps is fine.</p>} />
+    <section aria-label={t("Five steps, from free to mentorship")} className="pt-24">
+      <SectionHeading kicker="5 steps" title="Start Free. Climb Only When You Must." aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("Move up when a problem appears that the last step couldn't solve. Skipping steps is fine.")}</p>} />
       <ol className="gutter space-y-4 lg:space-y-6">
         {ladder.map((l, k) => (
           <li key={l.name} className="lg:sticky" style={{ top: `calc(6.5rem + ${k * 0.9}rem)` }}>
@@ -37,16 +39,16 @@ export function PRLadder() {
                   ))}
                 </div>
                 <p className="text-lg font-bold text-paper lg:mt-7">
-                  Step {k + 1}
-                  <span className="ml-3 rounded-full bg-paper px-3.5 py-1.5 text-sm text-[#0b0a0d]">{l.cost}</span>
+                  {t("Step")} {k + 1}
+                  <span className="ml-3 rounded-full bg-paper px-3.5 py-1.5 text-sm text-[#0b0a0d]">{t(l.cost)}</span>
                 </p>
-                <h3 className="mt-4 font-display text-[clamp(3.6rem,8vw,7.4rem)] leading-[0.84] tracking-wide text-paper lg:mt-auto">{l.name}</h3>
-                <p className="mt-4 max-w-md text-base leading-relaxed text-paper/90 sm:text-lg">{l.text}</p>
+                <h3 className="mt-4 font-display text-[clamp(3.6rem,8vw,7.4rem)] leading-[0.84] tracking-wide text-paper lg:mt-auto">{t(l.name)}</h3>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-paper/90 sm:text-lg">{t(l.text)}</p>
                 <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-4">
                   <Link href={l.href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-6 text-sm font-bold text-white transition hover:bg-[#c41024]">
-                    {l.cta} <ArrowRight className="size-4" aria-hidden />
+                    {t(l.cta)} <ArrowRight className="size-4" aria-hidden />
                   </Link>
-                  <p className="text-sm font-semibold text-paper/85">Suits: {l.stages.join(", ")}</p>
+                  <p className="text-sm font-semibold text-paper/85">{t("Suits:")} {l.stages.map((x) => t(x)).join(", ")}</p>
                 </div>
               </div>
             </motion.article>
@@ -59,9 +61,10 @@ export function PRLadder() {
 
 /* 6. One owner's path: big posters on the pinned sideways track from the home page's Our Courses. */
 export function PRStory() {
+  const { t } = useLanguage();
   const palettes = [silver, gold, ember, crimson];
   return (
-    <section aria-label="Example: one owner's path" className="pt-10">
+    <section aria-label={t("Example: one owner's path")} className="pt-10">
       <PosterRail
         kicker="A made-up example"
         title="How Deepak Climbed"
@@ -79,10 +82,10 @@ export function PRStory() {
                   </PosterBackdrop>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-                  <p className="font-serif text-2xl italic text-paper/90">{c.year}</p>
-                  <h3 className="mt-2 font-display text-[clamp(2.5rem,4.6vw,4.4rem)] leading-[0.88] tracking-wide text-paper">{c.title}</h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/85">{c.text}</p>
-                  <p className="mt-5 inline-flex rounded-full bg-paper px-4 py-2 text-sm font-bold text-[#0b0a0d]">{c.spent}</p>
+                  <p className="font-serif text-2xl italic text-paper/90">{t(c.year)}</p>
+                  <h3 className="mt-2 font-display text-[clamp(2.5rem,4.6vw,4.4rem)] leading-[0.88] tracking-wide text-paper">{t(c.title)}</h3>
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/85">{t(c.text)}</p>
+                  <p className="mt-5 inline-flex rounded-full bg-paper px-4 py-2 text-sm font-bold text-[#0b0a0d]">{t(c.spent)}</p>
                 </div>
               </div>
             </Tilt>
@@ -93,8 +96,8 @@ export function PRStory() {
             <span className="grid size-16 place-items-center rounded-full border border-veil/25 text-bone transition group-hover:border-crimson-2 group-hover:text-crimson-2">
               <ArrowUpRight className="size-6" aria-hidden />
             </span>
-            <span className="font-display text-4xl leading-none tracking-wide text-bone">Which chapter are you in?</span>
-            <span className="text-sm text-mist">Find the sentence that fits.</span>
+            <span className="font-display text-4xl leading-none tracking-wide text-bone">{t("Which chapter are you in?")}</span>
+            <span className="text-sm text-mist">{t("Find the sentence that fits.")}</span>
           </a>
         }
       />
@@ -104,11 +107,12 @@ export function PRStory() {
 
 /* 7. Why other owners help: the home page's Trusted Excellence rail. */
 export function PROwners() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   const palettes = [crimson, gold, rose, ember];
   return (
-    <section aria-label="Why learning with other owners helps" className="pt-24">
-      <SectionHeading kicker="Not alone" title="Other Owners Will Tell You the Truth" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Your staff won&apos;t say the idea is bad, and your family won&apos;t discuss GST at dinner.</p>} />
+    <section aria-label={t("Why learning with other owners helps")} className="pt-24">
+      <SectionHeading kicker="Not alone" title="Other Owners Will Tell You the Truth" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Your staff won't say the idea is bad, and your family won't discuss GST at dinner.")}</p>} />
       <ul className="gutter grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
         {owners.map((o, k) => (
           <motion.li key={o.title} {...rise(k * 0.08, 40)} className="group">
@@ -121,8 +125,8 @@ export function PROwners() {
                 </PosterBackdrop>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <h3 className="font-display text-[2.1rem] leading-[0.94] tracking-wide text-paper">{o.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-paper/80">{o.text}</p>
+                <h3 className="font-display text-[2.1rem] leading-[0.94] tracking-wide text-paper">{t(o.title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-paper/80">{t(o.text)}</p>
               </div>
             </div>
             <div className="mt-2.5 h-[3px] overflow-hidden rounded bg-veil/15">
@@ -137,12 +141,13 @@ export function PROwners() {
 
 /* 8. What to bring: a top-6 rail like the home page's How I Help. */
 export function PRPrepare() {
+  const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const { reduced } = useRise();
   const palettes = [crimson, gold, ember, rose, silver, crimson];
   return (
-    <section aria-label="What to prepare before joining" className="pt-24">
-      <SectionHeading kicker="Top 6 · bring these" title="Pack These Before Day One" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Come with your numbers and the session goes to solving problems instead of finding figures.</p>} />
+    <section aria-label={t("What to prepare before joining")} className="pt-24">
+      <SectionHeading kicker="Top 6 · bring these" title="Pack These Before Day One" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Come with your numbers and the session goes to solving problems instead of finding figures.")}</p>} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter mb-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto">
           {prepare.map((c, i) => (
@@ -162,8 +167,8 @@ export function PRPrepare() {
                   <PosterBackdrop palette={palettes[i]} />
                 </div>
                 <div className="absolute inset-0 flex flex-col justify-end p-5">
-                  <h3 className="font-display text-[1.9rem] leading-[0.92] tracking-wide text-paper sm:text-[2.2rem]">{c.title}</h3>
-                  <p className="mt-2 text-sm leading-snug text-haze">{c.text}</p>
+                  <h3 className="font-display text-[1.9rem] leading-[0.92] tracking-wide text-paper sm:text-[2.2rem]">{t(c.title)}</h3>
+                  <p className="mt-2 text-sm leading-snug text-haze">{t(c.text)}</p>
                 </div>
               </div>
             </motion.div>
@@ -177,8 +182,9 @@ export function PRPrepare() {
 
 /* The site's standard FAQ. */
 export function PRFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Program questions" className="pt-24">
+    <section aria-label={t("Program questions")} className="pt-24">
       <Faq items={prFaqs} kicker="Before you join" title="Program Questions" intro="Cost, timing and how to choose, without the sales talk." />
     </section>
   );

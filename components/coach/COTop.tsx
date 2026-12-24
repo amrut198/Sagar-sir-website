@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -13,6 +14,7 @@ import { cases, hero, record } from "./data";
 
 /* 1. Hero: a giant title with Sagar standing in front of it. What owners say appears beside him, one line at a time. */
 export function COHero() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const fade = (d: number, y = 24) => ({ initial: { opacity: 0, y: reduced ? 0 : y }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: reduced ? 0 : d, ease: EASE } });
 
@@ -20,18 +22,18 @@ export function COHero() {
     <section aria-labelledby="coach-title" className="relative isolate overflow-hidden pt-24 lg:h-[100svh] lg:min-h-[46rem] lg:pt-[6.2rem]">
       <div aria-hidden className="absolute inset-0 -z-20 hidden bg-[radial-gradient(38%_55%_at_50%_62%,rgba(229,19,43,0.42),transparent_72%)] lg:block" />
       <h1 id="coach-title" className="gutter relative text-center">
-        <span className="block overflow-hidden">
+        <span className="reveal-mask block overflow-hidden">
           <motion.span
-            className="block font-display text-[clamp(4rem,19.5vw,7rem)] uppercase leading-[0.86] tracking-wide text-bone lg:whitespace-nowrap lg:text-[10.4vw]"
+            className="hero-line block font-display text-[clamp(4rem,19.5vw,7rem)] uppercase leading-[0.86] tracking-wide text-bone lg:whitespace-nowrap lg:text-[10.4vw]"
             initial={{ y: reduced ? 0 : "100%" }}
             animate={{ y: 0 }}
             transition={{ duration: 1.1, ease: EASE }}
           >
-            {hero.title}
+            {t(hero.title)}
           </motion.span>
         </span>{" "}
         <motion.span {...fade(0.5)} className="mt-3 block font-serif text-[1.65rem] italic leading-tight text-crimson-2 lg:sr-only">
-          {hero.accent}
+          {t(hero.accent)}
         </motion.span>
       </h1>
 
@@ -48,23 +50,23 @@ export function COHero() {
       <div className="gutter relative z-20 lg:absolute lg:inset-x-0 lg:bottom-9 lg:flex lg:items-end lg:justify-between lg:gap-[34vw]">
         <div className="lg:mt-0 lg:w-[20rem] lg:shrink-0 xl:w-[21rem]">
           <motion.p {...fade(0.6)} aria-hidden className="hidden font-serif text-[2.1rem] italic leading-[1.08] text-crimson-2 lg:block">
-            {hero.accent}
+            {t(hero.accent)}
           </motion.p>
           <motion.p {...fade(0.7)} className="mt-4 text-base leading-relaxed text-bone/85">
-            {hero.sub}
+            {t(hero.sub)}
           </motion.p>
           <motion.div {...fade(0.8)} className="mt-6 flex flex-wrap gap-3">
             <Link href="/courses/business-1.0" className="sb-slide-btn inline-flex min-h-14 items-center gap-2 rounded-full px-6 text-sm font-bold text-white">
-              Start with Business 1.0, ₹999 <ArrowRight className="size-4" aria-hidden />
+              {t("Start with Business 1.0, ₹999")} <ArrowRight className="size-4" aria-hidden />
             </Link>
             <Link href="/mentorship" className="inline-flex min-h-12 items-center rounded-full border border-veil/30 bg-ink/40 px-6 text-sm font-bold text-bone transition hover:border-bone">
-              See the mentorship
+              {t("See the mentorship")}
             </Link>
           </motion.div>
         </div>
 
         <div className="mt-10 lg:mt-0 lg:w-[19rem] lg:shrink-0">
-          <ul aria-label="What owners often say" className="space-y-3">
+          <ul aria-label={t("What owners often say")} className="space-y-3">
             {hero.says.map((s, k) => (
               <motion.li
                 key={s}
@@ -73,14 +75,14 @@ export function COHero() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: reduced ? 0 : 1.1 + k * 0.55, ease: EASE }}
               >
-                &ldquo;{s}&rdquo;
+                &ldquo;{t(s)}&rdquo;
               </motion.li>
             ))}
           </ul>
           <motion.dl {...fade(1.2)} className="mt-8 grid grid-cols-3 gap-3 border-t border-veil/20 pt-5">
             {hero.stats.map((s) => (
               <div key={s.l} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-xs leading-snug text-mist">{s.l}</dt>
+                <dt className="mt-1 text-xs leading-snug text-mist">{t(s.l)}</dt>
                 <dd className="whitespace-nowrap font-display text-[1.9rem] leading-none tracking-wide text-bone">{s.n}</dd>
               </div>
             ))}
@@ -103,6 +105,7 @@ const caseLook: { palette: Palette; icon: LucideIcon }[] = [
 ];
 
 export function COCases() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
   const [i, setI] = useState(0);
@@ -118,8 +121,8 @@ export function COCases() {
   }, [auto, i]);
 
   return (
-    <section aria-label="Problems owners bring" className="pt-24">
-      <SectionHeading kicker="In the coaching room" title="What Would You Tell Your Coach?" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Six things owners commonly say. Pick yours to see where it often starts.</p>} />
+    <section aria-label={t("Problems owners bring")} className="pt-24">
+      <SectionHeading kicker="In the coaching room" title="What Would You Tell Your Coach?" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Six things owners commonly say. Pick yours to see where it often starts.")}</p>} />
       <div className="gutter" onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
         <div className="relative isolate overflow-hidden rounded-3xl ring-1 ring-white/10" style={{ background: `radial-gradient(80% 90% at 100% 0%, ${palette.via} 0%, transparent 62%), linear-gradient(160deg, ${palette.from} 0%, #0b0a0d 75%)` }}>
           <AnimatePresence mode="wait" initial={false}>
@@ -129,35 +132,35 @@ export function COCases() {
                 <span aria-hidden className="block font-serif text-8xl italic leading-[0.5]" style={{ color: palette.accent }}>
                   &ldquo;
                 </span>
-                <p className="mt-6 font-display text-[clamp(2.9rem,6.2vw,6rem)] leading-[0.88] tracking-wide text-paper">{c.says}</p>
+                <p className="mt-6 font-display text-[clamp(2.9rem,6.2vw,6rem)] leading-[0.88] tracking-wide text-paper">{t(c.says)}</p>
               </div>
               <div className="space-y-5">
                 <div>
                   <p className="font-serif text-xl italic" style={{ color: palette.accent }}>
-                    Where it starts
+                    {t("Where it starts")}
                   </p>
-                  <p className="mt-1.5 text-base leading-relaxed text-paper/90 sm:text-lg">{c.start}</p>
+                  <p className="mt-1.5 text-base leading-relaxed text-paper/90 sm:text-lg">{t(c.start)}</p>
                 </div>
                 <div className="rounded-2xl bg-paper p-5 text-[#0b0a0d]">
                   <p className="flex items-center gap-2 text-sm font-bold text-crimson">
-                    <CalendarCheck className="size-4" aria-hidden /> Do this on Monday
+                    <CalendarCheck className="size-4" aria-hidden /> {t("Do this on Monday")}
                   </p>
-                  <p className="mt-1.5 text-lg font-semibold leading-snug">{c.monday}</p>
+                  <p className="mt-1.5 text-lg font-semibold leading-snug">{t(c.monday)}</p>
                 </div>
                 <Link href={c.help.href} className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                  Go deeper: {c.help.label} <ArrowRight className="size-4" aria-hidden />
+                  {t("Go deeper:")} {t(c.help.label)} <ArrowRight className="size-4" aria-hidden />
                 </Link>
               </div>
             </motion.div>
           </AnimatePresence>
         </div>
-        <div role="group" aria-label="Choose a problem" className="rail -mx-[var(--gutter)] mt-3 flex snap-x scroll-px-[var(--gutter)] gap-2 overflow-x-auto px-[var(--gutter)] py-1 lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
+        <div role="group" aria-label={t("Choose a problem")} className="rail -mx-[var(--gutter)] mt-3 flex snap-x scroll-px-[var(--gutter)] gap-2 overflow-x-auto px-[var(--gutter)] py-1 lg:mx-0 lg:grid lg:grid-cols-6 lg:px-0">
           {cases.map((x, k) => {
             const on = k === i;
             const Ic = caseLook[k].icon;
             return (
               <button key={x.id} type="button" aria-pressed={on} onClick={() => setI(k)} className={`relative flex min-h-16 w-52 shrink-0 snap-start items-center gap-3 overflow-hidden rounded-xl px-4 text-left text-sm font-bold leading-tight ring-1 transition lg:w-auto ${on ? "bg-veil/10 text-bone ring-veil/35" : "text-mist ring-veil/15 hover:text-bone hover:ring-veil/30"}`}>
-                <Ic className="size-5 shrink-0" style={{ color: on ? "var(--color-crimson)" : undefined }} aria-hidden /> {x.short}
+                <Ic className="size-5 shrink-0" style={{ color: on ? "var(--color-crimson)" : undefined }} aria-hidden /> {t(x.short)}
                 {on && <motion.span key={String(auto)} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left bg-crimson" initial={{ scaleX: auto ? 0 : 1 }} animate={{ scaleX: 1 }} transition={{ duration: auto ? CASE_MS / 1000 : 0, ease: "linear" }} />}
               </button>
             );
@@ -170,18 +173,19 @@ export function COCases() {
 
 /* 3. His record: wide photo cards you can drag, like the home page's stage photos. */
 export function CORecord() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Who is coaching you" className="pt-24">
-      <SectionHeading kicker="Who is coaching you" title="Check the Record First" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Anyone can print &ldquo;business coach&rdquo; on a visiting card. Here is what stands behind this one.</p>} />
+    <section aria-label={t("Who is coaching you")} className="pt-24">
+      <SectionHeading kicker="Who is coaching you" title="Check the Record First" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Anyone can print “business coach” on a visiting card. Here is what stands behind this one.")}</p>} />
       <DragRail label="Sagar's record in photos" slideClassName="w-[86vw] sm:w-[66vw] lg:w-[52vw]">
         {record.map((r) => (
           <figure key={r.title} className="group relative aspect-[4/5] overflow-hidden rounded-3xl ring-1 ring-white/10 sm:aspect-[16/10]">
             <Image src={r.src} alt={r.alt} fill sizes="(max-width: 640px) 86vw, 54vw" quality={90} draggable={false} className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" style={{ objectPosition: r.position }} />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/25 via-45% to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <span className="font-serif text-xl italic text-[#ff8496]">{r.tag}</span>
-              <span className="mt-1 block font-display text-[clamp(2.4rem,4.2vw,4.2rem)] leading-[0.9] tracking-wide text-paper">{r.title}</span>
-              <span className="mt-2 block max-w-xl text-base leading-relaxed text-paper/85">{r.text}</span>
+              <span className="font-serif text-xl italic text-[#ff8496]">{t(r.tag)}</span>
+              <span className="mt-1 block font-display text-[clamp(2.4rem,4.2vw,4.2rem)] leading-[0.9] tracking-wide text-paper">{t(r.title)}</span>
+              <span className="mt-2 block max-w-xl text-base leading-relaxed text-paper/85">{t(r.text)}</span>
             </figcaption>
           </figure>
         ))}

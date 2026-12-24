@@ -25,7 +25,7 @@ const sections = [
 
 export default function WomenCoachPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/business-coach-for-women" name="Business Coach for Women" description={description} parent={{ name: "Marathi Business Coach", path: "/business-coach" }} faqs={woFaqs} />
       <main>
         <WOHero />

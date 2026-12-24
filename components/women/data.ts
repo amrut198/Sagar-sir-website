@@ -30,7 +30,7 @@ export const cake = { price: 600, material: 390, hours: 2, rate: 150 };
 
 export const advance = {
   en: "We take a 50% advance to confirm the order. The rest at delivery.",
-  mr: "ऑर्डर कन्फर्म करण्यासाठी ५०% ॲडव्हान्स घेत आहोत. उरलेली रक्कम डिलिव्हरीच्या वेळी.",
+  mr: "ऑर्डर कन्फर्म करण्यासाठी 50% ॲडव्हान्स घेत आहोत. उरलेली रक्कम डिलिव्हरीच्या वेळी.",
 };
 
 export const day = [

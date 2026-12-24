@@ -36,20 +36,21 @@ export function useCycle(length: number, ms: number) {
 }
 
 function Bubble({ tag, text }: { tag: string; text: string }) {
+  const { t } = useLanguage();
   return (
     <span className="block rounded-2xl rounded-tl-sm bg-[#0f0b0d]/90 p-4 text-left ring-1 ring-white/15">
       <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ff8496]">
-        <WhatsAppIcon className="size-3.5" /> {tag}
+        <WhatsAppIcon className="size-3.5" /> {t(tag)}
       </span>
-      <span className="mt-1.5 block text-sm leading-snug text-paper">{text}</span>
+      <span className="mt-1.5 block text-sm leading-snug text-paper">{t(text)}</span>
     </span>
   );
 }
 
 /* 1. Hero: the photo fills the left of the screen, an example post drops in beside it, and the join form sits on the right. */
 export function GHero() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
   const current = useCycle(hero.bubbles.length, 4200);
   const fade = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: reduced ? 0 : d, ease: EASE } });
 
@@ -82,19 +83,19 @@ export function GHero() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <motion.p {...fade(0.15)} lang={lang} className="font-serif text-xl italic text-crimson-2 sm:text-2xl">
-            {lang === "mr" ? hero.kickerMr : hero.kickerEn}
+          <motion.p {...fade(0.15)} className="font-serif text-xl italic text-crimson-2 sm:text-2xl">
+            {t(hero.kicker)}
           </motion.p>
           <h1 id="growth-title" className="mt-2">
-            <motion.span {...fade(0.25)} className="block font-display text-[clamp(3.6rem,8.2vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">
-              The Growth Community
+            <motion.span {...fade(0.25)} className="hero-line block font-display text-[clamp(3.6rem,8.2vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">
+              {t("The Growth Community")}
             </motion.span>{" "}
             <motion.span {...fade(0.4)} className="mt-3 block text-lg font-semibold text-bone sm:text-xl">
-              A free Marathi business WhatsApp group
+              {t("A free Marathi business WhatsApp group")}
             </motion.span>
           </h1>
           <motion.p {...fade(0.5)} className="mt-3 max-w-xl text-base leading-relaxed text-bone/80">
-            {hero.sub}
+            {t(hero.sub)}
           </motion.p>
         </div>
         <motion.div {...fade(0.35)}>
@@ -107,6 +108,7 @@ export function GHero() {
 
 /* 2. What you get: one large poster tile with a live example, then the rest of the promise around it. */
 export function Tile({ palette, icon: Icon, title, text, className = "", delay = 0, children }: { palette: Palette; icon: LucideIcon; title: string; text: string; className?: string; delay?: number; children?: ReactNode }) {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
     <motion.li {...rise(delay)} className={`group relative flex min-h-56 flex-col overflow-hidden rounded-2xl p-6 ring-1 ring-white/10 ${className}`}>
@@ -120,19 +122,20 @@ export function Tile({ palette, icon: Icon, title, text, className = "", delay =
       </span>
       {children}
       <div className="relative mt-auto pt-8">
-        <h3 className="font-display text-[2rem] leading-[0.95] tracking-wide text-paper">{title}</h3>
-        <p className="mt-2 max-w-md text-sm leading-relaxed text-haze">{text}</p>
+        <h3 className="font-display text-[2rem] leading-[0.95] tracking-wide text-paper">{t(title)}</h3>
+        <p className="mt-2 max-w-md text-sm leading-relaxed text-haze">{t(text)}</p>
       </div>
     </motion.li>
   );
 }
 
 export function GGet() {
+  const { t } = useLanguage();
   const current = useCycle(hero.bubbles.length, 3400);
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="What you get" className="pt-20">
-      <SectionHeading kicker="What gets shared" title="What You Get" aside={<p className="max-w-md text-base leading-relaxed text-mist">A handful of messages a week, in simple Marathi, written so that you can read one between two customers.</p>} />
+    <section aria-label={t("What you get")} className="pt-20">
+      <SectionHeading kicker="What gets shared" title="What You Get" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("A handful of messages a week, in simple Marathi, written so that you can read one between two customers.")}</p>} />
       <ul className="gutter grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
         <Tile palette={crimson} icon={Target} title="Business strategies" text="One idea at a time on sales, cash flow, pricing or hiring. Written for owners who have five minutes between customers." className="min-h-[26rem] sm:col-span-2 lg:col-span-6 lg:row-span-2">
           <div aria-hidden className="relative mt-6 h-40">
@@ -169,6 +172,7 @@ const noisePalettes = [silver, gold, ember, rose];
 const noiseIcons = [Video, Smartphone, ShieldAlert, MessageCircle];
 
 function NoiseCard({ i }: { i: number }) {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const [flipped, setFlipped] = useState(false);
@@ -188,7 +192,7 @@ function NoiseCard({ i }: { i: number }) {
       <motion.button
         type="button"
         aria-pressed={flipped}
-        aria-label={`${n.tag}: ${n.front} In the community instead: ${n.back}`}
+        aria-label={`${t(n.tag)}: ${t(n.front)} ${t("In the community instead:")} ${t(n.back)}`}
         onClick={toggle}
         className="relative block h-full w-full cursor-pointer rounded-2xl text-left outline-none [transform-style:preserve-3d] focus-visible:ring-2 focus-visible:ring-crimson-2"
         animate={{ rotateY: flipped ? 180 : 0 }}
@@ -198,10 +202,10 @@ function NoiseCard({ i }: { i: number }) {
           <PosterBackdrop palette={noisePalettes[i]}>
             <Icon aria-hidden className="absolute -right-6 -top-6 size-44 text-white/[0.07]" strokeWidth={1.25} />
           </PosterBackdrop>
-          <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-paper/75">{n.tag}</span>
-          <span className="relative mt-auto block font-display text-[2.3rem] leading-[0.95] tracking-wide text-paper">{n.front}</span>
+          <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-paper/75">{t(n.tag)}</span>
+          <span className="relative mt-auto block font-display text-[2.3rem] leading-[0.95] tracking-wide text-paper">{t(n.front)}</span>
           <span className="relative mt-5 flex items-center gap-2 text-xs font-semibold text-haze">
-            <RotateCw className="size-3.5" aria-hidden /> {fine ? "Hover to turn it over" : "Tap to turn it over"}
+            <RotateCw className="size-3.5" aria-hidden /> {t(fine ? "Hover to turn it over" : "Tap to turn it over")}
           </span>
         </span>
         <span className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl p-6 ring-1 ring-[#ff3d5a]/50 [backface-visibility:hidden] [transform:rotateY(180deg)]">
@@ -209,8 +213,8 @@ function NoiseCard({ i }: { i: number }) {
           <span className="relative grid size-12 place-items-center rounded-xl bg-crimson text-white">
             <Check className="size-6" strokeWidth={2.5} aria-hidden />
           </span>
-          <span className="relative mt-auto block font-display text-[2.3rem] leading-[0.95] tracking-wide text-paper">{n.get}</span>
-          <span className="relative mt-3 block text-base leading-relaxed text-paper/85">{n.back}</span>
+          <span className="relative mt-auto block font-display text-[2.3rem] leading-[0.95] tracking-wide text-paper">{t(n.get)}</span>
+          <span className="relative mt-3 block text-base leading-relaxed text-paper/85">{t(n.back)}</span>
         </span>
       </motion.button>
     </motion.li>
@@ -218,12 +222,13 @@ function NoiseCard({ i }: { i: number }) {
 }
 
 export function GNoise() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Good advice is scattered, bad advice is everywhere" className="pt-24">
+    <section aria-label={t("Good advice is scattered, bad advice is everywhere")} className="pt-24">
       <SectionHeading
         kicker="The problem"
         title="Good Advice Is Scattered. Bad Advice Is Everywhere."
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Your phone is already full of business content. Here are four messages you may recognise, and what you get here instead.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Your phone is already full of business content. Here are four messages you may recognise, and what you get here instead.")}</p>}
       />
       <ul className="gutter grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {noise.map((n, i) => (
@@ -236,12 +241,13 @@ export function GNoise() {
 
 /* 4. Example posts: a top-3 rail like the home page's How I Help. */
 export function GPosts() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const palettes = [crimson, gold, rose];
   const icons = [MessageCircle, Wallet, Tag];
   return (
-    <section aria-label="Examples of the kind of post you will see" className="pt-24">
-      <SectionHeading kicker="Top 3 · example posts" title="Short Enough to Read at the Counter" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Specific enough to try the same day. These examples were written for this page.</p>} />
+    <section aria-label={t("Examples of the kind of post you will see")} className="pt-24">
+      <SectionHeading kicker="Top 3 · example posts" title="Short Enough to Read at the Counter" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Specific enough to try the same day. These examples were written for this page.")}</p>} />
       <ol className="rail gutter mb-6 flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto lg:justify-between">
         {posts.map((p, i) => {
           const Icon = icons[i];
@@ -263,10 +269,10 @@ export function GPosts() {
                   <Icon aria-hidden className="absolute -right-6 -top-4 size-44 text-white/[0.07]" strokeWidth={1.25} />
                 </PosterBackdrop>
               </div>
-              <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-paper/75">{p.tag}</span>
-              <h3 className="relative mt-auto font-display text-[2.2rem] leading-[0.95] tracking-wide text-paper">{p.title}</h3>
-              <p className="relative mt-3 text-sm leading-relaxed text-paper/85">{p.text}</p>
-              <p className="relative mt-4 border-t border-white/15 pt-4 font-serif text-lg italic leading-snug text-paper">{p.line}</p>
+              <span className="relative text-xs font-bold uppercase tracking-[0.2em] text-paper/75">{t(p.tag)}</span>
+              <h3 className="relative mt-auto font-display text-[2.2rem] leading-[0.95] tracking-wide text-paper">{t(p.title)}</h3>
+              <p className="relative mt-3 text-sm leading-relaxed text-paper/85">{t(p.text)}</p>
+              <p className="relative mt-4 border-t border-white/15 pt-4 font-serif text-lg italic leading-snug text-paper">{t(p.line)}</p>
             </div>
           </motion.li>
           );
@@ -281,9 +287,10 @@ export function GPosts() {
 
 /* 5. Why it exists: Sagar's photo with the line owners recognise, and three facts beneath. */
 export function GWhy() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="Why the community exists" className="pt-24">
+    <section aria-label={t("Why the community exists")} className="pt-24">
       <SectionHeading kicker="Why it exists" title={why.title} />
       <div className="gutter grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div
@@ -296,22 +303,22 @@ export function GWhy() {
           <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-[50%_20%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
           <p className="absolute bottom-6 left-6">
-            <span className="block font-display text-4xl leading-none tracking-wide text-paper">Sagar Babar</span>
-            <span className="mt-1 block text-sm text-haze">Runs the Growth Community</span>
+            <span className="block font-display text-4xl leading-none tracking-wide text-paper">{t("Sagar Babar")}</span>
+            <span className="mt-1 block text-sm text-haze">{t("Runs the Growth Community")}</span>
           </p>
         </motion.div>
         <div className="flex flex-col justify-center">
           <motion.p {...rise()} className="font-serif text-[clamp(1.6rem,2.9vw,2.6rem)] italic leading-[1.2] text-bone">
-            {why.quote}
+            {t(why.quote)}
           </motion.p>
           <motion.p {...rise(0.1)} className="mt-6 max-w-2xl text-base leading-relaxed text-mist">
-            {why.text}
+            {t(why.text)}
           </motion.p>
           <ul className="mt-10 grid grid-cols-3 gap-4 border-t border-veil/15 pt-6">
             {why.facts.map((f, i) => (
               <motion.li key={f.small} {...rise(0.15 + i * 0.08)}>
-                <span className="block font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-none tracking-wide text-crimson-2">{f.big}</span>
-                <span className="mt-2 block text-sm leading-snug text-mist">{f.small}</span>
+                <span className="block font-display text-[clamp(2.2rem,4.4vw,4rem)] leading-none tracking-wide text-crimson-2">{t(f.big)}</span>
+                <span className="mt-2 block text-sm leading-snug text-mist">{t(f.small)}</span>
               </motion.li>
             ))}
           </ul>

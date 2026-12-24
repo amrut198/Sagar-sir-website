@@ -5,8 +5,7 @@ export const inviteLink = "https://chat.whatsapp.com/DBRu8KblPCMIShprHpGI0o";
 export const leadEndpoint = "https://script.google.com/macros/s/AKfycbyx67qPA-cjGu9vPhb4okE5ZjJa6yD5Ng9rNu_GCTBAEwkiuSncDBPGN9DKRhqPTBZe/exec";
 
 export const hero = {
-  kickerMr: "धंद्याच्या गप्पा, मराठीत.",
-  kickerEn: "Business talk, in Marathi.",
+  kicker: "Business talk, in Marathi.",
   sub: "Practical ideas you can use this week, new free resources, and early news about sessions, batches and podcast episodes. On the app you already open fifty times a day.",
   promise: ["Free", "Mostly Marathi", "Leave any time"],
   bubbles: [
@@ -36,7 +35,7 @@ export const why = {
   facts: [
     { big: "10 yrs", small: "with IBM in the USA and UK" },
     { big: "100+", small: "clients at Comsense Technologies" },
-    { big: "मराठी", small: "courses, podcast and videos" },
+    { big: "Marathi", small: "courses, podcast and videos" },
   ],
 };
 

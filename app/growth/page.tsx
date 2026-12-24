@@ -25,7 +25,7 @@ const sections = [
 
 export default function GrowthPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <GHero />
         {sections.map((s) => (

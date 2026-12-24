@@ -9,7 +9,7 @@ import { description } from "./meta";
 
 export default function StartupCoachPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/business-coach-for-startups" name="Startup Mentor" description={description} parent={{ name: "Marathi Business Coach", path: "/business-coach" }} faqs={suFaqs} />
       <main>
         <SUHero />

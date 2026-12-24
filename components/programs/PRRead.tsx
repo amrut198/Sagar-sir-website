@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -7,9 +8,10 @@ import { useRise } from "@/components/mentorship/MT";
 
 /* 9. Workshop or mentorship: two photos meet on a slanted edge, one afternoon on the left and six months on the right. */
 export function PRWorkshop() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Workshop or mentorship" className="pt-16 lg:pt-24">
+    <section aria-label={t("Workshop or mentorship")} className="pt-16 lg:pt-24">
       <SectionHeading kicker="Two of the four, side by side" title="Workshop or Mentorship?" />
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative h-64 sm:h-96 lg:h-[30rem]">
@@ -24,12 +26,12 @@ export function PRWorkshop() {
         </motion.div>
         <div className="mt-6 grid gap-8 sm:grid-cols-2 lg:gap-24">
           <div>
-            <h3 className="text-xl font-semibold text-bone lg:text-2xl">One topic, one sitting</h3>
-            <p className="mt-2.5 text-base leading-[1.75] text-mist">A workshop is right when a single thing is holding you up. You may need a price list, a daily sales report or a marketing plan for the next festival. You work on it in the room and go home with it finished. What happens after that is up to you.</p>
+            <h3 className="text-xl font-semibold text-bone lg:text-2xl">{t("One topic, one sitting")}</h3>
+            <p className="mt-2.5 text-base leading-[1.75] text-mist">{t("A workshop is right when a single thing is holding you up. You may need a price list, a daily sales report or a marketing plan for the next festival. You work on it in the room and go home with it finished. What happens after that is up to you.")}</p>
           </div>
           <div>
-            <h3 className="text-xl font-semibold text-bone lg:text-2xl">The whole business, six months</h3>
-            <p className="mt-2.5 text-base leading-[1.75] text-mist">Mentorship is right when the trouble is in how the business runs every day, and you know you will stop halfway if nobody checks. It is slower and asks more of you. If a problem is still there three months after a workshop or a course, this is probably the better choice.</p>
+            <h3 className="text-xl font-semibold text-bone lg:text-2xl">{t("The whole business, six months")}</h3>
+            <p className="mt-2.5 text-base leading-[1.75] text-mist">{t("Mentorship is right when the trouble is in how the business runs every day, and you know you will stop halfway if nobody checks. It is slower and asks more of you. If a problem is still there three months after a workshop or a course, this is probably the better choice.")}</p>
           </div>
         </div>
       </div>
@@ -47,10 +49,11 @@ const shelves = [
 
 /* 10. By business size: one tall photo of a rack cut into five shelves, the smallest business on the lowest shelf. */
 export function PRShelves() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Programs by business size" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="By yearly turnover" title="What Usually Helps at Your Size" aside={<p className="max-w-md text-base leading-relaxed text-mist">Find your shelf. Read it from the bottom if you have not started yet.</p>} />
+    <section aria-label={t("Programs by business size")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="By yearly turnover" title="What Usually Helps at Your Size" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Find your shelf. Read it from the bottom if you have not started yet.")}</p>} />
       <div className="gutter relative">
         <div className="absolute inset-y-0 left-[var(--gutter)] w-24 overflow-hidden rounded-2xl sm:w-48 lg:w-[34%]">
           <Image src="/images/msme/aisle.webp" alt="Tall storage racks on both sides of an aisle" fill sizes="(max-width: 1024px) 60vw, 45vw" quality={90} className="object-cover object-[50%_55%]" />
@@ -59,8 +62,8 @@ export function PRShelves() {
         {shelves.map(([size, text]) => (
           <motion.li key={size} {...rise(0, 20)} className="border-b-[6px] border-ink pl-[7.5rem] last:border-b-0 sm:pl-[14rem] lg:pl-[39%]">
             <div className="flex min-h-36 flex-col justify-center border-b border-veil/15 py-5">
-              <h3 className="font-display text-[clamp(1.8rem,2.5vw,2.5rem)] leading-none tracking-wide text-bone">{size}</h3>
-              <p className="mt-2 max-w-2xl text-base leading-[1.7] text-mist">{text}</p>
+              <h3 className="font-display text-[clamp(1.8rem,2.5vw,2.5rem)] leading-none tracking-wide text-bone">{t(size)}</h3>
+              <p className="mt-2 max-w-2xl text-base leading-[1.7] text-mist">{t(text)}</p>
             </div>
           </motion.li>
         ))}
@@ -79,18 +82,19 @@ const outside = [
 
 /* 11. What is not included and what it costs: his portrait stands between a list and a plain sum. */
 export function PRLimits() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="What the programs do not include" className="pt-16 lg:pt-24">
+    <section aria-label={t("What the programs do not include")} className="pt-16 lg:pt-24">
       <div className="relative overflow-hidden bg-ink-2">
         <div className="gutter grid gap-9 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,4fr)] lg:items-center lg:gap-12 lg:py-0">
           <motion.div {...rise()} className="lg:py-16">
-            <h2 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.9] tracking-wide text-bone">What You Will Not Get From Any of Them</h2>
+            <h2 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.9] tracking-wide text-bone">{t("What You Will Not Get From Any of Them")}</h2>
             <dl className="mt-6 space-y-4">
               {outside.map(([k, v]) => (
                 <div key={k}>
-                  <dt className="text-lg font-semibold text-bone">{k}</dt>
-                  <dd className="text-base leading-[1.65] text-mist">{v}</dd>
+                  <dt className="text-lg font-semibold text-bone">{t(k)}</dt>
+                  <dd className="text-base leading-[1.65] text-mist">{t(v)}</dd>
                 </div>
               ))}
             </dl>
@@ -99,9 +103,9 @@ export function PRLimits() {
             <Image src="/images/course-linkedin.webp" alt="Sagar Babar in his office" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[45%_20%]" />
           </motion.div>
           <motion.div {...rise(0.14)} className="lg:py-16">
-            <h3 className="font-serif text-[clamp(1.7rem,2.3vw,2.2rem)] italic leading-tight text-crimson-2">Is the fee worth it?</h3>
-            <p className="mt-4 text-base leading-[1.75] text-mist">Think of one mistake from last year. Perhaps you bought a month of stock on a guess, lost a good customer because nobody called back, or hired the wrong person in a hurry.</p>
-            <p className="mt-4 text-base leading-[1.75] text-mist">Write down what it cost you in rupees and keep it next to the fee. If the fee is higher, wait. The free community and a ₹499 course will still be there while you decide.</p>
+            <h3 className="font-serif text-[clamp(1.7rem,2.3vw,2.2rem)] italic leading-tight text-crimson-2">{t("Is the fee worth it?")}</h3>
+            <p className="mt-4 text-base leading-[1.75] text-mist">{t("Think of one mistake from last year. Perhaps you bought a month of stock on a guess, lost a good customer because nobody called back, or hired the wrong person in a hurry.")}</p>
+            <p className="mt-4 text-base leading-[1.75] text-mist">{t("Write down what it cost you in rupees and keep it next to the fee. If the fee is higher, wait. The free community and a ₹499 course will still be there while you decide.")}</p>
           </motion.div>
         </div>
       </div>

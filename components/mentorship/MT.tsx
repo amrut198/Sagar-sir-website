@@ -29,7 +29,7 @@ export function useRise() {
    and the six sessions run along the bottom like an episode row. */
 export function MTHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { t } = useLanguage();
   const fade = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 20 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: reduced ? 0 : d, ease: EASE } });
   const meta = ["6 months", "6 sessions", "Weekly reviews", "By application"];
 
@@ -53,47 +53,47 @@ export function MTHero() {
         <div className="lg:ml-auto lg:w-[min(48%,40rem)]">
           <motion.p {...fade(0.2)} className="flex items-center gap-2">
             <span className="font-display text-2xl leading-none text-crimson-2">S</span>
-            <span className="text-[11px] font-bold tracking-[0.34em] text-bone/80">ORIGINAL · MENTORSHIP</span>
+            <span className="text-[11px] font-bold tracking-[0.34em] text-bone/80">{t("ORIGINAL · MENTORSHIP")}</span>
           </motion.p>
           <h1 id="mt-title" className="mt-4">
-            <motion.span {...fade(0.3)} className="block font-display text-[clamp(3.4rem,6.8vw,6.8rem)] uppercase leading-[0.84] tracking-wide text-bone">
-              Business Mentorship
+            <motion.span {...fade(0.3)} className="hero-line block font-display text-[clamp(3.4rem,6.8vw,6.8rem)] uppercase leading-[0.84] tracking-wide text-bone">
+              {t("Business Mentorship")}
             </motion.span>{" "}
             <motion.span {...fade(0.45)} className="mt-2 block font-serif text-[clamp(1.6rem,3vw,2.6rem)] italic leading-tight text-crimson-2">
-              {mtHero.accent}
+              {t(mtHero.accent)}
             </motion.span>
           </h1>
           <motion.ul {...fade(0.6)} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-bone/85">
-            <li className="rounded border border-veil/40 px-1.5 py-px text-[11px] font-bold text-bone">6 × 4 HRS</li>
+            <li className="rounded border border-veil/40 px-1.5 py-px text-[11px] font-bold text-bone">{t("6 × 4 HRS")}</li>
             {meta.map((m, i) => (
               <li key={m} className="flex items-center gap-3">
                 {i > 0 && <span aria-hidden className="size-1 rounded-full bg-crimson-2" />}
-                {m}
+                {t(m)}
               </li>
             ))}
           </motion.ul>
-          <motion.p {...fade(0.7)} lang={lang} className="mt-4 font-serif text-xl italic text-bone/90">
-            {lang === "mr" ? mtHero.kickerMr : mtHero.kickerEn}
+          <motion.p {...fade(0.7)} className="mt-4 font-serif text-xl italic text-bone/90">
+            {t(mtHero.kickerEn)}
           </motion.p>
           <motion.p {...fade(0.8)} className="mt-3 max-w-xl text-base leading-relaxed text-mist">
-            {mtHero.sub}
+            {t(mtHero.sub)}
           </motion.p>
           <motion.div {...fade(0.95)} className="mt-6 flex flex-wrap items-center gap-3">
             <Magnetic>
               <Link href={applyHref} className="group inline-flex min-h-12 items-center gap-2 rounded-md bg-paper px-6 text-sm font-bold text-[#0b0a0d] transition hover:bg-white light:bg-bone light:text-ink">
-                <Play className="size-4 fill-current" aria-hidden /> Apply for the next batch
+                <Play className="size-4 fill-current" aria-hidden /> {t("Apply for the next batch")}
               </Link>
             </Magnetic>
             <a href="#fit" className="glass inline-flex min-h-12 items-center gap-2 rounded-md px-5 text-sm font-bold text-bone transition hover:border-veil/30">
-              <Info className="size-4" aria-hidden /> Is this right for me?
+              <Info className="size-4" aria-hidden /> {t("Is this right for me?")}
             </a>
           </motion.div>
         </div>
 
         <div className="mt-10 lg:mt-7">
           <p className="mb-3 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.28em] text-mist">
-            <span>6 sessions</span>
-            <span className="hidden text-smoke sm:inline">Weekly review calls in between</span>
+            <span>{t("6 sessions")}</span>
+            <span className="hidden text-smoke sm:inline">{t("Weekly review calls in between")}</span>
           </p>
           <ol className="rail -mx-[var(--gutter)] flex gap-3 overflow-x-auto px-[var(--gutter)] pb-2 lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0">
             {Array.from({ length: 6 }, (_, i) => (
@@ -110,9 +110,9 @@ export function MTHero() {
                   </span>
                 </PosterBackdrop>
                 <span className="absolute inset-0 flex flex-col justify-end p-3">
-                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-[#ff6b80]">Month {i + 1}</span>
-                  <span className="font-display text-xl leading-none tracking-wide text-paper">Session {i + 1}</span>
-                  <span className="mt-0.5 text-[11px] text-haze">4 hours with Sagar</span>
+                  <span className="text-[9px] font-bold uppercase tracking-[0.26em] text-[#ff6b80]">{t("Month {n}").replace("{n}", String(i + 1))}</span>
+                  <span className="font-display text-xl leading-none tracking-wide text-paper">{t("Session {n}").replace("{n}", String(i + 1))}</span>
+                  <span className="mt-0.5 text-[11px] text-haze">{t("4 hours with Sagar")}</span>
                 </span>
                 <span className="absolute inset-x-0 bottom-0 h-[3px] bg-white/10">
                   <motion.span
@@ -172,9 +172,10 @@ function Laurel({ side }: { side: "l" | "r" }) {
 
 /* 2. Your mentor: the photo and the learner count, then the credentials as gold laurel cards (home "Top Moments"). */
 export function MTMentor() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="Your mentor" className="pt-16">
+    <section aria-label={t("Your mentor")} className="pt-16">
       <SectionHeading kicker="Who you learn from" title={mentor.title} />
       <div className="gutter">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -191,11 +192,11 @@ export function MTMentor() {
               <p className="font-display text-6xl leading-none text-paper">
                 <CountUp value={5000} suffix="+" />
               </p>
-              <p className="mt-1 text-sm text-haze">learners and entrepreneurs have learned with Sagar</p>
+              <p className="mt-1 text-sm text-haze">{t("learners and entrepreneurs have learned with Sagar")}</p>
             </figcaption>
           </motion.figure>
           <motion.div {...rise(0.1)} className="flex flex-col justify-center rounded-2xl bg-ink-2 p-6 ring-1 ring-veil/10 sm:p-8">
-            <p className="font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-bone">{mentor.intro}</p>
+            <p className="font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-bone">{t(mentor.intro)}</p>
           </motion.div>
         </div>
 
@@ -214,12 +215,12 @@ export function MTMentor() {
                   <div aria-hidden className="absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[#d9b46a]/10 blur-3xl transition duration-700 group-hover:bg-[#d9b46a]/25" />
                   <div className="relative flex items-center gap-1">
                     <Laurel side="l" />
-                    <p className="px-1 text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{a.laurel}</p>
+                    <p className="px-1 text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{t(a.laurel)}</p>
                     <Laurel side="r" />
                   </div>
-                  <h3 className="relative mt-6 font-display text-[2rem] leading-[0.92] tracking-wide text-paper">{a.title}</h3>
-                  <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{a.org}</p>
-                  <p className="relative mt-4 text-sm leading-relaxed text-paper/70">{a.detail}</p>
+                  <h3 className="relative mt-6 font-display text-[2rem] leading-[0.92] tracking-wide text-paper">{t(a.title)}</h3>
+                  <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{t(a.org)}</p>
+                  <p className="relative mt-4 text-sm leading-relaxed text-paper/70">{t(a.detail)}</p>
                 </article>
               </Tilt>
             </motion.div>
@@ -240,6 +241,7 @@ const wallMeta = [
 ];
 
 function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: string; text: string; palette: Palette; icon: typeof Target }) {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const [flipped, setFlipped] = useState(false);
@@ -248,7 +250,7 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
 
   return (
     <motion.div
-      className="relative h-[400px] [perspective:1400px]"
+      className="flip-card relative h-[400px] [perspective:1400px]"
       initial={{ opacity: 0, y: reduced ? 0 : 90 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-8% 0px" }}
@@ -260,7 +262,7 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
-        aria-label={`${title}. ${wallMeta[i].chip}. ${text}`}
+        aria-label={`${t(title)}. ${t(wallMeta[i].chip)}. ${t(text)}`}
         onClick={toggle}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -280,9 +282,9 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
           <div aria-hidden className="absolute inset-0 opacity-[0.15] [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_1px,transparent_1px,transparent_4px)]" />
           <div className="relative flex items-center justify-between gap-2">
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              Wall 0{i + 1}
+              {t("Wall")} 0{i + 1}
             </span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-paper/70">{wallMeta[i].tag}</span>
+            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-paper/70">{t(wallMeta[i].tag)}</span>
           </div>
           {/* <motion.span
             className="relative mt-8 grid size-16 place-items-center rounded-2xl"
@@ -294,13 +296,13 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
             <Icon className="size-7" strokeWidth={1.7} />
           </motion.span> */}
           <div className="relative mt-auto">
-            <h3 className="font-display text-[clamp(1.8rem,2.2vw,2.3rem)] leading-[0.95] tracking-wide text-paper">{title}</h3>
+            <h3 className="font-display text-[clamp(1.8rem,2.2vw,2.3rem)] leading-[0.95] tracking-wide text-paper">{t(title)}</h3>
             <span className="mt-3 inline-flex rounded px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#0b0a0d]" style={{ background: hue }}>
-              {wallMeta[i].chip}
+              {t(wallMeta[i].chip)}
             </span>
             <span className="mt-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-haze">
               <RotateCw className="size-3.5" strokeWidth={2} aria-hidden />
-              {fine ? "Hover to see more" : "Tap to see more"}
+              {t(fine ? "Hover to see more" : "Tap to see more")}
             </span>
           </div>
         </div>
@@ -315,12 +317,12 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
               <Icon className="size-5" strokeWidth={1.8} />
             </span>
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              What it looks like
+              {t("What it looks like")}
             </span>
           </div>
-          <p className="relative mt-6 font-serif text-[clamp(1.35rem,1.7vw,1.7rem)] italic leading-[1.2] text-bone">&ldquo;{text}&rdquo;</p>
+          <p className="relative mt-6 font-serif text-[clamp(1.35rem,1.7vw,1.7rem)] italic leading-[1.2] text-bone">&ldquo;{t(text)}&rdquo;</p>
           <div className="relative mt-auto">
-            <p className="mb-4 text-sm leading-relaxed text-mist">Mentorship is built for exactly this stage.</p>
+            <p className="mb-4 text-sm leading-relaxed text-mist">{t("Mentorship is built for exactly this stage.")}</p>
             <Link
               href={applyHref}
               onClick={(e) => e.stopPropagation()}
@@ -328,7 +330,7 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
               className="group/cta inline-flex min-h-11 items-center gap-2 rounded-md px-4 text-sm font-bold text-[#0b0a0d] transition hover:brightness-110"
               style={{ background: hue }}
             >
-              Apply for the next batch
+              {t("Apply for the next batch")}
               <span className="transition-transform group-hover/cta:translate-x-1">→</span>
             </Link>
           </div>
@@ -339,12 +341,13 @@ function FlipCard({ i, title, text, palette, icon: Icon }: { i: number; title: s
 }
 
 export function MTCeiling() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const palettes = [crimson, gold, ember, rose, silver];
   const icons = [UserCog, TrendingDown, Target, EyeOff, BookOpen];
   return (
-    <section aria-label="The owner is usually the ceiling" className="pt-24">
-      <SectionHeading kicker="5 walls" title={ceiling.title} aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{ceiling.intro}</p>} />
+    <section aria-label={t("The owner is usually the ceiling")} className="pt-24">
+      <SectionHeading kicker="5 walls" title={ceiling.title} aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(ceiling.intro)}</p>} />
       <div className="gutter relative">
         <svg
           aria-hidden
@@ -397,6 +400,7 @@ export function MTCeiling() {
 
 /* 4. How the program works: four stacking cards (courses page style), each with its own picture. */
 function PartArt({ n }: { n: number }) {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const v = (d: number) => ({ initial: { opacity: 0, scale: reduced ? 1 : 0.85 }, whileInView: { opacity: 1, scale: 1 }, viewport: { once: true }, transition: { duration: 0.5, delay: reduced ? 0 : d, ease: EASE } });
   if (n === 1)
@@ -406,11 +410,11 @@ function PartArt({ n }: { n: number }) {
           {Array.from({ length: 6 }, (_, k) => (
             <motion.span key={k} {...v(0.1 + k * 0.08)} className="flex aspect-square flex-col items-center justify-center rounded-xl bg-black/45 ring-1 ring-white/15">
               <span className="font-display text-3xl leading-none text-paper">{k + 1}</span>
-              <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-haze">4 hrs</span>
+              <span className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-haze">{t("4 hrs")}</span>
             </motion.span>
           ))}
         </div>
-        <p className="mt-3 text-center text-xs text-haze">Six sessions, one a month</p>
+        <p className="mt-3 text-center text-xs text-haze">{t("Six sessions, one a month")}</p>
       </div>
     );
   if (n === 2)
@@ -434,43 +438,43 @@ function PartArt({ n }: { n: number }) {
         </svg>
         <span className="relative text-center">
           <Timer className="mx-auto size-6 text-[#ff3d5a]" aria-hidden />
-          <span className="mt-1 block font-display text-4xl leading-none text-paper">~20 min</span>
-          <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-haze">Just your business</span>
+          <span className="mt-1 block font-display text-4xl leading-none text-paper">{t("~20 min")}</span>
+          <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.18em] text-haze">{t("Just your business")}</span>
         </span>
       </motion.div>
     );
   if (n === 3)
     return (
       <div className="w-full max-w-xs rounded-2xl bg-black/45 p-4 ring-1 ring-white/15">
-        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-haze">Between sessions</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-haze">{t("Between sessions")}</p>
         <ul className="mt-3 space-y-2">
           {["What did you commit to?", "What got done?", "What's stuck?"].map((q, k) => (
             <motion.li key={q} {...v(0.15 + k * 0.15)} className="flex items-center gap-2 rounded-lg bg-white/[0.06] px-3 py-2 text-sm text-paper">
               <span className="grid size-5 place-items-center rounded-full bg-crimson text-white">
                 <Check className="size-3" />
               </span>
-              {q}
+              {t(q)}
             </motion.li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-haze">Every week, with Sagar&apos;s team</p>
+        <p className="mt-3 text-xs text-haze">{t("Every week, with Sagar's team")}</p>
       </div>
     );
   return (
     <motion.div {...v(0.1)} className="w-full max-w-xs rounded-2xl bg-black/45 p-5 ring-1 ring-white/15">
       <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-haze">
-        <ClipboardCheck className="size-4 text-[#ff3d5a]" aria-hidden /> Application
+        <ClipboardCheck className="size-4 text-[#ff3d5a]" aria-hidden /> {t("Application")}
       </p>
-      <p className="mt-2 font-display text-3xl leading-none text-paper">Read one by one</p>
+      <p className="mt-2 font-display text-3xl leading-none text-paper">{t("Read one by one")}</p>
       <ul className="mt-3 space-y-1.5 text-sm text-paper/85">
-        {["Business already running", "Ready to share real numbers", "Time for six months"].map((t) => (
-          <li key={t} className="flex items-center gap-2">
-            <Check className="size-4 text-[#ff3d5a]" aria-hidden /> {t}
+        {["Business already running", "Ready to share real numbers", "Time for six months"].map((x) => (
+          <li key={x} className="flex items-center gap-2">
+            <Check className="size-4 text-[#ff3d5a]" aria-hidden /> {t(x)}
           </li>
         ))}
       </ul>
       <p className="mt-3 flex items-center gap-1.5 text-xs text-haze">
-        <Users className="size-3.5" aria-hidden /> A small batch, so the one-on-one time is real
+        <Users className="size-3.5" aria-hidden /> {t("A small batch, so the one-on-one time is real")}
       </p>
     </motion.div>
   );
@@ -479,6 +483,7 @@ function PartArt({ n }: { n: number }) {
 const partPalettes = [crimson, rose, gold, ember];
 
 function PartCard({ p, i, n, progress, stack }: { p: (typeof parts)[number]; i: number; n: number; progress: MotionValue<number>; stack: boolean }) {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const scale = useTransform(progress, [i / n, 1], [1, 1 - (n - 1 - i) * 0.035]);
   const dim = useTransform(progress, [(i + 0.4) / n, (i + 1) / n], [0, i === n - 1 ? 0 : 0.5]);
@@ -504,16 +509,16 @@ function PartCard({ p, i, n, progress, stack }: { p: (typeof parts)[number]; i: 
         <div className="flex flex-col p-5 sm:p-7 lg:p-10">
           <motion.p variants={item} className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff3d5a]">
             <span className="font-display text-3xl leading-none tracking-normal">{String(p.n).padStart(2, "0")}</span>
-            <span className="text-haze">of {String(n).padStart(2, "0")}</span>
+            <span className="text-haze">{t("of {n}").replace("{n}", String(n).padStart(2, "0"))}</span>
           </motion.p>
           <motion.h3 variants={item} id={`mt-part-${p.n}`} className="mt-4 font-display text-[clamp(2.3rem,4vw,3.6rem)] leading-[0.9] tracking-wide text-paper">
-            {p.title}
+            {t(p.title)}
           </motion.h3>
           <motion.span variants={item} className="mt-4 w-fit rounded-full border border-white/20 px-3 py-1 text-sm text-paper/85">
-            {p.meta}
+            {t(p.meta)}
           </motion.span>
           <motion.p variants={item} className="mt-6 max-w-xl border-t border-white/10 pt-5 text-base leading-relaxed text-paper/80">
-            {p.text}
+            {t(p.text)}
           </motion.p>
         </div>
         {stack && <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-black" />}
@@ -523,12 +528,13 @@ function PartCard({ p, i, n, progress, stack }: { p: (typeof parts)[number]; i: 
 }
 
 export function MTProgram() {
+  const { t } = useLanguage();
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start start", "end end"] });
   const desktop = useDesktopLayout();
   const reduced = useReducedMotionPref();
   return (
-    <section id="program" aria-label="How the program works" className="scroll-mt-20 pt-24">
+    <section id="program" aria-label={t("How the program works")} className="scroll-mt-20 pt-24">
       <SectionHeading kicker="How the program works" title="Six Months. A Clear Rhythm." />
       <ol ref={listRef} className="gutter flex flex-col gap-5 lg:gap-[12vh]">
         {parts.map((p, i) => (

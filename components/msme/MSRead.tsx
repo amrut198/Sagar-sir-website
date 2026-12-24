@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -15,10 +16,11 @@ const stages = [
 
 /* 9. Turnover stages: four bands, and the photo in each one is wider than the last. */
 export function MSStages() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Where MSMEs get stuck" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Find your size" title="Where Does Your Business Get Stuck?" aside={<p className="max-w-md text-base leading-relaxed text-mist">The problem changes as the turnover grows. What helped you reach ₹1 crore will not take you to ₹10 crore.</p>} />
+    <section aria-label={t("Where MSMEs get stuck")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="Find your size" title="Where Does Your Business Get Stuck?" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("The problem changes as the turnover grows. What helped you reach ₹1 crore will not take you to ₹10 crore.")}</p>} />
       <ol className="gutter grid gap-3">
         {stages.map((s) => (
           <motion.li key={s.size} {...rise(0, 30)} className="overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:flex lg:min-h-[13.5rem]">
@@ -26,8 +28,8 @@ export function MSStages() {
               <Image src={`/images/msme/${s.img}.webp`} alt={photoAlt(`/images/msme/${s.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
             </div>
             <div className="p-5 sm:p-7 lg:self-center">
-              <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none tracking-wide text-bone">{s.size}</h3>
-              <p className="mt-3 max-w-2xl text-base leading-[1.7] text-mist">{s.text}</p>
+              <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none tracking-wide text-bone">{t(s.size)}</h3>
+              <p className="mt-3 max-w-2xl text-base leading-[1.7] text-mist">{t(s.text)}</p>
             </div>
           </motion.li>
         ))}
@@ -48,23 +50,24 @@ const report = [
 
 /* 10. The monthly report: the seven lines on one pale sheet, lying across a photo of a desk. */
 export function MSReport() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="A monthly report" className="pt-16 lg:pt-24">
+    <section aria-label={t("A monthly report")} className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a]">
         <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk full of papers" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/75" />
         <div className="gutter grid gap-8 py-12 text-paper lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
-            <h2 className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-[0.9] tracking-wide">One Page, by the 7th of Every Month</h2>
-            <p className="mt-4 text-base leading-[1.75] lg:text-lg">Large companies call it an MIS. For you it can be a single page that your accounts person prepares. If your CA makes the accounts once a year and nobody looks at the numbers in between, start with this.</p>
-            <p className="mt-4 text-base leading-[1.75] lg:text-lg">Sit with it for half an hour. Circle one number you do not like, and decide who will work on it before next month.</p>
+            <h2 className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-[0.9] tracking-wide">{t("One Page, by the 7th of Every Month")}</h2>
+            <p className="mt-4 text-base leading-[1.75] lg:text-lg">{t("Large companies call it an MIS. For you it can be a single page that your accounts person prepares. If your CA makes the accounts once a year and nobody looks at the numbers in between, start with this.")}</p>
+            <p className="mt-4 text-base leading-[1.75] lg:text-lg">{t("Sit with it for half an hour. Circle one number you do not like, and decide who will work on it before next month.")}</p>
           </motion.div>
           <motion.dl {...rise(0.1, 40)} className="rounded-xl bg-paper p-5 text-[#0b0a0d] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] sm:p-8 lg:-rotate-1">
             {report.map(([k, v]) => (
               <div key={k} className="border-b border-black/15 py-3 last:border-b-0 sm:grid sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                <dt className="text-lg font-bold leading-snug">{k}</dt>
-                <dd className="text-base leading-relaxed text-black/75">{v}</dd>
+                <dt className="text-lg font-bold leading-snug">{t(k)}</dt>
+                <dd className="text-base leading-relaxed text-black/75">{t(v)}</dd>
               </div>
             ))}
           </motion.dl>
@@ -83,10 +86,11 @@ const guard = [
 
 /* 11. Price pressure: a machine photo on one side, and four notes that step down along its edge. */
 export function MSPrice() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="When big buyers push prices down" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="At the yearly rate meeting" title="When a Big Buyer Wants It Cheaper" aside={<p className="max-w-md text-base leading-relaxed text-mist">Large companies often ask suppliers to reduce prices every year, while material, power and wages keep going up. These four things help you hold your ground.</p>} />
+    <section aria-label={t("When big buyers push prices down")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="At the yearly rate meeting" title="When a Big Buyer Wants It Cheaper" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Large companies often ask suppliers to reduce prices every year, while material, power and wages keep going up. These four things help you hold your ground.")}</p>} />
       <div className="gutter relative">
         <motion.div {...rise(0, 40)} className="relative h-64 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-96 lg:absolute lg:inset-y-0 lg:left-[var(--gutter)] lg:h-auto lg:w-[46%]">
           <Image src="/images/msme/press.webp" alt="An old green press in a workshop" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover" />
@@ -94,8 +98,8 @@ export function MSPrice() {
         <ul className="relative mt-4 grid gap-3 lg:mt-0 lg:py-10">
           {guard.map((g, k) => (
             <motion.li key={g.head} {...rise(k * 0.06)} className="rounded-xl bg-ink-2 p-5 ring-1 ring-veil/15 sm:p-6 lg:w-[52%]" style={{ marginLeft: `max(0px, min(${34 + k * 4}%, (100vw - 1024px) * 99))` }}>
-              <h3 className="text-lg font-semibold leading-snug text-bone">{g.head}</h3>
-              <p className="mt-1.5 text-base leading-[1.7] text-mist">{g.text}</p>
+              <h3 className="text-lg font-semibold leading-snug text-bone">{t(g.head)}</h3>
+              <p className="mt-1.5 text-base leading-[1.7] text-mist">{t(g.text)}</p>
             </motion.li>
           ))}
         </ul>
@@ -113,10 +117,11 @@ const common = [
 
 /* 12. Common problems: four round-ended photos hung in pairs, each with its problem and the first thing to do. */
 export function MSCommon() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Four common MSME problems" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="What owners tell us" title="Four Problems We Hear Most" aside={<p className="max-w-md text-base leading-relaxed text-mist">They turn up in trading as often as in manufacturing. Read all four and choose the one that cost you the most sleep this year.</p>} />
+    <section aria-label={t("Four common MSME problems")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="What owners tell us" title="Four Problems We Hear Most" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("They turn up in trading as often as in manufacturing. Read all four and choose the one that cost you the most sleep this year.")}</p>} />
       <div className="gutter grid gap-x-16 gap-y-10 lg:grid-cols-2 lg:gap-y-14">
         {common.map((c, k) => (
           <motion.article key={c.head} {...rise((k % 2) * 0.08, 30)} className={`grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8 ${k % 2 ? "lg:translate-y-10" : ""}`}>
@@ -124,8 +129,8 @@ export function MSCommon() {
               <Image src={`/images/msme/${c.img}.webp`} alt={photoAlt(`/images/msme/${c.img}.webp`)} fill sizes="(max-width: 640px) 60vw, 28rem" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
             </div>
             <div>
-              <h3 className="text-xl font-semibold leading-snug text-bone lg:text-2xl">{c.head}</h3>
-              <p className="mt-2.5 text-base leading-[1.7] text-mist">{c.text}</p>
+              <h3 className="text-xl font-semibold leading-snug text-bone lg:text-2xl">{t(c.head)}</h3>
+              <p className="mt-2.5 text-base leading-[1.7] text-mist">{t(c.text)}</p>
             </div>
           </motion.article>
         ))}

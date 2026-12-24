@@ -3,8 +3,7 @@
 import type { Faq } from "@/components/course-page/types";
 
 export const hero = {
-  kickerMr: "शिकणं एक गोष्ट, करून दाखवणं दुसरी.",
-  kickerEn: "Learning is one thing. Doing it is another.",
+  kicker: "Learning is one thing. Doing it is another.",
   title: "Business Coaching Program",
   accent: "for when a course is not enough",
   sub: "You watched the lessons, made a plan, and three weeks later the shop runs exactly as before. These programs add a person who looks at your business and asks whether you did the work.",

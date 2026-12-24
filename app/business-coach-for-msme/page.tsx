@@ -9,7 +9,7 @@ import { description } from "./meta";
 
 export default function MsmeCoachPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/business-coach-for-msme" name="MSME Business Coach" description={description} parent={{ name: "Marathi Business Coach", path: "/business-coach" }} faqs={msFaqs} />
       <main>
         <MSHero />

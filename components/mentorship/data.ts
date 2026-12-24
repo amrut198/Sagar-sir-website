@@ -5,7 +5,6 @@ import type { Faq } from "@/components/course-page/types";
 export const applyHref = "/contact";
 
 export const mtHero = {
-  kickerMr: "एकट्याने निर्णय घेणं थांबवा.",
   kickerEn: "Stop making every decision alone.",
   title: "A Business Mentorship Program:",
   accent: "six months of guided growth",

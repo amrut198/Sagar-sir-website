@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -28,6 +29,7 @@ const scamLooks = [
 ];
 
 export function GScam() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   const desktop = useDesktopLayout();
   const [open, setOpen] = useState(0);
@@ -49,11 +51,11 @@ export function GScam() {
   const nextOpen = scamCards.findIndex((_, k) => !(k in answers));
 
   return (
-    <section aria-label="Safe or scam" className="pt-24">
+    <section aria-label={t("Safe or scam")} className="pt-24">
       <SectionHeading
         kicker="60-second check"
         title="Would You Trust This Message?"
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Five made-up messages of the kind that land in any WhatsApp group. Open each one and make the call.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Five made-up messages of the kind that land in any WhatsApp group. Open each one and make the call.")}</p>}
       />
       <motion.ol {...rise(0, 50)} className="gutter flex flex-col gap-3 lg:h-[31rem] lg:flex-row">
         {scamCards.map((c, i) => {
@@ -75,8 +77,8 @@ export function GScam() {
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl text-white" style={{ background: `${palette.accent}33`, boxShadow: `inset 0 0 0 1px ${palette.accent}66` }}>
                     <Icon className="size-5" aria-hidden />
                   </span>
-                  <span className="order-1 font-display text-3xl leading-none tracking-wide text-paper transition-transform duration-500 lg:mt-auto lg:rotate-180 lg:text-[3.4rem] lg:[writing-mode:vertical-rl] lg:group-hover:-translate-y-2">{c.topic}</span>
-                  {answered && <span className={`order-2 ml-auto rounded-md px-2 py-0.5 text-xs font-bold lg:order-none lg:ml-0 ${c.scam ? "bg-crimson text-white" : "bg-paper text-[#0b0a0d]"}`}>{c.scam ? "Scam" : "Safe"}</span>}
+                  <span className="order-1 font-display text-3xl leading-none tracking-wide text-paper transition-transform duration-500 lg:mt-auto lg:rotate-180 lg:text-[3.4rem] lg:[writing-mode:vertical-rl] lg:group-hover:-translate-y-2">{t(c.topic)}</span>
+                  {answered && <span className={`order-2 ml-auto rounded-md px-2 py-0.5 text-xs font-bold lg:order-none lg:ml-0 ${c.scam ? "bg-crimson text-white" : "bg-paper text-[#0b0a0d]"}`}>{t(c.scam ? "Scam" : "Safe")}</span>}
                 </button>
               )}
 
@@ -89,31 +91,31 @@ export function GScam() {
                 >
                   <div className="flex min-h-[25rem] flex-col p-6 sm:p-8 lg:h-full lg:w-[36rem] lg:max-w-full">
                     <p className="flex items-center gap-2 text-sm font-semibold text-paper/85">
-                      <WhatsAppIcon className="size-4" /> {c.from}
+                      <WhatsAppIcon className="size-4" /> {t(c.from)}
                     </p>
                     <p id={`scam-message-${i}`} tabIndex={-1} className="mt-auto pt-10 font-display text-[clamp(2.1rem,3.3vw,3rem)] leading-[0.98] tracking-wide text-paper outline-none">
-                      {c.text}
+                      {t(c.text)}
                     </p>
                     {answered ? (
                       <motion.div initial={{ opacity: 0, y: reduced ? 0 : 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: EASE }} className="mt-5 border-t border-white/20 pt-5">
                         <p id={`scam-verdict-${i}`} tabIndex={-1} className="flex flex-wrap items-center gap-3 outline-none">
-                          <span className={`rounded-md px-3 py-1 font-display text-2xl leading-none tracking-wide ${c.scam ? "bg-crimson text-white" : "bg-paper text-[#0b0a0d]"}`}>{c.scam ? "Scam" : "Safe"}</span>
-                          <span className="text-base font-semibold text-paper">{answers[i] ? "You got it right." : "Not this time."}</span>
+                          <span className={`rounded-md px-3 py-1 font-display text-2xl leading-none tracking-wide ${c.scam ? "bg-crimson text-white" : "bg-paper text-[#0b0a0d]"}`}>{t(c.scam ? "Scam" : "Safe")}</span>
+                          <span className="text-base font-semibold text-paper">{t(answers[i] ? "You got it right." : "Not this time.")}</span>
                         </p>
-                        <p className="mt-3 text-base leading-relaxed text-paper/85">{c.why}</p>
+                        <p className="mt-3 text-base leading-relaxed text-paper/85">{t(c.why)}</p>
                         {nextOpen >= 0 && (
                           <button type="button" onClick={() => openPanel(nextOpen)} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                            Next message <ArrowRight className="size-4" aria-hidden />
+                            {t("Next message")} <ArrowRight className="size-4" aria-hidden />
                           </button>
                         )}
                       </motion.div>
                     ) : (
                       <div className="mt-7 flex gap-3">
                         <button type="button" onClick={() => answer(i, false)} className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-paper px-5 text-base font-bold text-[#0b0a0d] transition hover:bg-white">
-                          <ShieldCheck className="size-5" aria-hidden /> Safe
+                          <ShieldCheck className="size-5" aria-hidden /> {t("Safe")}
                         </button>
                         <button type="button" onClick={() => answer(i, true)} className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-crimson px-5 text-base font-bold text-white transition hover:bg-[#c41024]">
-                          <ShieldX className="size-5" aria-hidden /> Scam
+                          <ShieldX className="size-5" aria-hidden /> {t("Scam")}
                         </button>
                       </div>
                     )}
@@ -130,7 +132,7 @@ export function GScam() {
           <span className="font-display text-4xl leading-none tracking-wide text-bone">
             {done ? right : checked} / {total}
           </span>
-          {done ? "right. Anyone asking for a fee, an OTP or bank details is one to ignore." : "messages checked"}
+          {t(done ? "right. Anyone asking for a fee, an OTP or bank details is one to ignore." : "messages checked")}
         </p>
         {done && (
           <span className="flex flex-wrap items-center gap-5">
@@ -143,7 +145,7 @@ export function GScam() {
               }}
               className="min-h-11 text-sm font-semibold text-bone underline underline-offset-4"
             >
-              Start again
+              {t("Start again")}
             </button>
           </span>
         )}
@@ -156,14 +158,15 @@ export function GScam() {
 const weekHues = [gold.accent, ember.accent, rose.accent];
 
 export function GWeek() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const timer = useRef<number | undefined>(undefined);
   const [open, setOpen] = useState(0);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   return (
-    <section aria-label="Your first week in the community" className="pt-24">
-      <SectionHeading kicker="3 small steps" title="Your First Week" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">A community is not something you finish. It is something you come back to, even after a busy festival fortnight.</p>} />
+    <section aria-label={t("Your first week in the community")} className="pt-24">
+      <SectionHeading kicker="3 small steps" title="Your First Week" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("A community is not something you finish. It is something you come back to, even after a busy festival fortnight.")}</p>} />
       <ol className="gutter" onPointerLeave={() => window.clearTimeout(timer.current)}>
         {firstWeek.map((w, i) => {
           const hue = weekHues[i];
@@ -190,10 +193,10 @@ export function GWeek() {
                   </span>
                   <span className="relative block min-w-0 flex-1 font-display uppercase leading-[0.92] tracking-wide" style={{ fontSize: "clamp(1.9rem, 6vw, 5.5rem)" }}>
                     <span className={`text-outline block transition-opacity duration-500 ${active ? "opacity-0" : ""}`} style={{ WebkitTextStrokeColor: "color-mix(in oklab, var(--bone) 65%, transparent)" }}>
-                      {w.title}
+                      {t(w.title)}
                     </span>
-                    <motion.span aria-hidden className="absolute inset-0 block" style={{ color: hue }} initial={false} animate={{ clipPath: active ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }} transition={{ duration: reduced ? 0 : 0.7, ease: EASE }}>
-                      {w.title}
+                    <motion.span aria-hidden className="absolute inset-0 block" style={{ color: hue }} initial={false} animate={{ clipPath: active ? "inset(-30% 0% -30% 0%)" : "inset(-30% 100% -30% 0%)" }} transition={{ duration: reduced ? 0 : 0.7, ease: EASE }}>
+                      {t(w.title)}
                     </motion.span>
                   </span>
                   <motion.span
@@ -214,11 +217,11 @@ export function GWeek() {
                           <Image src={w.photo} alt={photoAlt(w.photo)} fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: w.position }} />
                         </span>
                         <span className="block max-w-2xl">
-                          <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{w.text}</span>
+                          <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{t(w.text)}</span>
                           <span className="mt-5 flex flex-wrap gap-2">
                             {w.points.map((p) => (
                               <span key={p} className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold text-bone" style={{ borderColor: `${hue}66`, background: `${hue}14` }}>
-                                <Check className="size-3.5" strokeWidth={2.5} aria-hidden /> {p}
+                                <Check className="size-3.5" strokeWidth={2.5} aria-hidden /> {t(p)}
                               </span>
                             ))}
                           </span>
@@ -240,9 +243,10 @@ export function GWeek() {
 const memberPalettes = [ember, rose, gold, crimson];
 
 export function GMembers() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Who joins the community" className="pt-10">
+    <section aria-label={t("Who joins the community")} className="pt-10">
       <PosterRail
         kicker="Who joins"
         title="Find Yourself in the Room"
@@ -255,7 +259,7 @@ export function GMembers() {
                 <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
                   <PosterBackdrop palette={memberPalettes[i]}>
                     <span aria-hidden className="absolute -right-2 -top-2 whitespace-nowrap font-display text-[clamp(8rem,17vw,16rem)] leading-none text-white/[0.09]">
-                      {m.glyph}
+                      {t(m.glyph)}
                     </span>
                   </PosterBackdrop>
                 </div>
@@ -263,16 +267,16 @@ export function GMembers() {
                   <ul className="mb-4 flex flex-wrap gap-1.5">
                     {m.chips.map((c) => (
                       <li key={c} className="rounded-full bg-black/45 px-3 py-1 text-xs font-semibold text-paper ring-1 ring-white/20">
-                        {c}
+                        {t(c)}
                       </li>
                     ))}
                   </ul>
-                  <h3 className="font-display text-[clamp(2.4rem,4.4vw,4.2rem)] leading-[0.88] tracking-wide text-paper">{m.title}</h3>
-                  <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/80">{m.text}</p>
+                  <h3 className="font-display text-[clamp(2.4rem,4.4vw,4.2rem)] leading-[0.88] tracking-wide text-paper">{t(m.title)}</h3>
+                  <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/80">{t(m.text)}</p>
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <JoinButton label="Join free" />
                     <Link href={m.next.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-paper underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                      {m.next.label}
+                      {t(m.next.label)}
                     </Link>
                   </div>
                 </div>
@@ -285,12 +289,12 @@ export function GMembers() {
             <span aria-hidden className="font-serif text-7xl italic leading-[0.6] text-crimson-2/60">
               &ldquo;
             </span>
-            <blockquote className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-snug text-bone">{vanita.quote}</blockquote>
+            <blockquote className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-snug text-bone">{t(vanita.quote)}</blockquote>
             <figcaption className="mt-auto flex items-center gap-3 border-t border-veil/15 pt-5">
               <Image src={vanita.avatar} alt={photoAlt(vanita.avatar)} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-crimson-2/40" />
               <span>
-                <span className="block font-semibold text-bone">{vanita.name}</span>
-                <span className="block text-sm text-mist">{vanita.business}, on Sagar&apos;s course</span>
+                <span className="block font-semibold text-bone">{t(vanita.name)}</span>
+                <span className="block text-sm text-mist">{t("{business}, on Sagar’s course").replace("{business}", t(vanita.business))}</span>
               </span>
             </figcaption>
           </figure>
@@ -313,13 +317,14 @@ function Laurel({ flip = false }: { flip?: boolean }) {
 }
 
 export function GPodcast() {
+  const { t } = useLanguage();
   const { reduced } = useRise();
   return (
-    <section aria-label="Podcast guests" className="pt-24">
+    <section aria-label={t("Podcast guests")} className="pt-24">
       <SectionHeading
         kicker="Conversations That Matter"
         title="Learn From People a Few Steps Ahead"
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Sagar&apos;s Marathi podcast with entrepreneurs who have built something real. New episodes are shared in the community first.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Sagar’s Marathi podcast with entrepreneurs who have built something real. New episodes are shared in the community first.")}</p>}
       />
       <ul className="gutter grid grid-cols-1 gap-4 [perspective:1400px] md:grid-cols-3">
         {guests.map((g, i) => (
@@ -334,11 +339,11 @@ export function GPodcast() {
               <article className="relative flex h-full min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-[radial-gradient(120%_80%_at_50%_0%,#2a1f10,#0d0b08_60%,#07070a)] px-6 py-8 text-center ring-1 ring-[#d9b46a]/20 transition duration-500 group-hover:ring-[#d9b46a]/60">
                 <div className="flex items-center gap-2">
                   <Laurel />
-                  <p className="text-xs font-bold uppercase leading-tight tracking-[0.18em] text-[#d9b46a]">{g.laurel}</p>
+                  <p className="text-xs font-bold uppercase leading-tight tracking-[0.18em] text-[#d9b46a]">{t(g.laurel)}</p>
                   <Laurel flip />
                 </div>
-                <h3 className="mt-6 font-display text-[2.6rem] leading-[0.92] tracking-wide text-paper">{g.name}</h3>
-                <p className="mt-3 max-w-[17rem] text-lg leading-snug text-paper/80">{g.line}</p>
+                <h3 className="mt-6 font-display text-[2.6rem] leading-[0.92] tracking-wide text-paper">{t(g.name)}</h3>
+                <p className="mt-3 max-w-[17rem] text-lg leading-snug text-paper/80">{t(g.line)}</p>
               </article>
             </Tilt>
           </motion.li>
@@ -346,7 +351,7 @@ export function GPodcast() {
       </ul>
       <div className="gutter mt-6">
         <a href={SOCIAL_PROFILES.youtube} target="_blank" rel="noopener noreferrer" className="glass inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold text-bone transition hover:border-veil/30">
-          <Play className="size-4 fill-current" aria-hidden /> Watch on YouTube
+          <Play className="size-4 fill-current" aria-hidden /> {t("Watch on YouTube")}
         </a>
       </div>
     </section>
@@ -355,12 +360,13 @@ export function GPodcast() {
 
 /* 10. Five habits: the home page's Trusted Excellence rail. */
 export function GHabits() {
+  const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const { reduced, rise } = useRise();
   const palettes = [crimson, gold, silver, ember, rose];
   return (
-    <section aria-label="How to get the most out of the community" className="pt-24">
-      <SectionHeading kicker="5 habits" title="A Community Only Helps if You Use It" aside={<p className="max-w-md text-base leading-relaxed text-mist">Most of us save useful messages and never open them again. These habits take a few minutes, and they fit into the gap between two customers.</p>} />
+    <section aria-label={t("How to get the most out of the community")} className="pt-24">
+      <SectionHeading kicker="5 habits" title="A Community Only Helps if You Use It" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Most of us save useful messages and never open them again. These habits take a few minutes, and they fit into the gap between two customers.")}</p>} />
       <div className="group/rail relative">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto pb-6 pt-2">
           {habits.map((h, i) => (
@@ -374,8 +380,8 @@ export function GHabits() {
                   </PosterBackdrop>
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-5">
-                  <h3 className="font-display text-3xl leading-none tracking-wide text-paper">{h.title}</h3>
-                  <p className="mt-2 text-sm leading-snug text-haze">{h.text}</p>
+                  <h3 className="font-display text-3xl leading-none tracking-wide text-paper">{t(h.title)}</h3>
+                  <p className="mt-2 text-sm leading-snug text-haze">{t(h.text)}</p>
                 </div>
               </div>
               <div className="mt-2.5 h-[3px] overflow-hidden rounded bg-veil/15">
@@ -392,10 +398,11 @@ export function GHabits() {
 
 /* 11. From free to paid: three cards that stack as you scroll, like the courses page. */
 export function GSteps() {
+  const { t } = useLanguage();
   const palettes = [crimson, gold, silver];
   return (
-    <section aria-label="From free to paid, with no pressure" className="pt-24">
-      <SectionHeading kicker="No pressure" title="Stay Free as Long as You Like" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Nobody in the community will push you towards a course. You will simply hear about them when they open.</p>} />
+    <section aria-label={t("From free to paid, with no pressure")} className="pt-24">
+      <SectionHeading kicker="No pressure" title="Stay Free as Long as You Like" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Nobody in the community will push you towards a course. You will simply hear about them when they open.")}</p>} />
       <ol className="gutter space-y-4">
         {steps.map((s, i) => (
           <li key={s.title} className="lg:sticky" style={{ top: `calc(6.5rem + ${i * 1.4}rem)` }}>
@@ -406,19 +413,19 @@ export function GSteps() {
                 </span>
               </PosterBackdrop>
               <p className="relative flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-paper/85">
-                {s.tag}
-                <span className="rounded-full bg-black/45 px-4 py-1.5 font-bold text-paper ring-1 ring-white/20">{s.price}</span>
+                {t(s.tag)}
+                <span className="rounded-full bg-black/45 px-4 py-1.5 font-bold text-paper ring-1 ring-white/20">{t(s.price)}</span>
               </p>
               <div className="relative mt-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                  <h3 className="font-display text-[clamp(3.2rem,8vw,7rem)] leading-[0.86] tracking-wide text-paper">{s.title}</h3>
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">{s.text}</p>
+                  <h3 className="font-display text-[clamp(3.2rem,8vw,7rem)] leading-[0.86] tracking-wide text-paper">{t(s.title)}</h3>
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">{t(s.text)}</p>
                 </div>
                 {s.cta.href === joinAnchor ? (
                   <JoinButton label={s.cta.label} className="self-start lg:self-auto" />
                 ) : (
                   <Link href={s.cta.href} className="inline-flex min-h-12 shrink-0 items-center gap-2 self-start rounded-full bg-paper px-6 text-sm font-bold text-[#0b0a0d] transition hover:bg-white lg:self-auto">
-                    {s.cta.label} <ArrowRight className="size-4" aria-hidden />
+                    {t(s.cta.label)} <ArrowRight className="size-4" aria-hidden />
                   </Link>
                 )}
               </div>
@@ -432,8 +439,9 @@ export function GSteps() {
 
 /* The site's standard FAQ. */
 export function GFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Questions before you join" className="pt-24">
+    <section aria-label={t("Questions before you join")} className="pt-24">
       <Faq items={growthFaqs} kicker="Honest answers" title="Questions Before You Join" intro="Straight answers to what owners ask before they join the community." />
     </section>
   );

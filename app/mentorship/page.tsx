@@ -20,7 +20,7 @@ const sections = [
 
 export default function MentorshipPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <MTHero />
         {sections.map((s) => (

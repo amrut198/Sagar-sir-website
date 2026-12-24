@@ -26,9 +26,9 @@ const wall: { ratio: number; face: number }[] = [
 ];
 
 export function PRHero() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
-  const { lang } = useLanguage();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.3 });
   const [i, setI] = useState(0);
@@ -46,7 +46,7 @@ export function PRHero() {
       <div
         ref={ref}
         role="group"
-        aria-label="The four programs"
+        aria-label={t("The four programs")}
         className="flex h-[24rem] gap-1.5 px-6 sm:h-[30rem] lg:absolute lg:inset-y-0 lg:left-[45%] lg:right-[-4%] lg:h-auto lg:gap-2.5 lg:px-0"
         onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
         onPointerLeave={() => setHeld(false)}
@@ -73,15 +73,15 @@ export function PRHero() {
                 </div>
                 {on ? (
                   <motion.div key="on" className="absolute inset-x-0 bottom-0 overflow-hidden p-4 pb-6 sm:p-6 lg:pb-10 lg:pl-3 lg:pr-10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, delay: reduced ? 0 : 0.35 }}>
-                    <p className="font-display text-[clamp(1.9rem,3vw,3rem)] leading-[0.9] tracking-wide text-paper">{p.name}</p>
-                    <p className="mt-1.5 text-sm font-semibold leading-snug text-paper/85">{p.facts[0]}</p>
+                    <p className="font-display text-[clamp(1.9rem,3vw,3rem)] leading-[0.9] tracking-wide text-paper">{t(p.name)}</p>
+                    <p className="mt-1.5 text-sm font-semibold leading-snug text-paper/85">{t(p.facts[0])}</p>
                     <Link href={p.cta.href} className="mt-3 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full bg-paper px-4 text-sm sm:px-5 font-bold text-[#0b0a0d] transition hover:bg-white">
-                      {p.cta.label} <ArrowRight className="hidden size-4 sm:block" aria-hidden />
+                      {t(p.cta.label)} <ArrowRight className="hidden size-4 sm:block" aria-hidden />
                     </Link>
                   </motion.div>
                 ) : (
-                  <button type="button" onClick={() => setI(k)} onPointerEnter={(e) => e.pointerType === "mouse" && setI(k)} aria-label={`Show ${p.name}`} className="absolute inset-0 flex items-end justify-center pb-7 lg:pb-10 lg:pr-14">
-                    <span className="rotate-180 whitespace-nowrap font-display text-2xl leading-none tracking-wide text-paper [writing-mode:vertical-rl] sm:text-3xl lg:text-4xl">{p.tab}</span>
+                  <button type="button" onClick={() => setI(k)} onPointerEnter={(e) => e.pointerType === "mouse" && setI(k)} aria-label={t("Show {name}").replace("{name}", t(p.name))} className="absolute inset-0 flex items-end justify-center pb-7 lg:pb-10 lg:pr-14">
+                    <span className="rotate-180 whitespace-nowrap font-display text-2xl leading-none tracking-wide text-paper [writing-mode:vertical-rl] sm:text-3xl lg:text-4xl">{t(p.tab)}</span>
                   </button>
                 )}
               </motion.div>
@@ -93,26 +93,26 @@ export function PRHero() {
 
       <div className="gutter relative pt-9 lg:pointer-events-none lg:flex lg:min-h-[100svh] lg:items-center lg:pb-10 lg:pt-24">
         <div className="lg:pointer-events-auto lg:w-[42%]">
-          <motion.p {...fade(0.1)} lang={lang} className="font-serif text-xl italic text-crimson-2 sm:text-2xl">
-            {lang === "mr" ? hero.kickerMr : hero.kickerEn}
+          <motion.p {...fade(0.1)} className="font-serif text-xl italic text-crimson-2 sm:text-2xl">
+            {t(hero.kicker)}
           </motion.p>
           <h1 id="programs-title" className="mt-3">
-            <motion.span {...fade(0.2)} className="block font-display text-[clamp(3.7rem,7.6vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">
-              {hero.title}
+            <motion.span {...fade(0.2)} className="block hero-line font-display text-[clamp(3.7rem,7.6vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">
+              {t(hero.title)}
             </motion.span>{" "}
             <motion.span {...fade(0.3)} className="mt-3 block font-serif text-[clamp(1.6rem,2.7vw,2.7rem)] italic leading-tight text-crimson-2">
-              {hero.accent}
+              {t(hero.accent)}
             </motion.span>
           </h1>
           <motion.p {...fade(0.4)} className="mt-5 max-w-lg text-base leading-relaxed text-bone/80">
-            {hero.sub}
+            {t(hero.sub)}
           </motion.p>
           <motion.div {...fade(0.5)} className="mt-7 flex flex-wrap items-center gap-3">
             <a href="#self-check" className="sb-slide-btn inline-flex min-h-14 items-center gap-2 rounded-full px-7 text-sm font-bold tracking-[0.08em] text-white">
-              FIND MY PROGRAM <ArrowRight className="size-4" aria-hidden />
+              {t("FIND MY PROGRAM")} <ArrowRight className="size-4" aria-hidden />
             </a>
             <Link href="/growth" className="inline-flex min-h-14 items-center rounded-full border border-veil/30 px-7 text-sm font-bold text-bone transition hover:border-bone hover:bg-veil/10">
-              Start with the free one
+              {t("Start with the free one")}
             </Link>
           </motion.div>
         </div>
@@ -123,6 +123,7 @@ export function PRHero() {
 
 /* 2. Alone or together: two halves of one poster. The half you point at takes over. */
 export function PRSplit() {
+  const { t } = useLanguage();
   const desktop = useDesktopLayout();
   const { rise } = useRise();
   const [side, setSide] = useState<0 | 1>(1);
@@ -131,8 +132,8 @@ export function PRSplit() {
     { ...together, palette: crimson, photo: "/images/course-s4.webp" },
   ];
   return (
-    <section aria-label="Course or program" className="pt-24">
-      <SectionHeading kicker="Course or program" title="Do You Finish What You Start?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">If you finish things alone, buy a course and keep the difference.</p>} />
+    <section aria-label={t("Course or program")} className="pt-24">
+      <SectionHeading kicker="Course or program" title="Do You Finish What You Start?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("If you finish things alone, buy a course and keep the difference.")}</p>} />
       <motion.div {...rise(0, 40)} className="gutter flex flex-col gap-3 lg:h-[34rem] lg:flex-row">
         {halves.map((h, k) => {
           const on = side === k;
@@ -158,24 +159,24 @@ export function PRSplit() {
                 </PosterBackdrop>
               )}
               <div className={`relative flex flex-col justify-end p-6 ${h.photo ? "min-h-[36rem] lg:min-h-0" : "min-h-[26rem] lg:min-h-0"} sm:p-9 lg:h-full lg:w-[33rem] lg:max-w-full`}>
-                <h3 className="font-display text-[clamp(3.4rem,6.4vw,6.2rem)] leading-[0.86] tracking-wide text-paper">{h.name}</h3>
-                <p className="mt-3 text-lg leading-snug text-paper/90">{h.line}</p>
+                <h3 className="font-display text-[clamp(3.4rem,6.4vw,6.2rem)] leading-[0.86] tracking-wide text-paper">{t(h.name)}</h3>
+                <p className="mt-3 text-lg leading-snug text-paper/90">{t(h.line)}</p>
                 <ul className="mt-5 space-y-2">
                   {h.points.map((x) => (
                     <li key={x} className="flex items-center gap-2.5 text-base text-paper/85">
-                      <Check className="size-4 shrink-0 text-[#ff6b80]" strokeWidth={2.5} aria-hidden /> {x}
+                      <Check className="size-4 shrink-0 text-[#ff6b80]" strokeWidth={2.5} aria-hidden /> {t(x)}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 font-serif text-xl italic text-paper">{h.best}</p>
+                <p className="mt-5 font-serif text-xl italic text-paper">{t(h.best)}</p>
                 <div className="mt-5">
                   {h.cta.href.startsWith("#") ? (
                     <a href={h.cta.href} className={inner}>
-                      {h.cta.label} <ArrowRight className="size-4" aria-hidden />
+                      {t(h.cta.label)} <ArrowRight className="size-4" aria-hidden />
                     </a>
                   ) : (
                     <Link href={h.cta.href} className={inner}>
-                      {h.cta.label} <ArrowRight className="size-4" aria-hidden />
+                      {t(h.cta.label)} <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   )}
                 </div>
@@ -197,11 +198,12 @@ const look: Record<ProgramId, { palette: Palette; icon: LucideIcon }> = {
 };
 
 export function PRPrograms() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const spans = ["lg:col-span-7 lg:row-span-2 min-h-[46rem] sm:min-h-[52rem] lg:min-h-[34rem]", "lg:col-span-5", "lg:col-span-5", "lg:col-span-12"];
   return (
-    <section aria-label="The four programs" className="pt-24">
-      <SectionHeading kicker="4 programs" title="What You Get, and What It Asks of You" aside={<p className="max-w-md text-base leading-relaxed text-mist">Every program needs something from you as well, mostly time and honest numbers. Check that part before you look at the price.</p>} />
+    <section aria-label={t("The four programs")} className="pt-24">
+      <SectionHeading kicker="4 programs" title="What You Get, and What It Asks of You" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Every program needs something from you as well, mostly time and honest numbers. Check that part before you look at the price.")}</p>} />
       <ul className="gutter grid grid-cols-1 gap-3 lg:grid-cols-12">
         {programs.map((p, k) => {
           const { palette, icon: Icon } = look[p.id];
@@ -227,24 +229,24 @@ export function PRPrograms() {
               </span>
               <div className={`relative mt-auto pt-10 ${wide ? "lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)_auto] lg:items-end lg:gap-10" : ""}`}>
                 <div>
-                  <h3 className={`font-display leading-[0.9] tracking-wide text-paper ${big ? "text-[clamp(3rem,5.6vw,5.4rem)]" : "text-[clamp(2.2rem,3.2vw,3rem)]"}`}>{p.name}</h3>
+                  <h3 className={`font-display leading-[0.9] tracking-wide text-paper ${big ? "text-[clamp(3rem,5.6vw,5.4rem)]" : "text-[clamp(2.2rem,3.2vw,3rem)]"}`}>{t(p.name)}</h3>
                   {big && (
                     <ul className="mt-5 grid gap-2 sm:grid-cols-3">
                       {p.facts.map((f) => (
                         <li key={f} className="rounded-xl bg-black/45 px-4 py-3 text-sm font-semibold leading-snug text-paper ring-1 ring-white/15">
-                          {f}
+                          {t(f)}
                         </li>
                       ))}
                     </ul>
                   )}
-                  {!big && <p className="mt-2 text-sm leading-relaxed text-paper/80">{p.line}</p>}
+                  {!big && <p className="mt-2 text-sm leading-relaxed text-paper/80">{t(p.line)}</p>}
                 </div>
                 <p className={`text-base leading-relaxed text-paper/90 ${wide ? "mt-4 lg:mt-0" : "mt-4"}`}>
-                  <span className="font-bold text-paper">It asks: </span>
-                  {p.asks}
+                  <span className="font-bold text-paper">{t("It asks:")} </span>
+                  {t(p.asks)}
                 </p>
                 <Link href={p.cta.href} className={`mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-paper ${big ? "min-h-12 rounded-full bg-crimson px-6 text-white transition hover:bg-[#c41024]" : "underline decoration-white/40 underline-offset-4 hover:decoration-white"} ${wide ? "lg:mt-0" : ""}`}>
-                  {p.cta.label} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  {t(p.cta.label)} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                 </Link>
               </div>
             </motion.li>
@@ -266,6 +268,7 @@ const situationLook: { palette: Palette; icon: LucideIcon }[] = [
 ];
 
 function SituationCard({ i }: { i: number }) {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const [flipped, setFlipped] = useState(false);
@@ -287,18 +290,18 @@ function SituationCard({ i }: { i: number }) {
           type="button"
           inert={flipped}
           onClick={() => setFlipped(true)}
-          aria-label={`${s.says} Show the program that fits.`}
+          aria-label={`${t(s.says)} ${t("Show the program that fits.")}`}
           className="absolute inset-0 flex flex-col overflow-hidden rounded-2xl p-6 text-left ring-1 ring-white/10 [backface-visibility:hidden] sm:p-7"
           style={{ background: `radial-gradient(120% 70% at 20% 0%, ${palette.via} 0%, ${palette.from} 50%, ${palette.to} 100%)` }}
         >
           <Icon aria-hidden className="absolute -right-7 -top-7 size-48 text-white/[0.08]" strokeWidth={1.1} />
-          <span className="relative self-start rounded-full bg-black/35 px-3 py-1.5 text-xs font-bold text-paper ring-1 ring-white/15">{s.tag}</span>
+          <span className="relative self-start rounded-full bg-black/35 px-3 py-1.5 text-xs font-bold text-paper ring-1 ring-white/15">{t(s.tag)}</span>
           <span aria-hidden className="relative mt-auto font-serif text-7xl italic leading-[0.4]" style={{ color: hue }}>
             &ldquo;
           </span>
-          <span className="relative mt-3 block font-display text-[clamp(2.2rem,3vw,2.9rem)] leading-[0.94] tracking-wide text-paper">{s.says}</span>
+          <span className="relative mt-3 block font-display text-[clamp(2.2rem,3vw,2.9rem)] leading-[0.94] tracking-wide text-paper">{t(s.says)}</span>
           <span className="relative mt-5 flex items-center gap-2 text-sm font-semibold text-paper/80">
-            {fine ? "That's me" : "Tap if that's you"} <ArrowRight className="size-4" aria-hidden />
+            {t(fine ? "That's me" : "Tap if that's you")} <ArrowRight className="size-4" aria-hidden />
           </span>
         </button>
 
@@ -309,20 +312,20 @@ function SituationCard({ i }: { i: number }) {
             </span>
             {!fine && (
               <button type="button" onClick={() => setFlipped(false)} className="min-h-11 px-2 text-sm font-semibold text-mist underline underline-offset-4">
-                Turn back
+                {t("Turn back")}
               </button>
             )}
           </div>
-          <p className="mt-auto font-serif text-lg italic text-crimson-2">Start here</p>
-          <h3 className="mt-1 font-display text-[clamp(2.6rem,3.6vw,3.5rem)] leading-[0.9] tracking-wide text-bone">{s.title}</h3>
-          <p className="mt-3 text-base leading-relaxed text-mist">{s.text}</p>
+          <p className="mt-auto font-serif text-lg italic text-crimson-2">{t("Start here")}</p>
+          <h3 className="mt-1 font-display text-[clamp(2.6rem,3.6vw,3.5rem)] leading-[0.9] tracking-wide text-bone">{t(s.title)}</h3>
+          <p className="mt-3 text-base leading-relaxed text-mist">{t(s.text)}</p>
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
             <Link href={s.primary.href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-5 text-sm font-bold text-white transition hover:bg-[#c41024]">
-              {s.primary.label} <ArrowRight className="size-4" aria-hidden />
+              {t(s.primary.label)} <ArrowRight className="size-4" aria-hidden />
             </Link>
             {s.secondary && (
               <Link href={s.secondary.href} className="inline-flex min-h-11 items-center text-sm font-semibold text-bone underline decoration-veil/40 underline-offset-4 hover:decoration-bone">
-                {s.secondary.label}
+                {t(s.secondary.label)}
               </Link>
             )}
           </div>
@@ -333,9 +336,10 @@ function SituationCard({ i }: { i: number }) {
 }
 
 export function PRFinder() {
+  const { t } = useLanguage();
   return (
-    <section id="self-check" aria-label="Which program fits" className="scroll-mt-20 pt-24">
-      <SectionHeading kicker="Which one sounds like you?" title="Which Business Coaching Program Fits?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Find the sentence you would say yourself. Turn it over to see where to start.</p>} />
+    <section id="self-check" aria-label={t("Which program fits")} className="scroll-mt-20 pt-24">
+      <SectionHeading kicker="Which one sounds like you?" title="Which Business Coaching Program Fits?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("Find the sentence you would say yourself. Turn it over to see where to start.")}</p>} />
       <ul className="gutter grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {situations.map((s, i) => (
           <SituationCard key={s.id} i={i} />

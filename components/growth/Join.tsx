@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
@@ -18,9 +19,10 @@ export function WhatsAppIcon({ className = "" }: { className?: string }) {
 }
 
 export function JoinButton({ label = "Join free on WhatsApp", className = "" }: { label?: string; className?: string }) {
+  const { t } = useLanguage();
   return (
     <a href={joinAnchor} className={`${btn} min-h-12 px-6 text-sm ${className}`}>
-      <WhatsAppIcon className="size-5" /> {label}
+      <WhatsAppIcon className="size-5" /> {t(label)}
       <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
     </a>
   );
@@ -47,6 +49,7 @@ function localNumber(raw: string) {
 }
 
 export function JoinForm() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -89,7 +92,7 @@ export function JoinForm() {
   const error = (k: Key) =>
     errors[k] && (
       <p id={`join-${k}-err`} className="mt-1.5 text-xs font-medium text-[#ff8496]">
-        {errors[k]}
+        {t(errors[k])}
       </p>
     );
 
@@ -102,36 +105,36 @@ export function JoinForm() {
             <span className="mx-auto grid size-16 place-items-center rounded-full bg-crimson text-white">
               <Check className="size-8" strokeWidth={2.5} aria-hidden />
             </span>
-            <p className="mt-6 font-display text-5xl leading-[0.92] tracking-wide text-paper">One last tap, {name.trim().split(" ")[0]}</p>
-            <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-haze">Open the invite in WhatsApp and press Join to enter the community.</p>
+            <p className="mt-6 font-display text-5xl leading-[0.92] tracking-wide text-paper">{t("One last tap, {name}").replace("{name}", () => name.trim().split(" ")[0])}</p>
+            <p className="mx-auto mt-3 max-w-xs text-base leading-relaxed text-haze">{t("Open the invite in WhatsApp and press Join to enter the community.")}</p>
             <a href={inviteLink} target="_blank" rel="noopener noreferrer" className={`${btn} mt-7 min-h-14 w-full px-6 text-base`}>
-              <WhatsAppIcon className="size-6" /> Open WhatsApp
+              <WhatsAppIcon className="size-6" /> {t("Open WhatsApp")}
             </a>
           </motion.div>
         ) : (
           <motion.form key="form" noValidate onSubmit={submit} className="relative p-6 sm:p-7" exit={{ opacity: 0 }}>
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#ff8496]">
-              <WhatsAppIcon className="size-4" /> Growth Community
+              <WhatsAppIcon className="size-4" /> {t("Growth Community")}
             </p>
-            <p className="mt-2 font-display text-[2.4rem] leading-[0.95] tracking-wide text-paper">Join free in 30 seconds</p>
+            <p className="mt-2 font-display text-[2.4rem] leading-[0.95] tracking-wide text-paper">{t("Join free in 30 seconds")}</p>
             <div className="mt-5 space-y-3">
               <div>
                 <label htmlFor="join-name" className="sr-only">
-                  Full name
+                  {t("Full name")}
                 </label>
-                <input id="join-name" autoComplete="name" placeholder="Full name" value={name} onChange={(e) => (setName(e.target.value), clear("name"))} {...aria("name")} className={`${field} ${ring("name")}`} />
+                <input id="join-name" autoComplete="name" placeholder={t("Full name")} value={name} onChange={(e) => (setName(e.target.value), clear("name"))} {...aria("name")} className={`${field} ${ring("name")}`} />
                 {error("name")}
               </div>
               <div>
                 <label htmlFor="join-email" className="sr-only">
-                  Email address
+                  {t("Email address")}
                 </label>
-                <input id="join-email" type="email" autoComplete="email" placeholder="Email address" value={email} onChange={(e) => (setEmail(e.target.value), clear("email"))} {...aria("email")} className={`${field} ${ring("email")}`} />
+                <input id="join-email" type="email" autoComplete="email" placeholder={t("Email address")} value={email} onChange={(e) => (setEmail(e.target.value), clear("email"))} {...aria("email")} className={`${field} ${ring("email")}`} />
                 {error("email")}
               </div>
               <div>
                 <label htmlFor="join-phone" className="sr-only">
-                  WhatsApp number
+                  {t("WhatsApp number")}
                 </label>
                 <div className={`flex overflow-hidden rounded-xl bg-white/[0.07] ring-1 transition focus-within:ring-2 focus-within:ring-paper ${ring("phone")}`}>
                   <span className="flex items-center border-r border-white/10 px-4 text-base font-semibold text-haze">+91</span>
@@ -140,7 +143,7 @@ export function JoinForm() {
                     type="tel"
                     inputMode="numeric"
                     autoComplete="tel"
-                    placeholder="WhatsApp number"
+                    placeholder={t("WhatsApp number")}
                     value={phone}
                     onChange={(e) => (setPhone(localNumber(e.target.value)), clear("phone"))}
                     {...aria("phone")}
@@ -153,15 +156,15 @@ export function JoinForm() {
                 <div className="flex items-start gap-3 text-xs leading-relaxed text-haze">
                   <input id="join-consent" type="checkbox" checked={consent} onChange={(e) => (setConsent(e.target.checked), clear("consent"))} {...aria("consent")} className="mt-0.5 size-5 shrink-0 accent-crimson" />
                   <label htmlFor="join-consent" className="cursor-pointer">
-                    I agree to the{" "}
+                    {t("I agree to the")}{" "}
                     <Link href="/terms-conditions" className="font-semibold text-paper underline underline-offset-2">
-                      Terms of Service
+                      {t("Terms of Service")}
                     </Link>{" "}
-                    and{" "}
+                    {t("and")}{" "}
                     <Link href="/privacy-policy" className="font-semibold text-paper underline underline-offset-2">
-                      Privacy Policy
+                      {t("Privacy Policy")}
                     </Link>
-                    , including consent to receive SMS, RCS and WhatsApp messages.
+                    {t(", including consent to receive SMS, RCS and WhatsApp messages.")}
                   </label>
                 </div>
                 {error("consent")}
@@ -169,17 +172,17 @@ export function JoinForm() {
             </div>
             <button type="submit" disabled={state === "sending"} className={`${btn} sb-slide-btn mt-5 min-h-14 w-full px-4 text-base disabled:opacity-70`}>
               <WhatsAppIcon className="size-6" />
-              {state === "sending" ? "One moment…" : "Join the community"}
+              {t(state === "sending" ? "One moment…" : "Join the community")}
             </button>
             {state === "error" && (
               <p role="alert" className="mt-3 text-center text-sm text-[#ff8496]">
-                That didn&apos;t go through. Please check your connection and try again.
+                {t("That didn’t go through. Please check your connection and try again.")}
               </p>
             )}
             <ul className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-haze">
               {hero.promise.map((p) => (
                 <li key={p} className="flex items-center gap-1">
-                  <Check className="size-3.5 text-[#ff3d5a]" strokeWidth={2.5} aria-hidden /> {p}
+                  <Check className="size-3.5 text-[#ff3d5a]" strokeWidth={2.5} aria-hidden /> {t(p)}
                 </li>
               ))}
             </ul>
@@ -192,6 +195,7 @@ export function JoinForm() {
 
 /* Follows the visitor down the page, and steps aside while the form, the closing block or the footer is on screen. */
 export function StickyJoin() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [show, setShow] = useState(false);
 
@@ -220,7 +224,7 @@ export function StickyJoin() {
           transition={{ duration: 0.4, ease: EASE }}
         >
           <div className="flex w-full items-center gap-4 rounded-full bg-[#0f0b0d]/95 p-1.5 ring-1 ring-white/15 lg:pl-6">
-            <span className="hidden whitespace-nowrap text-sm font-semibold text-paper lg:block">Free Marathi business community</span>
+            <span className="hidden whitespace-nowrap text-sm font-semibold text-paper lg:block">{t("Free Marathi business community")}</span>
             <JoinButton label="Join free" className="w-full !min-h-11 lg:w-auto" />
           </div>
         </motion.div>

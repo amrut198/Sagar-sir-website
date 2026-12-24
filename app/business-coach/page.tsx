@@ -24,7 +24,7 @@ const sections = [
 
 export default function BusinessCoachPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd
         path="/business-coach"
         name="Marathi Business Coach"

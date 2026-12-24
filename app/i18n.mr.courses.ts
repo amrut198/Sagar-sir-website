@@ -92,7 +92,7 @@ export const mrCourses: Record<string, string> = {
   Idea: "कल्पना",
   Numbers: "आकडे",
   Customers: "ग्राहक",
-  "Hover to see more": "अधिक पाहण्यासाठी माउस न्या",
+  "Hover to see more": "अधिक पाहण्यासाठी उलटा",
   "Tap to see more": "अधिक पाहण्यासाठी टॅप करा",
   "What goes wrong": "काय चुकते",
   "Business 1.0 fixes this in": "बिझनेस 1.0 मध्ये यावरचा उपाय",

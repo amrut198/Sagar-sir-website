@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -15,9 +16,10 @@ const areas = [
 
 /* 9. Four Punes in detail: small square photos hung on a centre line, the text falling to alternate sides of it. */
 export function PUDetail() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Problems by area" className="pt-16 lg:pt-24">
+    <section aria-label={t("Problems by area")} className="pt-16 lg:pt-24">
       <SectionHeading kicker="Area by area" title="What Owners Face Across the City" />
       <div className="gutter relative">
         <span aria-hidden className="absolute inset-y-0 left-1/2 hidden w-px bg-veil/20 lg:block" />
@@ -28,10 +30,10 @@ export function PUDetail() {
                 <Image src={a.img} alt={photoAlt(a.img)} fill sizes="(max-width: 1024px) 96vw, 24rem" quality={90} style={{ objectPosition: a.pos }} className="object-cover" />
               </div>
               <div className={k % 2 ? "lg:order-3" : "lg:order-1 lg:text-right"}>
-                <h3 className="font-display text-[clamp(2rem,2.9vw,2.9rem)] leading-none tracking-wide text-bone">{a.name}</h3>
-                {a.text.map((t) => (
-                  <p key={t} className="mt-3 text-base leading-[1.75] text-mist">
-                    {t}
+                <h3 className="font-display text-[clamp(2rem,2.9vw,2.9rem)] leading-none tracking-wide text-bone">{t(a.name)}</h3>
+                {a.text.map((line) => (
+                  <p key={line} className="mt-3 text-base leading-[1.75] text-mist">
+                    {t(line)}
                   </p>
                 ))}
               </div>
@@ -52,10 +54,11 @@ const months = [
 
 /* 10. The first three months: one wide photo of Sagar by his window, cut by three upright panels of text. */
 export function PUMonths() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="The first three months of mentorship" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="If you join the mentorship" title="The First Three Months" aside={<p className="max-w-md text-base leading-relaxed text-mist">The full programme is six months. This is how the first half usually goes for a Pune owner.</p>} />
+    <section aria-label={t("The first three months of mentorship")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="If you join the mentorship" title="The First Three Months" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("The full programme is six months. This is how the first half usually goes for a Pune owner.")}</p>} />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl text-paper ring-1 ring-white/10">
           <div className="relative h-80 sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-20 lg:h-auto">
@@ -64,8 +67,8 @@ export function PUMonths() {
           <div className="bg-[#0b1119] lg:flex lg:h-[38rem] lg:gap-3 lg:bg-transparent lg:p-3">
             {months.map((m, k) => (
               <div key={m.name} className={`bg-[#0b1119]/90 p-6 backdrop-blur-sm lg:w-1/3 lg:self-end lg:rounded-xl lg:p-8 ${k ? "border-t border-white/15 lg:border-t-0" : ""}`}>
-                <h3 className="font-display text-[clamp(2rem,2.8vw,2.8rem)] leading-none tracking-wide">{m.name}</h3>
-                <p className="mt-3 text-base leading-[1.7] text-paper/90">{m.text}</p>
+                <h3 className="font-display text-[clamp(2rem,2.8vw,2.8rem)] leading-none tracking-wide">{t(m.name)}</h3>
+                <p className="mt-3 text-base leading-[1.7] text-paper/90">{t(m.text)}</p>
               </div>
             ))}
           </div>
@@ -83,19 +86,20 @@ const talks = [
 
 /* 11. Two generations: three columns, the older voice above each photo, the younger voice below it, and what to agree on. */
 export function PUFamily() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="When two generations run one shop" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="In Pune’s family shops" title="When Two Generations Run One Shop" aside={<p className="max-w-md text-base leading-relaxed text-mist">Both sides are usually right about something. These are three talks that families keep having, and one way to settle each of them.</p>} />
+    <section aria-label={t("When two generations run one shop")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="In Pune’s family shops" title="When Two Generations Run One Shop" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("Both sides are usually right about something. These are three talks that families keep having, and one way to settle each of them.")}</p>} />
       <div className="gutter grid gap-12 md:grid-cols-3 md:gap-8 lg:gap-12">
         {talks.map((m, k) => (
           <motion.article key={m.img} {...rise(k * 0.08, 30)} className={k === 1 ? "md:pt-16" : ""}>
-            <p className="font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-bone">{m.old}</p>
+            <p className="font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-bone">{t(m.old)}</p>
             <div className="relative my-5 h-52 overflow-hidden rounded-2xl ring-1 ring-white/10 lg:h-64">
               <Image src={m.img} alt={photoAlt(m.img)} fill sizes="(max-width: 768px) 100vw, 45vw" quality={90} style={{ objectPosition: m.pos }} className="object-cover" />
             </div>
-            <p className="text-right font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-crimson-2">{m.young}</p>
-            <p className="mt-4 border-t border-veil/20 pt-4 text-base leading-[1.7] text-mist">{m.agree}</p>
+            <p className="text-right font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-crimson-2">{t(m.young)}</p>
+            <p className="mt-4 border-t border-veil/20 pt-4 text-base leading-[1.7] text-mist">{t(m.agree)}</p>
           </motion.article>
         ))}
       </div>

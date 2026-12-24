@@ -15,7 +15,7 @@ const ICON_TONES = ["crimson", "gold", "ember", "rose"] as const;
 const iconClass = (col: number, row: number) => `sb-icon sb-icon-${ICON_TONES[(col + row) % ICON_TONES.length]}`;
 
 const triggerClass =
-  "inline-flex h-8 w-max items-center justify-center rounded-md px-3 py-1 font-heading text-[0.9375rem] font-normal text-white/80 transition-colors hover:bg-white/10 hover:text-white [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5 [[data-theme=light]_&]:hover:text-slate-900";
+  "inline-flex h-8 w-max items-center justify-center rounded-md px-3 py-1 font-heading text-[0.9375rem] font-normal text-white/80 transition-colors hover:bg-white/10 hover:text-white [[data-theme=light]_&]:text-slate-700 [[data-theme=light]_&]:hover:bg-slate-900/5 [[data-theme=light]_&]:hover:text-slate-900 lg:max-xl:px-2";
 
 function LangToggle({ className = "" }: { className?: string }) {
   const { lang, setLang } = useLanguage();
@@ -97,7 +97,7 @@ function DropdownPanel({ columns }: { columns: NavColumn[] }) {
 function DesktopNav() {
   const { t } = useLanguage();
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+    <nav className="hidden items-center lg:flex xl:gap-1" aria-label="Main navigation">
       {headerMenus.map((menu) =>
         menu.columns ? (
           <div key={menu.label} className="group relative">
@@ -254,10 +254,10 @@ export default function Header() {
   useNavAutoClose();
 
   return (
-    <header id="site-header" className="sb-header-frost font-heading pointer-events-none fixed inset-x-0 top-0 z-[70] border-white/10 px-4 lg:border-b lg:px-14">
+    <header id="site-header" className="sb-header-frost font-heading pointer-events-none fixed inset-x-0 top-0 z-[70] border-white/10 px-4 lg:border-b lg:px-4 xl:px-14">
       <div
         className={[
-          "group/nav pointer-events-auto relative z-[70] mx-auto h-14 w-full max-w-[95%] lg:h-20",
+          "group/nav pointer-events-auto relative z-[70] mx-auto h-14 w-full max-w-[95%] lg:h-20 lg:max-xl:max-w-none",
           "transition-[height,background-color,border-radius,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
           "max-lg:mt-4 max-lg:rounded-2xl max-lg:shadow-sm",
           "max-lg:has-[:checked]:h-[calc(100vh-2rem)] max-lg:has-[:checked]:overflow-hidden max-lg:has-[:checked]:bg-ink-2 max-lg:has-[:checked]:shadow-lg",
@@ -265,7 +265,7 @@ export default function Header() {
       >
         <input type="checkbox" id="mobile-nav-toggle" aria-label="Toggle navigation menu" className="peer sr-only !absolute lg:hidden" />
 
-        <div className="mx-auto px-6 max-lg:h-14 lg:h-full lg:px-4 xl:px-8">
+        <div className="mx-auto px-6 max-lg:h-14 lg:h-full lg:px-2 xl:px-8">
           <div className="relative flex items-center justify-between max-lg:h-14 max-lg:flex-wrap lg:h-full">
             <Link href="/" aria-label="home" className="flex shrink-0 items-center">
               <Image
@@ -299,14 +299,14 @@ export default function Header() {
               <X className="absolute inset-0 m-auto size-5 -rotate-90 scale-0 opacity-0 transition duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-has-[:checked]/nav:rotate-0 group-has-[:checked]/nav:scale-100 group-has-[:checked]/nav:opacity-100" />
             </label>
 
-            <div className="hidden shrink-0 lg:flex lg:items-center lg:gap-3">
+            <div className="hidden shrink-0 lg:flex lg:items-center lg:gap-1.5 xl:gap-3">
               <LangToggle className="border-white/15 bg-white/[0.04] text-white [[data-theme=light]_&]:border-slate-300 [[data-theme=light]_&]:bg-transparent [[data-theme=light]_&]:text-slate-700" />
               <ThemeToggle />
               <a
                 href={ACCESS_COURSES_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="sb-slide-btn inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full px-5 font-heading text-[0.9375rem] font-normal text-white shadow-md transition-transform hover:-translate-y-0.5"
+                className="sb-slide-btn inline-flex h-9 items-center justify-center whitespace-nowrap rounded-full px-5 font-heading text-[0.9375rem] lg:max-xl:px-3.5 font-normal text-white shadow-md transition-transform hover:-translate-y-0.5"
               >
                 {t("header.accessCourses")} <ArrowRightCircle className="ml-2 size-5" />
               </a>

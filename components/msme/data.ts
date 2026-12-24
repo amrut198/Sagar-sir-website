@@ -50,7 +50,7 @@ export const desk = {
     { who: "Accounts", tasks: ["Billing", "Collections", "GST", "Supplier payments"] },
     { who: "Operations", tasks: ["Daily planning", "Quality checks", "Labour", "Dispatch"] },
     { who: "Sales", tasks: ["Quotations", "Order follow-up", "Key customers"] },
-    { who: "Purchase", tasks: ["Ordering", "Stock levels", "Supplier follow-up"] },
+    { who: "Purchase", tasks: ["Placing orders", "Stock levels", "Supplier follow-up"] },
   ],
 };
 

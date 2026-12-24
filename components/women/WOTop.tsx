@@ -15,7 +15,7 @@ import { cake, hero, reasons } from "./data";
 export function WOHero() {
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const linked = desktop && !reduced;
@@ -73,19 +73,19 @@ export function WOHero() {
           <motion.p {...up(0.1)} lang={lang} className="font-serif text-[clamp(1.4rem,2.5vw,2.4rem)] italic leading-tight text-[#ff3d5a]">
             {lang === "mr" ? hero.kickerMr : hero.kickerEn}
           </motion.p>
-          <motion.h1 {...up(0.2)} id="women-title" className="mt-2 font-display text-[clamp(3.6rem,8.5vw,9.5rem)] lg:whitespace-nowrap uppercase leading-[0.82] tracking-[0.02em]">
-            Business Coach <span className="block lg:inline">for Women</span>
+          <motion.h1 {...up(0.2)} id="women-title" className="hero-line mt-2 font-display text-[clamp(3.6rem,8.5vw,9.5rem)] lg:whitespace-nowrap uppercase leading-[0.82] tracking-[0.02em]">
+            {t("Business Coach")} <span className="block lg:inline">{t("for Women")}</span>
           </motion.h1>
           <div className="mt-5 flex flex-col gap-6 lg:mt-6 lg:flex-row lg:items-center lg:justify-between">
             <motion.p {...up(0.3)} className="max-w-xl text-base leading-relaxed text-paper/90">
-              {hero.sub}
+              {t(hero.sub)}
             </motion.p>
             <motion.div {...up(0.4)} className="flex flex-wrap gap-3">
               <Link href="/courses/business-1.0" className="sb-slide-btn inline-flex min-h-14 items-center gap-2 rounded-full px-7 text-sm font-bold text-white">
-                Start Business 1.0 for ₹999 <ArrowRight className="size-4" aria-hidden />
+                {t("Start Business 1.0 for ₹999")} <ArrowRight className="size-4" aria-hidden />
               </Link>
               <a href="#earn" className="inline-flex min-h-14 items-center rounded-full border border-white/40 bg-black/40 px-7 text-sm font-bold text-paper transition hover:border-white">
-                Check your profit
+                {t("Check your profit")}
               </a>
             </motion.div>
           </div>
@@ -93,8 +93,8 @@ export function WOHero() {
 
         {linked && (
           <motion.p style={{ opacity: endOpacity, y: endY }} className="gutter pointer-events-none absolute inset-x-0 bottom-0 pb-16">
-            <span className="block font-serif text-[clamp(1.8rem,3vw,3rem)] italic leading-tight text-[#ff3d5a]">The food is already good.</span>
-            <span className="block max-w-[19ch] font-display text-[clamp(2.4rem,6vw,5rem)] uppercase leading-[0.9] tracking-wide">What is missing is the order of work.</span>
+            <span className="block font-serif text-[clamp(1.8rem,3vw,3rem)] italic leading-tight text-[#ff3d5a]">{t("The food is already good.")}</span>
+            <span className="block max-w-[19ch] font-display text-[clamp(2.4rem,6vw,5rem)] uppercase leading-[0.9] tracking-wide">{t("What is missing is the order of work.")}</span>
           </motion.p>
         )}
       </div>
@@ -104,6 +104,7 @@ export function WOHero() {
 
 /* 2. Four reasons: large lines over one photo. The photo follows the line you choose. */
 export function WOReasons() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [i, setI] = useState(0);
   return (
@@ -117,20 +118,20 @@ export function WOReasons() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-60% lg:bg-[linear-gradient(to_right,#07070a_2%,rgba(7,7,10,0.72)_34%,rgba(7,7,10,0.05)_80%)]" />
       </div>
       <div className="gutter relative w-full pb-14 lg:py-28">
-        <h2 id="reasons-title" className="font-serif text-[clamp(1.7rem,3vw,2.9rem)] italic leading-tight text-[#ff3d5a]">Good work, full days, little profit. Why?</h2>
+        <h2 id="reasons-title" className="font-serif text-[clamp(1.7rem,3vw,2.9rem)] italic leading-tight text-[#ff3d5a]">{t("Good work, full days, little profit. Why?")}</h2>
         <ul className="mt-4 lg:mt-6 lg:max-w-[58%]">
           {reasons.map((r, k) => {
             const on = k === i;
             return (
               <li key={r.title} className="border-b border-white/15">
                 <h3>
-                  <button type="button" aria-expanded={on} aria-controls={`reason-${k}`} onClick={() => setI(k)} className={`block w-full py-3 text-left font-display text-[clamp(2.2rem,min(4.6vw,9vh),4.6rem)] uppercase leading-[0.9] tracking-wide transition-colors duration-300 lg:py-3.5 ${on ? "text-paper" : "text-paper/45 hover:text-paper/80"}`}>
-                    {r.title}
+                  <button type="button" aria-expanded={on} aria-controls={`reason-${k}`} onClick={() => setI(k)} className={`block w-full py-3 text-left font-display text-[clamp(2.2rem,min(4.6vw,9vh),4.6rem)] uppercase leading-[0.9] tracking-wide transition-colors duration-300 lg:py-3.5 ${on ? "text-paper" : "text-[#75747a] hover:text-[#c4c1c0]"}`}>
+                    {t(r.title)}
                   </button>
                 </h3>
                 <motion.div id={`reason-${k}`} inert={!on} className="overflow-hidden" initial={false} animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }} transition={{ duration: reduced ? 0 : 0.45, ease: EASE }}>
-                  <p className="max-w-lg text-base leading-relaxed text-paper/85">&ldquo;{r.says}&rdquo;</p>
-                  <p className="max-w-lg pb-6 pt-2 text-base font-bold leading-relaxed text-[#ff3d5a]">{r.fix}</p>
+                  <p className="max-w-lg text-base leading-relaxed text-paper/85">&ldquo;{t(r.says)}&rdquo;</p>
+                  <p className="max-w-lg pb-6 pt-2 text-base font-bold leading-relaxed text-[#ff3d5a]">{t(r.fix)}</p>
                 </motion.div>
               </li>
             );
@@ -146,6 +147,7 @@ const LIMIT = 100000;
 
 /* One number of the sum: type over it, or use the arrows. `sign` is what happens to it, shown on the edge between panels. */
 function Panel({ id, label, hint, value, step, prefix, sign, edge, onChange }: { id: string; label: string; hint: string; value: number; step: number; prefix?: string; sign?: string; edge: string; onChange: (n: number) => void }) {
+  const { t } = useLanguage();
   const set = (n: number) => onChange(Math.min(LIMIT, Math.max(0, n)));
   const btn = "grid h-11 w-11 place-items-center text-paper/80 transition hover:bg-crimson hover:text-white";
   return (
@@ -156,8 +158,8 @@ function Panel({ id, label, hint, value, step, prefix, sign, edge, onChange }: {
         </span>
       )}
       <label htmlFor={id} className="text-base font-bold text-paper lg:pl-3">
-        {label}
-        <span className="block text-sm font-normal text-haze">{hint}</span>
+        {t(label)}
+        <span className="block text-sm font-normal text-haze">{t(hint)}</span>
       </label>
       <div className="mt-3 flex items-center justify-between gap-1 lg:pl-3">
         <span className="flex min-w-0 items-baseline font-display text-[clamp(2.4rem,3.6vw,3.6rem)] leading-none text-paper">
@@ -176,10 +178,10 @@ function Panel({ id, label, hint, value, step, prefix, sign, edge, onChange }: {
           />
         </span>
         <span className="flex shrink-0 flex-col overflow-hidden rounded-xl ring-1 ring-white/20">
-          <button type="button" onClick={() => set(value + step)} aria-label={`More: ${label}`} className={btn}>
+          <button type="button" onClick={() => set(value + step)} aria-label={`${t("More:")} ${t(label)}`} className={btn}>
             <ChevronUp className="size-5" aria-hidden />
           </button>
-          <button type="button" onClick={() => set(value - step)} aria-label={`Less: ${label}`} className={`${btn} border-t border-white/20`}>
+          <button type="button" onClick={() => set(value - step)} aria-label={`${t("Less:")} ${t(label)}`} className={`${btn} border-t border-white/20`}>
             <ChevronDown className="size-5" aria-hidden />
           </button>
         </span>
@@ -190,6 +192,7 @@ function Panel({ id, label, hint, value, step, prefix, sign, edge, onChange }: {
 
 /* 3. The profit check: a candle-lit cake fills the screen, the answer stands over it and the sum runs along the bottom. Nothing is saved. */
 export function WOEarn() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [v, setV] = useState(cake);
   const set = (k: keyof typeof cake) => (n: number) => setV((o) => ({ ...o, [k]: n }));
@@ -198,6 +201,7 @@ export function WOEarn() {
   const real = v.price - full;
   const example = (Object.keys(cake) as (keyof typeof cake)[]).every((k) => v[k] === cake[k]);
   const loss = real < 0;
+  const [before, after] = t("Charge more than {full} to earn from this order.").split("{full}");
 
   return (
     <section aria-labelledby="earn-title" className="pt-16 lg:pt-24">
@@ -211,22 +215,24 @@ export function WOEarn() {
 
         <div className="gutter pt-10 lg:pt-16">
           <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[#ff3d5a]">
-            <span aria-hidden className="h-px w-8 bg-[#ff3d5a]" /> Try it with your own order
+            <span aria-hidden className="h-px w-8 bg-[#ff3d5a]" /> {t("Try it with your own order")}
           </p>
           <h2 id="earn-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">
-            What Do You Really Earn?
+            {t("What Do You Really Earn?")}
           </h2>
           <div className="mt-[13rem] lg:mt-7">
             <div aria-live="polite" aria-atomic="true">
-              <p className="font-serif text-2xl italic leading-tight lg:text-3xl">{loss ? "You lose on this order" : real === 0 ? "You only break even" : "You really earn"}</p>
+              <p className="font-serif text-2xl italic leading-tight lg:text-3xl">{t(loss ? "You lose on this order" : real === 0 ? "You only break even" : "You really earn")}</p>
               <p className={`mt-1 font-display text-[clamp(6rem,min(13vw,25vh),11rem)] leading-[0.82] tracking-[0.02em] ${loss ? "text-[#ff3d5a]" : "text-paper"}`}>
                 {loss && "-"}
                 {rupees(real)}
               </p>
             </div>
             <p className="mt-4 max-w-md text-base leading-relaxed text-paper/90">
-              {loss && paper > 0 && `On paper it looks like ${rupees(paper)} profit. Then you count your own time. `}
-              Charge more than <strong className="text-paper">{rupees(full)}</strong> to earn from this order.
+              {loss && paper > 0 && `${t("On paper it looks like {paper} profit. Then you count your own time.").replace("{paper}", rupees(paper))} `}
+              {before}
+              <strong className="text-paper">{rupees(full)}</strong>
+              {after}
             </p>
           </div>
         </div>
@@ -240,14 +246,14 @@ export function WOEarn() {
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
             {example ? (
-              <p className="text-base text-haze">Example: a 1 kg home-baked cake, in round numbers. Put in your own.</p>
+              <p className="text-base text-haze">{t("Example: a 1 kg home-baked cake, in round numbers. Put in your own.")}</p>
             ) : (
               <button type="button" onClick={() => setV(cake)} className="inline-flex min-h-11 items-center gap-2 text-base font-bold underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                <RotateCcw className="size-4" aria-hidden /> Back to the cake example
+                <RotateCcw className="size-4" aria-hidden /> {t("Back to the cake example")}
               </button>
             )}
             <Link href="/courses/business-1.0" className="sb-slide-btn inline-flex min-h-14 items-center gap-2 rounded-full px-7 text-sm font-bold text-white">
-              Learn to set your price <ArrowRight className="size-4" aria-hidden />
+              {t("Learn to set your price")} <ArrowRight className="size-4" aria-hidden />
             </Link>
           </div>
         </div>
