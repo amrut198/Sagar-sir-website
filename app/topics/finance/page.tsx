@@ -22,7 +22,7 @@ const sections = [
 
 export default function FinanceTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/finance" name="Business Finance in Marathi" description={description} faqs={fiFaqs} />
       <main>
         <FIHero />

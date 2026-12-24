@@ -215,7 +215,7 @@ html[lang="mr"] .mr-type figcaption .font-serif {
 html[lang="mr"] .mr-type .font-display.leading-\[0\.8\] {
   line-height: 0.8 !important;
 }
-html[lang="mr"] .mr-type :is(h1#gallery-title, h1#speaking-title) {
+html[lang="mr"] .mr-type :is(h1#gallery-title, h1#speaking-title, h1#ts-title, h1#sa-title, h1#ma-title) {
   font-size: clamp(3.2rem, 8.6vw, 8.6rem);
 }
 html[lang="mr"] .mr-type .hero-line {
@@ -250,4 +250,10 @@ html[lang="mr"] .mr-type h2.font-display.leading-\[0\.85\] {
   html[lang="mr"] .mr-type .flip-card {
     height: 540px;
   }
+}
+
+/* Shop names painted on the signboards of the Startup page. */
+html[lang="mr"] .mr-type .board-name {
+  font-size: clamp(1.6rem, 3.4vw, 3.2rem);
+  line-height: 1.25;
 }

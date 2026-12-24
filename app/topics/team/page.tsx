@@ -24,7 +24,7 @@ const sections = [
 
 export default function TeamTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/team" name="Team Management in Marathi" description={description} faqs={teFaqs} />
       <main>
         <TEHero />

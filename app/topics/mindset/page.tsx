@@ -25,7 +25,7 @@ const sections = [
 
 export default function MindsetTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/mindset" name="Entrepreneur Mindset in Marathi" description={description} faqs={miFaqs} />
       <PlayerProvider>
         <main>

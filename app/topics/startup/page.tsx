@@ -25,7 +25,7 @@ const sections = [
 
 export default function StartupTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/startup" name="Startup in Marathi" description={description} faqs={tsFaqs} />
       <main>
         <TSHero />

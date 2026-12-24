@@ -7,6 +7,13 @@ import { mrGrowth } from "./i18n.mr.growth";
 import { mrCoach } from "./i18n.mr.coach";
 import { mrRegions } from "./i18n.mr.regions";
 import { mrMsme } from "./i18n.mr.msme";
+import { mrStartup } from "./i18n.mr.startup";
+import { mrSales } from "./i18n.mr.sales";
+import { mrMarketing } from "./i18n.mr.marketing";
+import { mrFinance } from "./i18n.mr.finance";
+import { mrTeam } from "./i18n.mr.team";
+import { mrOperations } from "./i18n.mr.operations";
+import { mrMindset } from "./i18n.mr.mindset";
 
 /** Loaded only for visitors who read the site in Marathi. */
 export const mr: Record<string, string> = {
@@ -19,6 +26,13 @@ export const mr: Record<string, string> = {
   ...mrCoach,
   ...mrRegions,
   ...mrMsme,
+  ...mrStartup,
+  ...mrSales,
+  ...mrMarketing,
+  ...mrFinance,
+  ...mrTeam,
+  ...mrOperations,
+  ...mrMindset,
   "common.home": "मुख्यपृष्ठ",
   "header.aboutMe": "माझ्याबद्दल",
   "header.courses": "अभ्यासक्रम",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
@@ -17,37 +18,38 @@ const crops = ["30% 60%", "52% 50%", "78% 60%", "42% 80%", "62% 30%"];
 
 /* 6. Discounts: two photo rows of equal width and equal profit. Three blouses fill the first; with 10% off it takes five. */
 export function SADiscount() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const row = (count: number) => (
     <ul aria-hidden className={`grid gap-1.5 sm:gap-3 ${count === 3 ? "grid-cols-3" : "grid-cols-5"}`}>
       {Array.from({ length: count }, (_, k) => (
         <motion.li key={k} {...rise(k * 0.08, 30)} className="relative h-40 overflow-hidden rounded-lg ring-1 ring-white/10 sm:h-60 lg:h-64 lg:rounded-xl">
           <Image src={`/images/women/${k % 2 ? "needle" : "sewing"}.webp`} alt={photoAlt(`/images/women/${k % 2 ? "needle" : "sewing"}.webp`)} fill sizes="(max-width: 1024px) 75vw, 42vw" quality={90} style={{ objectPosition: k % 2 ? "50% 55%" : crops[k] }} className={`object-cover ${k > 2 ? "grayscale" : ""}`} />
-          {k > 2 && <span className="absolute inset-0 grid place-items-center bg-[#07070a]/55 px-1 text-center font-display text-[clamp(1.5rem,2.8vw,2.8rem)] leading-[0.95] tracking-wide text-paper">Extra work</span>}
+          {k > 2 && <span className="absolute inset-0 grid place-items-center bg-[#07070a]/55 px-1 text-center font-display text-[clamp(1.5rem,2.8vw,2.8rem)] leading-[0.95] tracking-wide text-paper">{t("Extra work")}</span>}
         </motion.li>
       ))}
     </ul>
   );
   const line = (what: string, keep: string) => (
     <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <span className="text-lg font-semibold leading-snug text-bone">{what}</span>
+      <span className="text-lg font-semibold leading-snug text-bone">{t(what)}</span>
       <span className="text-base text-mist">
-        {keep} <span className="ml-1 font-display text-[clamp(2.2rem,3.6vw,3.6rem)] leading-none tracking-wide text-bone">₹750</span>
+        {t(keep)} <span className="ml-1 font-display text-[clamp(2.2rem,3.6vw,3.6rem)] leading-none tracking-wide text-bone">₹750</span>
       </span>
     </p>
   );
   return (
-    <section aria-label="What a discount really costs" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="“Give me a little discount”" title="Three Blouses or Five?" aside={<p className="max-w-lg text-base leading-relaxed text-mist">A tailor charges ₹1,000 for a blouse and keeps ₹250 after the cloth, the thread and the helper. Then she starts giving 10% off. An example, with round numbers.</p>} />
+    <section aria-label={t("What a discount really costs")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="“Give me a little discount”" title="Three Blouses or Five?" aside={<p className="max-w-lg text-base leading-relaxed text-mist">{t("A tailor charges ₹1,000 for a blouse and keeps ₹250 after the cloth, the thread and the helper. Then she starts giving 10% off. An example, with round numbers.")}</p>} />
       <div className="gutter">
         {row(3)}
         {line("3 blouses at the full price, ₹1,000", "She keeps ₹250 on each, in all")}
         <div className="mt-8 lg:mt-10">{row(5)}</div>
         {line("5 blouses at 10% off, ₹900", "She keeps ₹150 on each, in all")}
         <div className="mt-9 grid gap-6 border-t border-veil/20 pt-7 text-base leading-relaxed text-mist lg:grid-cols-3 lg:gap-12">
-          <p>The cost of a blouse does not come down when the price does. The whole ₹100 comes out of her own share. She now stitches two more blouses for the same money, which is 67% more work.</p>
-          <p>A discount can still be right. It helps you clear old stock, win a first order from a large buyer or fill a slow season. Decide the limit in advance, before anybody asks at the counter.</p>
-          <p>At other times, add something and leave the price alone: free delivery, a small alteration or an extra service visit. If you want to reward people, begin with those who come back.</p>
+          <p>{t("The cost of a blouse does not come down when the price does. The whole ₹100 comes out of her own share. She now stitches two more blouses for the same money, which is 67% more work.")}</p>
+          <p>{t("A discount can still be right. It helps you clear old stock, win a first order from a large buyer or fill a slow season. Decide the limit in advance, before anybody asks at the counter.")}</p>
+          <p>{t("At other times, add something and leave the price alone: free delivery, a small alteration or an extra service visit. If you want to reward people, begin with those who come back.")}</p>
         </div>
       </div>
     </section>
@@ -62,10 +64,11 @@ const pairs = [
 
 /* 7. A bigger bill: photo pairs joined by a plus sign, then the sum for a stationery shop on one line. */
 export function SABill() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Raising the bill size" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="The same customer, one more thing" title="Would You Like Candles With That?" aside={<p className="max-w-lg text-base leading-relaxed text-mist">Finding a new customer costs time and money. Somebody who is already standing at your counter trusts you. One useful suggestion is enough.</p>} />
+    <section aria-label={t("Raising the bill size")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="The same customer, one more thing" title="Would You Like Candles With That?" aside={<p className="max-w-lg text-base leading-relaxed text-mist">{t("Finding a new customer costs time and money. Somebody who is already standing at your counter trusts you. One useful suggestion is enough.")}</p>} />
       <ul className="gutter grid gap-10 lg:grid-cols-3 lg:gap-8">
         {pairs.map((p, k) => (
           <motion.li key={p.head} {...rise(k * 0.08, 40)}>
@@ -79,16 +82,16 @@ export function SABill() {
                 <Plus className="size-7" strokeWidth={3} />
               </span>
             </div>
-            <h3 className="mt-5 text-lg font-semibold text-bone">{p.head}</h3>
-            <p className="mt-2 text-base leading-relaxed text-mist">{p.text}</p>
+            <h3 className="mt-5 text-lg font-semibold text-bone">{t(p.head)}</h3>
+            <p className="mt-2 text-base leading-relaxed text-mist">{t(p.text)}</p>
           </motion.li>
         ))}
       </ul>
       <motion.div {...rise()} className="gutter mt-12">
         <div className="border-y border-veil/20 py-7 lg:flex lg:items-center lg:justify-between lg:gap-12">
-          <p className="max-w-2xl text-base leading-relaxed text-mist">Take a stationery shop with 120 bills a day. The staff suggest one extra item that makes sense, and the average bill goes up by only ₹20. Over 26 working days, that is the extra sale from the same customers. Pushing a random item at the counter does the opposite, because people stop listening.</p>
+          <p className="max-w-2xl text-base leading-relaxed text-mist">{t("Take a stationery shop with 120 bills a day. The staff suggest one extra item that makes sense, and the average bill goes up by only ₹20. Over 26 working days, that is the extra sale from the same customers. Pushing a random item at the counter does the opposite, because people stop listening.")}</p>
           <p className="mt-5 shrink-0 font-display text-[clamp(3rem,7vw,4.6rem)] leading-none text-bone lg:mt-0">
-            + ₹62,400 <span className="block font-serif text-2xl italic text-crimson-2">every month</span>
+            + ₹62,400 <span className="block font-serif text-2xl italic text-crimson-2">{t("every month")}</span>
           </p>
         </div>
       </motion.div>
@@ -111,28 +114,29 @@ const script: { who: "Owner" | "Customer"; line: string; note?: string }[] = [
 
 /* 8. The script: a page of a film screenplay, with the seven steps pencilled in the margin. */
 export function SAScript() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="A simple sales script" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="A simple sales script" title="Write Down Your Best Sale" aside={<p className="max-w-lg text-base leading-relaxed text-mist">Think of the best sale you made last month. A script is only the questions and points you used that day, written down so that your staff can do it too.</p>} />
+    <section aria-label={t("A simple sales script")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="A simple sales script" title="Write Down Your Best Sale" aside={<p className="max-w-lg text-base leading-relaxed text-mist">{t("Think of the best sale you made last month. A script is only the questions and points you used that day, written down so that your staff can do it too.")}</p>} />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="mx-auto max-w-[68rem] bg-paper px-5 py-9 text-[#0b0a0d] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] ring-1 ring-black/10 [font-family:ui-monospace,'Courier_New',monospace] sm:px-12 lg:py-14">
-          <p className="text-base font-bold uppercase">Int. A water purifier shop. Morning.</p>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed">A customer walks in, looks at six machines on the wall and says nothing. The owner puts down his phone and comes to the front of the counter.</p>
+          <p className="text-base font-bold uppercase">{t("Int. A water purifier shop. Morning.")}</p>
+          <p className="mt-3 max-w-2xl text-base leading-relaxed">{t("A customer walks in, looks at six machines on the wall and says nothing. The owner puts down his phone and comes to the front of the counter.")}</p>
           <ol className="mt-7 space-y-5">
             {script.map((s) => (
               <li key={s.line} className="grid gap-x-10 gap-y-1.5 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center">
                 <div className={`max-w-xl ${s.who === "Customer" ? "ml-8 sm:ml-24" : "sm:ml-10"}`}>
-                  <p className="text-base font-bold uppercase">{s.who}</p>
-                  <p className="text-base leading-[1.55]">{s.line}</p>
+                  <p className="text-base font-bold uppercase">{t(s.who)}</p>
+                  <p className="text-base leading-[1.55]">{t(s.line)}</p>
                 </div>
-                {s.note && <p className="font-serif text-xl italic leading-tight text-[#b30f22] sm:ml-10 lg:ml-0 lg:border-l-2 lg:border-[#b30f22] lg:pl-4">{s.note}</p>}
+                {s.note && <p className="font-serif text-xl italic leading-tight text-[#b30f22] sm:ml-10 lg:ml-0 lg:border-l-2 lg:border-[#b30f22] lg:pl-4">{t(s.note)}</p>}
               </li>
             ))}
           </ol>
-          <p className="mt-9 text-right text-base font-bold uppercase">Cut to: Monday, the fitter arrives.</p>
+          <p className="mt-9 text-right text-base font-bold uppercase">{t("Cut to: Monday, the fitter arrives.")}</p>
         </div>
-        <p className="mx-auto mt-5 max-w-[68rem] text-base leading-relaxed text-mist">This scene is made up. Write your own with the words you use at your counter, and read it with your staff once a month.</p>
+        <p className="mx-auto mt-5 max-w-[68rem] text-base leading-relaxed text-mist">{t("This scene is made up. Write your own with the words you use at your counter, and read it with your staff once a month.")}</p>
       </motion.div>
     </section>
   );
@@ -143,23 +147,24 @@ const market = fifteen.find((f) => f.word === "Marketing")!.video;
 
 /* 9. Watch: Sagar's selling video large, the marketing one small beside it for owners who get few enquiries. */
 export function SAWatch() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Watch Sagar on selling" className="pt-16 lg:pt-24">
+    <section aria-label={t("Watch Sagar on selling")} className="pt-16 lg:pt-24">
       <SectionHeading kicker="Free on YouTube" title="Watch It Before You Try It" />
       <PlayerProvider>
         <div className="gutter grid gap-8 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-10">
           <motion.div {...rise(0, 40)}>
             <Screen slot="sa-main" video={selling} sizes="(max-width: 1024px) 100vw, 66vw" />
-            <p className="mt-4 text-lg font-semibold text-bone">{selling.title}</p>
-            <p className="mt-1 max-w-2xl text-base leading-relaxed text-mist">In Marathi. Watch it with whoever stands at your counter, and pick one line to try the same day.</p>
+            <p className="mt-4 text-lg font-semibold text-bone">{t(selling.title)}</p>
+            <p className="mt-1 max-w-2xl text-base leading-relaxed text-mist">{t("In Marathi. Watch it with whoever stands at your counter, and pick one line to try the same day.")}</p>
           </motion.div>
           <motion.div {...rise(0.1, 40)} className="lg:self-end">
-            <p className="font-serif text-2xl italic leading-snug text-crimson-2">Few people ask at all?</p>
-            <p className="mt-2 text-base leading-relaxed text-mist">Then your problem comes before selling. Start with this short one on how customers get to know about you.</p>
+            <p className="font-serif text-2xl italic leading-snug text-crimson-2">{t("Few people ask at all?")}</p>
+            <p className="mt-2 text-base leading-relaxed text-mist">{t("Then your problem comes before selling. Start with this short one on how customers get to know about you.")}</p>
             <Screen slot="sa-side" video={market} sizes="(max-width: 1024px) 100vw, 34vw" small className="mt-5" />
             <Link href="/videos" className="mt-4 inline-flex min-h-12 items-center gap-2 text-base font-bold text-bone underline decoration-crimson-2 underline-offset-8 hover:text-crimson-2">
-              All videos <ArrowRight className="size-4" aria-hidden />
+              {t("All videos")} <ArrowRight className="size-4" aria-hidden />
             </Link>
           </motion.div>
         </div>
@@ -176,9 +181,10 @@ const notes = [
 
 /* 10. Salespeople: three sticky notes on the lower edge of an office photo. */
 export function SATeam() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Managing salespeople" className="pt-16 lg:pt-24">
+    <section aria-label={t("Managing salespeople")} className="pt-16 lg:pt-24">
       <SectionHeading kicker="When somebody sells for you" title="Know Their Day Without Watching Them" />
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="relative h-72 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-96 lg:h-[34rem]">
@@ -188,13 +194,13 @@ export function SATeam() {
           {notes.map((n, k) => (
             <motion.li key={n.head} {...rise(k * 0.09, 50)}>
               <div className={`h-full p-6 text-[#0b0a0d] shadow-[0_24px_40px_-14px_rgba(0,0,0,0.65)] lg:min-h-64 lg:p-8 ${n.cls}`}>
-                <h3 className="font-display text-[clamp(1.9rem,2.5vw,2.5rem)] leading-[0.95] tracking-wide">{n.head}</h3>
-                <p className="mt-3 text-base font-medium leading-relaxed">{n.text}</p>
+                <h3 className="font-display text-[clamp(1.9rem,2.5vw,2.5rem)] leading-[0.95] tracking-wide">{t(n.head)}</h3>
+                <p className="mt-3 text-base font-medium leading-relaxed">{t(n.text)}</p>
               </div>
             </motion.li>
           ))}
         </ul>
-        <p className="mt-9 max-w-4xl text-base leading-relaxed text-mist">Do not hire a salesperson to find out how your product sells. Sell it yourself first, write down what works, and then teach it.</p>
+        <p className="mt-9 max-w-4xl text-base leading-relaxed text-mist">{t("Do not hire a salesperson to find out how your product sells. Sell it yourself first, write down what works, and then teach it.")}</p>
       </div>
     </section>
   );
@@ -213,44 +219,45 @@ const b2b = [
 
 /* 11. Selling to companies: a quotation that needs three signatures, with the differences written beside it. */
 export function SAB2B() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Selling to businesses" className="pt-16 lg:pt-24">
+    <section aria-label={t("Selling to businesses")} className="pt-16 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden rounded-2xl px-5 py-10 sm:px-12 lg:py-14">
           <Image src="/images/msme/reports.webp" alt="A phone calculator lying on printed charts" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-20 object-cover" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/55" />
           <div className="bg-paper p-6 text-[#0b0a0d] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:p-9 lg:rotate-1">
             <p className="flex items-baseline justify-between gap-4 border-b-2 border-black pb-2">
-              <span className="font-display text-4xl tracking-wide">Quotation</span>
-              <span className="text-sm">For a school, 60 benches</span>
+              <span className="font-display text-4xl tracking-wide">{t("Quotation")}</span>
+              <span className="text-sm">{t("For a school, 60 benches")}</span>
             </p>
             <ul className="mt-5 space-y-4">
               {signs.map((s, k) => (
                 <li key={s.role} className="grid grid-cols-[minmax(0,1fr)_8.5rem] items-end gap-4">
-                  <span className="text-base font-semibold leading-snug">{s.role}</span>
+                  <span className="text-base font-semibold leading-snug">{t(s.role)}</span>
                   <svg aria-hidden viewBox="0 0 128 46" className="w-full border-b border-black/50">
                     <motion.path d={s.d} fill="none" stroke="#b30f22" strokeWidth="2.6" strokeLinecap="round" initial={{ pathLength: 0, opacity: 0 }} whileInView={{ pathLength: 1, opacity: 1 }} viewport={{ once: true, margin: "-10% 0px" }} transition={{ duration: 1.1, delay: 0.3 + k * 0.8, opacity: { duration: 0.01, delay: 0.3 + k * 0.8 } }} />
                   </svg>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-base leading-relaxed text-black/75">You may have met only the first one.</p>
+            <p className="mt-6 text-base leading-relaxed text-black/75">{t("You may have met only the first one.")}</p>
           </div>
         </motion.div>
         <motion.div {...rise(0.1)}>
-          <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone">A Company Signs Three Times</h2>
-          <p className="mt-4 text-base leading-relaxed text-mist">If you sell to schools, hospitals, factories or offices, more than one person decides. Find out who they are in the first meeting.</p>
+          <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone">{t("A Company Signs Three Times")}</h2>
+          <p className="mt-4 text-base leading-relaxed text-mist">{t("If you sell to schools, hospitals, factories or offices, more than one person decides. Find out who they are in the first meeting.")}</p>
           <dl className="mt-6 space-y-5">
             {b2b.map(([k, v]) => (
               <div key={k}>
-                <dt className="text-lg font-semibold text-bone">{k}</dt>
-                <dd className="mt-1 text-base leading-relaxed text-mist">{v}</dd>
+                <dt className="text-lg font-semibold text-bone">{t(k)}</dt>
+                <dd className="mt-1 text-base leading-relaxed text-mist">{t(v)}</dd>
               </div>
             ))}
           </dl>
           <Link href="/courses/linkedin-growth" className="mt-6 inline-flex min-h-12 items-center gap-2 text-base font-bold text-bone underline decoration-crimson-2 underline-offset-8 hover:text-crimson-2">
-            Reach company buyers on LinkedIn <ArrowRight className="size-4" aria-hidden />
+            {t("Reach company buyers on LinkedIn")} <ArrowRight className="size-4" aria-hidden />
           </Link>
         </motion.div>
       </div>
@@ -270,44 +277,45 @@ const tests = [
 
 /* 12. The weekly numbers: a laboratory report for a shop, with this week, last week and what each test shows. */
 export function SAReport() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const up = (a: string, b: string) => Number(a.replace(/[^\d]/g, "")) >= Number(b.replace(/[^\d]/g, ""));
   return (
-    <section aria-label="What to measure every week" className="pt-16 lg:pt-24">
+    <section aria-label={t("What to measure every week")} className="pt-16 lg:pt-24">
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="bg-paper text-[#0b0a0d] ring-1 ring-black/10">
           <div className="grid gap-6 border-b-[6px] border-crimson px-5 py-8 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:px-14">
-            <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">Your Shop’s Weekly Test Report</h2>
+            <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">{t("Your Shop’s Weekly Test Report")}</h2>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-base">
-              <dt className="text-black/65">Patient</dt>
-              <dd className="font-semibold">Your business (sample figures)</dd>
-              <dt className="text-black/65">Collected</dt>
-              <dd className="font-semibold">Saturday, after closing</dd>
+              <dt className="text-black/65">{t("Patient")}</dt>
+              <dd className="font-semibold">{t("Your business (sample figures)")}</dd>
+              <dt className="text-black/65">{t("Collected")}</dt>
+              <dd className="font-semibold">{t("Saturday, after closing")}</dd>
             </dl>
           </div>
           <table className="block px-5 pb-8 text-left sm:px-10 lg:table lg:w-full lg:px-0">
             <thead className="sr-only lg:not-sr-only">
               <tr className="text-base text-black/65">
-                <th scope="col" className="py-3 font-semibold lg:pl-14">Test</th>
-                <th scope="col" className="py-3 font-semibold">This week</th>
-                <th scope="col" className="py-3 font-semibold">Last week</th>
-                <th scope="col" className="py-3 font-semibold lg:pr-14">What it shows</th>
+                <th scope="col" className="py-3 font-semibold lg:pl-14">{t("Test")}</th>
+                <th scope="col" className="py-3 font-semibold">{t("This week")}</th>
+                <th scope="col" className="py-3 font-semibold">{t("Last week")}</th>
+                <th scope="col" className="py-3 font-semibold lg:pr-14">{t("What it shows")}</th>
               </tr>
             </thead>
             <tbody className="block lg:table-row-group">
               {tests.map(([k, a, b, why]) => (
                 <tr key={k} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-baseline gap-x-5 border-t border-black/15 py-3.5 lg:table-row lg:py-0">
-                  <th scope="row" className="text-lg font-bold lg:py-3.5 lg:pl-14">{k}</th>
+                  <th scope="row" className="text-lg font-bold lg:py-3.5 lg:pl-14">{t(k)}</th>
                   <td className={`font-display text-3xl leading-none tabular-nums lg:py-3.5 ${up(a, b) ? "" : "text-[#b30f22]"}`}>
                     {a} <span aria-hidden className="text-base">{up(a, b) ? "↑" : "↓"}</span>
                   </td>
                   <td className="text-base tabular-nums text-black/60 lg:py-3.5">{b}</td>
-                  <td className="col-span-3 text-base leading-snug text-black/75 lg:py-3.5 lg:pr-14">{why}</td>
+                  <td className="col-span-3 text-base leading-snug text-black/75 lg:py-3.5 lg:pr-14">{t(why)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="border-t border-black/15 px-5 py-6 font-serif text-[clamp(1.3rem,1.9vw,1.8rem)] italic leading-snug sm:px-10 lg:px-14">Remark: selling is better than last week, but fewer old customers came. Call ten of them on Monday.</p>
+          <p className="border-t border-black/15 px-5 py-6 font-serif text-[clamp(1.3rem,1.9vw,1.8rem)] italic leading-snug sm:px-10 lg:px-14">{t("Remark: selling is better than last week, but fewer old customers came. Call ten of them on Monday.")}</p>
         </div>
       </motion.div>
     </section>
@@ -327,29 +335,30 @@ const missed = [
 
 /* 13. Common mistakes: a phone lying on a dark desk, showing eight missed calls. */
 export function SAMissed() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Common sales mistakes" className="pt-16 lg:pt-24">
+    <section aria-label={t("Common sales mistakes")} className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <Image src="/images/msme/dark-desk.webp" alt="An office desk and monitor in a dark room late in the evening" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/45" />
         <div className="gutter grid gap-9 py-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
-            <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">Eight Missed Calls</h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed">Every one of these was a sale that somebody could have made. The names are made up, but the mistakes are common ones.</p>
-            <p className="mt-4 max-w-md text-base leading-relaxed">Look at the last one first. People who have already bought from you are usually the easiest next sale.</p>
+            <h2 className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">{t("Eight Missed Calls")}</h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed">{t("Every one of these was a sale that somebody could have made. The names are made up, but the mistakes are common ones.")}</p>
+            <p className="mt-4 max-w-md text-base leading-relaxed">{t("Look at the last one first. People who have already bought from you are usually the easiest next sale.")}</p>
           </motion.div>
           <motion.div {...rise(0.1, 60)} className="mx-auto w-full max-w-[27rem] rounded-[2.6rem] bg-[#16161d] p-3 shadow-[0_40px_90px_-20px_#000] ring-1 ring-white/20">
             <div className="rounded-[2rem] bg-[#0b0a0d] px-5 pb-7 pt-4">
               <span aria-hidden className="mx-auto mb-4 block h-6 w-28 rounded-full bg-black ring-1 ring-white/10" />
-              <p className="text-lg font-bold">Recents</p>
+              <p className="text-lg font-bold">{t("Recents")}</p>
               <ul className="mt-2">
                 {missed.map(([who, why]) => (
                   <li key={who} className="flex gap-3.5 border-b border-white/10 py-3 last:border-b-0">
                     <PhoneMissed className="mt-1 size-4 shrink-0 text-[#ff3d5a]" aria-hidden />
                     <div>
-                      <h3 className="text-base font-bold text-[#ff3d5a]">{who}</h3>
-                      <p className="text-base leading-[1.45] text-paper/85">{why}</p>
+                      <h3 className="text-base font-bold text-[#ff3d5a]">{t(who)}</h3>
+                      <p className="text-base leading-[1.45] text-paper/85">{t(why)}</p>
                     </div>
                   </li>
                 ))}
@@ -370,13 +379,14 @@ const health = [
 
 /* 14. Self-check: one wide photo of a full store. It starts grey, and each yes brings another slice of it into colour. Nothing is saved. */
 export function SAHealth() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   const [on, setOn] = useState<string[]>([]);
   const n = on.length;
   const word = n === 0 ? "Choose the lines that are true in your business today." : n <= 8 ? "You can grow from the people who already come to you. Fix the missing ones before you spend on more marketing." : n < 12 ? "Your selling is in good health. Work on the last few." : "Everything is in place. Now bring in more people.";
   const photo = { src: "/images/msme/stock.webp", fill: true, sizes: "(max-width: 1024px) 144vw, 100vw", quality: 90 } as const;
   return (
-    <section aria-label="How healthy is your selling" className="pt-16 lg:pt-24">
+    <section aria-label={t("How healthy is your selling")} className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
         <div className="relative h-72 sm:h-96 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
           <Image {...photo} alt="A large store full of packed orders" className="object-cover object-[50%_40%] brightness-75 grayscale" />
@@ -387,16 +397,16 @@ export function SAHealth() {
         </div>
         <div className="gutter relative -mt-16 pb-12 lg:mt-0 lg:pb-16 lg:pt-64">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
-            <h2 className="max-w-[13ch] font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">How Healthy Is Your Selling?</h2>
+            <h2 className="max-w-[13ch] font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide">{t("How Healthy Is Your Selling?")}</h2>
             <div role="status" className="mt-4 max-w-md lg:mt-0">
-              <p className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-none">{n} of 12</p>
-              <p className="mt-1.5 text-base leading-relaxed lg:min-h-[4.9rem]">{word}</p>
+              <p className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-none">{t("{n} of 12").replace("{n}", String(n))}</p>
+              <p className="mt-1.5 text-base leading-relaxed lg:min-h-[4.9rem]">{t(word)}</p>
             </div>
           </motion.div>
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-3 lg:gap-12">
             {health.map((g) => (
               <div key={g.when}>
-                <h3 className="border-b border-paper/40 pb-3 font-serif text-[clamp(1.5rem,2vw,1.9rem)] italic leading-none">{g.when}</h3>
+                <h3 className="border-b border-paper/40 pb-3 font-serif text-[clamp(1.5rem,2vw,1.9rem)] italic leading-none">{t(g.when)}</h3>
                 <ul>
                   {g.list.map((q) => {
                     const yes = on.includes(q);
@@ -404,7 +414,7 @@ export function SAHealth() {
                       <li key={q}>
                         <button type="button" aria-pressed={yes} onClick={() => setOn((o) => (yes ? o.filter((x) => x !== q) : [...o, q]))} className="group flex min-h-14 w-full items-center gap-3.5 border-b border-paper/15 py-2.5 text-left">
                           <span aria-hidden className={`grid size-7 shrink-0 place-items-center rounded-full border-2 transition ${yes ? "border-crimson bg-crimson text-white" : "border-paper/60 group-hover:border-paper"}`}>{yes && <Check className="size-4" strokeWidth={3} />}</span>
-                          <span className={`text-base leading-snug ${yes ? "font-semibold text-paper" : "text-paper/90"}`}>{q}</span>
+                          <span className={`text-base leading-snug ${yes ? "font-semibold text-paper" : "text-paper/90"}`}>{t(q)}</span>
                         </button>
                       </li>
                     );
@@ -421,8 +431,9 @@ export function SAHealth() {
 
 /* The site's standard FAQ. */
 export function SAFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Questions about selling" className="pt-16 lg:pt-24">
+    <section aria-label={t("Questions about selling")} className="pt-16 lg:pt-24">
       <Faq items={saFaqs} kicker="Before you try" title="Questions About Selling" intro="Short answers on discounts, follow-ups, salespeople and where to begin." />
     </section>
   );

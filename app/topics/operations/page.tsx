@@ -25,7 +25,7 @@ const sections = [
 
 export default function OperationsTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/operations" name="Business Systems in Marathi" description={description} faqs={opFaqs} />
       <main>
         <OPHero />

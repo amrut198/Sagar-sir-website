@@ -17,11 +17,12 @@ const parts: { k: string; v: string; href: string; palette: Palette }[] = [
   { k: "Hire", v: "When, for what, and how to test them", href: "#when-to-hire", palette: crimson },
   { k: "Train", v: "What to do in their first 30 days", href: "#first-30-days", palette: ember },
   { k: "Pay", v: "A salary they can plan a home around", href: "#salary", palette: gold },
-  { k: "Keep", v: "Why good people leave, and what stops it", href: "#why-they-leave", palette: rose },
+  { k: "Keep Them", v: "Why good people leave, and what stops it", href: "#why-they-leave", palette: rose },
 ];
 
 /* The home page's Trusted Excellence card, used as a link. The card under the pointer grows and its neighbours move aside. */
 function PartCards() {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const [hovered, setHovered] = useState<number | null>(null);
@@ -35,13 +36,13 @@ function PartCards() {
               <span className="relative block aspect-video overflow-hidden rounded-lg ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,61,90,0.6)]">
                 <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-110">
                   <PosterBackdrop palette={p.palette}>
-                    <span aria-hidden className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.07] sm:text-[9rem]">{p.k}</span>
+                    <span aria-hidden className="absolute -right-2 -top-6 font-display text-[8rem] leading-none text-white/[0.07] sm:text-[9rem]">{t(p.k)}</span>
                   </PosterBackdrop>
                 </span>
                 <span className="absolute inset-0 flex flex-col justify-end p-4">
-                  <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[#ff3d5a]">Part {String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-2xl leading-none tracking-wide text-paper transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">{p.k}</span>
-                  <span className="mt-1 text-sm text-paper/85">{p.v}</span>
+                  <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[#ff3d5a]">{t("Part {n}").replace("{n}", String(i + 1).padStart(2, "0"))}</span>
+                  <span className="font-display text-2xl leading-none tracking-wide text-paper transition-transform duration-500 group-hover:-translate-y-1 sm:text-3xl">{t(p.k)}</span>
+                  <span className="mt-1 text-sm text-paper/85">{t(p.v)}</span>
                 </span>
                 <span aria-hidden className="absolute right-3 top-3 flex size-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-xs text-paper backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-paper group-hover:bg-paper group-hover:text-[#0b0a0d]">✓</span>
               </span>
@@ -59,7 +60,7 @@ function PartCards() {
 /* 1. Hero: he stands in his office with staff at work behind him; the title is on the dark side and four cards from the home page’s Trusted Excellence row overlap the lower edge. */
 export function TEHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const rise = (delay: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: EASE } });
   return (
     <section aria-labelledby="te-title" className="relative isolate overflow-hidden">
@@ -69,24 +70,24 @@ export function TEHero() {
           <span aria-hidden className="absolute inset-0 bg-black/25 light:bg-transparent" />
         </div>
       </motion.div>
-      <div className="gutter -mt-16 sm:-mt-24 lg:mt-0 lg:pt-32">
+      <div className="gutter -mt-5 sm:-mt-24 lg:mt-0 lg:pt-32">
         <div className="lg:max-w-[38rem]">
           <motion.p {...rise(0)} lang={lang} className="flex items-center gap-3 text-sm font-semibold text-crimson-2">
             <span className="h-px w-8 shrink-0 bg-crimson-2" />
-            {lang === "mr" ? "चांगली माणसं मिळत नाहीत, आणि मिळाली तर टिकत नाहीत." : "Good people are hard to find, and harder to keep."}
+            {t("Good people are hard to find, and harder to keep.")}
           </motion.p>
           <motion.h1 {...rise(0.08)} id="te-title" className="mt-4 font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">
-            Team Management <span className="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">in Marathi</span>
+            {t("Team Management")} <span className="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">{t("in Marathi")}</span>
           </motion.h1>
           <motion.p {...rise(0.16)} className="mt-5 max-w-[33rem] text-base leading-relaxed text-bone/85">
-            The good boy at the counter left after six months for ₹2,000 more. The new one has asked you the same question four times today. Before you say “nobody wants to work”, check what he was told on his first day.
+            {t("The good boy at the counter left after six months for ₹2,000 more. The new one has asked you the same question four times today. Before you say “nobody wants to work”, check what he was told on his first day.")}
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-6 flex flex-wrap gap-3">
             <a href="#when-to-hire" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-blaze-deep">
-              START WITH HIRING <ArrowDown className="size-4" aria-hidden />
+              {t("START WITH HIRING")} <ArrowDown className="size-4" aria-hidden />
             </a>
             <Link href="/mentorship" className="inline-flex min-h-12 items-center rounded-full border border-veil/25 bg-ink/50 px-7 text-sm font-bold tracking-[0.12em] text-bone backdrop-blur transition hover:border-bone">
-              GET HELP WITH MY TEAM
+              {t("GET HELP WITH MY TEAM")}
             </Link>
           </motion.div>
         </div>
@@ -104,27 +105,28 @@ const sum = [
 
 /* 2. When to hire: one question, then one large sum across a glowing panel. */
 export function TEWhen() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="When to hire" className="pt-20 lg:pt-24">
-      <SectionHeading kicker="Before you hire" title="What Will You Do With the Free Hours?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Some owners hire too late. They do every delivery and every bill themselves, and then wonder why the business does not grow. Others hire too early, with no money for six months of salary. One sum tells you which one you are.</p>} />
+    <section aria-label={t("When to hire")} className="pt-20 lg:pt-24">
+      <SectionHeading kicker="Before you hire" title="What Will You Do With the Free Hours?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("Some owners hire too late. They do every delivery and every bill themselves, and then wonder why the business does not grow. Others hire too early, with no money for six months of salary. One sum tells you which one you are.")}</p>} />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 sm:p-9 lg:p-12">
           <PosterBackdrop palette={ember} className="-z-10" />
-          <p className="text-lg font-semibold">An example: a man who delivers drinking water</p>
+          <p className="text-lg font-semibold">{t("An example: a man who delivers drinking water")}</p>
           <dl className="mt-7 grid gap-8 lg:grid-cols-3 lg:gap-6">
             {sum.map((s, i) => (
               <motion.div key={s.k} {...rise(0.15 + i * 0.15)} className="flex flex-col-reverse justify-end">
                 <dt className="mt-2">
-                  <span className="block text-lg font-semibold">{s.k}</span>
-                  <span className="mt-1 block max-w-sm text-base leading-relaxed text-paper/85">{s.t}</span>
+                  <span className="block text-lg font-semibold">{t(s.k)}</span>
+                  <span className="mt-1 block max-w-sm text-base leading-relaxed text-paper/85">{t(s.t)}</span>
                 </dt>
                 <dd className={`whitespace-nowrap font-display text-[clamp(3.4rem,6vw,4.6rem)] leading-none tracking-wide ${s.c}`}>{s.sign && <span className="mr-3">{s.sign}</span>}{s.v}</dd>
               </motion.div>
             ))}
           </dl>
         </div>
-        <p className="mt-8 max-w-4xl font-serif text-[clamp(1.6rem,3vw,2.5rem)] italic leading-[1.15] text-bone">Hire when you can name the work they will take over, and the better work you will do in its place.</p>
+        <p className="mt-8 max-w-4xl font-serif text-[clamp(1.6rem,3vw,2.5rem)] italic leading-[1.15] text-bone">{t("Hire when you can name the work they will take over, and the better work you will do in its place.")}</p>
       </motion.div>
     </section>
   );
@@ -140,8 +142,9 @@ const role = [
 
 /* 3. The role: the home page's Our Courses track. The page scroll moves five large posters sideways, one for each line of the role. */
 export function TERole() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Write the role first" className="pt-20 lg:pt-10">
+    <section aria-label={t("Write the role first")} className="pt-20 lg:pt-10">
       <PosterRail
         kicker="Before you look for the person"
         title="Write the Role"
@@ -155,22 +158,22 @@ export function TERole() {
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/65 via-35% to-black/20" />
             <span aria-hidden className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
               <span className="font-display text-xl leading-none text-[#ff3d5a]">S</span>
-              <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">ORIGINAL</span>
+              <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">{t("ORIGINAL")}</span>
             </span>
             <span aria-hidden className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold sm:right-7 sm:top-7">{String(i + 1).padStart(2, "0")}</span>
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-              <p className="mb-2 text-sm font-semibold text-paper/85">Line {i + 1} of 5</p>
-              <h3 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide">{r.k}</h3>
-              <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/90">{r.v}</p>
-              <p className="mt-5 inline-flex min-h-10 items-center rounded-full border border-white/25 bg-black/40 px-4 text-sm font-semibold backdrop-blur">{r.chip}</p>
+              <p className="mb-2 text-sm font-semibold text-paper/85">{t("Line {n} of 5").replace("{n}", String(i + 1))}</p>
+              <h3 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide">{t(r.k)}</h3>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-paper/90">{t(r.v)}</p>
+              <p className="mt-5 inline-flex min-h-10 items-center rounded-full border border-white/25 bg-black/40 px-4 text-sm font-semibold backdrop-blur">{t(r.chip)}</p>
             </div>
           </motion.article>
         ))}
         outro={
           <a href="#choosing" className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-veil/20 px-6 text-center transition hover:border-crimson-2/60 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw]">
             <span className="flex size-16 items-center justify-center rounded-full border border-veil/25 text-bone transition group-hover:scale-110 group-hover:border-crimson-2 group-hover:text-crimson-2"><ArrowDown className="size-6" aria-hidden /></span>
-            <span className="font-display text-3xl tracking-wide text-bone">Now Find the Person</span>
-            <span className="text-base text-mist">Four small tasks that show how well they work</span>
+            <span className="font-display text-3xl tracking-wide text-bone">{t("Now Find the Person")}</span>
+            <span className="text-base text-mist">{t("Four small tasks that show how well they work")}</span>
           </a>
         }
       />
@@ -187,27 +190,28 @@ const tests: { icon: LucideIcon; job: string; test: string; look: string; palett
 
 /* 4. Choosing: four job posters on rising steps, each with the task to give, and the two questions for a previous employer. */
 export function TEChoose() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="How to choose the right person" className="pt-20 lg:pt-24">
+    <section aria-label={t("How to choose the right person")} className="pt-20 lg:pt-24">
       <SectionHeading kicker="Test, do not only talk" title="Give Them a Small Task" />
-      <p className="gutter max-w-3xl text-base leading-relaxed text-mist">An interview tells you how well a person speaks. A task tells you how well they work. Ask your staff, suppliers, customers and the local ITI or college for names first. Then test everybody the same way.</p>
+      <p className="gutter max-w-3xl text-base leading-relaxed text-mist">{t("An interview tells you how well a person speaks. A task tells you how well they work. Ask your staff, suppliers, customers and the local ITI or college for names first. Then test everybody the same way.")}</p>
       <ul className="gutter mt-8 grid gap-4 sm:grid-cols-2 lg:-mt-4 lg:grid-cols-4">
-        {tests.map((t, i) => (
-          <motion.li key={t.job} {...rise(i * 0.1, 50)} className={`relative flex min-h-[21rem] flex-col overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[25rem] ${t.drop}`}>
-            <PosterBackdrop palette={t.palette} />
-            <span className="relative grid size-14 place-items-center rounded-xl border bg-black/30" style={{ borderColor: `${t.palette.accent}66`, color: t.palette.accent }}><t.icon className="size-6" aria-hidden /></span>
-            <h3 className="relative mt-auto pt-8 font-display text-[clamp(2.2rem,3vw,2.8rem)] leading-[0.92] tracking-wide">{t.job}</h3>
-            <p className="relative mt-3 text-lg font-semibold leading-snug">{t.test}</p>
-            <p className="relative mt-2 text-base leading-relaxed text-paper/80">{t.look}</p>
+        {tests.map((x, i) => (
+          <motion.li key={x.job} {...rise(i * 0.1, 50)} className={`relative flex min-h-[21rem] flex-col overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[25rem] ${x.drop}`}>
+            <PosterBackdrop palette={x.palette} />
+            <span className="relative grid size-14 place-items-center rounded-xl border bg-black/30" style={{ borderColor: `${x.palette.accent}66`, color: x.palette.accent }}><x.icon className="size-6" aria-hidden /></span>
+            <h3 className="relative mt-auto pt-8 font-display text-[clamp(2.2rem,3vw,2.8rem)] leading-[0.92] tracking-wide">{t(x.job)}</h3>
+            <p className="relative mt-3 text-lg font-semibold leading-snug">{t(x.test)}</p>
+            <p className="relative mt-2 text-base leading-relaxed text-paper/80">{t(x.look)}</p>
           </motion.li>
         ))}
       </ul>
       <motion.div {...rise()} className="gutter mt-8 grid gap-5 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-14">
-        <p className="text-base leading-relaxed text-mist"><span className="block text-lg font-semibold text-bone">Then call one previous employer.</span> Two questions are enough. After that, give a written offer, even for a small role.</p>
+        <p className="text-base leading-relaxed text-mist"><span className="block text-lg font-semibold text-bone">{t("Then call one previous employer.")}</span> {t("Two questions are enough. After that, give a written offer, even for a small role.")}</p>
         <p className="grid gap-3 font-serif text-[clamp(1.6rem,3vw,2.5rem)] italic leading-[1.15] text-bone sm:grid-cols-2">
-          <span>“Would you hire them again?”</span>
-          <span>“Why did they leave?”</span>
+          <span>{t("“Would you hire them again?”")}</span>
+          <span>{t("“Why did they leave?”")}</span>
         </p>
       </motion.div>
     </section>
@@ -224,10 +228,11 @@ const days: { icon: LucideIcon; d: string; you: string; they: string; span: stri
 
 /* 5. The first 30 days: the joined tiles of "How the Courses Are Built" on the courses page, two wide and three narrow, each with your part and theirs. */
 export function TEThirty() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="The first 30 days" className="pt-20 lg:pt-24">
-      <SectionHeading kicker="They decide early if they will stay" title="The First 30 Days" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Many small businesses show a new person around for ten minutes and expect good work from the next morning. A planned month takes only a few hours of your time, and saves the cost of hiring again.</p>} />
+    <section aria-label={t("The first 30 days")} className="pt-20 lg:pt-24">
+      <SectionHeading kicker="They decide early if they will stay" title="The First 30 Days" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("Many small businesses show a new person around for ten minutes and expect good work from the next morning. A planned month takes only a few hours of your time, and saves the cost of hiring again.")}</p>} />
       <div className="gutter">
         <ol className="grid gap-px overflow-hidden rounded-2xl bg-veil/10 sm:grid-cols-2 lg:grid-cols-6">
           {days.map((r, i) => (
@@ -236,9 +241,9 @@ export function TEThirty() {
                 <span className="font-display text-4xl leading-none text-crimson-2/80 transition-colors group-hover:text-crimson-2">{String(i + 1).padStart(2, "0")}</span>
                 <span className="grid size-11 shrink-0 place-items-center rounded-full border border-veil/15 text-bone/80 transition-colors group-hover:border-crimson-2/50 group-hover:text-crimson-2"><r.icon className="size-5" aria-hidden /></span>
               </div>
-              <h3 className={`mt-5 font-semibold leading-snug text-bone ${i < 2 ? "text-xl sm:text-2xl" : "text-lg"}`}>{r.d}</h3>
-              <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-mist"><span className="font-semibold text-bone">You:</span> {r.you}</p>
-              <p className="mt-1.5 max-w-[60ch] text-base leading-relaxed text-mist"><span className="font-semibold text-crimson-2">They:</span> {r.they}</p>
+              <h3 className={`mt-5 font-semibold leading-snug text-bone ${i < 2 ? "text-xl sm:text-2xl" : "text-lg"}`}>{t(r.d)}</h3>
+              <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-mist"><span className="font-semibold text-bone">{t("You:")}</span> {t(r.you)}</p>
+              <p className="mt-1.5 max-w-[60ch] text-base leading-relaxed text-mist"><span className="font-semibold text-crimson-2">{t("They:")}</span> {t(r.they)}</p>
             </motion.li>
           ))}
         </ol>
@@ -255,34 +260,35 @@ const rules = [
 
 /* 6. Salary: his photo as a poster with one month’s pay on it, and three rules in large type beside it. */
 export function TESalary() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Salary and incentives" className="pt-20 lg:pt-24">
+    <section aria-label={t("Salary and incentives")} className="pt-20 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
         <motion.figure {...rise(0, 40)} className="relative isolate aspect-[4/5] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 sm:aspect-square lg:order-last">
           <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} className="-z-10 object-cover object-[50%_10%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] via-[#07070a]/80 via-35% to-transparent to-70%" />
           <figcaption className="absolute inset-x-0 bottom-0 p-5 sm:p-8">
-            <span className="block text-base font-semibold text-paper/90">Example: a salesman at a building materials shop</span>
+            <span className="block text-base font-semibold text-paper/90">{t("Example: a salesman at a building materials shop")}</span>
             <span className="mt-1 block font-display text-[clamp(3.4rem,6vw,4.6rem)] leading-none tracking-wide text-[#d9b46a]">₹19,000</span>
             <span className="mt-3 grid grid-cols-2 gap-4 border-t border-white/20 pt-3 text-base leading-snug">
-              <span><span className="block text-lg font-semibold">₹15,000 fixed</span><span className="text-paper/85">Paid every month</span></span>
-              <span><span className="block text-lg font-semibold">₹4,000 incentive</span><span className="text-paper/85">2% of what he sells above ₹3 lakh. He sold ₹5 lakh.</span></span>
+              <span><span className="block text-lg font-semibold">{t("₹15,000 fixed")}</span><span className="text-paper/85">{t("Paid every month")}</span></span>
+              <span><span className="block text-lg font-semibold">{t("₹4,000 incentive")}</span><span className="text-paper/85">{t("2% of what he sells above ₹3 lakh. He sold ₹5 lakh.")}</span></span>
             </span>
           </figcaption>
         </motion.figure>
         <div>
-          <motion.p {...rise()} className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2"><span className="h-px w-8 bg-crimson-2" /> Salary and incentive</motion.p>
-          <motion.h2 {...rise(0.05)} className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone">Pay They Can Plan Around</motion.h2>
+          <motion.p {...rise()} className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2"><span className="h-px w-8 bg-crimson-2" /> {t("Salary and incentive")}</motion.p>
+          <motion.h2 {...rise(0.05)} className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone">{t("Pay They Can Plan Around")}</motion.h2>
           <ul className="mt-7 space-y-6">
             {rules.map((r) => (
               <motion.li key={r.k} {...rise(0, 16)}>
-                <h3 className="font-display text-[clamp(2rem,2.8vw,2.6rem)] leading-none tracking-wide text-bone">{r.k}</h3>
-                <p className="mt-2 max-w-xl text-base leading-relaxed text-mist">{r.v}</p>
+                <h3 className="font-display text-[clamp(2rem,2.8vw,2.6rem)] leading-none tracking-wide text-bone">{t(r.k)}</h3>
+                <p className="mt-2 max-w-xl text-base leading-relaxed text-mist">{t(r.v)}</p>
               </motion.li>
             ))}
           </ul>
-          <motion.p {...rise()} className="mt-7 flex max-w-xl gap-4 border-t border-veil/15 pt-5 text-base leading-relaxed text-mist"><Handshake className="mt-0.5 size-6 shrink-0 text-crimson-2" aria-hidden /><span><span className="font-semibold text-bone">The shop earns first.</span> It pays more only in the months it sells more. Remember that a person costs more than the salary: leave, training, contributions where they apply, and the weeks before they work at full speed.</span></motion.p>
+          <motion.p {...rise()} className="mt-7 flex max-w-xl gap-4 border-t border-veil/15 pt-5 text-base leading-relaxed text-mist"><Handshake className="mt-0.5 size-6 shrink-0 text-crimson-2" aria-hidden /><span><span className="font-semibold text-bone">{t("The shop earns first.")}</span> {t("It pays more only in the months it sells more. Remember that a person costs more than the salary: leave, training, contributions where they apply, and the weeks before they work at full speed.")}</span></motion.p>
         </div>
       </div>
     </section>

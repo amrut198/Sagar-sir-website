@@ -26,7 +26,7 @@ const sections = [
 
 export default function MarketingTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/marketing" name="Marketing in Marathi" description={description} faqs={maFaqs} />
       <main>
         <MAHero />

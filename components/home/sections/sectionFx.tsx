@@ -52,8 +52,10 @@ export function Tilt({
 export function RevealText({ text, className = "", delay = 0, as = "span" }: { text: string; className?: string; delay?: number; as?: "span" | "h2" | "h3" | "p" }) {
   const Tag = motion[as];
   const words = text.split(" ");
+  // The key starts the reveal again when the language changes; words added later would stay hidden.
   return (
     <Tag
+      key={text}
       className={className}
       initial="hidden"
       whileInView="show"
