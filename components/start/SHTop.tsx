@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowDown } from "lucide-react";
@@ -19,7 +20,7 @@ export function SHHero() {
   return (
     <section aria-labelledby="sh-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:flex-col">
       <motion.div className="relative h-[23rem] sm:h-[30rem] lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[4.5rem] lg:-z-10 lg:h-auto" initial={{ opacity: 0, scale: reduced ? 1 : 1.05 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.4, ease: EASE }}>
-        <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill preload sizes="(max-width: 1024px) 166vw, 130vw" quality={90} className="object-cover object-[60%_20%] lg:object-[6%_20%]" />
+        <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill preload sizes="(max-width: 1024px) 166vw, 130vw" quality={90} className="object-cover object-[60%_20%] lg:object-[6%_20%]" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-45% lg:from-12% lg:via-[#07070a]/80 lg:via-32% lg:to-55%" />
         <span aria-hidden className="absolute inset-0 hidden bg-gradient-to-r from-[#07070a] from-10% via-[#07070a]/75 via-38% to-transparent to-60% lg:block" />
       </motion.div>
@@ -62,7 +63,7 @@ export function SHBegin() {
       <SectionHeading kicker="Before you choose" title="Do Not Pick the One You Wish You Were In" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[22rem] overflow-hidden rounded-2xl sm:min-h-[28rem]">
-          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[50%_22%]" />
+          <Image src="/images/course-sales-marketing.webp" alt="Sagar Babar in a light blue blazer in a garden" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[50%_22%]" />
         </motion.div>
         <div className="flex flex-col justify-center">
           <motion.p {...rise()} className="font-serif text-[clamp(1.6rem,2.5vw,2.1rem)] italic leading-[1.22] text-bone">“I worked at IBM for about ten years, and then co-founded Comsense Technologies in 2014. So I have made the first of these moves myself.”</motion.p>
@@ -115,7 +116,7 @@ export function SHNoIdea() {
       <ol className="gutter grid gap-4 lg:grid-cols-3">
         {ideas.map((d, i) => (
           <motion.li key={d.k} {...rise(i * 0.08, 40)} className={`relative isolate flex h-[25rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ${d.hot ? "ring-2 ring-crimson" : "ring-white/10"}`}>
-            <Image src={d.img} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: d.pos }} className={`-z-20 object-cover ${d.hot ? "" : "grayscale"}`} />
+            <Image src={d.img} alt={photoAlt(d.img)} fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: d.pos }} className={`-z-20 object-cover ${d.hot ? "" : "grayscale"}`} />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-22% via-[#07070a]/75 via-44% to-transparent to-66%" />
             <p className={`w-max rounded px-2.5 py-0.5 text-base font-semibold ${d.hot ? "bg-crimson text-white" : "bg-paper text-[#0b0a0d]"}`}>{d.tag}</p>
             <h4 className="mt-2.5 font-display text-[clamp(2.2rem,3vw,2.8rem)] leading-[0.92] tracking-wide">{d.k}</h4>
@@ -218,7 +219,7 @@ export function SHSmall() {
             <p className="mt-3 text-base leading-relaxed text-mist">His biggest sellers. They fill the shop with people, and leave almost nothing in the drawer.</p>
           </div>
           <div className="relative min-h-[20rem] max-lg:order-first lg:min-h-[25rem]">
-            <Image src="/images/course-business-1.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 30rem" quality={90} className="object-cover object-[46%_20%]" />
+            <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit beside a tall window" fill sizes="(max-width: 1024px) 96vw, 30rem" quality={90} className="object-cover object-[46%_20%]" />
           </div>
           <div className="flex flex-col justify-end bg-crimson p-6 text-white sm:p-9">
             <p className="text-base font-semibold">Dry fruits and home-made snacks</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -20,7 +21,7 @@ export function PRCommon() {
         {common.map((c, i) => (
           <li key={c.say} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper ring-1 ring-white/10">
-              <div className={`relative overflow-hidden ${i < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}`}><Image src={`/images/${c.img}.webp`} alt="" fill sizes={i < 2 ? "(max-width: 768px) 92vw, 46vw" : "(max-width: 768px) 92vw, 30vw"} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: c.pos }} /><span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0a0d] to-transparent" /></div>
+              <div className={`relative overflow-hidden ${i < 2 ? "aspect-[16/9]" : "aspect-[4/3]"}`}><Image src={`/images/${c.img}.webp`} alt={photoAlt(`/images/${c.img}.webp`)} fill sizes={i < 2 ? "(max-width: 768px) 92vw, 46vw" : "(max-width: 768px) 92vw, 30vw"} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" style={{ objectPosition: c.pos }} /><span aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0a0d] to-transparent" /></div>
               <div className="flex flex-1 flex-col p-6 pt-3 sm:p-7 sm:pt-3">
                 <h3 className={`font-display leading-[0.95] tracking-wide ${i < 2 ? "text-[clamp(2.1rem,3.6vw,3.3rem)]" : "text-[clamp(2rem,2.6vw,2.4rem)]"}`}>{c.say}</h3>
                 <p className="mt-3 text-base leading-relaxed text-haze">{c.text}</p>

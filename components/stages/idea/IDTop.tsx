@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowDown, Check, Minus } from "lucide-react";
@@ -21,7 +22,7 @@ export function IDHero() {
         </motion.span>
         <motion.div className="absolute inset-y-0 left-[14%] right-0 pt-4 lg:left-[12%] lg:pt-6" initial={{ y: reduced ? 0 : 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: EASE }}>
           <div className="relative size-full">
-            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
           </div>
         </motion.div>
       </div>
@@ -201,7 +202,7 @@ export function IDTests() {
                 </dl>
               </div>
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={t.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: t.pos }} className="-z-20 object-cover" />
+                <Image src={t.img} alt={photoAlt(t.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: t.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-50%" />
                 <p className="absolute bottom-5 left-6 font-display text-[clamp(3rem,5vw,4.6rem)] leading-none tracking-wide text-paper">{t.figure}</p>
               </div>

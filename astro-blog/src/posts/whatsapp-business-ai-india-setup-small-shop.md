@@ -133,7 +133,7 @@ After that, look at one number: how many people who wrote after closing time bou
 
 **Too many promises.** "Yes, we can deliver tomorrow" is easy to type. Your notes must say what it cannot promise.
 
-![The same question, answered without rules and with rules](/blog-images/whatsapp-business-ai-india-setup-small-shop/chat-2.webp)
+![WhatsApp chat about a 3 kg photo cake, answered by AI without rules and with rules](/blog-images/whatsapp-business-ai-india-setup-small-shop/chat-2.webp "The same question, answered without rules and with rules")
 
 **No human.** People who buy from a small shop often buy because they know you. A family that has ordered from you for six years should not get a machine for a wedding order.
 
@@ -219,7 +219,7 @@ And choose one person who changes the catalogue. When everybody can change it, n
 
 Here is how it could go in one shop. The shop and the numbers are made up.
 
-![A large or personal order still deserves a call from you](/blog-images/whatsapp-business-ai-india-setup-small-shop/photo-3.webp)
+![A slice of chocolate cake with a cherry on top](/blog-images/whatsapp-business-ai-india-setup-small-shop/photo-3.webp "A large or personal order still deserves a call from you")
 
 Farida bakes cakes at home in Kondhwa. She gets about 15 messages a day, and half of them come after 9 at night, when her children are asleep and she is tired. By morning, some of those people have already ordered elsewhere.
 

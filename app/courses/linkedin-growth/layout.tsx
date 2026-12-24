@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { lgFaqs, lgEnrolUrl } from "@/components/course-page/linkedin-growth";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "LinkedIn Course for Business Owners: B2B Leads | Sagar Babar";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/linkedin-growth") },
-  openGraph: { title, description, url: absoluteUrl("/courses/linkedin-growth"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/linkedin-growth"),
+  openGraph: { title, description, url: absoluteUrl("/courses/linkedin-growth"), ...OPEN_GRAPH },
 };
 
 export default function LinkedInGrowthLayout({ children }: { children: ReactNode }) {

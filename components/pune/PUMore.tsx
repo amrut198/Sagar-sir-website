@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -172,7 +173,7 @@ export function PUProof() {
               </span>
               <blockquote className="mt-3 text-lg leading-relaxed text-bone">{r.quote}</blockquote>
               <figcaption className="mt-auto flex items-center gap-3 pt-5">
-  {r.avatar && <Image src={r.avatar} alt="" width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-crimson-2/40" />}
+  {r.avatar && <Image src={r.avatar} alt={photoAlt(r.avatar)} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-crimson-2/40" />}
                 <span>
                   <span className="block font-semibold text-bone">{r.name}</span>
                   <span className="block text-sm text-mist">{r.business}, Pune. Course learner</span>
@@ -199,7 +200,7 @@ export function PUWays() {
       <div className="gutter grid grid-cols-1 gap-3 lg:grid-cols-12">
         <motion.div {...rise()} className="lg:col-span-8 lg:row-span-2">
           <Link href="/mentorship" className="group relative flex h-full min-h-[36rem] flex-col justify-end overflow-hidden rounded-3xl p-6 ring-1 ring-white/10 sm:p-9 lg:min-h-[32rem]">
-            <Image src="/images/sagar-office-team.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 66vw" quality={90} className="object-cover object-[32%_20%] transition-transform duration-[1.4s] group-hover:scale-105 lg:object-[40%_25%]" />
+            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office with his team at work behind him" fill sizes="(max-width: 1024px) 100vw, 66vw" quality={90} className="object-cover object-[32%_20%] transition-transform duration-[1.4s] group-hover:scale-105 lg:object-[40%_25%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black from-5% via-black/65 via-45% to-transparent to-75%" />
             <span className="relative font-serif text-xl italic text-[#ff9aa8]">You have turnover and a team</span>
             <span className="relative mt-1 font-display text-[clamp(3.4rem,6.6vw,6.4rem)] leading-[0.86] tracking-wide text-paper">6-Month Mentorship</span>

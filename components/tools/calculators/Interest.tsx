@@ -4,6 +4,7 @@ import { count, percent, rupees, showDate, type ToolLang } from "@/lib/tools/cor
 import { calculateInterest, checkInterest, type InterestValues } from "@/lib/tools/interest";
 import { Table } from "../Prose";
 import { Answer, Calculator, ChoiceField, DateField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: InterestValues = { principal: "50000", unit: "per100", rate: "2", from: "2026-01-10", to: "2026-12-23", type: "simple", rest: "monthly", count: "months", date1: "", paid1: "", date2: "", paid2: "", date3: "", paid3: "" };
 
@@ -81,7 +82,7 @@ export default function Interest({ lang = "en" }: { lang?: ToolLang }) {
           label={w.interest}
           value={r ? rupees(r.interest) : ""}
           note={r && w.note(count(r.days), count(r.months))}
-          share={r ? [w.share, `${w.given}: ${rupees(r.principal)}`, `${w.rate}: ${w.rateValue(count(r.per100), percent(r.yearly, 2))}`, w.span(day(r.from), day(r.to)), `${w.interest}: ${rupees(r.interest)}`, `${w.total}: ${rupees(r.total)}`, ...(r.paid ? [`${w.paid}: ${rupees(r.paid)}`, `${w.left}: ${rupees(r.left)}`] : []), `https://sagarbabar.com${w.path}`].join("\n") : ""}
+          share={r ? [w.share, `${w.given}: ${rupees(r.principal)}`, `${w.rate}: ${w.rateValue(count(r.per100), percent(r.yearly, 2))}`, w.span(day(r.from), day(r.to)), `${w.interest}: ${rupees(r.interest)}`, `${w.total}: ${rupees(r.total)}`, ...(r.paid ? [`${w.paid}: ${rupees(r.paid)}`, `${w.left}: ${rupees(r.left)}`] : []), `${SITE_URL}${w.path}`].join("\n") : ""}
         >
           {r && (
             <Rows

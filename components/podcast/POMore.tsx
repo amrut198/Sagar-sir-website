@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Mail, Play } from "lucide-react";
@@ -24,7 +25,7 @@ export function POSituations() {
           return (
             <article key={s.id} className="flex h-full flex-col overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10">
               <div className="relative aspect-video">
-                <Image src={thumb(s.id)} alt="" fill sizes="(max-width: 640px) 82vw, 27rem" quality={90} draggable={false} className="object-cover" />
+                <Image src={thumb(s.id)} alt={photoAlt(thumb(s.id))} fill sizes="(max-width: 640px) 82vw, 27rem" quality={90} draggable={false} className="object-cover" />
               </div>
               <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="font-display text-[clamp(1.9rem,2.5vw,2.5rem)] leading-[0.95] tracking-wide text-bone">{s.when}</h3>
@@ -89,7 +90,7 @@ export function POGuest() {
       <ul className="gutter grid gap-3 sm:grid-cols-3 lg:gap-4">
         {wanted.map((w, k) => (
           <motion.li key={w.id} {...rise(k * 0.08, 40)} className="relative h-[27rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 sm:h-[22rem] lg:h-[32rem]">
-            <Image src={`/images/podcast-guests/${w.id}.webp`} alt={byId(w.id)!.name} fill sizes="(max-width: 640px) 100vw, 33vw" quality={90} className="object-cover object-[50%_6%]" />
+            <Image src={`/images/podcast-guests/${w.id}.webp`} alt={photoAlt(`/images/podcast-guests/${w.id}.webp`)} fill sizes="(max-width: 640px) 100vw, 33vw" quality={90} className="object-cover object-[50%_6%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/60 via-25% to-transparent to-50%" />
             <p className="absolute inset-x-0 bottom-0 p-5 lg:p-6">
               <span className="block text-balance font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-[0.95] tracking-wide">{w.text}</span>

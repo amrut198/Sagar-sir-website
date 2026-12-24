@@ -3,6 +3,7 @@
 import { count, percent, rupees } from "@/lib/tools/core";
 import { calculateMeesho, checkMeesho, type MeeshoValues } from "@/lib/tools/meesho";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, SelectField, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: MeeshoValues = { registered: "yes", gstRate: "r5", price: "399", cost: "160", packing: "12", shipping: "65", returnFee: "150", rtoFee: "0", commission: "0", ads: "8", returns: "12", rto: "10", resale: "80", orders: "300", target: "50" };
 
@@ -43,7 +44,7 @@ export default function Meesho() {
           label={loss ? "Loss on each order you send" : "Real profit on each order you send"}
           value={r ? rupees(Math.abs(r.perOrder), 2) : ""}
           note={r && (loss ? `At this price you lose about ${rupees(-r.monthly)} a month on ${count(r.orders)} orders.` : `That is about ${rupees(r.monthly)} a month on ${count(r.orders)} orders, before rent, salaries and income tax.`)}
-          share={r ? `Meesho profit\nPrice: ${rupees(r.price)}\n${loss ? "Loss" : "Profit"} per order sent: ${rupees(Math.abs(r.perOrder), 2)}\n${loss ? "Loss" : "Profit"} in a month: ${rupees(Math.abs(r.monthly))}\nLowest price for ${rupees(r.target)} profit: ${safe}\nHighest customer returns before a loss: ${limit}\nhttps://sagarbabar.com/tools/meesho-profit-calculator` : ""}
+          share={r ? `Meesho profit\nPrice: ${rupees(r.price)}\n${loss ? "Loss" : "Profit"} per order sent: ${rupees(Math.abs(r.perOrder), 2)}\n${loss ? "Loss" : "Profit"} in a month: ${rupees(Math.abs(r.monthly))}\nLowest price for ${rupees(r.target)} profit: ${safe}\nHighest customer returns before a loss: ${limit}\n${SITE_URL}/tools/meesho-profit-calculator` : ""}
         >
           {r && (
             <>
@@ -57,7 +58,7 @@ export default function Meesho() {
                   { label: "Customer returns you can bear", value: limit, strong: true },
                 ]}
               />
-              <h3 className="mt-7 text-base font-semibold text-bone">What reaches your bank for one delivered order</h3>
+              <h2 className="mt-7 text-base font-semibold text-bone">What reaches your bank for one delivered order</h2>
               <Rows
                 rows={[
                   { label: "Your price", value: rupees(r.price, 2) },

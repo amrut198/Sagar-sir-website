@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { rupees } from "@/lib/tools/core";
 
 const slug = "interest-calculator";
-const description = "Vyaj calculator for 1, 2 or 3 rupees interest per ₹100 a month. Enter two dates and get simple or compound interest, with money paid back in between.";
-export const metadata = toolMetadata(slug, "Interest (Vyaj) Calculator: 2 Rupees Interest, Date to Date", description);
+const description = "Vyaj calculator for 1, 2 or 3 rupees interest per ₹100 a month. See the interest on ₹50,000, ₹1 lakh or any amount between two dates, simple or compound.";
+export const metadata = toolMetadata(slug, "Vyaj Calculator: 2 Rupees Interest Monthly, Date to Date", description);
 
 const RATES = [1, 1.5, 2, 3];
 const AMOUNTS = [10000, 50000, 100000];
@@ -27,7 +27,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="Interest Calculator: Monthly Rate per ₹100"
+      title="Vyaj Calculator: Monthly Interest per ₹100"
       description={description}
       intro="Somebody gave you money at “two rupees interest”? Enter the amount, the rate and two dates. You will see the interest, the total and how it compares with a yearly rate."
       calculator={<Interest />}

@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import PageDates from "@/components/seo/PageDates";
 import BackToTop from "@/components/layout/BackToTop";
 import { LanguageProvider } from "@/app/i18n";
-import { SHARE_IMAGE, SITE_URL } from "@/lib/site-config";
+import { HOME, OPEN_GRAPH, ROBOTS, SITE_URL, X_HANDLE } from "@/lib/site-config";
 import { themeInitScript } from "@/lib/theme";
 import "./site.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sagar Babar | Marathi Business Coach and Courses",
-  description:
-    "Learn to start and grow a business in simple Marathi with Sagar Babar. Courses from ₹499, six-month mentorship and a free WhatsApp community.",
-  openGraph: { images: [SHARE_IMAGE] },
-  twitter: { card: "summary_large_image" },
+  ...HOME,
+  robots: ROBOTS,
+  openGraph: { ...OPEN_GRAPH },
+  twitter: { card: "summary_large_image", ...(X_HANDLE && { site: X_HANDLE, creator: X_HANDLE }) },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <PageDates />
         <SmoothScroll />
         <LanguageProvider>
           <Header />

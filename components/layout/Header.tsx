@@ -270,7 +270,7 @@ export default function Header() {
             <Link href="/" aria-label="home" className="flex shrink-0 items-center">
               <Image
                 src="/images/logo-white-small.webp"
-                alt="Sagar Babar"
+                alt="Sagar Babar logo in the header, white"
                 width={868}
                 height={324}
                 priority
@@ -278,7 +278,7 @@ export default function Header() {
               />
               <Image
                 src="/images/logo-black-small.webp"
-                alt="Sagar Babar"
+                alt="Sagar Babar logo in the header, black"
                 width={868}
                 height={324}
                 priority

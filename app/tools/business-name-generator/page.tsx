@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { FEELINGS, TRADES, allNames } from "@/lib/tools/names";
 
 const slug = "business-name-generator";
-const description = "Get Marathi business name ideas for 18 trades, from kirana to coaching, with spelling and meaning. Add your family name, save a shortlist and check it.";
-export const metadata = toolMetadata(slug, "Marathi Business Name Generator: Shop Name Ideas", description);
+const description = "Marathi business names and shop names with meaning for 18 trades, from kirana to coaching. Add your family name, save a shortlist and check it. Free.";
+export const metadata = toolMetadata(slug, "Marathi Business Name Generator: Names With Meaning", description);
 
 const samples = TRADES.map((t, i) => {
   const picks = [0, 1, 2].map((n) => allNames({ trade: t.id, feeling: FEELINGS[(i + n * 2) % FEELINGS.length].id, own: "", place: "" })[n]);

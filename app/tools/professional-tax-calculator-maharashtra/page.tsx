@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { PT_CHECKED } from "@/lib/tools/professional-tax";
 
 const slug = "professional-tax-calculator-maharashtra";
-const description = "Calculate late payment interest and late fee on Maharashtra professional tax. For PTRC monthly, PTRC yearly and PTEC, with the new 2026 due dates.";
-export const metadata = toolMetadata(slug, "PTRC and PTEC Interest Calculator, Maharashtra", description);
+const description = "PTRC late payment interest calculator for Maharashtra. Work out interest and late fee for PTRC monthly, PTRC yearly and PTEC, with the 2026 due dates.";
+export const metadata = toolMetadata(slug, "PTRC Interest Calculator Maharashtra: Late Fee and PTEC", description);
 
 const faqs = [
   { q: "What is the interest on a late professional tax payment in Maharashtra?", a: "It is simple interest on the unpaid tax: 1.25% for the first month, 1.5% each for the second and third months, and 2% for every month after that. A part of a month counts as a full month." },
@@ -23,7 +23,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="Maharashtra Professional Tax Late Payment Calculator"
+      title="PTRC and PTEC Interest Calculator, Maharashtra"
       description={description}
       intro="Missed a PTRC or PTEC payment? Choose the month or year, enter the tax and the date you will pay. You will see the last date, the interest and the late return fee."
       calculator={<ProfessionalTax />}

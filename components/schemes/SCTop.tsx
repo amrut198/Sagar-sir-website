@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -46,7 +47,7 @@ export function SCHero() {
         {people.map((p, i) => (
           <motion.li key={p.name} initial={{ opacity: 0, y: reduced ? 0 : 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: reduced ? 0 : 0.15 + i * 0.09, ease: EASE }}>
             <a href="#status" className="group relative isolate flex h-60 flex-col justify-end overflow-hidden rounded-xl p-4 text-paper sm:h-72 sm:p-6 lg:h-full lg:min-h-[21rem] lg:rounded-2xl">
-              <Image src={p.img} alt={p.alt} fill preload={i < 2} sizes="(max-width: 1024px) 90vw, 50vw" quality={90} style={{ objectPosition: p.pos }} className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+              <Image src={p.img} alt={p.alt || photoAlt(p.img)} fill preload={i < 2} sizes="(max-width: 1024px) 90vw, 50vw" quality={90} style={{ objectPosition: p.pos }} className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-5% via-[#07070a]/70 via-40% to-transparent to-75%" />
               <span className="text-base font-semibold leading-snug">{p.who}</span>
               <span className="mt-1 font-display text-[clamp(1.9rem,3vw,2.9rem)] leading-[0.92] tracking-wide">{p.name}</span>

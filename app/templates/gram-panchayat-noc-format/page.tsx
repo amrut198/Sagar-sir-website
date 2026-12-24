@@ -4,8 +4,8 @@ import TemplatePage, { templateMetadata } from "@/components/templates/TemplateP
 import { Table } from "@/components/tools/Prose";
 
 const slug = "gram-panchayat-noc-format";
-const description = "Fill in a gram panchayat NOC format for your business in Marathi or English. Application, self-declaration and owner’s consent, in Word or PDF. Free.";
-export const metadata = templateMetadata(slug, "Gram Panchayat NOC Format in Marathi for Business", description);
+const description = "Gram panchayat NOC format in Marathi or English for a business. Fill in the na harkat application, self-declaration and owner’s consent. Free PDF or Word.";
+export const metadata = templateMetadata(slug, "Gram Panchayat NOC Format in Marathi: PDF and Word", description);
 
 const faqs = [
   { q: "Is a gram panchayat NOC compulsory for every village business?", a: "Not by one general rule. A 2015 circular of the state’s Rural Development Department says that the Village Panchayats Act has no such provision outside notified PESA areas. But another law, a bank, the electricity company or a scheme office may ask for it. Ask the office that wants the paper to show you the rule." },
@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Gram Panchayat NOC Format for a Business"
+      title="Gram Panchayat NOC Format in Marathi and English"
       description={description}
       intro="Starting a flour mill, a dairy or a small shop in your village? Fill in the details once. You get the application, a self-declaration and the owner’s consent, in Marathi or English."
       app={<PanchayatNocApp />}
@@ -33,7 +33,6 @@ export default function Page() {
         { label: "Rural Development Department circular, 11 December 2015, on NOCs for industrial and commercial use", href: "http://maharashtrahousingandbuildinglaws.com/government-circular-dt-11th-december-2015-department-of-rural-development-sub-issue-of-noc-by-village-panchayat-for-industrial-or-commercial-purposes/" },
         { label: "The Hitavada: report on the October 2020 circular and the appeal", href: "https://www.thehitavada.com/Encyc/2020/11/6/NOC-from-Gram-Panchayat-necessary-for-new-industries.html" },
         { label: "MahaEd: gram panchayat forms and the self-declaration in place of an NOC", href: "https://mahaed.com/grampanchayat-dakhale-arj-namune-pdf-word-in-marathi/" },
-        { label: "Valke gram panchayat, Ratnagiri: papers for certificates", href: "http://gpvalke.com/required-documents-for-government-certificates/" },
         { label: "Maharashtra Village Panchayats Act (India Code)", href: "https://www.indiacode.nic.in/bitstream/123456789/19645/1/village_panchayat.pdf" },
       ]}
       cta={{ lead: "The permission is one paper.", title: "Plan the rest too.", primary: { label: "Start Business 1.0 for ₹999", href: "/courses/business-1.0" }, secondary: { label: "Read about starting up", href: "/topics/startup" } }}

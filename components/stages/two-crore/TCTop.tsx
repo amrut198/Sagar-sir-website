@@ -23,7 +23,7 @@ export function TCHero() {
         </motion.span>
         <motion.div className="absolute inset-y-0 left-[26%] right-0 pt-4 lg:left-[24%] lg:pt-6" initial={{ y: reduced ? 0 : 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: EASE }}>
           <div className="relative size-full">
-            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
           </div>
         </motion.div>
       </div>
@@ -91,7 +91,7 @@ export function TCYears() {
           {col("Last year", "a", "₹6.4 lakh", false)}
           {col("This year", "b", "₹3 lakh", true)}
           <div className="relative min-h-[18rem] md:col-span-2 lg:col-span-1">
-            <Image src="/images/course-business-1.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[46%_22%]" />
+            <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit beside a tall window" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[46%_22%]" />
           </div>
         </div>
       </motion.div>

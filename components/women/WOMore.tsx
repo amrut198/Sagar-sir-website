@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -43,7 +44,7 @@ export function WOAdvance() {
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 1.4, delay: reduced ? 0 : 0.4, ease: EASE }}
           >
-            <Image src="/images/women/slice.webp" alt="" fill sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[60%_30%] lg:object-[50%_35%]" />
+            <Image src="/images/women/slice.webp" alt="A slice of layered chocolate cake with a cherry" fill sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[60%_30%] lg:object-[50%_35%]" />
           </motion.div>
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-10% via-[#07070a]/70 via-45% to-transparent" />
           <p className="font-serif text-2xl italic text-paper/90">Without an advance</p>
@@ -54,7 +55,7 @@ export function WOAdvance() {
         </div>
         <div className={`${half} lg:border-l-4 lg:border-paper`}>
           <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[238.1%]" style={{ filter: "saturate(1.45) brightness(1.15)" }}>
-            <Image src="/images/women/slice.webp" alt="" fill sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[60%_30%] lg:object-[50%_35%]" />
+            <Image src="/images/women/slice.webp" alt="A slice of layered chocolate cake with a cherry" fill sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className="object-cover object-[60%_30%] lg:object-[50%_35%]" />
           </div>
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-10% via-[#07070a]/70 via-45% to-transparent" />
           <p className="font-serif text-2xl italic text-[#d9b46a]">With a 50% advance</p>
@@ -108,7 +109,7 @@ export function WODay() {
       <ol className="gutter grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.15fr_2fr]">
         {day.map((d, k) => (
           <motion.li key={d.when} {...rise(k * 0.07, 40)} className={panel}>
-            <Image src={d.img} alt="" fill sizes="(max-width: 640px) 96vw, 50vw" style={{ objectPosition: d.pos }} className="-z-10 object-cover" />
+            <Image src={d.img} alt={photoAlt(d.img)} fill sizes="(max-width: 640px) 96vw, 50vw" style={{ objectPosition: d.pos }} className="-z-10 object-cover" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/60 to-transparent" />
             <p className="font-serif text-2xl italic text-[#d9b46a]">{d.when}</p>
             <h3 className="mt-1 font-display text-[2.3rem] leading-[0.9] tracking-wide lg:text-[clamp(2rem,2.7vw,2.8rem)]">{d.title}</h3>
@@ -123,7 +124,7 @@ export function WODay() {
           <p className="mt-2 text-base leading-snug">For tomorrow. Customers adjust quickly.</p>
         </motion.li>
         <motion.li {...rise(0.28, 40)} className={`${panel} sm:col-span-2 lg:col-span-1`}>
-          <Image src="/images/women/dinner.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-10 object-cover object-[45%_50%]" />
+          <Image src="/images/women/dinner.webp" alt="Rice, dal and vegetables served in brass bowls" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-10 object-cover object-[45%_50%]" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/45 to-transparent" />
           <h3 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.9] tracking-wide">Dinner is yours</h3>
           <p className="mt-2 text-base leading-snug text-paper/90">The phone can wait. The rule is already on your profile.</p>
@@ -145,7 +146,7 @@ export function WOStages() {
       <ol className="gutter grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1.1fr_1.2fr_1.35fr] lg:items-end lg:gap-4">
         {stages.map((s, k) => (
           <motion.li key={s.title} {...rise(k * 0.1, 60)} className="group relative isolate flex min-h-[22rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper lg:h-(--h) lg:min-h-0 lg:p-6" style={{ "--h": s.h } as CSSProperties}>
-            <Image src={s.img} alt="" fill sizes="(max-width: 640px) 100vw, 45vw" quality={90} style={{ objectPosition: s.pos }} className="-z-10 object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
+            <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 640px) 100vw, 45vw" quality={90} style={{ objectPosition: s.pos }} className="-z-10 object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
             <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black from-15% via-black/70 via-50% to-transparent" />
             <span aria-hidden className="absolute left-5 top-4 font-display text-5xl leading-none text-paper [text-shadow:0_2px_16px_rgba(0,0,0,0.7)]">{k + 1}</span>
             <h3 className="font-display text-[clamp(2.4rem,3.4vw,3.7rem)] leading-[0.9] tracking-wide">{s.title}</h3>
@@ -231,13 +232,13 @@ export function WOCourse() {
     <section aria-labelledby="course-title" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:items-center">
         <div className="relative h-[24rem] sm:h-[32rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[68%_30%] lg:object-[30%_25%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[68%_30%] lg:object-[30%_25%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-50% lg:bg-[linear-gradient(to_right,#07070a_8%,rgba(7,7,10,0.85)_40%,rgba(7,7,10,0)_68%)]" />
         </div>
         <motion.div {...rise(0, 40)} className="gutter relative pb-14 lg:max-w-[58%] lg:py-28">
           {vanita && (
             <figure className="flex items-center gap-4 sm:gap-6">
-              {vanita.avatar && <Image src={vanita.avatar} alt="" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover ring-2 ring-white/30 lg:size-24" />}
+              {vanita.avatar && <Image src={vanita.avatar} alt={photoAlt(vanita.avatar)} width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover ring-2 ring-white/30 lg:size-24" />}
               <div>
                 <blockquote className="font-serif text-[clamp(1.4rem,2.2vw,2.1rem)] italic leading-snug">&ldquo;It provided clear mentorship and direction for growing my business.&rdquo;</blockquote>
                 <figcaption className="mt-2 text-base text-paper/80">

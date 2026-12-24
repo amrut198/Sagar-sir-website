@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -65,7 +66,7 @@ export function PRHero() {
               >
                 <div className="absolute inset-0 -skew-x-[7deg] overflow-hidden bg-[#0b0a0d]">
                   <div className="absolute inset-y-0 left-1/2 h-full max-w-none" style={{ aspectRatio: w.ratio, transform: `translateX(-${w.face}%) skewX(7deg)` }}>
-                    <Image src={p.photo} alt="" fill {...(k === 0 ? { priority: true } : { loading: "eager" as const })} sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-50 grayscale"}`} />
+                    <Image src={p.photo} alt={photoAlt(p.photo)} fill {...(k === 0 ? { priority: true } : { loading: "eager" as const })} sizes="(max-width: 1024px) 108vw, 100vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-50 grayscale"}`} />
                   </div>
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/40 via-35% to-transparent" />
                   <span aria-hidden className={`absolute inset-x-0 bottom-0 h-1.5 origin-left bg-crimson transition-transform duration-700 ${on ? "scale-x-100" : "scale-x-0"}`} />
@@ -147,7 +148,7 @@ export function PRSplit() {
               {h.photo ? (
                 <>
                   <div className="absolute inset-x-0 top-0 h-72 lg:h-full">
-                    <Image src={h.photo} alt="" fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className={`object-cover object-[64%_30%] transition duration-700 lg:object-[43%_30%] ${on ? "lg:scale-105" : "lg:grayscale"}`} />
+                    <Image src={h.photo} alt={photoAlt(h.photo)} fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className={`object-cover object-[64%_30%] transition duration-700 lg:object-[43%_30%] ${on ? "lg:scale-105" : "lg:grayscale"}`} />
                   </div>
                   <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black from-50% to-transparent to-80% lg:bg-gradient-to-r lg:from-0% lg:via-black/75 lg:via-45% lg:to-100%" />
                 </>
@@ -211,7 +212,7 @@ export function PRPrograms() {
               <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.04]">
                 {big ? (
                   <>
-                    <Image src="/images/sagar-blazer.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 56vw" quality={90} className="-z-0 object-contain object-[100%_0%]" />
+                    <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill sizes="(max-width: 1024px) 100vw, 56vw" quality={90} className="-z-0 object-contain object-[100%_0%]" />
                     <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_70%_at_75%_30%,#6e0d1d,#09070a)]" />
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#09070a] via-[#09070a]/70 via-45% to-transparent" />
                   </>

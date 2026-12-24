@@ -4,8 +4,8 @@ import TemplatePage, { templateMetadata } from "@/components/templates/TemplateP
 import { Table } from "@/components/tools/Prose";
 
 const slug = "cmegp-project-report";
-const description = "CMEGP project report format for Maharashtra with the 2025 limits. Fill in your costs and sales, see the EMI, profit and DSCR, and download Word or Excel.";
-export const metadata = templateMetadata(slug, "CMEGP Project Report Format, Maharashtra: Word, Excel", description);
+const description = "CMEGP project report format for Maharashtra with the 2025 limits. Enter costs and sales, see EMI, profit and DSCR, and download PDF, Word or Excel. Free.";
+export const metadata = templateMetadata(slug, "CMEGP Project Report Format: PDF, Word and Excel", description);
 
 const faqs = [
   { q: "What should a CMEGP project report contain?", a: "The state MSME website asks for the business activity, the investment, the machinery, the expected income and expenses, and the jobs it will create. This format covers all of these and adds the loan repayment, DSCR and break-even, which a bank usually wants to see." },
@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="CMEGP Project Report Format for Maharashtra"
+      title="CMEGP Project Report Format: PDF, Word and Excel"
       description={description}
       intro="Planning a new unit in Maharashtra? Replace the sample with your own costs and sales. The report applies the CMEGP limits, works out the EMI and shows if the unit can repay it."
       app={<CmegpReportApp />}

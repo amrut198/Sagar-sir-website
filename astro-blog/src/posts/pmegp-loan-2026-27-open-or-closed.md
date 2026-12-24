@@ -86,7 +86,7 @@ These are the rules in the existing guidelines. They can change when a new appro
 
 Note one thing. The subsidy does not come into her hand. The bank keeps it in a deposit for **three years**. If the unit is still running after inspection, it is adjusted against the loan. The guidelines say that the bank charges no interest on that part of the loan, and the deposit earns none. So ask the bank to show you the EMI for all three years in writing. Many people do not know this when they sign.
 
-![The masala unit: ₹50,000 of her own, ₹9,50,000 from the bank, and a subsidy that is kept for three years](/blog-images/pmegp-loan-2026-27-open-or-closed/chart-2.webp)
+![PMEGP chart for a ₹10 lakh project: ₹50,000 own money, ₹9,50,000 bank finance, ₹3,50,000 subsidy](/blog-images/pmegp-loan-2026-27-open-or-closed/chart-2.webp "The masala unit: ₹50,000 of her own, ₹9,50,000 from the bank, and a subsidy that is kept for three years")
 
 ## Who can apply
 
@@ -124,7 +124,7 @@ Prepare these answers before you visit the branch:
 
 If you can answer all five without opening the file, you are ahead of most applicants. Our page on [starting a business](/topics/startup) explains how to test an idea with real customers before you borrow.
 
-![A bank wants to know who will buy what these machines make](/blog-images/pmegp-loan-2026-27-open-or-closed/photo-3.webp)
+![An old lathe in a small machine workshop](/blog-images/pmegp-loan-2026-27-open-or-closed/photo-3.webp "A bank wants to know who will buy what these machines make")
 
 ## What to do while you wait
 

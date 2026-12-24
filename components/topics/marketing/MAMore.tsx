@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -38,7 +39,7 @@ export function MAInstagram() {
         <motion.div {...rise(0.1, 50)} className="overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/15">
           <div className="flex items-center gap-5 p-5 sm:gap-7 sm:p-7">
             <span className="relative size-20 shrink-0 overflow-hidden rounded-full ring-2 ring-crimson-2 ring-offset-4 ring-offset-ink-2 sm:size-24">
-              <Image src="/images/women/thali.webp" alt="" fill sizes="200px" quality={90} className="object-cover object-[68%_50%]" />
+              <Image src="/images/women/thali.webp" alt="A thali with nine bowls and a basket of rotis" fill sizes="200px" quality={90} className="object-cover object-[68%_50%]" />
             </span>
             <div className="text-base leading-snug text-bone">
               <p className="text-lg font-bold">sunitas.kitchen</p>
@@ -50,7 +51,7 @@ export function MAInstagram() {
           <ul className="grid grid-cols-3 gap-0.5">
             {grid.map((g) => (
               <li key={g.t} className="relative aspect-[4/5] overflow-hidden">
-                <Image src={`/images/${g.img}.webp`} alt="" fill sizes="(max-width: 1024px) 60vw, 30vw" quality={90} style={{ objectPosition: g.pos }} className="object-cover" />
+                <Image src={`/images/${g.img}.webp`} alt={photoAlt(`/images/${g.img}.webp`)} fill sizes="(max-width: 1024px) 60vw, 30vw" quality={90} style={{ objectPosition: g.pos }} className="object-cover" />
                 <span aria-hidden className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#07070a]/90 to-transparent" />
                 <span className="absolute inset-x-0 bottom-0 p-2 text-sm font-semibold leading-tight text-paper sm:p-3.5">{g.t}</span>
               </li>
@@ -83,7 +84,7 @@ export function MACost() {
   return (
     <section aria-label="What each enquiry costs" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/gallery/reci-07.webp" alt="" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_60%]" />
+        <Image src="/images/gallery/reci-07.webp" alt="Students and teachers listening in a full hall at NMIET" fill sizes="(max-width: 1024px) 180vw, 100vw" quality={90} className="-z-20 object-cover object-[50%_60%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/85" />
         <div className="gutter py-14 lg:py-24">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
@@ -243,7 +244,7 @@ export function MABrand() {
           {same ? "Show the five looks again" : "Give it one look"}
         </button>
         <div className="relative isolate overflow-hidden rounded-2xl p-4 ring-1 ring-white/10 sm:p-8 lg:p-12">
-        <Image src="/images/women/dinner.webp" alt="" fill sizes="(max-width: 1024px) 166vw, 96vw" quality={90} className="-z-10 object-cover" />
+        <Image src="/images/women/dinner.webp" alt="Rice, dal and vegetables served in brass bowls" fill sizes="(max-width: 1024px) 166vw, 96vw" quality={90} className="-z-10 object-cover" />
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-12 lg:gap-6">
           {items.map((it, k) => (
             <li key={it.at} className={`relative flex flex-col items-center justify-center overflow-hidden p-5 text-center shadow-[0_26px_44px_-10px_rgba(0,0,0,0.9)] ring-1 ring-black/30 transition-colors duration-700 ${k === 0 || k === 4 ? "col-span-2" : ""} ${it.cls} ${same ? "bg-[#b30f22] text-paper" : mixed[k].box}`}>
@@ -279,7 +280,7 @@ export function MAShelf() {
   return (
     <section aria-label="Studying competitors" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/msme/racks.webp" alt="" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover object-[60%_40%]" />
+        <Image src="/images/msme/racks.webp" alt="Cartons stacked on high warehouse racks" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover object-[60%_40%]" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-[#07070a]/85 via-[#07070a]/60 to-[#07070a]/85" />
         <div className="gutter pt-14 lg:pt-24">
           <motion.div {...rise()} className="lg:flex lg:items-end lg:justify-between lg:gap-14">
@@ -369,7 +370,7 @@ export function MASkip() {
       <ul className="gutter grid gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
         {skips.map((s, k) => (
           <motion.li key={s.t} {...rise((k % 3) * 0.06, 30)} className={`relative isolate flex min-h-60 flex-col justify-between overflow-hidden rounded-xl bg-[#07070a] p-5 text-paper ring-1 ring-white/10 last:sm:col-span-2 lg:min-h-72 lg:p-6 ${s.s} ${k === 6 ? "lg:!col-span-6" : ""}`}>
-            <Image src={`/images/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 52vw" quality={90} className="-z-20 object-cover grayscale" />
+            <Image src={`/images/${s.img}.webp`} alt={photoAlt(`/images/${s.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 52vw" quality={90} className="-z-20 object-cover grayscale" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/60" />
             <h3 className="max-w-md text-lg font-semibold leading-[1.35]">{s.t}</h3>
             <span aria-hidden className="mt-6 flex items-end justify-between gap-4">

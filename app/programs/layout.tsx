@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { prFaqs } from "@/components/programs/data";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Business Coaching Program Options | Sagar Babar";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/programs") },
-  openGraph: { title, description, url: absoluteUrl("/programs"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/programs"),
+  openGraph: { title, description, url: absoluteUrl("/programs"), ...OPEN_GRAPH },
 };
 
 export default function ProgramsLayout({ children }: { children: ReactNode }) {

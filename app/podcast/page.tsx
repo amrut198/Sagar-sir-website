@@ -3,10 +3,9 @@ import Scene from "@/components/home/sections/Scene";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
 import { PODay, PONotes, POThemes } from "@/components/podcast/PORead";
-import { playlist, poFaqs } from "@/components/podcast/data";
+import { poFaqs } from "@/components/podcast/data";
 import { PodcastProvider, POHero, POLibrary, POListen } from "@/components/podcast/POTop";
 import { POFaq, POGuest, POSituations, POTeam } from "@/components/podcast/POMore";
-import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config";
 import { description } from "./meta";
 
 const sections = [
@@ -21,22 +20,10 @@ const sections = [
   { id: "questions", el: <POFaq /> },
 ];
 
-const seriesLd = {
-  "@context": "https://schema.org",
-  "@type": "PodcastSeries",
-  name: "Conversations That Matter with Sagar Babar",
-  description,
-  url: absoluteUrl("/podcast"),
-  inLanguage: "mr",
-  author: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME },
-  sameAs: playlist,
-};
-
 export default function PodcastPage() {
   return (
     <SeriesRoot className="flex-1 bg-ink text-bone">
       <PageJsonLd path="/podcast" name="Podcast" description={description} faqs={poFaqs} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(seriesLd).replace(/</g, "\\u003c") }} />
       <main>
         <PodcastProvider>
           <POHero />

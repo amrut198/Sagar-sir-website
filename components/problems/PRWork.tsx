@@ -13,6 +13,7 @@ import { checkRow, isEmpty, planFor, rank, type CostRow } from "@/lib/problems/p
 import type { Block } from "@/lib/templates/model";
 import { dateError, parseDate, rupees, showDate } from "@/lib/tools/core";
 import { useFlow, useToday } from "./Flow";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: CostRow[] = [
   { name: "Regular customers owe money", cost: "8000", control: "yes" },
@@ -137,7 +138,7 @@ export function PRPlan() {
     { t: "table", head: ["Date", "What I do", "Done"], rows: days.map((d) => [dates(d), `**${d.title}**\n${d.text}`, ""]), widths: [2, 7, 1] },
     { t: "head", text: "One line every evening" },
     { t: "table", head: ["Day", "What happened today"], rows: Array.from({ length: 9 }, (_, i) => [String(i + 4), ""]), widths: [1, 9] },
-    { t: "p", text: "Made on sagarbabar.com/problems", small: true },
+    { t: "p", text: `Made on ${SITE_URL.replace("https://", "")}/problems`, small: true },
   ];
   const word = async () => {
     try {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { bcFaqs, bcEnrolUrl } from "@/components/course-page/business-canvas";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Business Model Canvas Course in Marathi | ₹499";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/business-canvas") },
-  openGraph: { title, description, url: absoluteUrl("/courses/business-canvas"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/business-canvas"),
+  openGraph: { title, description, url: absoluteUrl("/courses/business-canvas"), ...OPEN_GRAPH },
 };
 
 export default function BusinessCanvasLayout({ children }: { children: ReactNode }) {

@@ -3,6 +3,7 @@
 import { percent, rupees } from "@/lib/tools/core";
 import { calculatePmegp, checkPmegp, type PmegpValues } from "@/lib/tools/pmegp";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: PmegpValues = { unit: "new", sector: "manufacturing", area: "rural", category: "general", region: "plain", cost: "1800000", rate: "11", years: "7" };
 
@@ -39,7 +40,7 @@ export default function Pmegp() {
           label="Subsidy, if your file is approved"
           value={r ? rupees(r.subsidy) : ""}
           note={r && `That is ${percent(r.subsidyRate)} of ${rupees(r.eligibleCost)}. The bank keeps it in a deposit for three years. It does not come into your hand.`}
-          share={r ? `PMEGP estimate\nProject cost: ${rupees(r.cost)}\nMy share: ${rupees(r.own)}\nBank finance: ${rupees(r.bank)}\nSubsidy, if approved: ${rupees(r.subsidy)}\nEMI: ${rupees(r.emi)} a month\nhttps://sagarbabar.com/tools/pmegp-subsidy-calculator` : ""}
+          share={r ? `PMEGP estimate\nProject cost: ${rupees(r.cost)}\nMy share: ${rupees(r.own)}\nBank finance: ${rupees(r.bank)}\nSubsidy, if approved: ${rupees(r.subsidy)}\nEMI: ${rupees(r.emi)} a month\n${SITE_URL}/tools/pmegp-subsidy-calculator` : ""}
         >
           {r && (
             <>

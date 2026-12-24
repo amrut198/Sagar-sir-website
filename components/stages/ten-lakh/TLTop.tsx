@@ -21,7 +21,7 @@ export function TLHero() {
         </motion.span>
         <motion.div className="absolute inset-y-0 left-0 right-[22%] pt-4 lg:right-[24%] lg:pt-6" initial={{ y: reduced ? 0 : 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: EASE }}>
           <div className="relative size-full">
-            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
           </div>
         </motion.div>
       </div>
@@ -67,7 +67,7 @@ export function TLTailor() {
           <p className="mt-3 text-base leading-relaxed text-mist">That was a good month. The machines ran till late, customers were happy, and there was always some cash in the drawer. So she thought the business was doing well. When vegetables were needed at home, the money came from the same drawer.</p>
         </motion.div>
         <motion.div {...rise(0.08, 40)} className="relative order-first aspect-[4/3] overflow-hidden rounded-2xl sm:aspect-[16/9] lg:order-none lg:aspect-[4/5]">
-          <Image src="/images/course-business-1.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 26rem" quality={90} className="object-cover object-[45%_22%]" />
+          <Image src="/images/course-business-1.webp" alt="Sagar Babar in a blue suit beside a tall window" fill sizes="(max-width: 1024px) 96vw, 26rem" quality={90} className="object-cover object-[45%_22%]" />
         </motion.div>
         <motion.div {...rise(0.16)} className="flex flex-col justify-end border-t border-crimson-2 pt-5 lg:pb-2">
           <p className="font-serif text-2xl italic text-crimson-2">What she found</p>

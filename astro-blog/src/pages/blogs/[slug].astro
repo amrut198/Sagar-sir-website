@@ -21,16 +21,16 @@ const related = [...others.filter((p) => p.category.slug === post.category.slug)
 const path = `/blogs/${post.slug}`;
 const url = absoluteUrl(path);
 const graph = [
-  { "@type": "BreadcrumbList", itemListElement: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }, { name: post.title, path }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })) },
-  { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.excerpt, image: { "@type": "ImageObject", url: absoluteUrl(post.image), width: 1200, height: 675, caption: post.title }, url, datePublished: post.iso, dateModified: post.iso, articleSection: post.category.title, inLanguage: "en-IN", mainEntityOfPage: url, author: { "@type": "Organization", name: post.author, url: SITE_URL }, publisher: { "@id": `${SITE_URL}/#person` } },
-  ...(faqs.length ? [{ "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
+  { "@type": "BreadcrumbList", "@id": `${absoluteUrl(path)}#breadcrumb`, itemListElement: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }, { name: post.title, path }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })) },
+  { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.excerpt, image: { "@id": `${url}#primaryimage` }, url, datePublished: post.iso, dateModified: post.iso, articleSection: post.category.title, inLanguage: "en-IN", mainEntityOfPage: { "@id": `${url}#webpage` }, author: { "@type": "Organization", name: post.author, url: SITE_URL }, publisher: { "@id": `${SITE_URL}/#organization` } },
+  ...(faqs.length ? [{ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
 ];
 ---
 <Layout path={path} title={post.seoTitle} description={post.excerpt} image={post.image} preload={post.thumb} preloadSet={post.thumbSet} preloadSizes="(max-width: 1024px) 80vw, 64rem" type="article" published={post.iso} section={post.category.title} graph={graph}>
   <main class="pb-20 pt-28 lg:pt-32">
     <article class="gutter mx-auto max-w-[84rem]">
       <div class="flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Breadcrumb" class="text-sm text-mist"><a href="/" class="hover:text-bone">Home</a> <span aria-hidden="true">/</span> <a href="/blogs" class="hover:text-bone">Blog</a> <span aria-hidden="true">/</span> <span class="text-bone">{post.category.title}</span></nav>
+        <nav aria-label="Breadcrumb" class="text-sm text-mist"><a href="/" class="inline-block py-1 hover:text-bone">Home</a> <span aria-hidden="true">/</span> <a href="/blogs" class="inline-block py-1 hover:text-bone">Blog</a> <span aria-hidden="true">/</span> <span class="text-bone">{post.category.title}</span></nav>
         <CopyPageMenu client:load slug={post.slug} title={post.title} url={url} />
       </div>
       <header class="mx-auto mt-9 max-w-5xl text-center">
@@ -39,7 +39,7 @@ const graph = [
         <p class="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-mist">{post.excerpt}</p>
         <p class="mx-auto mt-7 flex max-w-3xl items-center justify-center gap-3 border-y border-veil/15 py-4 text-base font-semibold text-bone"><span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-crimson text-xs font-bold text-white">SB</span> {post.author}</p>
       </header>
-      <img src={post.thumb} srcset={post.thumbSet} sizes="(max-width: 1024px) 80vw, 64rem" alt="" width="1200" height="675" fetchpriority="high" class="mx-auto mt-8 aspect-video w-full max-w-5xl rounded-2xl object-cover ring-1 ring-veil/10" />
+      <img src={post.thumb} srcset={post.thumbSet} sizes="(max-width: 1024px) 80vw, 64rem" alt={`Cover photo of the article: ${post.title}`} width="1200" height="675" fetchpriority="high" class="mx-auto mt-8 aspect-video w-full max-w-5xl rounded-2xl object-cover ring-1 ring-veil/10" />
 
       <div class="mt-10 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14 xl:gap-20">
         <div class="min-w-0 lg:max-w-[50rem]">
@@ -92,7 +92,7 @@ const graph = [
       <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {related.map((p) => (
           <li><a href={`/blogs/${p.slug}`} class="group flex h-full flex-col rounded-2xl border border-veil/15 bg-ink-2 p-4 transition-colors hover:border-veil/40 sm:p-5">
-            <img src={p.thumb} srcset={p.thumbSet} sizes="(max-width: 640px) 80vw, 24rem" alt="" width="1200" height="675" loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
+            <img src={p.thumb} srcset={p.thumbSet} sizes="(max-width: 640px) 80vw, 24rem" alt={`Cover photo of the article: ${p.title}`} width="1200" height="675" loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
             <span class="mt-5 block text-sm font-semibold text-crimson-2">{p.category.title}</span>
             <span class="mt-2 block text-lg font-semibold leading-snug text-bone group-hover:text-crimson-2">{p.title}</span>
             <span class="mt-2 line-clamp-3 text-base leading-relaxed text-mist">{p.excerpt}</span>

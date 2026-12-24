@@ -21,7 +21,7 @@ export function OPHero() {
       </motion.div>
       <motion.span aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-[62%] origin-top bg-crimson [clip-path:polygon(34%_0,34.7%_0,0.7%_100%,0_100%)] lg:block" initial={{ opacity: 0, scaleY: reduced ? 1 : 0 }} animate={{ opacity: 1, scaleY: 1 }} transition={{ duration: 1.1, delay: reduced ? 0 : 0.5, ease: EASE }} />
       <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[60%] lg:block">
-        <Image src="/images/topics/office-staff.webp" alt="" fill sizes="60vw" quality={90} className="object-cover object-[60%_50%]" />
+        <Image src="/images/topics/office-staff.webp" alt="Two young men working at their desks in an office" fill sizes="60vw" quality={90} className="object-cover object-[60%_50%]" />
         <span className="absolute inset-0 bg-gradient-to-r from-[#07070a] via-[#07070a]/88 to-[#07070a]/60" />
       </div>
       <div className="gutter relative flex h-full flex-col justify-center pb-12 pt-6 lg:w-[56%] lg:pb-6 lg:pt-24">
@@ -117,7 +117,7 @@ export function OPRing() {
             <motion.circle cx="50" cy="50" r="50" fill="none" stroke="#e5132b" strokeWidth="1" strokeLinecap="round" initial={{ pathLength: reduced ? 1 : 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 2.2, ease: "easeInOut" }} />
           </svg>
           <div className="absolute inset-[7%] overflow-hidden rounded-full">
-            <Image src="/images/sagar-about.webp" alt="" fill sizes="(max-width: 1024px) 80vw, 480px" quality={90} className="object-cover object-[50%_20%]" />
+            <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 80vw, 480px" quality={90} className="object-cover object-[50%_20%]" />
           </div>
           {dot.map((p, i) => (
             <span key={p} className={`absolute grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-crimson font-display text-3xl leading-none text-white ring-8 ring-ink ${p}`}>{i + 1}</span>

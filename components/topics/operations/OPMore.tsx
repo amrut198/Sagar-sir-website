@@ -204,7 +204,7 @@ export function OPDashboard() {
         </div>
         <div className="flex flex-col">
           <div className="relative h-72 sm:h-96 lg:h-auto lg:min-h-[24rem] lg:flex-1">
-            <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[50%_25%]" />
+            <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk with a laptop" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="object-cover object-[50%_25%]" />
           </div>
           <h3 className="mt-6 text-lg font-semibold text-bone">How to read this one</h3>
           <p className="mt-2 text-base leading-relaxed text-bone/85">Sales went up and the money received went down, so customers now owe ₹12,800 more than last week. Four orders were late, against one. The owner has two jobs for Monday: call the people who owe him, and find out what happened to those four orders.</p>

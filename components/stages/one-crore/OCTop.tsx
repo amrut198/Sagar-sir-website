@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -23,7 +24,7 @@ export function OCHero() {
         </motion.span>
         <motion.div className="absolute inset-y-0 left-0 right-[24%] pt-4 lg:right-[22%] lg:pt-6" initial={{ y: reduced ? 0 : 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: EASE }}>
           <div className="relative size-full">
-            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
           </div>
         </motion.div>
       </div>
@@ -140,7 +141,7 @@ export function OCEnquiry() {
                     <motion.span className="block overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}>
                       <span className="grid gap-5 pb-3 pt-5 md:grid-cols-[minmax(0,22rem)_1fr] md:gap-10">
                         <span className="relative block aspect-[16/10] overflow-hidden rounded-xl ring-1 ring-white/15">
-                          <Image src={s.img} alt="" fill sizes="(max-width: 768px) 100vw, 26rem" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
+                          <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 768px) 100vw, 26rem" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
                         </span>
                         <span className="block max-w-2xl">
                           <span className={`block text-base font-bold md:hidden ${s.mine ? "text-crimson-2" : "text-mist"}`}>{s.who}</span>

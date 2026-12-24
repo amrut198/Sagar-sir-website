@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -24,7 +25,7 @@ export function TNHero() {
         </motion.span>
         <motion.div className="absolute inset-y-0 left-[28%] right-0 pt-4 lg:left-[30%] lg:pt-6" initial={{ y: reduced ? 0 : 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 1.1, delay: 0.15, ease: EASE }}>
           <div className="relative size-full">
-            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
           </div>
         </motion.div>
       </div>
@@ -235,7 +236,7 @@ export function TNWeeks() {
                 <div className="overflow-hidden">
                   <div className="flex flex-col gap-6 pb-8 md:flex-row md:items-center md:gap-10">
                     <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl md:w-[24rem]">
-                      <Image src={w.img} alt="" fill sizes="(max-width: 768px) 100vw, 26rem" quality={90} style={{ objectPosition: w.pos }} className="object-cover" />
+                      <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 768px) 100vw, 26rem" quality={90} style={{ objectPosition: w.pos }} className="object-cover" />
                     </div>
                     <div className="max-w-2xl">
                       <p className="text-lg leading-relaxed text-bone sm:text-xl">{w.v}</p>

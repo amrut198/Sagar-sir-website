@@ -74,7 +74,7 @@ When you announce a price cut, you must show the new price and the **prior price
 
 Until now a seller might write "₹999, now ₹599, 40% off". Under the new rule the prior price is ₹649, because that was the lowest in 30 days. The honest discount is ₹50, or about 8%.
 
-![Four prices of the same kurti. The gold bar is the prior price that you must show](/blog-images/ecommerce-rules-january-2027-small-online-sellers/chart-1.webp)
+![Bar chart of one kurti’s price: ₹799, then ₹649 as the lowest, ₹999, and ₹599 in the sale](/blog-images/ecommerce-rules-january-2027-small-online-sellers/chart-1.webp "Four prices of the same kurti. The gold bar is the prior price that you must show")
 
 **What this means for you**
 
@@ -168,7 +168,7 @@ If you run your own website, some of them do apply to you. The yearly check is o
 
 One person can do this in about an hour a day.
 
-![Check your ten best sellers first, and the slow stock later](/blog-images/ecommerce-rules-january-2027-small-online-sellers/photo-3.webp)
+![Cartons of stock on high warehouse racks](/blog-images/ecommerce-rules-january-2027-small-online-sellers/photo-3.webp "Check your ten best sellers first, and the slow stock later")
 
 ## Is there anything good in this for small sellers?
 

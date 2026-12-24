@@ -5,6 +5,7 @@ import { percent, rupees } from "@/lib/tools/core";
 import { COSTS, ROWS, calculateShop, checkShop, shopSample, shownRows, type Row } from "@/lib/tools/shop-profit";
 import { Table } from "../Prose";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 export default function ShopProfit() {
   const form = useToolForm(shopSample, checkShop);
@@ -92,7 +93,7 @@ export default function ShopProfit() {
           note={r && (r.afterPay >= 0 ? `After your own pay of ${rupees(r.owner)}, the shop still has ${rupees(r.afterPay)}.` : `After your own pay of ${rupees(r.owner)}, the shop is short by ${rupees(-r.afterPay)}.`)}
           share={
             r
-              ? `Shop profit in a month\nSales: ${rupees(r.sales)}\nGross profit: ${rupees(r.gross)} (${percent(r.average)})\nCosts: ${rupees(r.costs)}\nProfit: ${rupees(r.net)}\nAfter own pay: ${rupees(r.afterPay)}${r.breakEvenDay === null ? "" : `\nSale needed a day to cover costs: ${rupees(r.breakEvenDay)}`}\nhttps://sagarbabar.com/tools/shop-profit-calculator`
+              ? `Shop profit in a month\nSales: ${rupees(r.sales)}\nGross profit: ${rupees(r.gross)} (${percent(r.average)})\nCosts: ${rupees(r.costs)}\nProfit: ${rupees(r.net)}\nAfter own pay: ${rupees(r.afterPay)}${r.breakEvenDay === null ? "" : `\nSale needed a day to cover costs: ${rupees(r.breakEvenDay)}`}\n${SITE_URL}/tools/shop-profit-calculator`
               : ""
           }
         >

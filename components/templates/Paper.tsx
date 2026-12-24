@@ -7,8 +7,8 @@ const lines = (list: string[] = []) => list.map((l, i) => <div key={i}>{rich(l) 
 
 function BlockView({ b }: { b: Block }) {
   switch (b.t) {
-    case "title": return <><h3>{b.text}</h3>{b.sub ? <p className="sub">{rich(b.sub)}</p> : <div className="gap" />}</>;
-    case "head": return <h4>{b.text}</h4>;
+    case "title": return <><p className="title">{b.text}</p>{b.sub ? <p className="sub">{rich(b.sub)}</p> : <div className="gap" />}</>;
+    case "head": return <p className="head">{b.text}</p>;
     case "p": return <p className={b.small ? "small" : undefined} style={{ textAlign: b.align }}>{rich(b.text)}</p>;
     case "pairs": return <table><colgroup><col style={{ width: "40%" }} /><col /></colgroup><tbody>{b.rows.map(([l, v], i) => <tr key={i}><th scope="row"><strong>{l}</strong></th><td>{rich(v)}</td></tr>)}</tbody></table>;
     case "sides": return <div className="sides"><div>{lines(b.left)}</div><div style={{ textAlign: b.rightAlign ? "right" : "left" }}>{lines(b.right)}</div></div>;

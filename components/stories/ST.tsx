@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -40,7 +41,7 @@ export function STHero() {
     <section aria-labelledby="stories-title" className="relative isolate overflow-hidden pt-16 lg:flex lg:min-h-[100svh] lg:items-end lg:pt-0">
       <div className="relative h-[21rem] overflow-hidden sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
         <motion.div className="absolute inset-0" initial={{ scale: reduced ? 1 : 1.12 }} animate={{ scale: 1 }} transition={{ duration: reduced ? 0 : 9, ease: [0.16, 1, 0.3, 1] }}>
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill priority sizes="(max-width: 1024px) 144vw, 130vw" quality={90} className="object-cover object-[68%_30%] lg:object-[14%_30%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill priority sizes="(max-width: 1024px) 144vw, 130vw" quality={90} className="object-cover object-[68%_30%] lg:object-[14%_30%]" />
         </motion.div>
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink to-transparent to-55% lg:bg-gradient-to-r lg:from-ink lg:via-ink/85 lg:via-38% lg:to-72%" />
         <div aria-hidden className="absolute inset-x-0 -bottom-1 hidden h-2/5 bg-gradient-to-t from-ink to-transparent lg:block" />
@@ -119,7 +120,7 @@ export function STLearners() {
                   </PosterBackdrop>
                   <div className="relative flex items-center gap-4">
                     {r.avatar ? (
-                      <Image src={r.avatar} alt="" width={96} height={96} quality={90} className="size-20 rounded-full object-cover ring-4 ring-white/20 lg:size-[clamp(4rem,11vh,6rem)]" />
+                      <Image src={r.avatar} alt={photoAlt(r.avatar)} width={96} height={96} quality={90} className="size-20 rounded-full object-cover ring-4 ring-white/20 lg:size-[clamp(4rem,11vh,6rem)]" />
                     ) : (
                       <span aria-hidden className="grid size-20 shrink-0 place-items-center rounded-full bg-black/40 font-display text-4xl text-paper ring-4 ring-white/20 lg:size-[clamp(4rem,11vh,6rem)]">
                         {initials(r.name)}

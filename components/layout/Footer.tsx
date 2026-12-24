@@ -43,8 +43,8 @@ export default function Footer() {
         <div className="grid gap-12 md:grid-cols-6">
           <div className="space-y-6 md:col-span-2">
             <Link href="/" aria-label="go home" className="block size-fit">
-              <Image src="/images/logo-white-small.webp" alt="Sagar Babar" width={868} height={324} className="h-16 w-auto light:hidden" />
-              <Image src="/images/logo-black-small.webp" alt="Sagar Babar" width={793} height={315} className="hidden h-16 w-auto light:block" />
+              <Image src="/images/logo-white-small.webp" alt="Sagar Babar logo in the footer, white" width={868} height={324} className="h-16 w-auto light:hidden" />
+              <Image src="/images/logo-black-small.webp" alt="Sagar Babar logo in the footer, black" width={793} height={315} className="hidden h-16 w-auto light:block" />
             </Link>
 
             <p className={`text-balance text-base ${MUTED}`}>
@@ -78,9 +78,9 @@ export default function Footer() {
               </div>
               <div className="pt-2">
                 <p className="mb-3 block font-heading text-lg font-normal text-white light:text-[#0a0a0a]">{t("Connect")}</p>
-                <div className="flex flex-wrap gap-3 text-sm">
+                <div className="-ml-2 flex flex-wrap gap-1 text-sm">
                   {socialLinks.map((s) => (
-                    <Link key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`block ${LINK}`}>
+                    <Link key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={`block p-2 ${LINK}`}>
                       <SocialIcon label={s.label} />
                     </Link>
                   ))}

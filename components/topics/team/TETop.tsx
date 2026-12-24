@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -149,7 +150,7 @@ export function TERole() {
         slides={role.map((r, i) => (
           <motion.article key={r.k} className="group relative aspect-[4/5] w-[84vw] shrink-0 overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] hover:ring-white/25 sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[46vw] xl:w-[42vw]" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px -10% 0px 0px" }} transition={{ duration: 0.9, ease: EASE }}>
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]">
-              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
+              <Image src={`/images/${r.img}.webp`} alt={photoAlt(`/images/${r.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
             </div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/65 via-35% to-black/20" />
             <span aria-hidden className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">

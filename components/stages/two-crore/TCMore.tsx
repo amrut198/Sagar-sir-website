@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -43,7 +44,7 @@ export function TCPlaces() {
                 </dl>
               </div>
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt={photoAlt(c.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-45%" />
                 <p className="absolute bottom-5 left-6 font-display text-[clamp(3rem,5vw,4.6rem)] leading-none tracking-wide text-paper">{c.fig}</p>
               </div>

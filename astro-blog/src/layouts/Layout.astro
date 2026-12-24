@@ -2,16 +2,17 @@
 // The site's own header, footer and theme around every blog page, plus the SEO tags.
 import "@blog/styles/blog.css";
 import { SiteFooter, SiteHeader } from "@blog/components/SiteChrome";
-import { SITE_NAME, SITE_URL, SOCIAL_PROFILES, absoluteUrl } from "@/lib/site-config";
+import { ORG, siteNodes } from "@/lib/schema/base";
+import { SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site-config";
 import { themeInitScript } from "@/lib/theme";
 
-type Props = { path: string; preload?: string; preloadSet?: string; preloadSizes?: string; title: string; description: string; image?: string; type?: "website" | "article"; published?: string; section?: string; graph: object[] };
-const { path, preload, preloadSet, preloadSizes, title, description, image = "/og-sagar-babar.jpg", type = "website", published, section, graph } = Astro.props;
+type Props = { path: string; preload?: string; preloadSet?: string; preloadSizes?: string; title: string; description: string; image?: string; type?: "website" | "article"; published?: string; modified?: string; section?: string; graph: object[] };
+const { path, preload, preloadSet, preloadSizes, title, description, image = "/og-sagar-babar.jpg", type = "website", published, modified = published, section, graph } = Astro.props;
 const url = absoluteUrl(path);
 const img = absoluteUrl(image);
-const person = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL, sameAs: Object.values(SOCIAL_PROFILES) };
-const website = { "@type": "WebSite", "@id": `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#person` } };
-const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [person, website, ...graph] }).replace(/</g, "\\u003c");
+const webpage = { "@type": type === "article" ? "WebPage" : ["WebPage", "CollectionPage"], "@id": `${url}#webpage`, url, name: title, description, inLanguage: "en-IN", isPartOf: { "@id": `${SITE_URL}/#website` }, publisher: ORG, primaryImageOfPage: { "@id": `${url}#primaryimage` }, breadcrumb: { "@id": `${url}#breadcrumb` }, ...(published && { datePublished: published, dateModified: modified }) };
+const primaryImage = { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: img, contentUrl: img, width: 1200, height: type === "article" ? 675 : 630, caption: title };
+const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [...siteNodes, webpage, primaryImage, ...graph] }).replace(/</g, "\\u003c");
 ---
 <!doctype html>
 <html lang="en" class="h-full antialiased">
@@ -22,15 +23,15 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [per
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
-    <link rel="alternate" hreflang="en-IN" href={url} />
+    <link rel="alternate" hreflang="en" href={url} />
     <link rel="alternate" hreflang="x-default" href={url} />
     <link rel="preload" href="/fonts/inter-1.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bebas-neue-1.woff2" as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" as="image" href={preload} imagesrcset={preloadSet} imagesizes={preloadSizes} fetchpriority="high" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} blog`} href="/rss.xml" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />
@@ -42,12 +43,15 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [per
     <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content="en_IN" />
     {published && <meta property="article:published_time" content={published} />}
-    {published && <meta property="article:modified_time" content={published} />}
+    {published && <meta property="article:modified_time" content={modified} />}
     {section && <meta property="article:section" content={section} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {X_HANDLE && <meta name="twitter:site" content={X_HANDLE} />}
+    {X_HANDLE && <meta name="twitter:creator" content={X_HANDLE} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={img} />
+    <meta name="twitter:image:alt" content={title} />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
   </head>
   <body class="flex min-h-full flex-col bg-background font-sans text-foreground">

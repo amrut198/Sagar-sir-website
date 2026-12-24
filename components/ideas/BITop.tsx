@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -74,7 +75,7 @@ export function BIHero() {
                   animate={{ x: `${side * 21}%`, rotate: side * 7, scale: front ? 1 : 0.9, opacity: front || side ? 1 : 0 }}
                   transition={{ duration: reduced ? 0 : 0.9, ease: EASE }}
                 >
-                  <Image src={d.img} alt="" fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
+                  <Image src={d.img} alt={photoAlt(d.img)} fill preload={i === 0} loading={i === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
                   <span aria-hidden className={`absolute inset-0 transition-opacity duration-700 ${front ? "bg-gradient-to-t from-[#07070a] from-12% via-[#07070a]/75 via-36% to-transparent to-62%" : "bg-[#07070a]/45"}`} />
                   <div className={`absolute inset-x-0 bottom-0 p-5 transition-opacity duration-500 sm:p-7 ${front ? "opacity-100" : "opacity-0"}`}>
                     <h2 className="font-display text-[clamp(2.6rem,4vw,3.6rem)] leading-[0.9] tracking-wide">{d.idea.k}</h2>
@@ -88,7 +89,7 @@ export function BIHero() {
           <div className="mt-7 flex items-center justify-center gap-2.5 lg:mt-8">
             {deck.map((d, i) => (
               <button key={d.k} type="button" aria-label={`Show ${d.k}`} aria-pressed={i === at} onClick={() => { setAt(i); setPlaying(false); }} className={`relative size-12 overflow-hidden rounded-lg ring-2 transition ${i === at ? "ring-crimson" : "opacity-60 ring-transparent hover:opacity-100"}`}>
-                <Image src={d.img} alt="" fill sizes="96px" style={{ objectPosition: d.pos }} className="object-cover" />
+                <Image src={d.img} alt={photoAlt(d.img)} fill sizes="96px" style={{ objectPosition: d.pos }} className="object-cover" />
               </button>
             ))}
             {!reduced && (
@@ -130,7 +131,7 @@ export function BIFit() {
                 <div className="overflow-hidden">
                   <div className="mb-7 grid overflow-hidden rounded-2xl ring-1 ring-veil/10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
                     <div className="relative isolate h-72 sm:h-96 lg:h-auto">
-                      <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
+                      <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
                       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 from-10% via-[#07070a]/60 via-32% to-transparent to-58%" />
                       <p className="absolute inset-x-5 bottom-5 text-lg font-semibold leading-snug text-paper sm:inset-x-6 sm:bottom-6">{s.note}</p>
                     </div>
@@ -166,7 +167,7 @@ export function BIWork() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[64%]">
-            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
+            <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-r lg:to-55%" />
           </div>
           <div className="px-6 pb-8 sm:px-9 lg:w-[52%] lg:py-12 lg:pl-12 lg:pr-0">

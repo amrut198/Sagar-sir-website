@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -36,7 +37,7 @@ export function MEHero() {
     <section aria-labelledby="media-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:h-[100svh] lg:min-h-[44rem]">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_50%_42%,rgba(229,19,43,0.42),rgba(110,13,29,0.18)_60%,transparent)]" />
       <motion.div {...fade(0.05, 50)} className="relative mx-auto mt-20 h-[21rem] w-full sm:h-[28rem] lg:absolute lg:inset-x-0 lg:bottom-0 lg:z-10 lg:mt-0 lg:h-[84%]">
-        <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
+        <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill preload sizes="(max-width: 1024px) 90vw, 50vw" quality={90} className="object-contain object-bottom" />
         <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#07070a] to-transparent lg:h-2/5" />
       </motion.div>
       <h1 id="media-title" className="gutter relative -mt-10 lg:absolute lg:inset-x-0 lg:top-[26%] lg:mt-0">
@@ -44,8 +45,8 @@ export function MEHero() {
           <motion.span {...slide(-60)}>Sagar</motion.span> <motion.span {...slide(60)}>Ba<span className="text-[#ff3d5a]">b</span>ar</motion.span>
         </span>
         <span className="mt-3 flex items-baseline justify-between gap-4 font-serif text-[clamp(1.3rem,2.3vw,2.2rem)] italic leading-tight lg:mt-4">
-          <span>Press and media</span>
-          <span className="text-right text-[#ff3d5a]">one b in the middle</span>
+          <span> Press and media</span>
+          <span data-note="one b in the middle" className="text-right text-[#ff3d5a] after:content-[attr(data-note)]" />
         </span>
       </h1>
       <motion.div {...fade(0.4)} className="gutter relative z-20 pb-10 pt-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:flex lg:items-end lg:justify-between lg:gap-12">
@@ -124,7 +125,7 @@ export function MEKit() {
         ))}
         {kitLogos.map((l, k) => (
           <a key={l.file} href={l.file} download className={`group relative h-[9rem] overflow-hidden rounded-2xl ring-1 lg:col-span-6 lg:h-[13rem] ${k ? "bg-white text-[#0b0a0d] ring-black/15" : "bg-black text-paper ring-white/15"}`}>
-            <Image src={l.file} alt="" fill sizes="(max-width: 1024px) 50vw, 30vw" className="object-contain p-8 pb-12 lg:p-12 lg:pb-14" />
+            <Image src={l.file} alt={photoAlt(l.file)} fill sizes="(max-width: 1024px) 50vw, 30vw" className="object-contain p-8 pb-12 lg:p-12 lg:pb-14" />
             <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3 text-sm font-semibold lg:p-5 lg:text-base">
               {l.name} <Download className="size-4" aria-hidden />
             </span>

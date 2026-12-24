@@ -5,7 +5,7 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 
 const slug = "meesho-profit-calculator";
 const description = "Free Meesho profit calculator for sellers. Enter your price, shipping, returns and GST to see the real profit per order and the lowest price that is safe.";
-export const metadata = toolMetadata(slug, "Meesho Profit Calculator: Returns, GST, Safe Price", description);
+export const metadata = toolMetadata(slug, "Meesho Profit Calculator for Sellers (Free, Online)", description);
 
 const faqs = [
   { q: "How much commission does Meesho take?", a: "Meesho’s own pricing page says 0% commission in all categories. Shipping, return charges, ads and GST on these charges still reduce your money. If your payment report shows a commission, type that percentage in the calculator." },
@@ -23,7 +23,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="Meesho Profit Calculator"
+      title="Meesho Profit Calculator for Sellers"
       description={description}
       intro="Orders are coming, but is money left? Enter your price, costs and returns. You will see the real profit on each order you send, and the lowest price that is safe for you."
       calculator={<Meesho />}

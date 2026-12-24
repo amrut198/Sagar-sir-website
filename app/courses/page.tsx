@@ -1,4 +1,5 @@
 import SeriesRoot from "@/components/home/SeriesRoot";
+import PageJsonLd from "@/components/seo/PageJsonLd";
 import CoursesIntro from "@/components/courses/CoursesIntro";
 import WhoTeaches from "@/components/courses/WhoTeaches";
 import CourseList from "@/components/courses/CourseList";
@@ -17,6 +18,14 @@ import { courseFaqs } from "@/components/courses/data";
 export default function CoursesPage() {
   return (
     <SeriesRoot className="flex-1 bg-ink text-bone">
+      <PageJsonLd
+        type="CollectionPage"
+        path="/courses"
+        name="Courses"
+        description="Pick a practical business course in simple Marathi: start a business, plan it on one page, get customers, grow on LinkedIn. From ₹499. By Sagar Babar."
+        list={["/courses/business-1.0", "/courses/sales-marketing", "/courses/business-canvas", "/courses/linkedin-growth", "/courses/ultimate-business-bundle"]}
+        faqs={courseFaqs}
+      />
       <main>
         <CoursesIntro />
         <WhoTeaches />

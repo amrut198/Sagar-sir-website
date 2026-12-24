@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { smFaqs, smEnrolUrl } from "@/components/course-page/sales-marketing";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Sales & Marketing Course in Marathi | Sagar Babar";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/sales-marketing") },
-  openGraph: { title, description, url: absoluteUrl("/courses/sales-marketing"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/sales-marketing"),
+  openGraph: { title, description, url: absoluteUrl("/courses/sales-marketing"), ...OPEN_GRAPH },
 };
 
 export default function SalesMarketingLayout({ children }: { children: ReactNode }) {

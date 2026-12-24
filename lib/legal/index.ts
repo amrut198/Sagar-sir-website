@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import type { LegalDoc } from "./types";
 import { privacy } from "./privacy-policy";
 import { terms } from "./terms-conditions";
@@ -14,7 +14,7 @@ export function legalMetadata(doc: LegalDoc): Metadata {
   return {
     title: doc.seoTitle,
     description: doc.description,
-    alternates: { canonical: url },
-    openGraph: { title: doc.seoTitle, description: doc.description, url, type: "article" },
+    alternates: alternatesFor(`/${doc.slug}`),
+    openGraph: { ...OPEN_GRAPH, title: doc.seoTitle, description: doc.description, url, type: "article" },
   };
 }

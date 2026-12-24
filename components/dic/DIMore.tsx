@@ -135,7 +135,7 @@ export function DIMyths() {
       <SectionHeading kicker="What you will hear at the tea stall" title="Four Sentences Not to Believe" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <motion.div {...rise(0, 40)} className="relative min-h-[22rem] overflow-hidden rounded-2xl sm:min-h-[28rem]">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 151vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 151vw, 100vw" quality={90} className="object-cover object-[62%_25%]" />
         </motion.div>
         <ul>
           {myths.map((m) => (

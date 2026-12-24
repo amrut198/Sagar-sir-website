@@ -3,6 +3,7 @@
 import { count, rupees } from "@/lib/tools/core";
 import { businesses, calculateFssai, checkFssai, type Business, type FssaiValues } from "@/lib/tools/fssai";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, SelectField, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: FssaiValues = { business: "home", turnover: "600000", premises: "1", states: "one", years: "5" };
 const options = (Object.keys(businesses) as Business[]).map((value) => ({ value, label: businesses[value].label }));
@@ -31,7 +32,7 @@ export default function Fssai() {
           label="You need"
           value={r?.name ?? ""}
           note={r?.reason}
-          share={r ? `FSSAI for: ${title}\nYou need: ${r.name}\nGovernment fee: ${rupees(r.yearly)} a year\nFor ${count(r.years)} ${r.years === 1 ? "year" : "years"}: ${rupees(r.total)}\nhttps://sagarbabar.com/tools/fssai-fee-calculator` : ""}
+          share={r ? `FSSAI for: ${title}\nYou need: ${r.name}\nGovernment fee: ${rupees(r.yearly)} a year\nFor ${count(r.years)} ${r.years === 1 ? "year" : "years"}: ${rupees(r.total)}\n${SITE_URL}/tools/fssai-fee-calculator` : ""}
         >
           {r && (
             <>

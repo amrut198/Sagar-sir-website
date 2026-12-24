@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -83,7 +84,7 @@ export function MEStories() {
           <article key={s.title} className="relative isolate flex h-[34rem] flex-col justify-end overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 lg:h-[36rem]">
             <PosterBackdrop palette={s.palette} />
             <div className="absolute inset-x-0 top-0 h-[60%] [mask-image:linear-gradient(to_bottom,black_55%,transparent)]">
-              <Image src={s.img} alt="" fill sizes="(max-width: 640px) 115vw, 50rem" quality={90} draggable={false} style={{ objectPosition: s.pos }} className="object-cover" />
+              <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 640px) 115vw, 50rem" quality={90} draggable={false} style={{ objectPosition: s.pos }} className="object-cover" />
             </div>
             <div className="relative p-5 sm:p-6">
               <p className="inline-block rounded-full px-3 py-1 text-sm font-bold text-[#0b0a0d]" style={{ background: s.palette.accent }}>

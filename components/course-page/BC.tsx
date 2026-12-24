@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -281,7 +282,7 @@ export function BCTeacher() {
         >
           <Image
             src="/images/sagar-blazer.webp"
-            alt="Sagar Babar"
+            alt="Sagar Babar in a navy blazer and white shirt"
             fill
             sizes="(max-width: 1024px) 100vw, 40vw"
             quality={90}
@@ -665,7 +666,7 @@ export function BCMoments() {
             <figcaption className="mt-6 flex items-center gap-3">
               <Image
                 src={bcQuote.avatar}
-                alt=""
+                alt={photoAlt(bcQuote.avatar)}
                 width={48}
                 height={48}
                 className="size-12 rounded-full object-cover ring-2 ring-white/20"

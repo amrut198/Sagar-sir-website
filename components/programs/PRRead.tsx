@@ -18,7 +18,7 @@ export function PRWorkshop() {
           </div>
           <div className="absolute inset-0 overflow-hidden rounded-2xl [clip-path:polygon(57%_0,100%_0,100%_100%,45%_100%)]">
             <div className="absolute inset-y-0 right-0 w-[56%]">
-              <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 80vw, 56vw" quality={90} className="object-cover object-[50%_25%]" />
+              <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk with a laptop" fill sizes="(max-width: 1024px) 80vw, 56vw" quality={90} className="object-cover object-[50%_25%]" />
             </div>
           </div>
         </motion.div>

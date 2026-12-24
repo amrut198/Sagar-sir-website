@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -33,7 +34,7 @@ export function MAHero() {
     <section aria-labelledby="ma-title" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07070a] text-paper">
       <div className="absolute inset-0 -z-10">
         {searches.map((x, k) => (
-          <Image key={x.q} src={x.img} alt="" fill preload={k === 0} loading={k === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 158vw, 105vw" quality={90} style={{ objectPosition: x.pos }} className={`object-cover transition duration-1000 ease-out ${k === shown ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
+          <Image key={x.q} src={x.img} alt={photoAlt(x.img)} fill preload={k === 0} loading={k === 0 ? undefined : "eager"} sizes="(max-width: 1024px) 158vw, 105vw" quality={90} style={{ objectPosition: x.pos }} className={`object-cover transition duration-1000 ease-out ${k === shown ? "scale-100 opacity-100" : "scale-105 opacity-0"}`} />
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/35 via-55% to-[#07070a]/45" />
         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#07070a] to-transparent" />
@@ -73,7 +74,7 @@ export function MAFocus() {
       <SectionHeading kicker="Before any marketing" title="Who Is It For?" aside={<p className="max-w-lg text-base leading-relaxed text-mist">When a small business speaks to everyone, nobody remembers it. Read these two lines the way a busy mother would, on her phone, at a signal.</p>} />
       <div className="gutter grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <motion.div {...rise(0, 40)} className="relative isolate flex min-h-80 items-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[34rem] lg:p-9">
-          <Image src="/images/women/cake.webp" alt="" fill sizes="(max-width: 1024px) 60vw, 30vw" quality={75} className="-z-10 scale-110 object-cover object-[50%_60%] blur-[14px]" />
+          <Image src="/images/women/cake.webp" alt="A chocolate cake with cherries on a white plate" fill sizes="(max-width: 1024px) 60vw, 30vw" quality={75} className="-z-10 scale-110 object-cover object-[50%_60%] blur-[14px]" />
           <p className="font-display text-[clamp(2.4rem,4vw,4rem)] leading-[0.95] tracking-wide [text-shadow:0_0_9px_rgba(244,241,236,0.9)] [-webkit-text-fill-color:rgba(244,241,236,0.35)]">Best cakes at the best price</p>
         </motion.div>
         <motion.div {...rise(0.1, 40)} className="relative isolate flex min-h-[26rem] items-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 lg:min-h-[34rem] lg:p-9">
@@ -140,7 +141,7 @@ export function MAListing() {
           <div className="relative grid h-56 grid-cols-3 grid-rows-2 gap-1">
             {[["thali", "col-span-2 row-span-2", "68% 50%"], ["spice-box", "", "50% 50%"], ["dinner", "", "50% 50%"]].map(([i, c, p]) => (
               <span key={i} className={`relative ${c}`}>
-                <Image src={`/images/women/${i}.webp`} alt="" fill sizes="340px" quality={90} style={{ objectPosition: p }} className="object-cover" />
+                <Image src={`/images/women/${i}.webp`} alt={photoAlt(`/images/women/${i}.webp`)} fill sizes="340px" quality={90} style={{ objectPosition: p }} className="object-cover" />
               </span>
             ))}
             {dot(4, "absolute left-3 top-3")}
@@ -233,7 +234,7 @@ export function MAWhatsApp() {
           <motion.li key={s.t} {...rise(k * 0.08, 40)} className={s.w}>
             <div className="overflow-hidden bg-blaze-deep p-2 text-white" style={bubble}>
               <div className={`relative overflow-hidden rounded-[1.1rem] ${k === 0 ? "h-60 lg:h-96" : k === 1 ? "h-56 lg:h-72" : "h-56 lg:h-80"}`}>
-                <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
+                <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
               </div>
               <p className="px-3 pb-2 pt-3 text-lg font-semibold leading-snug">{s.t}</p>
               <p className="px-3 pb-2 text-right text-sm text-white/85">{s.at}</p>

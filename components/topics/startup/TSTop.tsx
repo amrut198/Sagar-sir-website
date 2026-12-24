@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -96,7 +97,7 @@ export function TSIdeas() {
           return (
             <motion.li key={d.name} {...rise(0, 30)}>
               <div className="relative aspect-[5/4] overflow-hidden rounded-2xl bg-[#07070a] ring-1 ring-white/10">
-                <Image src={d.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
+                <Image src={d.img} alt={photoAlt(d.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: d.pos }} className="object-cover" />
                 <div aria-hidden className="absolute inset-0 grid grid-cols-5 grid-rows-4 gap-[3px]">
                   {d.s.flatMap((n, row) =>
                     Array.from({ length: 5 }, (_, col) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -29,7 +30,7 @@ const numbers = [
 export function SENumbers() {
   const slides: ReactNode[] = numbers.map((x) => (
     <article key={x.k} className="relative isolate flex h-[27rem] w-[80vw] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 sm:w-[24rem] sm:p-8 lg:h-[min(32rem,68vh)] lg:w-[26rem]">
-      <Image src={x.img} alt="" fill sizes="(max-width: 1024px) 115vw, 58rem" quality={90} style={{ objectPosition: x.pos }} className="pointer-events-none -z-20 object-cover" />
+      <Image src={x.img} alt={photoAlt(x.img)} fill sizes="(max-width: 1024px) 115vw, 58rem" quality={90} style={{ objectPosition: x.pos }} className="pointer-events-none -z-20 object-cover" />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-26% via-[#07070a]/75 via-50% to-transparent to-72%" />
       <h3 className="font-display text-[clamp(2.4rem,3.2vw,3rem)] leading-[0.92] tracking-wide">{x.k}</h3>
       <ol className="mt-3">
@@ -63,7 +64,7 @@ export function SECash() {
           <li key={c.k} className="lg:sticky" style={{ top: `${6 + i * 1.1}rem` }}>
             <motion.article {...rise(0, 40)} className="grid overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:min-h-[27rem] lg:grid-cols-2">
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt={photoAlt(c.img)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 to-transparent to-65%" />
                 <p className="absolute inset-x-6 bottom-5 text-paper sm:inset-x-9 sm:bottom-7"><span className="block font-display text-[clamp(2.8rem,4.6vw,4.4rem)] leading-[0.92] tracking-wide">{c.fig}</span><span className="mt-1 block text-lg">{c.figK}</span></p>
               </div>

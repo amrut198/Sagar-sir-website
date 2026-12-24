@@ -23,7 +23,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="Kirana and Shop Profit Calculator"
+      title="Kirana Shop Profit Margin Calculator"
       description={description}
       intro="The drawer is full at night, but how much of it is yours? Enter your sales, margins and costs for one month. You will see your profit, your average margin and the sale you need every day."
       calculator={<ShopProfit />}

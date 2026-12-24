@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Salary Slip Format in Marathi and English"
+      title="Salary Slip Format in Excel, Word and PDF"
       description={description}
       intro="Enter the monthly pay and the days worked. The slip works out the pay for this month, the deductions and the amount in hand."
       app={<SalarySlipApp />}

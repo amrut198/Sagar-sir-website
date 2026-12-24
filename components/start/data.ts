@@ -11,10 +11,10 @@ export const situations = [
 ] as const;
 
 export const shFaqs: Faq[] = [
-  { q: "Nobody at home has done business before. Will I follow this?", a: "Yes. These pages assume that you are hearing words like margin and working capital for the first time, and explain them with small sums from everyday businesses." },
+  { q: "Nobody at home has done business before. Will I follow this?", a: "Yes. These pages assume that you are hearing words like margin and working capital for the first time, and explain them with small sums from everyday businesses.", link: { label: "Look up 60 business words", href: "/glossary" } },
   { q: "Is everything in Marathi?", a: "The courses are in Marathi, with worksheets in Marathi and English. The podcast is in Marathi. Many pages on this site are in English for now, and Marathi versions are being added." },
   { q: "How do I start if I have no idea yet?", a: "Begin with the first situation on this page. Shortlist three ideas, do the money check on each one, and talk to ten possible buyers before you spend anything." },
-  { q: "Every idea looks risky. Which business should I choose?", a: "Match each idea to your skills, your contacts and the money you can afford to lose. Test first the one that passes the money check and gets real interest from buyers." },
+  { q: "Every idea looks risky. Which business should I choose?", a: "Match each idea to your skills, your contacts and the money you can afford to lose. Test first the one that passes the money check and gets real interest from buyers.", link: { label: "See the money side of 24 trades", href: "/sectors" } },
   { q: "My business does not fit any situation exactly. What do I do?", a: "Pick the one closest to your yearly turnover, because turnover decides most of your priorities. If you do all the work yourself, read the situation before it as well." },
   { q: "Do I need to register a company before starting?", a: "For most first businesses, no. A proprietorship with Udyam registration, which is free, is usually enough to begin. Some businesses, such as food, need their own licence.", link: { label: "See which registrations you need", href: "/topics/startup#registrations" } },
   { q: "Which government scheme should I apply for?", a: "That depends on your business type, age, category and location. CMEGP, PMEGP and Mudra are the ones most first-time owners look at. Rules change, so confirm them on the official portal before you apply.", link: { label: "Check your CMEGP subsidy", href: "/tools/cmegp-subsidy-calculator" } },

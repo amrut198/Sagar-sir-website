@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -28,7 +29,7 @@ export function BICost() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="grid overflow-hidden rounded-2xl lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)]">
           <div className="relative min-h-[20rem] sm:min-h-[26rem]">
-            <Image src="/images/course-canvas.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[50%_20%]" />
+            <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk with a laptop" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[50%_20%]" />
           </div>
           <div className="bg-paper p-6 text-[#0b0a0d] sm:p-10 lg:p-12">
             <h3 className="font-serif text-[clamp(1.9rem,3vw,2.6rem)] italic leading-[1.1]">A small masala unit at home, in Sangli</h3>
@@ -122,7 +123,7 @@ export function BIFlags() {
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div>
           <motion.div {...rise(0, 40)} className="relative h-[22rem] overflow-hidden rounded-2xl sm:h-[28rem] lg:sticky lg:top-28 lg:h-[32rem]">
-            <Image src="/images/sagar-about.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[45%_25%]" />
+            <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[45%_25%]" />
           </motion.div>
         </div>
         <ul>
@@ -155,7 +156,7 @@ export function BILives() {
           <li key={c.k} className="lg:sticky" style={{ top: `${6 + i * 1.1}rem` }}>
             <motion.article {...rise(0, 40)} className="grid overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:min-h-[27rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt={photoAlt(c.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 to-transparent to-55%" />
                 <p className="absolute inset-x-6 bottom-5 text-paper"><span className="block font-display text-[clamp(3rem,5vw,4.2rem)] leading-none tracking-wide">{c.fig}</span><span className="block text-base">{c.figK}</span></p>
               </div>

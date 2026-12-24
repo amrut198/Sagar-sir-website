@@ -1,3 +1,4 @@
+import { photoAlt } from "@/lib/photo-alt";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Course, Palette } from "./data";
@@ -30,7 +31,7 @@ export function CourseArt({ course, className = "", sizes = "(max-width: 1024px)
     <PosterBackdrop palette={course.palette} className={className}>
       {course.image ? (
         <>
-          <Image src={course.image.src} alt="" fill sizes={sizes} quality={90} className="object-cover opacity-90" style={{ objectPosition: course.image.position ?? "50% 50%" }} />
+          <Image src={course.image.src} alt={`${course.title} course cover: ${photoAlt(course.image.src)}`} fill sizes={sizes} quality={90} className="object-cover opacity-90" style={{ objectPosition: course.image.position ?? "50% 50%" }} />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-transparent" />
         </>
       ) : (

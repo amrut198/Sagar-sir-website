@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { PMEGP_CHECKED } from "@/lib/tools/pmegp";
 
 const slug = "pmegp-subsidy-calculator";
-const description = "PMEGP subsidy calculator for a new unit or a second loan. See your own share, the bank loan, the subsidy, the EMI and what is left to repay after three years.";
-export const metadata = toolMetadata(slug, "PMEGP Subsidy Calculator 2026: Loan, EMI and Own Share", description);
+const description = "PMEGP loan subsidy calculator for a new unit or a second loan. See the subsidy amount, bank loan, EMI, your own share and what is left after three years.";
+export const metadata = toolMetadata(slug, "PMEGP Loan Subsidy Calculator 2026-27: EMI, Own Share", description);
 
 const faqs = [
   { q: "How much subsidy can I get under PMEGP?", a: "For a new unit, 15% in a city and 25% in a village for the general category. For special categories it is 25% in a city and 35% in a village. The subsidy is counted on a project cost of up to ₹50 lakh in manufacturing and ₹20 lakh in service." },
@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="PMEGP Subsidy and Loan Calculator"
+      title="PMEGP Loan Subsidy Calculator 2026-27"
       description={description}
       intro="Enter the project cost and a few details about you. You will see the subsidy, your own share and the EMI, and how much of the loan is left after the three-year deposit."
       calculator={<Pmegp />}

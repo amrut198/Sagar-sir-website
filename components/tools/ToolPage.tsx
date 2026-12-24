@@ -5,7 +5,7 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Faq from "@/components/home/sections/Faq";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta, { type ClosingCtaProps } from "@/components/shared/ClosingCta";
-import { SHARE_IMAGE, SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, SITE_NAME, SITE_URL, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import CourseRail from "./CourseRail";
 import LanguageSync from "./LanguageSync";
 import Prose from "./Prose";
@@ -17,8 +17,7 @@ export const toolPath = (slug: string, lang: Lang = "en") => (lang === "mr" ? `/
 
 export function toolMetadata(slug: string, title: string, description: string, lang: Lang = "en"): Metadata {
   const url = absoluteUrl(toolPath(slug, lang));
-  const both = toolBySlug(slug).mr && { "en-IN": absoluteUrl(toolPath(slug)), "mr-IN": absoluteUrl(toolPath(slug, "mr")), "x-default": absoluteUrl(toolPath(slug)) };
-  return { title, description, alternates: { canonical: url, ...(both && { languages: both }) }, openGraph: { title, description, url, images: [SHARE_IMAGE] } };
+  return { title, description, alternates: alternatesFor(toolPath(slug, lang), toolBySlug(slug).mr && toolPath(slug, "mr"), toolPath(slug)), openGraph: { title, description, url, ...OPEN_GRAPH, ...(lang === "mr" && { locale: "mr_IN" }) } };
 }
 
 type Props = {
@@ -70,7 +69,7 @@ export default function ToolPage({ slug, title, description, intro, calculator, 
       {tool.mr && <LanguageSync page={lang} other={toolPath(slug, lang === "mr" ? "en" : "mr")} />}
       <main lang={lang === "mr" ? "mr" : undefined}>
         <div className="gutter mx-auto max-w-[90rem] pt-28 lg:pt-32">
-          <nav aria-label="Breadcrumb" className="text-sm text-mist"><Link href="/" className="hover:text-bone">{w.home}</Link> / <Link href="/tools" className="hover:text-bone">{w.tools}</Link></nav>
+          <nav aria-label="Breadcrumb" className="text-sm text-mist"><Link href="/" className="inline-block py-1 hover:text-bone">{w.home}</Link> / <Link href="/tools" className="inline-block py-1 hover:text-bone">{w.tools}</Link></nav>
           <h1 className="tool-title mt-5 max-w-4xl font-display text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.92] tracking-wide text-bone">{title}</h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-mist">{intro}</p>
           <p className="mt-2 text-sm text-mist">

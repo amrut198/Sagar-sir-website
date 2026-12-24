@@ -163,7 +163,7 @@ export function IDCourses() {
           </motion.div>
         </div>
         <motion.figure {...rise()} className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <Image src="/images/avatar-datta.webp" alt="" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
+          <Image src="/images/avatar-datta.webp" alt="Datta Dhige, organic vegetable seller and course learner" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
           <div>
             <blockquote className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-[1.2] text-bone">“The real-life examples made everything clear, and applying this knowledge has directly benefited my business.”</blockquote>
             <figcaption className="mt-2 text-base text-mist"><span className="font-semibold text-bone">Datta Dhige</span>, organic vegetables, Chikhli, Buldhana</figcaption>

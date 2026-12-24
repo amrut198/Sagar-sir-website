@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Marathi Business Coach for Small Businesses | Sagar Babar";
 const description =
@@ -9,8 +9,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/business-coach") },
-  openGraph: { title, description, url: absoluteUrl("/business-coach"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/business-coach"),
+  openGraph: { title, description, url: absoluteUrl("/business-coach"), ...OPEN_GRAPH },
 };
 
 export default function BusinessCoachLayout({ children }: { children: ReactNode }) {

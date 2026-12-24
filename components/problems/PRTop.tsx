@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -33,8 +34,8 @@ export function PRHero() {
       <div aria-hidden className="absolute inset-0 hidden bg-[radial-gradient(45%_55%_at_82%_25%,rgba(229,19,43,0.16),transparent_70%)] lg:block" />
       <div className="gutter relative grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <div>
-          <motion.p {...up(0)} className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Business problems and solutions</motion.p>
-          <motion.h1 {...up(0.08)} id="pr-title" className="mt-4 font-display uppercase leading-[0.86] tracking-wide text-bone" style={{ fontSize: "clamp(3.4rem, 7.4vw, 7.2rem)" }}>What did you say <span className="block font-serif text-[0.9em] normal-case italic leading-[1] tracking-normal text-crimson-2">at home last night?</span></motion.h1>
+          <motion.h1 id="pr-title" {...up(0)} className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Small business problems and solutions</motion.h1>
+          <motion.p {...up(0.08)} className="mt-4 font-display uppercase leading-[0.86] tracking-wide text-bone" style={{ fontSize: "clamp(3.4rem, 7.4vw, 7.2rem)" }}>What did you say <span className="block font-serif text-[0.9em] normal-case italic leading-[1] tracking-normal text-crimson-2">at home last night?</span></motion.p>
           <motion.p {...up(0.16)} className="mt-6 max-w-xl text-base leading-relaxed text-mist">“Sales are down.” “There is no cash.” That is the complaint, and not yet the cause. Choose your sentence, answer up to three short questions, and see what to do in the next 14 days.</motion.p>
           <motion.dl {...up(0.24)} className="mt-7 grid max-w-xl grid-cols-3 divide-x divide-veil/10 overflow-hidden rounded-xl bg-ink-2 ring-1 ring-veil/10">
             {[["9", "complaints"], ["3", "questions at most"], ["14", "days to act"]].map(([n, l]) => <div key={l} className="flex flex-col-reverse justify-end px-4 py-4 sm:px-6"><dt className="mt-1 text-sm leading-snug text-mist">{l}</dt><dd className="font-display text-4xl leading-none tracking-wide text-bone sm:text-5xl">{n}</dd></div>)}
@@ -143,7 +144,7 @@ export function PRFind() {
           </div>
           <div className="relative min-h-[14rem] overflow-hidden max-lg:order-first sm:min-h-[19rem]">
             <AnimatePresence initial={false}>
-              <motion.div key={photo.src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.5 }}><Image src={`/images/${photo.src}.webp`} alt="" fill sizes="(max-width: 1024px) 92vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: photo.pos }} /></motion.div>
+              <motion.div key={photo.src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.5 }}><Image src={`/images/${photo.src}.webp`} alt={photoAlt(`/images/${photo.src}.webp`)} fill sizes="(max-width: 1024px) 92vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: photo.pos }} /></motion.div>
             </AnimatePresence>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent via-55% to-transparent" />
             {said !== null && <p className="absolute inset-x-0 bottom-0 px-6 py-4 font-serif text-[1.35rem] italic leading-[1.15] text-paper sm:p-8 sm:text-[1.6rem] lg:text-[2.1rem]">“{said}”</p>}

@@ -149,7 +149,7 @@ export const mtFaqs: Faq[] = [
   },
   { q: "Can the mentor run the business for me?", a: "No. Mentorship guides decisions; you still make and execute them." },
   { q: "Does the program provide funding or loans?", a: "No. This program doesn't provide finance." },
-  { q: "Are results guaranteed in a fixed time?", a: "No. Nobody honest can promise that. The work is measured against the goals you set at the start." },
+  { q: "Are results guaranteed in a fixed time?", a: "No. Nobody honest can promise that. The work is measured against the goals you set at the start.", link: { label: "Read the learners’ stories", href: "/case-studies" } },
   { q: "What should I keep ready before the first session?", a: "Your sales for the last twelve months, your fixed costs, what customers owe you, what you owe suppliers, and a list of your team with what each person does. Rough figures are fine if you mark them as rough." },
   { q: "Should I involve someone from my business?", a: "Yes, tell at least one person. A partner, a manager or a family member can help turn decisions into daily work between the sessions." },
 ];

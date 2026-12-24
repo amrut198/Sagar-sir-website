@@ -4,6 +4,7 @@ import { count, percent, rupees, shortDate, showDate } from "@/lib/tools/core";
 import { calculateMsme, checkMsme, type MsmeValues } from "@/lib/tools/msme-interest";
 import { Table } from "../Prose";
 import { Answer, Calculator, ChoiceField, DateField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: MsmeValues = { amount: "200000", accepted: "2026-07-01", agreement: "yes", days: "30", until: "2026-12-23" };
 
@@ -31,7 +32,7 @@ export default function MsmeInterest() {
           label={late ? "Interest the buyer owes you" : "No interest yet"}
           value={r ? rupees(r.interest) : ""}
           note={r && (late ? `The bill was due on ${showDate(r.due)}. It is ${count(r.lateDays)} ${r.lateDays === 1 ? "day" : "days"} late.` : `The buyer has time until ${showDate(r.due)}. Interest starts on the next day.`)}
-          share={r ? `MSME late payment interest\nBill: ${rupees(r.amount)}\nDue on: ${showDate(r.due)}\nLate by: ${count(r.lateDays)} days on ${showDate(r.until)}\nInterest: ${rupees(r.interest)}\nTotal: ${rupees(r.total)}\nhttps://sagarbabar.com/tools/msme-interest-calculator` : ""}
+          share={r ? `MSME late payment interest\nBill: ${rupees(r.amount)}\nDue on: ${showDate(r.due)}\nLate by: ${count(r.lateDays)} days on ${showDate(r.until)}\nInterest: ${rupees(r.interest)}\nTotal: ${rupees(r.total)}\n${SITE_URL}/tools/msme-interest-calculator` : ""}
         >
           {r && (
             <>

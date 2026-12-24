@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -22,7 +23,7 @@ export function WOFirstMonth() {
         <div className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-3">
           {[["sewing", "50% 50%"], ["spice-box", "50% 45%"], ["cake", "50% 50%"]].map(([img, pos]) => (
             <motion.div key={img} {...rise(0, 30)} className="relative h-36 overflow-hidden rounded-xl ring-1 ring-white/10 sm:h-52 lg:h-auto lg:min-h-[11.5rem]">
-              <Image src={`/images/women/${img}.webp`} alt="" fill sizes="(max-width: 1024px) 50vw, 40vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
+              <Image src={`/images/women/${img}.webp`} alt={photoAlt(`/images/women/${img}.webp`)} fill sizes="(max-width: 1024px) 50vw, 40vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
             </motion.div>
           ))}
         </div>

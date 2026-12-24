@@ -20,9 +20,9 @@ export function AIHero() {
         </div>
         <div className="gutter relative -mt-5 pb-10 lg:mt-0 lg:flex lg:min-h-[min(48rem,100svh)] lg:flex-col lg:justify-center lg:pb-16 lg:pt-28">
           <motion.h1 {...up(0.05)} id="ai-title" className="font-display uppercase leading-[0.84] tracking-wide" style={{ fontSize: "clamp(3.4rem, 8.2vw, 7.8rem)" }}>
-            <span className="block text-[0.36em] leading-none text-[#ff3d5a]">AI for small business in Marathi</span>
-            <span className="mt-3 block">Brief it.</span>
-            <span className="block">Check it.</span>
+            <span className="block text-[0.36em] leading-none text-[#ff3d5a]">AI for small business in Marathi</span>{" "}
+            <span className="mt-3 block">Brief it.</span>{" "}
+            <span className="block">Check it.</span>{" "}
             <span className="block">Send it.</span>
           </motion.h1>
           <motion.p {...up(0.18)} className="mt-6 max-w-md text-base leading-relaxed text-paper/90">You answer the same five questions on WhatsApp every day, and the festival post is still not written. An AI tool can write a first draft of both in a few minutes. You correct it and send it. This page helps you with the first one now.</motion.p>

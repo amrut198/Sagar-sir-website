@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -68,7 +69,7 @@ export function POHero() {
               className={`group relative h-[11.5rem] overflow-hidden transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-within:grow-[1.9] hover:grow-[1.9] motion-reduce:transition-none sm:h-[17rem] lg:h-full lg:min-w-0 lg:grow lg:basis-0 ${k > 6 ? "lg:hidden" : ""}`}
             >
               <button type="button" onClick={() => play(id)} aria-label={`Play the conversation with ${g.name}`} className="absolute inset-0 size-full text-left">
-                <Image src={`/images/podcast-guests/${id}.webp`} alt="" fill preload={k < 5} sizes="(max-width: 1024px) 26vw, 26vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
+                <Image src={`/images/podcast-guests/${id}.webp`} alt={photoAlt(`/images/podcast-guests/${id}.webp`)} fill preload={k < 5} sizes="(max-width: 1024px) 26vw, 26vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
                 <span aria-hidden className="absolute inset-0 hidden bg-black/25 transition-colors duration-500 group-focus-within:bg-transparent group-hover:bg-transparent lg:block" />
                 <span className="absolute inset-x-0 bottom-0 hidden translate-y-2 items-center gap-2 bg-gradient-to-t from-black via-black/60 to-transparent p-4 pb-14 pt-16 text-base font-bold leading-tight opacity-0 transition duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 lg:flex">
                   <span className="grid size-9 shrink-0 place-items-center rounded-full bg-crimson">
@@ -88,7 +89,7 @@ export function POHero() {
           <h1 id="podcast-title">
             <motion.span {...fade(0.3)} className="block font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-tight text-[#ff3d5a]">
               The Sagar Babar podcast, in Marathi
-            </motion.span>
+            </motion.span>{" "}
             <motion.span {...fade(0.38)} className="mt-2 block font-display text-[clamp(3.3rem,5.9vw,6.2rem)] uppercase leading-[0.88] tracking-wide lg:whitespace-nowrap">
               Conversations That Matter
             </motion.span>
@@ -188,7 +189,7 @@ export function POLibrary() {
               <li key={x.id}>
                 <button type="button" onClick={() => play(x.id)} className="group block w-full text-left max-sm:grid max-sm:grid-cols-[9.5rem_minmax(0,1fr)] max-sm:gap-3">
                   <span className={`relative block aspect-video overflow-hidden rounded-xl ring-1 sm:rounded-2xl ${on ? "ring-2 ring-crimson-2" : "ring-white/15"}`}>
-                    <Image src={thumb(x.id)} alt="" fill sizes="(max-width: 640px) 160px, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <Image src={thumb(x.id)} alt={photoAlt(thumb(x.id))} fill sizes="(max-width: 640px) 160px, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     <span className="absolute bottom-2 left-2 rounded-full bg-black/80 px-2.5 py-1 text-xs font-bold text-white">{x.len}</span>
                   </span>
                   <span className="block sm:mt-3">

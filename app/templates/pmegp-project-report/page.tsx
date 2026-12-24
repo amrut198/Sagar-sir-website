@@ -4,8 +4,8 @@ import TemplatePage, { templateMetadata } from "@/components/templates/TemplateP
 import { Table } from "@/components/tools/Prose";
 
 const slug = "pmegp-project-report";
-const description = "Fill in a PMEGP project report format online. Own share, loan, EMI, five-year profit, DSCR and break-even are worked out. Free Word, Excel and PDF.";
-export const metadata = templateMetadata(slug, "PMEGP Project Report Format 2026: Word, Excel, PDF", description);
+const description = "Fill in a PMEGP project report format online and download it in Excel, Word or PDF. Loan, EMI, five-year profit, DSCR and break-even are worked out. Free.";
+export const metadata = templateMetadata(slug, "PMEGP Project Report Format in Excel, Word and PDF", description);
 
 const faqs = [
   { q: "Can I write the PMEGP project report myself?", a: "Yes. The rules we read ask for a project report. They do not say that a CA or a consultant must write it. If you use help, read every line before you submit it, because the bank will ask you and not the consultant." },
@@ -23,7 +23,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="PMEGP Project Report Format"
+      title="PMEGP Project Report Format in Excel, Word and PDF"
       description={description}
       intro="Fill in your machines, sales and costs. The report works out your own share, the loan, the EMI and five years of profit, in the order in which a banker reads them."
       app={<PmegpReportApp />}

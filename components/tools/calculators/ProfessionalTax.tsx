@@ -4,6 +4,7 @@ import { count, percent, rupees, showDate } from "@/lib/tools/core";
 import { MONTHS, PT_YEARS, calculatePt, checkPt, ptDueDate, type PtValues } from "@/lib/tools/professional-tax";
 import { Table } from "../Prose";
 import { Answer, Calculator, ChoiceField, DateField, FormTools, NumberField, Rows, SelectField, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: PtValues = { kind: "monthly", tax: "4000", month: "m04", year: "y2026", start: "f2025", enrolled: "yes", dueMode: "rule", ownDue: "2026-05-15", paid: "2026-10-05", filed: "2026-10-05" };
 const names = { monthly: "PTRC, monthly return", annual: "PTRC, yearly return", ptec: "PTEC" };
@@ -49,7 +50,7 @@ export default function ProfessionalTax() {
           label={r && r.extra > 0 ? "Extra to pay for the delay" : "Nothing extra to pay"}
           value={r ? rupees(r.extra) : ""}
           note={r && (r.extra === 0 ? `You are on time. The last date is ${showDate(r.due)}.` : r.lateEnrolment ? `Interest runs from 1 July, because the enrolment was late. We counted ${plural(r.months.length, "month")}.` : `The last date was ${showDate(r.due)}.${r.months.length ? ` The payment is ${plural(r.lateDays, "day")} late, which counts as ${plural(r.months.length, "month")}.` : ""}`)}
-          share={r ? `Maharashtra professional tax: ${names[v.kind]}\nTax: ${rupees(r.tax)}\n${r.lateEnrolment ? "Interest from: 1 July" : `Due on: ${showDate(r.due)}`}\nPaid on: ${showDate(r.paid)}\nInterest: ${rupees(r.interest, 2)} (${percent(r.rate, 2)})${ptec ? "" : `\nLate return fee: ${rupees(r.fee)}`}\nTotal: ${rupees(r.total, 2)}\nhttps://sagarbabar.com/tools/professional-tax-calculator-maharashtra` : ""}
+          share={r ? `Maharashtra professional tax: ${names[v.kind]}\nTax: ${rupees(r.tax)}\n${r.lateEnrolment ? "Interest from: 1 July" : `Due on: ${showDate(r.due)}`}\nPaid on: ${showDate(r.paid)}\nInterest: ${rupees(r.interest, 2)} (${percent(r.rate, 2)})${ptec ? "" : `\nLate return fee: ${rupees(r.fee)}`}\nTotal: ${rupees(r.total, 2)}\n${SITE_URL}/tools/professional-tax-calculator-maharashtra` : ""}
         >
           {r && (
             <>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -123,7 +124,7 @@ export default function Expertise() {
                       >
                         <span className="flex flex-col gap-5 pb-2 pl-14 pt-5 md:flex-row md:items-start md:gap-10 md:pl-[5.5rem]">
                           <span className="relative block aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
-                            <Image src={photos[i].src} alt="" fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: photos[i].position }} />
+                            <Image src={photos[i].src} alt={photoAlt(photos[i].src)} fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: photos[i].position }} />
                             <span className="absolute inset-0" style={{ background: s.palette.accent, mixBlendMode: "color", opacity: 0.3 }} />
                           </span>
                           <span className="block max-w-2xl">

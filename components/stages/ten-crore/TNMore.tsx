@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -159,7 +160,7 @@ export function TNGrow() {
       <ol className="gutter grid items-end gap-4 lg:grid-cols-3">
         {steps.map((s, i) => (
           <motion.li key={s.k} {...rise(i * 0.1, 50)} className={`relative isolate flex h-[27rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 sm:p-7 ${s.h}`}>
-            <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
+            <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-25% via-[#07070a]/70 via-45% to-transparent to-65%" />
             <p className="w-max rounded bg-crimson px-2.5 py-0.5 text-base font-semibold text-white">{s.y}</p>
             <h3 className="mt-2.5 font-display text-[clamp(2.4rem,3.4vw,3.2rem)] leading-[0.92] tracking-wide">{s.k}</h3>
@@ -183,7 +184,7 @@ const jobs = [
 export function TNYourWeek() {
   const slides: ReactNode[] = jobs.map((j, i) => (
     <article key={j.k} className="relative isolate flex h-[27rem] w-[80vw] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 sm:w-[24rem] sm:p-8 lg:h-[min(32rem,68vh)] lg:w-[27rem]">
-      <Image src={j.img} alt="" fill sizes="(max-width: 1024px) 122vw, 62rem" quality={90} style={{ objectPosition: j.pos }} className="pointer-events-none -z-20 object-cover" />
+      <Image src={j.img} alt={photoAlt(j.img)} fill sizes="(max-width: 1024px) 122vw, 62rem" quality={90} style={{ objectPosition: j.pos }} className="pointer-events-none -z-20 object-cover" />
       <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-28% via-[#07070a]/75 via-48% to-transparent to-68%" />
       <p className="font-display text-3xl leading-none text-[#ff3d5a]">{String(i + 1).padStart(2, "0")}</p>
       <h3 className="mt-2 font-display text-[clamp(2.2rem,3vw,2.8rem)] leading-[0.92] tracking-wide">{j.k}</h3>
@@ -250,7 +251,7 @@ export function TNHelp() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="grid overflow-hidden rounded-2xl bg-crimson text-white lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative min-h-[20rem] sm:min-h-[26rem]">
-            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 130vw, 80vw" quality={90} className="object-cover object-[60%_30%]" />
+            <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 130vw, 80vw" quality={90} className="object-cover object-[60%_30%]" />
           </div>
           <div className="p-6 sm:p-10 lg:p-12">
             <h3 className="font-display text-[clamp(2.4rem,4vw,3.8rem)] leading-[0.92] tracking-wide">The 6-Month Mentorship</h3>

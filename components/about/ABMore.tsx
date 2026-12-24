@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -41,7 +42,7 @@ export function ABPeople() {
         <ul className="grid auto-rows-[15rem] grid-cols-2 gap-3 sm:auto-rows-[19rem] lg:auto-rows-[17rem] lg:grid-cols-6 lg:gap-4">
           {wall.map((w, k) => (
             <motion.li key={w.name} {...rise((k % 3) * 0.07, 36)} className={`group relative overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 ${w.span}`}>
-              <Image src={w.img} alt={`Sagar Babar: ${w.name}`} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
+              <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
               <p className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
                 <span className="block text-lg font-semibold leading-tight">{w.name}</span>
@@ -111,7 +112,7 @@ export function ABWays() {
         {ways.map((w, k) => (
           <motion.li key={w.name} {...rise(k * 0.08, 40)}>
             <Link href={w.href} className="group relative flex h-[27rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper ring-1 ring-white/10 sm:p-6 lg:h-[31rem]">
-              <Image src={w.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
+              <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
               <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/55 via-40% to-transparent to-75%" />
               <span className="relative font-display text-[clamp(2.4rem,3.3vw,3.3rem)] leading-[0.92] tracking-wide">{w.name}</span>
               <span className="relative mt-2 min-h-[3.2rem] text-base leading-relaxed text-paper/90">{w.line}</span>

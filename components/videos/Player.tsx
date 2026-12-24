@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -52,7 +53,7 @@ export function Screen({ slot, video, sizes, preload = false, small = false, cla
         <button type="button" onClick={() => setPlaying({ slot, id: video.id })} aria-label={`Play video: ${video.title} (${video.len})`} className="group absolute inset-0 size-full">
           <AnimatePresence initial={false}>
             <motion.span key={video.id} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.5, ease: EASE }}>
-              <Image src={thumb(video.id)} alt="" fill preload={preload} sizes={sizes} quality={90} draggable={false} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <Image src={thumb(video.id)} alt={photoAlt(thumb(video.id))} fill preload={preload} sizes={sizes} quality={90} draggable={false} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             </motion.span>
           </AnimatePresence>
           <span className={`absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-crimson font-bold text-white transition group-hover:bg-blaze-deep ${small ? "min-h-10 px-3.5 text-sm" : "min-h-10 px-3.5 text-sm lg:bottom-5 lg:left-5 lg:min-h-12 lg:px-5 lg:text-base"}`}>

@@ -6,8 +6,8 @@ import { BANK_RATES, RATES_CHECKED } from "@/lib/tools/msme-interest";
 import { parseDate, percent, showDate } from "@/lib/tools/core";
 
 const slug = "msme-interest-calculator";
-const description = "Calculate MSME interest on a late payment at three times the RBI bank rate, now 18.75% a year. See the due date, the monthly interest and a letter to send.";
-export const metadata = toolMetadata(slug, "MSME Interest Calculator for Delayed Payment (2026 Rate)", description);
+const description = "MSME interest calculator for a delayed payment: three times the RBI bank rate, now 18.75% a year. See the due date, the interest and a letter to send.";
+export const metadata = toolMetadata(slug, "MSME Interest Calculator for Delayed Payment (45 Days)", description);
 
 const faqs = [
   { q: "What is the MSME interest rate for a delayed payment now?", a: "It is three times the RBI bank rate. The bank rate has been 6.25% since 4 December 2026, so the interest is 18.75% a year, added every month." },

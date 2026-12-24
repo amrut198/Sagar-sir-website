@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -47,7 +48,7 @@ export function SEHero() {
           const g = groups.find((x) => x.id === w.id)!;
           return (
             <motion.a key={w.id} href={`#${w.id}`} initial={{ opacity: 0, scale: reduced ? 1 : 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: reduced ? 0 : 0.1 + i * 0.07, ease: EASE }} className={`group relative isolate flex h-44 flex-col justify-end overflow-hidden rounded-xl p-4 text-paper sm:h-56 sm:p-5 lg:h-auto lg:rounded-2xl ${w.cls}`}>
-              <Image src={w.img} alt="" fill preload={i < 3} sizes="(max-width: 1024px) 90vw, 50vw" quality={90} style={{ objectPosition: w.pos }} className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
+              <Image src={w.img} alt={photoAlt(w.img)} fill preload={i < 3} sizes="(max-width: 1024px) 90vw, 50vw" quality={90} style={{ objectPosition: w.pos }} className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 to-transparent to-70%" />
               <span className="font-display text-[clamp(1.7rem,2.5vw,2.5rem)] leading-[0.94] tracking-wide">{g.name}</span>
               <span className="mt-1 flex items-center gap-2 text-base font-semibold text-paper/90">{g.trades.length} trades <ArrowDown className="size-4 transition-transform group-hover:translate-y-1" aria-hidden /></span>

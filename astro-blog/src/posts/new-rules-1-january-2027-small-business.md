@@ -157,7 +157,7 @@ This comes from the e-commerce rules, and there is more in them for sellers. We 
 
 Dates are sometimes extended, so look at the GST portal in the week before.
 
-![Keep the January dates and your sales figures in one place](/blog-images/new-rules-1-january-2027-small-business/photo-3.webp)
+![A phone calculator on printed sales charts](/blog-images/new-rules-1-january-2027-small-business/photo-3.webp "Keep the January dates and your sales figures in one place")
 
 ## Your list for this week
 

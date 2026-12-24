@@ -26,7 +26,8 @@ export function TPHero() {
     <section aria-labelledby="templates-title" className="relative overflow-hidden border-b border-veil/15">
       <div className="gutter grid gap-10 pt-28 lg:min-h-[min(50rem,100svh)] lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-center lg:gap-16 lg:pt-24">
         <div className="lg:pb-16">
-          <h1 id="templates-title" className="font-display text-[clamp(3.4rem,8vw,7.4rem)] uppercase leading-[0.84] tracking-wide text-bone">Your name on <span className="font-serif text-[0.86em] normal-case italic tracking-normal text-crimson-2">every</span> paper</h1>
+          <h1 id="templates-title" className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Free business templates in Marathi and English</h1>
+            <p className="mt-4 font-display text-[clamp(3.4rem,8vw,7.4rem)] uppercase leading-[0.84] tracking-wide text-bone">Your name on <span className="font-serif text-[0.86em] normal-case italic tracking-normal text-crimson-2">every</span> paper</p>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-mist">Free business templates in Marathi and English. Write your shop’s name once, choose a quotation, a bill, a project report or a letter, and download it ready to use in Word, Excel or PDF.</p>
           <div className="mt-8 max-w-md">
             <label htmlFor={id} className="block text-base font-semibold text-bone">What is your business called?</label>

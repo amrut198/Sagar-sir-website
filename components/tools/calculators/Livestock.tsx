@@ -4,11 +4,12 @@ import { useState, type ReactNode } from "react";
 import { count, percent, rupees } from "@/lib/tools/core";
 import { SCHEME, calculateDairy, calculateGoats, checkDairy, checkGoats, sampleDairy, sampleGoats } from "@/lib/tools/livestock";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 type Kind = "dairy" | "goats";
 const kinds: { value: Kind; label: string }[] = [{ value: "dairy", label: "Cows or buffaloes" }, { value: "goats", label: "Goats" }];
 const rates: { value: "0" | "50" | "75"; label: string }[] = [{ value: "0", label: "No subsidy" }, { value: "50", label: "50%, general" }, { value: "75", label: "75%, SC or ST" }];
-const link = "https://sagarbabar.com/tools/goat-dairy-profit-calculator";
+const link = `${SITE_URL}/tools/goat-dairy-profit-calculator`;
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (

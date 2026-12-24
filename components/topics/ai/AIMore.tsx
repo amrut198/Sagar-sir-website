@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -46,7 +47,7 @@ export function AIBusinesses() {
         label="example"
         slides={businesses.map((r, i) => (
           <motion.article key={r.k} className="group relative aspect-[4/5] w-[84vw] shrink-0 overflow-hidden rounded-2xl bg-[#07070a] text-paper ring-1 ring-white/10 max-sm:min-h-[31rem] sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[46vw] xl:w-[42vw]" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px -10% 0px 0px" }} transition={{ duration: 0.9, ease: EASE }}>
-            <div className="absolute inset-x-0 top-0 h-[54%] transition-transform sm:h-full duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"><Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} /></div>
+            <div className="absolute inset-x-0 top-0 h-[54%] transition-transform sm:h-full duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"><Image src={`/images/${r.img}.webp`} alt={photoAlt(`/images/${r.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} /></div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] from-45% to-transparent to-75% sm:from-0% sm:via-[#07070a]/70 sm:via-40% sm:to-black/20 sm:to-100%" />
             <span aria-hidden className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold sm:right-7 sm:top-7">{String(i + 1).padStart(2, "0")}</span>
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
@@ -93,7 +94,7 @@ export function AIPlan() {
                 {on && (
                   <motion.div id={`ai-week-${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.45, ease: EASE }} className="overflow-hidden">
                     <div className="flex flex-col gap-6 pb-8 sm:pl-28 md:flex-row md:items-center md:gap-10">
-                      <div className="relative aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15"><Image src={w.img} alt="" fill sizes="(max-width: 768px) 90vw, 380px" className="object-cover" style={{ objectPosition: w.pos }} /></div>
+                      <div className="relative aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15"><Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 768px) 90vw, 380px" className="object-cover" style={{ objectPosition: w.pos }} /></div>
                       <div className="max-w-2xl">
                         <p className="text-sm font-semibold text-mist sm:hidden">{w.time}</p>
                         <p className="text-lg leading-relaxed text-bone">{w.what}</p>

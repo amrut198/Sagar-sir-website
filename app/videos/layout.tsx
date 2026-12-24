@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import { description, title } from "./meta";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/videos") },
-  openGraph: { title, description, url: absoluteUrl("/videos"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/videos"),
+  openGraph: { title, description, url: absoluteUrl("/videos"), ...OPEN_GRAPH },
 };
 
 export default function VideosLayout({ children }: { children: ReactNode }) {

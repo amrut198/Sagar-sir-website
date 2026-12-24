@@ -126,7 +126,7 @@ export function SPBooking() {
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="relative isolate mx-auto aspect-[4/5] w-full max-w-[34rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 lg:max-h-[calc(100svh-9rem)]">
             <PosterBackdrop palette={crimson} />
-            <Image src="/images/sagar-blazer.webp" alt="" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-contain object-[100%_100%] pl-[22%] pt-[26%]" />
+            <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-contain object-[100%_100%] pl-[22%] pt-[26%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#09070a] from-12% via-[#09070a]/50 via-40% to-transparent to-65%" />
             <div className="absolute inset-0 flex flex-col justify-between p-5 sm:p-8">
               <p className="line-clamp-2 break-words text-lg font-semibold leading-snug sm:text-xl">{v.event || "Your event name"}</p>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -28,7 +29,7 @@ export function TPTeam() {
       <div className="gutter">
         <ol className="grid gap-px overflow-hidden rounded-2xl bg-veil/10 sm:grid-cols-2 lg:grid-cols-3">
           <li aria-hidden className="relative min-h-[18rem] sm:min-h-[20rem]">
-            <Image src="/images/sagar-office-team.webp" alt="" fill sizes="(max-width: 640px) 115vw, (max-width: 1024px) 90vw, 60vw" quality={90} className="object-cover object-[30%_20%]" />
+            <Image src="/images/sagar-office-team.webp" alt="Sagar Babar in his office with his team at work behind him" fill sizes="(max-width: 640px) 115vw, (max-width: 1024px) 90vw, 60vw" quality={90} className="object-cover object-[30%_20%]" />
           </li>
           {agenda.map((a, i) => (
             <motion.li key={a.k} {...rise(i * 0.06)} className="group flex flex-col bg-ink-2 p-6 transition-colors duration-500 hover:bg-ink-3 sm:p-7">
@@ -95,7 +96,7 @@ export function TPFamily() {
       <motion.ol {...rise(0, 40)} className="gutter flex flex-col gap-3 lg:h-[31rem] lg:flex-row">
         {years.map((s, i) => (
           <li key={s.k} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)} className={`relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-[flex-grow] duration-700 ease-out motion-reduce:transition-none lg:min-h-0 lg:basis-0 ${on === i ? "lg:grow-[2.6]" : "lg:grow"}`}>
-            <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
+            <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} style={{ objectPosition: s.pos }} className="-z-20 object-cover" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-28% via-[#07070a]/80 via-46% to-transparent to-66%" />
             <div className="p-6">
               <p className="w-max rounded bg-crimson px-2.5 py-0.5 text-base font-semibold text-white">{s.y}</p>

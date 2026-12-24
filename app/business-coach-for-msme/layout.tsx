@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import { description, title } from "./meta";
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/business-coach-for-msme") },
-  openGraph: { title, description, url: absoluteUrl("/business-coach-for-msme"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/business-coach-for-msme"),
+  openGraph: { title, description, url: absoluteUrl("/business-coach-for-msme"), ...OPEN_GRAPH },
 };
 
 export default function MsmeCoachLayout({ children }: { children: ReactNode }) {

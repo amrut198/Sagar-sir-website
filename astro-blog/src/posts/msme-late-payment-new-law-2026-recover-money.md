@@ -1,6 +1,6 @@
 ---
-title: "Buyer Not Paying? What the New MSME Law Changes, and What It Does Not Yet"
-seoTitle: "MSME Late Payment: New 2026 Law and How to Recover Dues"
+title: "MSME 45 Days Payment Rule: What the New 2026 Law Changes, and What It Does Not Yet"
+seoTitle: "MSME 45 Days Payment Rule: New 2026 Law, Recover Dues"
 excerpt: "How a small supplier can recover a late payment: the 45-day rule, the interest, the online case, and which parts of the new 2026 law have not started yet."
 slug: "msme-late-payment-new-law-2026-recover-money"
 category: "Money and Tax"
@@ -52,7 +52,7 @@ This protection is not new. It has been in the MSMED Act since 2006, and many su
 - **The days are counted from acceptance.** That is usually the day of delivery. If the buyer has a complaint, he must raise it in writing within 15 days. If he stays quiet, the goods are treated as accepted.
 - **Late payment costs him interest.** It is three times the bank rate announced by the RBI, added every month. A line in his purchase order cannot cancel it.
 
-![The limits in the MSMED Act: 15 days without a written agreement, and never more than 45 days with one](/blog-images/msme-late-payment-new-law-2026-recover-money/timeline-1.webp)
+![Timeline of the MSME payment rule: day 15 without a written agreement, day 45 with one](/blog-images/msme-late-payment-new-law-2026-recover-money/timeline-1.webp "The limits in the MSMED Act: 15 days without a written agreement, and never more than 45 days with one")
 
 **Example, with an assumed rate.** You supplied goods worth ₹2,00,000 and the buyer is three months late. If the bank rate were 6%, the interest would be 18% a year, or 1.5% a month. After three months he would owe you about ₹9,136 more. Check the bank rate on the RBI website before you calculate your own figure.
 
@@ -130,7 +130,7 @@ In simple words: if your buyer does not pay you in time, his own tax can go up. 
 
 If you have no signature on delivery, the buyer can say that the goods never came, or came broken. Train your delivery person to take a signature, or at least a photo with the date.
 
-![A signed challan and a clear bill decide most late payment cases](/blog-images/msme-late-payment-new-law-2026-recover-money/photo-3.webp)
+![A receipt book, bills and a calculator on a table](/blog-images/msme-late-payment-new-law-2026-recover-money/photo-3.webp "A signed challan and a clear bill decide most late payment cases")
 
 ## Should you file against a regular customer?
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -23,7 +24,7 @@ export function STEarn() {
           <motion.li key={e.who} {...rise(k * 0.07, 30)}>
             <div className="relative h-72 overflow-hidden rounded-t-full rounded-b-2xl bg-ink-3 ring-1 ring-white/10 lg:h-80">
               {e.photo ? (
-                <Image src={e.photo} alt={e.who} fill sizes="(max-width: 640px) 100vw, 30vw" quality={90} className="object-cover object-top" />
+                <Image src={e.photo} alt={photoAlt(e.photo) || e.who} fill sizes="(max-width: 640px) 100vw, 30vw" quality={90} className="object-cover object-top" />
               ) : (
                 <Image src="/images/msme/reports.webp" alt="Printed charts with a phone on top" fill sizes="(max-width: 640px) 100vw, 30vw" quality={90} className="object-cover" />
               )}

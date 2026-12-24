@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
@@ -24,7 +25,7 @@ export function GAHero() {
               <div className="ga-col" style={{ animation: `ga-wall ${[58, 74, 64, 82][c]}s linear infinite ${c % 2 ? "reverse" : ""}`, animationPlayState: paused ? "paused" : "running" }}>
                 {[...col, ...col].map((p, k) => (
                   <div key={k} className="relative mb-3 overflow-hidden rounded-xl bg-[#16161d] lg:mb-4 lg:rounded-2xl" style={{ aspectRatio: `${p.w} / ${p.h}` }}>
-                    <Image src={p.src} alt="" fill loading={k < 3 ? "eager" : "lazy"} sizes="(max-width: 640px) 42vw, 32vw" className="object-cover" />
+                    <Image src={p.src} alt={k < col.length ? photoAlt(p.src) : `${p.title}, ${p.meta}`} fill loading={k < 3 ? "eager" : "lazy"} sizes="(max-width: 640px) 42vw, 32vw" className="object-cover" />
                   </div>
                 ))}
               </div>
@@ -103,7 +104,7 @@ export function GAConclave() {
         <div className="relative aspect-[4/3] sm:aspect-video lg:aspect-auto lg:h-[min(56vw,58svh)]">
           <AnimatePresence initial={false}>
             <motion.div key={p.id} className="absolute inset-0" initial={{ opacity: 0, scale: reduced ? 1 : 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.8, ease: EASE }}>
-              {tall && <Image src={p.src} alt="" fill sizes="20vw" className="scale-110 object-cover opacity-50 blur-2xl" />}
+              {tall && <Image src={p.src} alt={`Blurred copy of the photo: ${p.title}`} fill sizes="20vw" className="scale-110 object-cover opacity-50 blur-2xl" />}
               <Image src={p.src} alt={`${p.title}. ${p.meta}`} fill sizes="100vw" quality={90} style={{ objectPosition: p.pos }} className={tall ? "object-contain" : "object-cover"} />
             </motion.div>
           </AnimatePresence>
@@ -128,7 +129,7 @@ export function GAConclave() {
                 aria-label={`Show photo: ${c.title}`}
                 className={`relative aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg transition duration-300 lg:w-auto ${k === i ? "ring-2 ring-white" : "opacity-60 hover:opacity-100"}`}
               >
-                <Image src={c.src} alt="" fill sizes="160px" style={{ objectPosition: c.pos ?? "50% 20%" }} className="object-cover" />
+                <Image src={c.src} alt={`Small photo: ${c.title}`} fill sizes="160px" style={{ objectPosition: c.pos ?? "50% 20%" }} className="object-cover" />
               </button>
             ))}
           </div>

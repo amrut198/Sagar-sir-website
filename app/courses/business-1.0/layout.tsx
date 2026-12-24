@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { business1 } from "@/components/course-page/business-1";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Business 1.0: How to Start a Business Course in Marathi";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/business-1.0") },
-  openGraph: { title, description, url: absoluteUrl("/courses/business-1.0"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/business-1.0"),
+  openGraph: { title, description, url: absoluteUrl("/courses/business-1.0"), ...OPEN_GRAPH },
 };
 
 export default function Business1Layout({ children }: { children: ReactNode }) {

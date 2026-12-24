@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -26,7 +27,7 @@ export function ABHero() {
           <h1 id="about-title">
             <motion.span {...fade(0.08)} className="block font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-tight text-[#ff3d5a]">
               Sagar Babar, business coach
-            </motion.span>
+            </motion.span>{" "}
             <motion.span {...fade(0.16)} className="mt-2 block text-balance font-display text-[clamp(3.4rem,6.6vw,6.8rem)] uppercase leading-[0.88] tracking-wide">
               I teach business in Marathi
             </motion.span>
@@ -99,7 +100,7 @@ export function ABJourney() {
           {journey.map((x, k) => (
             <button key={x.step} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={`group flex w-[13rem] shrink-0 items-center gap-3 rounded-xl p-2 text-left transition-colors lg:w-auto ${k === i ? "bg-crimson text-white" : "bg-ink-2 text-bone ring-1 ring-inset ring-veil/10 hover:bg-ink-3"}`}>
               <span className="relative size-14 shrink-0 overflow-hidden rounded-lg">
-                <Image src={x.img} alt="" fill sizes="80px" style={{ objectPosition: x.pos }} className="object-cover" />
+                <Image src={x.img} alt={photoAlt(x.img)} fill sizes="80px" style={{ objectPosition: x.pos }} className="object-cover" />
               </span>
               <span className="text-base font-semibold leading-tight">{x.step}</span>
             </button>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -119,7 +120,7 @@ export function SHLarge() {
         {guides.map((g, i) => (
           <motion.li key={g.href} {...rise(i * 0.1, 50)}>
             <Link href={g.href} className={`group relative isolate flex h-[22rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10 transition hover:ring-[#ff3d5a] ${g.h}`}>
-              <Image src={g.img} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: g.pos }} className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Image src={g.img} alt={photoAlt(g.img)} fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} style={{ objectPosition: g.pos }} className="-z-20 object-cover transition-transform duration-700 group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-12% via-[#07070a]/70 via-36% to-transparent to-62%" />
               <h4 className="font-display text-[clamp(2.4rem,3.4vw,3.2rem)] leading-[0.92] tracking-wide">{g.k}</h4>
               <p className="mt-1.5 flex items-end justify-between gap-3 text-base leading-snug text-paper/90">{g.v} <ArrowUpRight className="size-6 shrink-0" aria-hidden /></p>

@@ -26,7 +26,7 @@ export const journey = [
     text: "I learned how large systems run and how decisions are made with numbers. IBM also sponsored my Executive MBA at Steinbeis in Germany.",
     lesson: "Make the work repeatable, whoever is on duty.",
     img: "/images/course-canvas.webp",
-    alt: "Sagar Babar at his desk",
+    alt: "Sagar Babar at an office desk with a laptop",
     pos: "50% 25%",
   },
   {
@@ -100,11 +100,11 @@ export const abFaqs: Faq[] = [
   { q: "Do I have to know English?", a: "No. I teach in Marathi. The worksheets in Business 1.0 come in both Marathi and English, and terms like “cash flow” are explained in plain Marathi." },
   { q: "How do I know your teaching will suit me before I pay?", a: "Watch one or two of my free YouTube videos first. If the way I explain things makes sense to you, begin with Business 1.0. If it does not, you have spent nothing.", link: { label: "See the videos by topic", href: "/videos" } },
   { q: "If you are busy with Comsense, who actually teaches?", a: "I record the courses myself and lead the mentorship sessions. My team handles course access, learner questions and the weekly review calls in the mentorship batch.", link: { label: "See how mentorship works", href: "/mentorship" } },
-  { q: "Is your content only for Pune?", a: "No. Learners come from across Maharashtra, from Chikhli in Buldhana to Pune, Nashik and Kolhapur. Rents and customers differ. Late payments and hiring trouble look much the same." },
+  { q: "Is your content only for Pune?", a: "No. Learners come from across Maharashtra, from Chikhli in Buldhana to Pune, Nashik and Kolhapur. Rents and customers differ. Late payments and hiring trouble look much the same.", link: { label: "Business coaching in Pune", href: "/business-coach/pune" } },
   { q: "Who are you not the right coach for?", a: "I may not suit you if you want quick money, someone to run your business for you, a pitch deck for investors, or advanced tax and legal planning. For tax and legal work you need a CA or a lawyer." },
   { q: "How can I learn with you?", a: "There are three ways. The courses teach you the method, and Business 1.0 at ₹999 is where most people begin. The mentorship is for owners who already run a business and want help for six months, with six sessions and a call from my team every week. If you want to start free, join the WhatsApp community, listen to the podcast or watch the YouTube videos." },
   { q: "Do you help people get government loans or subsidies?", a: "I explain how the schemes work, so that you can apply yourself on the official portals. I do not work as an agent, and I do not take money to process anybody’s application." },
-  { q: "Why do you never show how much your learners earn?", a: "Because I have not published any income figures, and I do not want to sell a course with somebody’s earnings. Two people can take the same course and get very different results. Their market, their location and the hours they put in all matter." },
+  { q: "Why do you never show how much your learners earn?", a: "Because I have not published any income figures, and I do not want to sell a course with somebody’s earnings. Two people can take the same course and get very different results. Their market, their location and the hours they put in all matter.", link: { label: "Read the learners’ stories", href: "/case-studies" } },
   { q: "Can I meet you at an event?", a: "Yes. The events page has the next confirmed date, and new dates go to the WhatsApp community first. If your college or association wants to host a session, you can send a request from the speaking page." },
   { q: "Someone is using your name to sell something. What should I do?", a: "Please do not pay them. Take a screenshot, note the phone number or the page, and write to contact@sagarbabar.com. My real accounts are linked at the bottom of this website." },
 ];

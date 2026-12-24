@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -64,7 +65,7 @@ export function GLMeetings() {
       <ul className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {meetings.map((m, i) => (
           <motion.li key={m.k} {...rise(i * 0.08, 40)} className="relative isolate flex min-h-[33rem] flex-col justify-end overflow-hidden rounded-2xl p-6 text-paper ring-1 ring-white/10">
-            <Image src={m.img} alt="" fill sizes="(max-width: 640px) 122vw, (max-width: 1024px) 90vw, 60vw" quality={90} style={{ objectPosition: m.pos }} className="-z-20 object-cover" />
+            <Image src={m.img} alt={photoAlt(m.img)} fill sizes="(max-width: 640px) 122vw, (max-width: 1024px) 90vw, 60vw" quality={90} style={{ objectPosition: m.pos }} className="-z-20 object-cover" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-42% via-[#07070a]/80 via-62% to-transparent to-85%" />
             <h3 className="font-display text-[clamp(2.3rem,2.9vw,2.8rem)] leading-[0.92] tracking-wide">{m.k}</h3>
             <p className="mt-1.5 text-base leading-snug text-paper/85">{m.v}</p>
@@ -96,7 +97,7 @@ export function GLAsk() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b0a0d] text-paper">
           <div className="relative h-72 sm:h-96 lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[60%]">
-            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[60%_25%] lg:object-[64%_25%]" />
+            <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="object-cover object-[60%_25%] lg:object-[64%_25%]" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-40% lg:bg-gradient-to-l lg:to-55%" />
           </div>
           <ul className="px-6 pb-7 sm:px-9 lg:ml-[48%] lg:py-10 lg:pr-12">

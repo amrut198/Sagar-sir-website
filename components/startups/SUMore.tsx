@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -37,7 +38,7 @@ export function SUNumbers() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-2xl bg-[#101116] text-paper ring-1 ring-white/10 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative h-56 sm:h-72 lg:h-auto">
-            <Image src="/images/msme/figures.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[12%_50%]" />
+            <Image src="/images/msme/figures.webp" alt="A desk calculator on a black table" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[12%_50%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#101116] to-transparent to-40% lg:bg-gradient-to-l" />
           </div>
           <div className="p-5 sm:p-8 lg:p-10">
@@ -88,7 +89,7 @@ export function SUFunding() {
     const fit = f.suits.includes(m);
     return (
       <li key={f.name} className={`relative isolate flex min-h-[19rem] flex-col lg:min-h-[20rem] justify-end overflow-hidden rounded-2xl p-5 text-paper transition-shadow duration-300 ${fit ? "ring-[3px] ring-[#d9b46a]" : "ring-1 ring-white/10"}`}>
-        <Image src={f.img} alt="" fill sizes="(max-width: 640px) 96vw, (max-width: 1024px) 70vw, 45vw" quality={90} style={{ objectPosition: f.pos }} className={`-z-20 object-cover transition duration-700 ${fit ? "" : "brightness-[0.85] grayscale-[0.7]"}`} />
+        <Image src={f.img} alt={photoAlt(f.img)} fill sizes="(max-width: 640px) 96vw, (max-width: 1024px) 70vw, 45vw" quality={90} style={{ objectPosition: f.pos }} className={`-z-20 object-cover transition duration-700 ${fit ? "" : "brightness-[0.85] grayscale-[0.7]"}`} />
         <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black from-20% via-black/70 via-50% to-transparent to-85%" />
         {fit && (
           <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#d9b46a] px-3 py-1.5 text-sm font-bold text-[#0b0a0d]">
@@ -189,7 +190,7 @@ export function SUFounders() {
           <motion.li key={t.id} {...rise((k % 2) * 0.08, 40)}>
             <Link href={`/podcast#ep-${t.id}`} className="group block">
               <span className="relative block aspect-video overflow-hidden rounded-2xl ring-1 ring-white/15">
-                <Image src={`/images/videos/${t.id}.webp`} alt="" fill sizes="(max-width: 640px) 100vw, 48vw" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                <Image src={`/images/videos/${t.id}.webp`} alt={photoAlt(`/images/videos/${t.id}.webp`)} fill sizes="(max-width: 640px) 100vw, 48vw" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
                 <span className="absolute bottom-3 left-3 grid size-12 place-items-center rounded-full bg-crimson text-white lg:bottom-5 lg:left-5">
                   <Play className="size-5 fill-current" aria-hidden />
                 </span>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -210,7 +211,7 @@ export function GWeek() {
                     <motion.span className="block overflow-hidden" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : 0.55, ease: EASE }}>
                       <span className="flex flex-col gap-5 pt-5 sm:pl-[5.5rem] md:flex-row md:items-center md:gap-10">
                         <span className="relative block aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
-                          <Image src={w.photo} alt="" fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: w.position }} />
+                          <Image src={w.photo} alt={photoAlt(w.photo)} fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: w.position }} />
                         </span>
                         <span className="block max-w-2xl">
                           <span className="block text-xl font-medium leading-snug text-bone sm:text-2xl">{w.text}</span>
@@ -286,7 +287,7 @@ export function GMembers() {
             </span>
             <blockquote className="mt-4 font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-snug text-bone">{vanita.quote}</blockquote>
             <figcaption className="mt-auto flex items-center gap-3 border-t border-veil/15 pt-5">
-              <Image src={vanita.avatar} alt="" width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-crimson-2/40" />
+              <Image src={vanita.avatar} alt={photoAlt(vanita.avatar)} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-crimson-2/40" />
               <span>
                 <span className="block font-semibold text-bone">{vanita.name}</span>
                 <span className="block text-sm text-mist">{vanita.business}, on Sagar&apos;s course</span>

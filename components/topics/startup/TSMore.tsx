@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -26,7 +27,7 @@ export function TSMoney() {
   return (
     <section aria-label="How much money you really need" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/women/masala.webp" alt="" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/women/masala.webp" alt="Chilli, turmeric and whole spices spread on a dark table" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/55 lg:bg-transparent lg:bg-gradient-to-l lg:from-[#07070a] lg:from-35% lg:via-[#07070a]/80 lg:via-55% lg:to-transparent" />
         <div className="gutter grid gap-10 py-12 lg:grid-cols-[minmax(0,27rem)_minmax(0,1fr)] lg:items-center lg:gap-24 lg:py-0">
           <motion.div {...rise(0, -40)} className="order-last bg-paper px-6 pb-10 pt-8 text-base text-[#0b0a0d] sm:px-9 lg:order-none lg:pt-14" style={{ clipPath: TORN }}>
@@ -145,7 +146,7 @@ export function TSCalendar() {
             <div className="overflow-hidden bg-paper text-[#0b0a0d] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-black/10">
               <span aria-hidden className="block h-3 bg-gradient-to-b from-[#a7a6ad] to-[#6d6c75]" />
               <div className="relative h-52 lg:h-60">
-                <Image src={p.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: p.pos }} className="object-cover" />
+                <Image src={p.img} alt={photoAlt(p.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: p.pos }} className="object-cover" />
               </div>
               <div className="p-5">
                 <p className="font-display text-4xl leading-none tracking-wide text-[#b30f22]">{p.name}</p>
@@ -233,7 +234,7 @@ export function TSOpen() {
           <div className="overflow-hidden rounded-t-lg bg-[#16161d] shadow-[0_30px_60px_-24px_rgba(0,0,0,0.8)]">
             <p aria-hidden className="bg-[#d9b46a] px-4 py-2 text-center font-display text-[clamp(1.5rem,3.4vw,3rem)] uppercase leading-none tracking-wide text-[#0b0a0d] lg:py-4">Your shop’s name</p>
             <div className="relative mx-3 h-36 overflow-hidden sm:h-64 lg:mx-5 lg:h-[24rem]">
-              <Image src="/images/women/sewing.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} className="object-cover" />
+              <Image src="/images/women/sewing.webp" alt="Hands guiding white cloth through a sewing machine" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} className="object-cover" />
               <motion.div aria-hidden className="absolute inset-0 border-b-[10px] border-[#101014]" style={{ backgroundImage: SLATS }} initial={false} animate={{ y: `${-n * 10}%` }} transition={{ duration: reduced ? 0 : 0.7, ease: [0.3, 0, 0.2, 1] }} />
             </div>
           </div>
@@ -274,7 +275,7 @@ export function TSListen() {
         {talks.map((t, k) => (
           <motion.article key={t.id} {...rise(0, 40)} className={`grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10 ${k ? "lg:-mt-20" : ""}`}>
             <Link href={`/podcast#ep-${t.id}`} aria-label={`Listen to ${t.name}`} className={`group relative block aspect-video overflow-hidden rounded-2xl ring-1 ring-white/10 lg:col-span-7 ${k ? "lg:order-2" : ""}`}>
-              <Image src={`/images/videos/${t.id}.webp`} alt="" fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+              <Image src={`/images/videos/${t.id}.webp`} alt={photoAlt(`/images/videos/${t.id}.webp`)} fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
             </Link>
             <div className={`lg:col-span-5 ${k ? "lg:pb-10" : "lg:self-start lg:pt-8"}`}>
               <p className="font-serif text-2xl italic text-crimson-2">{t.for}</p>

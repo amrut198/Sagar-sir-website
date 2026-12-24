@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -30,7 +31,7 @@ export function MSHero() {
     <section aria-labelledby="msme-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:items-end">
       <div aria-hidden className="relative h-[21rem] sm:h-[28rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
         <motion.div className="absolute inset-0" initial={{ scale: reduced ? 1 : 1.1 }} animate={{ scale: 1 }} transition={{ duration: 2.6, ease: EASE }}>
-          <Image src={hero.img} alt="" fill priority sizes="(max-width: 1024px) 101vw, 100vw" className={`object-cover object-[40%_50%] transition-[filter] duration-[1400ms] ${away ? "brightness-[0.38] grayscale" : "brightness-110 saturate-[1.15]"}`} />
+          <Image src={hero.img} alt={photoAlt(hero.img)} fill priority sizes="(max-width: 1024px) 101vw, 100vw" className={`object-cover object-[40%_50%] transition-[filter] duration-[1400ms] ${away ? "brightness-[0.38] grayscale" : "brightness-110 saturate-[1.15]"}`} />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-50% lg:bg-[linear-gradient(to_top,#07070a_6%,rgba(7,7,10,0.62)_46%,rgba(7,7,10,0.05)_76%,rgba(7,7,10,0.6))]" />
       </div>
@@ -97,7 +98,7 @@ export function MSSigns() {
           return (
             <motion.li key={s.text} {...rise((k % 3) * 0.08, 40)} className={s.span}>
               <button type="button" aria-pressed={sel} onClick={() => toggle(k)} className={`group relative isolate flex h-56 w-full flex-col justify-end overflow-hidden rounded-2xl p-4 text-left text-paper ring-inset transition-shadow sm:p-6 lg:h-[min(19rem,38vh)] ${sel ? "ring-4 ring-crimson" : "ring-1 ring-white/10"}`}>
-                <Image src={s.img} alt="" fill sizes="(max-width: 1024px) 60vw, 45vw" style={{ objectPosition: s.pos }} className={`-z-20 object-cover transition duration-700 ease-out group-hover:scale-105 ${sel ? "" : "brightness-75"}`} />
+                <Image src={s.img} alt={photoAlt(s.img)} fill sizes="(max-width: 1024px) 60vw, 45vw" style={{ objectPosition: s.pos }} className={`-z-20 object-cover transition duration-700 ease-out group-hover:scale-105 ${sel ? "" : "brightness-75"}`} />
                 <span aria-hidden className={`absolute inset-0 -z-10 transition-colors duration-500 ${sel ? "bg-[#b30f22]/60" : "bg-transparent"}`} />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/45 to-transparent" />
                 <span aria-hidden className={`absolute right-3 top-3 grid size-10 place-items-center rounded-full transition-colors duration-300 sm:right-5 sm:top-5 ${sel ? "bg-paper text-crimson" : "bg-black/50 text-paper ring-1 ring-white/40"}`}>
@@ -144,7 +145,7 @@ export function MSDues() {
             const on = k === i;
             return (
               <button key={d.age} type="button" aria-pressed={on} onClick={() => setI(k)} style={{ flexGrow: d.v }} className={`group relative isolate flex min-h-[4.6rem] basis-0 items-center justify-between overflow-hidden rounded-2xl px-5 text-left text-paper ring-inset transition-shadow lg:min-w-[9rem] lg:flex-col lg:items-start lg:justify-end lg:p-6 ${on ? "ring-4 ring-paper" : "ring-1 ring-white/10 hover:ring-white/40"}`}>
-                <Image src={duesPhoto} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" style={{ objectPosition: `${[4, 45, 72, 96][k]}% 55%` }} className={`-z-20 object-cover transition duration-700 ease-out group-hover:scale-105 ${on ? "" : "brightness-[0.7]"}`} />
+                <Image src={duesPhoto} alt={photoAlt(duesPhoto)} fill sizes="(max-width: 1024px) 96vw, 60vw" style={{ objectPosition: `${[4, 45, 72, 96][k]}% 55%` }} className={`-z-20 object-cover transition duration-700 ease-out group-hover:scale-105 ${on ? "" : "brightness-[0.7]"}`} />
                 <span aria-hidden className="absolute inset-0 -z-10 opacity-60 mix-blend-multiply" style={{ background: d.palette.accent }} />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/90 via-black/60 to-black/40 lg:bg-gradient-to-t lg:from-black lg:via-black/50 lg:to-transparent" />
                 <span className="text-base font-semibold">{d.age}</span>
@@ -202,7 +203,7 @@ export function MSBuyer() {
               {Array.from({ length: 8 }, (_, k) => (
                 <div key={k} className="relative overflow-hidden rounded-2xl">
                   <div className="absolute h-[calc(200%+0.5rem)] w-[calc(400%+1.5rem)]" style={{ left: `calc(${-(k % 4) * 100}% - ${(k % 4) * 0.5}rem)`, top: k > 3 ? "calc(-100% - 0.5rem)" : 0 }}>
-                    <Image src={buyer.small} alt="" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover brightness-75" />
+                    <Image src={buyer.small} alt={photoAlt(buyer.small)} fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover brightness-75" />
                   </div>
                 </div>
               ))}

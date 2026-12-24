@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { CMEGP_CHECKED } from "@/lib/tools/cmegp";
 
 const slug = "cmegp-subsidy-calculator";
-const description = "Use the CMEGP loan calculator to see your own share, bank loan, subsidy and EMI. It follows Maharashtra’s 2025 order, with the correct subsidy limits.";
-export const metadata = toolMetadata(slug, "CMEGP Loan and Subsidy Calculator, Maharashtra 2026", description);
+const description = "CMEGP loan calculator for Maharashtra. Enter the project cost to see your subsidy, own share, bank loan and EMI, with the limits of the 2025 order.";
+export const metadata = toolMetadata(slug, "CMEGP Loan Calculator Maharashtra: Subsidy and EMI", description);
 
 const faqs = [
   { q: "How much subsidy does CMEGP give?", a: "15% to 35% of the cost that counts. A general applicant gets 15% in a city and 25% in a rural area. A special category applicant gets 25% and 35%. The highest amount is ₹17.5 lakh, for a manufacturing unit in a rural area." },
@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="CMEGP Subsidy and Loan Calculator"
+      title="CMEGP Loan Calculator: Subsidy and EMI"
       description={description}
       intro="Planning a new unit in Maharashtra? Enter the project cost, the place and your category. You will see your own share, the bank loan, the subsidy and the EMI."
       calculator={<Cmegp />}

@@ -154,7 +154,7 @@ export function LGWhy() {
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 1.1, ease: EASE }}
         >
-          <Image src="/images/sagar-about.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-top" />
+          <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-top" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" />
           <figcaption className="absolute inset-x-0 bottom-0 p-6">
             <p className="font-display text-3xl leading-none tracking-wide text-paper">Sagar Babar</p>

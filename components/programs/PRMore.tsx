@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -27,7 +28,7 @@ export function PRLadder() {
             <motion.article {...rise(0, 40)} className="group relative isolate overflow-hidden rounded-3xl ring-1 ring-white/15 lg:h-[30rem]">
               <PosterBackdrop palette={palettes[k]} className="-z-20" />
               <div className="relative h-64 overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[54%]">
-                <Image src={l.photo} alt="" fill sizes="(max-width: 1024px) 100vw, 52vw" quality={90} className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 [mask-image:linear-gradient(to_top,transparent,black_35%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" style={{ objectPosition: l.position }} />
+                <Image src={l.photo} alt={photoAlt(l.photo)} fill sizes="(max-width: 1024px) 100vw, 52vw" quality={90} className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 [mask-image:linear-gradient(to_top,transparent,black_35%)] lg:[mask-image:linear-gradient(to_right,transparent,black_45%)]" style={{ objectPosition: l.position }} />
               </div>
               <div className="relative flex flex-col p-6 sm:p-9 lg:h-full lg:w-[60%] lg:p-11">
                 <div aria-hidden className="hidden max-w-sm gap-1.5 lg:flex">

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -22,7 +23,7 @@ export function MSStages() {
         {stages.map((s) => (
           <motion.li key={s.size} {...rise(0, 30)} className="overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:flex lg:min-h-[13.5rem]">
             <div className={`relative h-44 shrink-0 lg:h-auto ${s.w}`}>
-              <Image src={`/images/msme/${s.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
+              <Image src={`/images/msme/${s.img}.webp`} alt={photoAlt(`/images/msme/${s.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: s.pos }} className="object-cover" />
             </div>
             <div className="p-5 sm:p-7 lg:self-center">
               <h3 className="font-display text-[clamp(1.9rem,2.6vw,2.6rem)] leading-none tracking-wide text-bone">{s.size}</h3>
@@ -51,7 +52,7 @@ export function MSReport() {
   return (
     <section aria-label="A monthly report" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a]">
-        <Image src="/images/msme/calculator.webp" alt="" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/calculator.webp" alt="A calculator and a receipt book on a desk full of papers" fill sizes="(max-width: 1024px) 144vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/75" />
         <div className="gutter grid gap-8 py-12 text-paper lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
@@ -120,7 +121,7 @@ export function MSCommon() {
         {common.map((c, k) => (
           <motion.article key={c.head} {...rise((k % 2) * 0.08, 30)} className={`grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8 ${k % 2 ? "lg:translate-y-10" : ""}`}>
             <div className="relative h-60 overflow-hidden rounded-full ring-1 ring-white/10 sm:h-72">
-              <Image src={`/images/msme/${c.img}.webp`} alt="" fill sizes="(max-width: 640px) 60vw, 28rem" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
+              <Image src={`/images/msme/${c.img}.webp`} alt={photoAlt(`/images/msme/${c.img}.webp`)} fill sizes="(max-width: 640px) 60vw, 28rem" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
             </div>
             <div>
               <h3 className="text-xl font-semibold leading-snug text-bone lg:text-2xl">{c.head}</h3>

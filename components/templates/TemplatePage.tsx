@@ -7,7 +7,7 @@ import Faq from "@/components/home/sections/Faq";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta, { type ClosingCtaProps } from "@/components/shared/ClosingCta";
 import CourseRail from "@/components/tools/CourseRail";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import Article from "./Article";
 import RelatedPapers from "./RelatedPapers";
@@ -15,7 +15,7 @@ import { templateBySlug } from "./registry";
 
 export function templateMetadata(slug: string, title: string, description: string): Metadata {
   const url = absoluteUrl(`/templates/${templateBySlug(slug).slug}`);
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [SHARE_IMAGE] } };
+  return { title, description, alternates: alternatesFor(`/templates/${slug}`), openGraph: { title, description, url, ...OPEN_GRAPH } };
 }
 
 type Props = {
@@ -44,7 +44,7 @@ export default function TemplatePage({ slug, title, description, intro, app, chi
           <div className={`absolute inset-0 -z-20 ${info.photo.beside ? "max-lg:hidden lg:left-[48%]" : ""}`}><Image src={info.photo.src} alt={info.photo.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: info.photo.at }} />{info.photo.beside && <span aria-hidden className="absolute inset-y-0 left-0 hidden w-1/3 bg-gradient-to-r from-[#0b0a0d] to-transparent lg:block" />}</div>
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/60 to-black/70 lg:bg-gradient-to-r lg:from-black/90 lg:via-black/65 lg:to-black/20" style={info.photo.beside ? { opacity: 0.5 } : undefined} />
           <div className="gutter mx-auto max-w-[96rem] pb-28 pt-28 lg:pb-40 lg:pt-36">
-            <nav aria-label="Breadcrumb" className="text-sm text-haze"><Link href="/" className="hover:text-paper">Home</Link> / <Link href="/templates" className="hover:text-paper">Free templates</Link></nav>
+            <nav aria-label="Breadcrumb" className="text-sm text-haze"><Link href="/" className="inline-block py-1 hover:text-paper">Home</Link> / <Link href="/templates" className="inline-block py-1 hover:text-paper">Free templates</Link></nav>
             <h1 className="mt-5 max-w-4xl font-display text-[clamp(3rem,7vw,6rem)] leading-[0.88] tracking-wide text-paper">{title}</h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-paper/90">{intro}</p>
             <p className="mt-5 text-base font-semibold text-paper">{info.formats.join(", ")}<span aria-hidden className="mx-3 text-[#ff3d5a]">/</span>{info.marathi ? "English and Marathi" : "English"}<span aria-hidden className="mx-3 text-[#ff3d5a]">/</span>Free, no sign-up</p>

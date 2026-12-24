@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import { session } from "@/components/masterclass/data";
 import { description, title } from "./meta";
 
@@ -8,8 +8,8 @@ import { description, title } from "./meta";
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/masterclass") },
-  openGraph: { title, description, url: absoluteUrl("/masterclass"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/masterclass"),
+  openGraph: { title, description, url: absoluteUrl("/masterclass"), ...OPEN_GRAPH },
   ...(session ? {} : { robots: { index: false, follow: true } }),
 };
 

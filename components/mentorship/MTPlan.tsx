@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -120,7 +121,7 @@ export function MTMonth() {
                       >
                         <span className="flex flex-col gap-5 pb-2 pl-14 pt-5 md:flex-row md:items-start md:gap-10 md:pl-[5.5rem]">
                           <span className="relative block aspect-[16/10] w-full max-w-sm shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15">
-                            <Image src={m.photo} alt="" fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: m.position }} />
+                            <Image src={m.photo} alt={photoAlt(m.photo)} fill sizes="(max-width: 768px) 90vw, 380px" quality={90} className="object-cover" style={{ objectPosition: m.position }} />
                             <span className="absolute inset-0" style={{ background: hue, mixBlendMode: "color", opacity: 0.3 }} />
                             <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3 py-1.5 text-xs font-semibold text-paper">
                               {i === 0 ? <Users className="size-3.5" aria-hidden /> : <Phone className="size-3.5" aria-hidden />} {w.kind}
@@ -470,7 +471,7 @@ export function MTVoices() {
                   </div>
                   <p className="mt-2 flex-1 text-base leading-relaxed text-bone/85">{r.quote}</p>
                   <div className="mt-6 flex items-center gap-3 border-t border-veil/10 pt-5">
-                    <Image src={r.avatar} alt={r.name} width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-crimson-2/40" />
+                    <Image src={r.avatar} alt={photoAlt(r.avatar)} width={44} height={44} className="h-11 w-11 rounded-full object-cover ring-2 ring-crimson-2/40" />
                     <div>
                       <p className="text-base font-semibold text-bone">{r.name}</p>
                       <p className="text-[11px] uppercase tracking-[0.16em] text-mist">{r.business}</p>

@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="Goat and Dairy Farm Profit Calculator"
+      title="Goat Farming Project Cost and Dairy Profit Calculator"
       description={description}
       intro="Planning a goat shed or a few cows? Enter your animals, prices and feed costs. You will see what is left after the EMI, the lowest price you can live with, and what a bad year would do."
       calculator={<Livestock />}

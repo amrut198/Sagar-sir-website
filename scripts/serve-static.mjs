@@ -1,10 +1,10 @@
 // Serves out/ the way a static host does. `npm start` uses it, and so do the browser tests.
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { constants, createBrotliCompress, createGzip } from "node:zlib";
-import { cacheFor, redirects, securityHeaders } from "../lib/site-rules.mjs";
+import { cacheFor, isHidden, redirects, securityHeaders } from "../lib/site-rules.mjs";
 
 const out = join(fileURLToPath(new URL("..", import.meta.url)), "out");
 const port = Number(process.env.PORT ?? 3000);
@@ -13,6 +13,8 @@ const moved = new Map(redirects);
 const isFile = (p) => existsSync(p) && statSync(p).isFile();
 
 if (!existsSync(join(out, "index.html"))) throw new Error("out/ is empty. Run `npm run build` first.");
+
+const hiddenPages = new Set(readdirSync(out, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".html")).map((f) => join(out, f)).filter((f) => isHidden(readFileSync(f, "utf8"))));
 
 createServer((req, res) => {
   const send = (status, headers = {}) => res.writeHead(status, { ...securityHeaders, ...headers });
@@ -29,11 +31,11 @@ createServer((req, res) => {
 
   const base = normalize(join(out, path));
   const inside = base === out || base === out + sep || base.startsWith(out + sep);
-  const hidden = path.split("/").some((part) => part.startsWith(".")) || path === "/_headers" || path === "/_redirects";
-  const file = !inside || hidden || path.includes("\0") ? undefined : [path === "/" ? join(out, "index.html") : base, `${base}.html`].find(isFile);
+  const hidden = path.split("/").some((part) => part.startsWith("."));
+  const file = !inside || hidden || path.includes("\0") ? undefined : [path === "/" ? join(out, "index.html") : base, `${base}.html`, join(out, "_pages", path), `${join(out, "_pages", path)}.html`].find(isFile);
   const body = file ?? join(out, "404.html");
   const type = types[extname(body)] ?? "application/octet-stream";
-  const headers = { "Content-Type": type, "Cache-Control": file ? cacheFor(path) : "no-store", Vary: "Accept-Encoding" };
+  const headers = { "Content-Type": type, "Cache-Control": file ? cacheFor(path) : "no-store", Vary: "Accept-Encoding", "X-Robots-Tag": !file || hiddenPages.has(file) || path.includes("/__next.") ? "noindex, follow" : "index, follow" };
   const { size, mtime } = statSync(body);
   const etag = `"${size.toString(36)}-${mtime.getTime().toString(36)}"`;
   if (file) headers.ETag = etag;

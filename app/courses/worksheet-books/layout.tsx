@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { bkFaqs } from "@/components/course-page/worksheet-books";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Printed Business Worksheet Book (Marathi & English)";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/worksheet-books") },
-  openGraph: { title, description, url: absoluteUrl("/courses/worksheet-books"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/worksheet-books"),
+  openGraph: { title, description, url: absoluteUrl("/courses/worksheet-books"), ...OPEN_GRAPH },
 };
 
 export default function WorksheetBooksLayout({ children }: { children: ReactNode }) {

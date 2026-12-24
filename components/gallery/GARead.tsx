@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -25,7 +26,7 @@ export function GARooms() {
           <motion.li key={r.title} {...rise(k * 0.07, 40)}>
             <article className={`rounded-sm bg-paper p-3 pb-6 text-[#0b0a0d] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-black/10 transition duration-500 hover:rotate-0 ${r.tilt}`}>
               <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
-                <Image src={`/images/gallery/${r.img}.webp`} alt="" fill sizes="(max-width: 640px) 96vw, 45vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
+                <Image src={`/images/gallery/${r.img}.webp`} alt={photoAlt(`/images/gallery/${r.img}.webp`)} fill sizes="(max-width: 640px) 96vw, 45vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
               </div>
               <h3 className="mt-4 px-2 font-serif text-3xl italic leading-none">{r.title}</h3>
               <p className="mt-3 px-2 text-base leading-[1.65] text-black/80">{r.text}</p>
@@ -53,7 +54,7 @@ export function GACarry() {
         {carry.map((c, k) => (
           <motion.article key={c.head} {...rise(k * 0.08, 40)}>
             <div className={`relative h-52 overflow-hidden ring-1 ring-white/10 sm:h-72 lg:h-[24rem] ${k === 0 ? "lg:rounded-l-2xl" : k === 2 ? "lg:rounded-r-2xl" : ""} max-lg:rounded-2xl`}>
-              <Image src="/images/gallery/satara-02.webp" alt={k === 1 ? "A full hall of students in Satara, seen from the stage" : ""} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
+              <Image src="/images/gallery/satara-02.webp" alt={k === 1 ? "A full hall of students in Satara, seen from the stage" : photoAlt("/images/gallery/satara-02.webp")} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
             </div>
             <div className="lg:pr-8">
               <h3 className="mt-5 text-xl font-semibold leading-snug text-bone lg:text-2xl">{c.head}</h3>
@@ -85,7 +86,7 @@ export function GACare() {
         <motion.div {...rise(0, 40)} className="grid grid-cols-2 gap-x-2 gap-y-5 rounded-lg bg-[#07070a] p-3 py-5 ring-1 ring-white/10 sm:grid-cols-4 sm:p-5 lg:grid-cols-2 lg:gap-x-4 lg:p-6">
           {frames.map((f, k) => (
             <div key={f} className="relative aspect-[3/2]">
-              <Image src={`/images/gallery/${f}.webp`} alt="" fill sizes="(max-width: 1024px) 55vw, 30vw" quality={90} className="object-cover" />
+              <Image src={`/images/gallery/${f}.webp`} alt={photoAlt(`/images/gallery/${f}.webp`)} fill sizes="(max-width: 1024px) 55vw, 30vw" quality={90} className="object-cover" />
               {(k === 2 || k === 5) && <span aria-hidden className={`absolute -inset-2 rounded-[50%] border-[3px] border-[#ff3d5a] ${k === 2 ? "-rotate-3" : "rotate-2"}`} />}
             </div>
           ))}

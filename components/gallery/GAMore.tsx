@@ -120,7 +120,7 @@ export function GANext() {
     <section aria-labelledby="ga-next-title" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a]">
         <div className="absolute inset-x-0 top-0 -z-10 h-[24rem] lg:h-[88%]">
-          <Image src="/images/gallery/conclave-02.webp" alt="" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[50%_60%]" />
+          <Image src="/images/gallery/conclave-02.webp" alt="Rows of founders filling the hall at the Global Entrepreneurs Conclave in Dubai" fill sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[50%_60%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/60 to-[#07070a]/40" />
         </div>
         <div className="gutter pb-10 pt-32 lg:pb-14 lg:pt-[26vh]">

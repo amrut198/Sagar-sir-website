@@ -19,7 +19,7 @@ export function COJob() {
       <SectionHeading kicker="In plain words" title="What Does a Business Coach Do?" />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative h-72 overflow-hidden rounded-2xl ring-1 ring-white/10 sm:h-96 lg:h-[27rem]">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 137vw, 96vw" quality={90} className="object-cover object-[62%_35%]" />
+          <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 137vw, 96vw" quality={90} className="object-cover object-[62%_35%]" />
         </div>
         <div className="mt-6 grid gap-7 lg:ml-[33%] lg:mt-8 lg:grid-cols-3 lg:gap-10">
           {help.map((h) => (

@@ -47,7 +47,7 @@ export function TEWhy() {
       <div className="gutter mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center">
         <motion.div {...rise(0, 40)} className="relative mx-auto h-80 w-full max-w-md sm:h-[26rem] lg:order-2 lg:h-[33rem] lg:max-w-none">
           <span aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[38rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.5),rgba(229,19,43,0.14)_55%,transparent)] light:opacity-50" />
-          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 42vw" quality={90} className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_2%,black_35%)]" />
+          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill sizes="(max-width: 1024px) 96vw, 42vw" quality={90} className="object-cover object-top [mask-image:linear-gradient(to_top,transparent_2%,black_35%)]" />
         </motion.div>
         <ul className="grid content-center gap-6 sm:grid-cols-3 lg:order-1 lg:grid-cols-1 lg:gap-9">{[0, 1, 2].map((i) => <Reason key={i} i={i} />)}</ul>
         <ul className="grid content-center gap-6 sm:grid-cols-3 lg:order-3 lg:grid-cols-1 lg:gap-9">{[3, 4, 5].map((i) => <Reason key={i} i={i} right />)}</ul>

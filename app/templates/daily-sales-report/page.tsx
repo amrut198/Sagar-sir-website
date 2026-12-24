@@ -5,7 +5,7 @@ import { Table } from "@/components/tools/Prose";
 
 const slug = "daily-sales-report";
 const description = "Daily sales report format in Excel with formulas, for 31 days. Write enquiries, orders, cash and UPI, and see tomorrow’s calls. Free, English or Marathi.";
-export const metadata = templateMetadata(slug, "Daily Sales Report Format in Excel (Free, with Formula)", description);
+export const metadata = templateMetadata(slug, "Daily Sales Report Format in Excel with Formula (Free)", description);
 
 const faqs = [
   { q: "Who should fill in the daily sales report?", a: "The person who speaks to the customers. In a small shop it may be you. If you have two salespeople, each of them fills in a separate report, and you read both." },
@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Daily Sales Report Format"
+      title="Daily Sales Report Format in Excel with Formula"
       description={description}
       intro="Who asked today, who bought, how much money came in, and whom should you call tomorrow? One page at closing time answers all four. Change the sample and see your own report."
       app={<DailySalesApp />}

@@ -3,6 +3,7 @@
 import { calculateCmegp, checkCmegp, type CmegpValues } from "@/lib/tools/cmegp";
 import { count, percent, rupees } from "@/lib/tools/core";
 import { Answer, Calculator, ChoiceField, FormTools, NumberField, Rows, useToolForm } from "../ui";
+import { SITE_URL } from "@/lib/site-config";
 
 const sample: CmegpValues = { unit: "manufacturing", area: "rural", category: "special", cost: "1000000", working: "250000", rate: "11", years: "7", age: "yes", classEight: "yes", isNew: "yes" };
 const yesNo: { value: "yes" | "no"; label: string }[] = [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }];
@@ -36,7 +37,7 @@ export default function Cmegp() {
           label={r?.problems.length ? "Subsidy, if you solve the points below" : "Subsidy you can expect"}
           value={r ? rupees(r.subsidy) : ""}
           note={r && `${percent(r.subsidyPercent)} of ${rupees(r.counted)}. It stays in the bank for 3 years and is then taken off your loan.`}
-          share={r ? `CMEGP estimate\nProject cost: ${rupees(r.cost)}\nMy share: ${rupees(r.own)}\nBank loan: ${rupees(r.loan)}\nSubsidy: ${rupees(r.subsidy)}\nEMI on the full loan: ${rupees(r.fullEmi)} for ${count(r.months)} months\nThe DIC and the bank decide the final amounts.\nhttps://sagarbabar.com/tools/cmegp-subsidy-calculator` : ""}
+          share={r ? `CMEGP estimate\nProject cost: ${rupees(r.cost)}\nMy share: ${rupees(r.own)}\nBank loan: ${rupees(r.loan)}\nSubsidy: ${rupees(r.subsidy)}\nEMI on the full loan: ${rupees(r.fullEmi)} for ${count(r.months)} months\nThe DIC and the bank decide the final amounts.\n${SITE_URL}/tools/cmegp-subsidy-calculator` : ""}
         >
           {r && (
             <>

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
@@ -106,7 +107,7 @@ export function PhotoTile({ photo, album, sizes, className = "", big = false, cu
       aria-label={`Open photo: ${photo.title}, ${photo.meta}`}
       className={`group relative block w-full overflow-hidden rounded-2xl bg-[#16161d] text-left ring-1 ring-white/10 transition duration-500 hover:ring-white/40 ${className}`}
     >
-      <Image src={photo.src} alt="" fill sizes={sizes} quality={90} style={{ objectPosition: photo.pos }} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+      <Image src={photo.src} alt={photoAlt(photo.src)} fill sizes={sizes} quality={90} style={{ objectPosition: photo.pos }} className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
       <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
       <span className="absolute inset-x-0 bottom-0 block p-3.5 sm:p-5">
         <span className={`block font-display leading-[0.92] tracking-wide text-paper ${big ? "text-[clamp(1.7rem,2.9vw,3rem)]" : "text-[clamp(1.45rem,2vw,2rem)]"}`}>{photo.title}</span>

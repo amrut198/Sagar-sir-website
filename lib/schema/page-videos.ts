@@ -1,0 +1,20 @@
+/* YouTube ids of the videos shown on each page. /podcast lists its episodes by itself. */
+export const pageVideos: Record<string, string[]> = {
+  "/courses/business-1.0": ["2hAYzz3UcIk"],
+  "/masterclass": ["2hAYzz3UcIk", "EJaYVYnwb7o", "jfGkZgHQ03Y", "f-xKEpSIpsw", "rj4yQAEhs3s"],
+  "/media": ["WpoJoglWfZI", "vWgd3jql3Lw", "zS28qxtzMWA", "C2bfoaNwq7A", "seVMcaoQ5JA"],
+  "/sectors": ["GsJCCjTZhZg", "oiziuHopi3A", "ab2rj_SV4BY", "MNBSxvriNJg", "Th8L-mwMXKM", "myxqk0iUkFc"],
+  "/speaking": ["seVMcaoQ5JA", "2gl4zdZQOlE"],
+  "/stages/0-to-10-lakh": ["HAWqseDSg8A"],
+  "/stages/1-to-2-crore": ["KmK1s3d32Gc"],
+  "/stages/10-crore-plus": ["KmK1s3d32Gc", "oiziuHopi3A", "Th8L-mwMXKM", "C-20CxAVJwI"],
+  "/stages/10-lakh-to-1-crore": ["Th8L-mwMXKM"],
+  "/stages/2-to-10-crore": ["kRtvjvVbM9U"],
+  "/stages/idea-stage": ["MNBSxvriNJg"],
+  "/topics/finance": ["2hAYzz3UcIk"],
+  "/topics/marketing": ["YbREiVQ-8_0"],
+  "/topics/mindset": ["WWqDrADNlZE", "C-20CxAVJwI", "c_7NsnEfHLU"],
+  "/topics/sales": ["6-FNRXdyupA", "f-xKEpSIpsw"],
+  "/topics/team": ["KmK1s3d32Gc", "Th8L-mwMXKM"],
+  "/videos": ["2hAYzz3UcIk", "K-fVraCjXEY", "MCaxFRY7624", "qG7ntVek8ko", "D07tsoRSsX4", "WWqDrADNlZE", "kCdxwQZtofs", "HAWqseDSg8A", "MNBSxvriNJg", "GsJCCjTZhZg", "ab2rj_SV4BY", "myxqk0iUkFc", "6-FNRXdyupA", "1Cf5zZPERnQ", "rj4yQAEhs3s"],
+};

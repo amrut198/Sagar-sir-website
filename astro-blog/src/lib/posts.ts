@@ -69,7 +69,7 @@ export function markdownOf(slug: string) {
 const render = (md: string) =>
   (marked.parse(md, { gfm: true, async: false }) as string)
     .replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => `<h${level} id="${slugify(inner.replace(/<[^>]+>/g, ""))}">${inner}</h${level}>`)
-    .replace(/<p>(<img [^>]*?alt="([^"]*)"[^>]*>)<\/p>/g, (_, img, alt) => `<figure>${img.replace("<img ", '<img loading="lazy" decoding="async" width="1200" height="675" ')}<figcaption>${alt}</figcaption></figure>`)
+    .replace(/<p>(<img [^>]*?alt="([^"]*)"[^>]*>)<\/p>/g, (_, img, alt) => `<figure>${img.replace("<img ", '<img loading="lazy" decoding="async" width="1200" height="675" ')}<figcaption>${img.match(/ title="([^"]*)"/)?.[1] ?? alt}</figcaption></figure>`.replace(/ title="[^"]*"/, ""))
     .replace(/<a href="(https?:\/\/[^"]+)"/g, '<a href="$1" target="_blank" rel="noopener noreferrer"');
 
 /* Splits a post into the parts the page lays out: the TL;DR, the text, the questions, and what follows them. */

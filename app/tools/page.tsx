@@ -9,12 +9,12 @@ import CourseRail from "@/components/tools/CourseRail";
 import Prose, { Table } from "@/components/tools/Prose";
 import ToolFinder from "@/components/tools/ToolFinder";
 import { tools } from "@/components/tools/registry";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 import "@/components/tools/tools.css";
 
 const title = "Free Business Calculators for Indian Small Business";
 const description = "Free business calculators for late payments, CMEGP and PMEGP subsidy, shop profit, FSSAI fees and Marathi business names. No sign-up, made for phones.";
-export const metadata: Metadata = { title, description, alternates: { canonical: absoluteUrl("/tools") }, openGraph: { title, description, url: absoluteUrl("/tools"), images: [SHARE_IMAGE] } };
+export const metadata: Metadata = { title, description, alternates: alternatesFor("/tools"), openGraph: { title, description, url: absoluteUrl("/tools"), ...OPEN_GRAPH } };
 
 const faqs = [
   { q: "Do I need to sign up to use the calculators?", a: "No. Open a tool, type your numbers and read the answer. There is no login and no email form." },
@@ -38,7 +38,8 @@ export default function ToolsPage() {
       <main>
         <div className="gutter mx-auto max-w-[90rem] pt-28 lg:pt-32">
           <header>
-            <h1 className="max-w-6xl font-display text-[clamp(3.4rem,8.8vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">Know your numbers <span className="font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">before</span> you decide</h1>
+            <h1 className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Free business calculators</h1>
+            <p className="mt-4 max-w-6xl font-display text-[clamp(3.4rem,8.8vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">Know your numbers <span className="font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">before</span> you decide</p>
             <p className="mt-6 max-w-3xl text-base leading-relaxed text-mist">These free business calculators answer the money questions that small owners ask us most. How much interest does the buyer owe me? What will the bank and the government each pay? After rent and salaries, what is really left in my shop? Use figures from your bill book, because hopeful figures give hopeful answers.</p>
           </header>
 

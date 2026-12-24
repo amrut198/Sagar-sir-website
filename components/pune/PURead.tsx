@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
@@ -24,7 +25,7 @@ export function PUDetail() {
           {areas.map((a, k) => (
             <motion.article key={a.name} {...rise(0, 30)} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_15rem_minmax(0,1fr)] lg:items-center lg:gap-12">
               <div className="relative h-48 overflow-hidden rounded-2xl ring-1 ring-white/10 lg:order-2 lg:h-60">
-                <Image src={a.img} alt="" fill sizes="(max-width: 1024px) 96vw, 24rem" quality={90} style={{ objectPosition: a.pos }} className="object-cover" />
+                <Image src={a.img} alt={photoAlt(a.img)} fill sizes="(max-width: 1024px) 96vw, 24rem" quality={90} style={{ objectPosition: a.pos }} className="object-cover" />
               </div>
               <div className={k % 2 ? "lg:order-3" : "lg:order-1 lg:text-right"}>
                 <h3 className="font-display text-[clamp(2rem,2.9vw,2.9rem)] leading-none tracking-wide text-bone">{a.name}</h3>
@@ -91,7 +92,7 @@ export function PUFamily() {
           <motion.article key={m.img} {...rise(k * 0.08, 30)} className={k === 1 ? "md:pt-16" : ""}>
             <p className="font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-bone">{m.old}</p>
             <div className="relative my-5 h-52 overflow-hidden rounded-2xl ring-1 ring-white/10 lg:h-64">
-              <Image src={m.img} alt="" fill sizes="(max-width: 768px) 100vw, 45vw" quality={90} style={{ objectPosition: m.pos }} className="object-cover" />
+              <Image src={m.img} alt={photoAlt(m.img)} fill sizes="(max-width: 768px) 100vw, 45vw" quality={90} style={{ objectPosition: m.pos }} className="object-cover" />
             </div>
             <p className="text-right font-serif text-[clamp(1.4rem,1.8vw,1.75rem)] italic leading-snug text-crimson-2">{m.young}</p>
             <p className="mt-4 border-t border-veil/20 pt-4 text-base leading-[1.7] text-mist">{m.agree}</p>

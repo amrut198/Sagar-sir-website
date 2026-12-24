@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -37,13 +38,13 @@ export function WOHero() {
               <div key={k} className="grid grid-rows-2 gap-2">
                 {col.map((s) => (
                   <div key={s.img} className="relative overflow-hidden rounded-xl">
-                    <Image src={s.img} alt="" fill loading="eager" sizes="34vw" style={{ objectPosition: s.pos }} className="object-cover" />
+                    <Image src={s.img} alt={photoAlt(s.img)} fill loading="eager" sizes="34vw" style={{ objectPosition: s.pos }} className="object-cover" />
                   </div>
                 ))}
               </div>
             ) : (
               <div key={k} className="relative overflow-hidden rounded-xl">
-                <Image src={hero.centre} alt="" fill loading="eager" sizes="80vw" className="object-cover object-[38%_50%]" />
+                <Image src={hero.centre} alt={photoAlt(hero.centre)} fill loading="eager" sizes="80vw" className="object-cover object-[38%_50%]" />
               </div>
             ),
           )}
@@ -58,12 +59,12 @@ export function WOHero() {
           ].map(({ s, cls, x }) => (
             <motion.div key={s.img} className={`absolute bottom-0 w-[18.9%] overflow-hidden rounded-t-2xl ${cls}`} style={linked ? { x } : undefined}>
               <div className="absolute inset-x-0" style={s === a ? { top: "-42%", height: "150%" } : { top: 0, height: "100%" }}>
-                <Image src={s.img} alt="" fill sizes="50vw" style={{ objectPosition: s.pos }} className="object-cover" />
+                <Image src={s.img} alt={photoAlt(s.img)} fill sizes="50vw" style={{ objectPosition: s.pos }} className="object-cover" />
               </div>
             </motion.div>
           ))}
           <motion.div className="absolute inset-0" style={linked ? { clipPath: clip } : { clipPath: "inset(11% 40.4% 0% 40.4% round 16px)" }}>
-            <Image src={hero.centre} alt="" fill sizes="100vw" quality={90} className="object-cover" />
+            <Image src={hero.centre} alt={photoAlt(hero.centre)} fill sizes="100vw" quality={90} className="object-cover" />
           </motion.div>
           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, #07070a 16%, rgba(7,7,10,0.88) 36%, rgba(7,7,10,0.6) 50%, transparent 72%)" }} />
         </div>
@@ -110,7 +111,7 @@ export function WOReasons() {
       <div aria-hidden className="relative h-[19rem] sm:h-[26rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[64%]">
         {reasons.map((r, k) => (
           <div key={r.title} className={`absolute inset-0 ${reduced ? "" : "transition-opacity duration-700"} ${k === i ? "opacity-100" : "opacity-0"}`}>
-            <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} style={{ objectPosition: r.pos }} className={`object-cover ${reduced ? "" : "transition-transform duration-[2.5s] ease-out"} ${k === i ? "scale-100" : "scale-110"}`} />
+            <Image src={r.img} alt={photoAlt(r.img)} fill sizes="(max-width: 1024px) 96vw, 70vw" quality={90} style={{ objectPosition: r.pos }} className={`object-cover ${reduced ? "" : "transition-transform duration-[2.5s] ease-out"} ${k === i ? "scale-100" : "scale-110"}`} />
           </div>
         ))}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-60% lg:bg-[linear-gradient(to_right,#07070a_2%,rgba(7,7,10,0.72)_34%,rgba(7,7,10,0.05)_80%)]" />
@@ -202,7 +203,7 @@ export function WOEarn() {
     <section aria-labelledby="earn-title" className="pt-16 lg:pt-24">
       <div className="relative isolate flex flex-col justify-between overflow-hidden bg-[#040303] text-paper lg:min-h-[100svh]">
         <motion.div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[25rem] [mask-image:linear-gradient(to_bottom,black_70%,transparent)] lg:inset-y-0 lg:left-auto lg:h-auto lg:w-[55%] lg:[mask-image:linear-gradient(to_right,transparent,black_35%)]" initial={{ scale: reduced ? 1 : 1.1 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 2.2, ease: EASE }}>
-          <Image src="/images/women/candles.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 58vw" quality={90} className="object-cover object-[50%_100%]" />
+          <Image src="/images/women/candles.webp" alt="A chocolate birthday cake with lit candles" fill sizes="(max-width: 1024px) 96vw, 58vw" quality={90} className="object-cover object-[50%_100%]" />
         </motion.div>
         <div aria-hidden className="absolute inset-0 -z-10 transition-opacity duration-700" style={{ opacity: loss ? 1 : 0, background: "radial-gradient(80% 90% at 0% 40%, rgba(179,15,34,0.5), transparent 75%)" }} />
         <div aria-hidden className="absolute inset-0 -z-10 lg:hidden" style={{ background: "linear-gradient(to bottom, rgba(4,3,3,0.7) 0, transparent 9rem)" }} />

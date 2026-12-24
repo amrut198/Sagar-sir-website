@@ -1,3 +1,3 @@
-export const title = "District Industries Centre: Maharashtra Phone List";
+export const title = "District Industries Centre (DIC) Office List, Maharashtra";
 export const description =
-  "Find the District Industries Centre for any of the 36 districts in Maharashtra: phone, email and address, what to carry on the first visit, what to ask, and how to follow up your CMEGP file.";
+  "DIC office phone, email and address for Pune, Nagpur, Nashik, Thane and all 36 districts of Maharashtra, with what to carry and how to follow up CMEGP.";

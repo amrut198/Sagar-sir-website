@@ -3,7 +3,7 @@ import { cpSync, existsSync, readdirSync, readFileSync, renameSync, rmSync, stat
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { widths } from "../lib/image-sizes.mjs";
-import { immutable, longLived, redirects, securityHeaders } from "../lib/site-rules.mjs";
+import { isHidden, redirects, securityHeaders } from "../lib/site-rules.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const out = join(root, "out");
@@ -25,6 +25,9 @@ rmSync(join(out, "blog-static"), { recursive: true, force: true });
 
 cpSync(join(root, ".image-cache", widths.join("-"), "_img"), join(out, "_img"), { recursive: true });
 
+// The shared layout says lang="en", so the Marathi pages get their own language here.
+for (const f of list(join(out, "mr")).filter((x) => x.endsWith(".html"))) writeFileSync(join(out, f), readFileSync(join(out, f), "utf8").replace('<html lang="en"', '<html lang="mr"'));
+
 // next/image asks only for the sizes in /_img. An original stays when the HTML, a stylesheet or structured data points to it, such as the share image.
 const linked = new Set();
 for (const f of list(out).filter((x) => /\.(html|css|json|xml|md)$/.test(x)))
@@ -34,16 +37,23 @@ const empty = (dir) => readdirSync(dir, { withFileTypes: true }).filter((e) => e
 empty(join(out, "images"));
 
 const rows = Object.entries(securityHeaders);
+const hidden = list(out).filter((f) => f.endsWith(".html") && isHidden(readFileSync(join(out, f), "utf8"))).map((f) => f.split("/").pop().replaceAll(".", "\\."));
 const forever = "public, max-age=31536000, immutable";
 const month = "public, max-age=2592000";
 
-// Cloudflare Pages and Netlify.
-writeFileSync(join(out, "_redirects"), `${redirects.map(([from, to]) => `${from} ${to} 301`).join("\n")}\n`);
-writeFileSync(join(out, "_headers"), `${[`/*\n${rows.map(([k, v]) => `  ${k}: ${v}`).join("\n")}`, ...immutable.map((p) => `${p}*\n  Cache-Control: ${forever}`), ...longLived.map((p) => `${p}*\n  Cache-Control: ${month}`)].join("\n\n")}\n`);
+// LiteSpeed adds a slash to an address that is also the name of a folder, and /tools has both tools.html and tools/.
+// So the folders of pages move into _pages/, and the rules below look for them there.
+const assets = new Set(["_astro", "_img", "_next", "blog-covers", "blog-images", "blog-thumbs", "fonts", "images", "press"]);
+for (const e of readdirSync(out, { withFileTypes: true }).filter((x) => x.isDirectory() && x.name !== "_pages" && !assets.has(x.name))) {
+  cpSync(join(out, e.name), join(out, "_pages", e.name), { recursive: true });
+  rmSync(join(out, e.name), { recursive: true });
+}
 
-// Apache and LiteSpeed, which most shared hosting uses.
+// Apache and LiteSpeed. The live server is LiteSpeed, which ignores some Apache settings, so this uses only basic rules.
+// A slash at the end is served and not redirected, so a server that adds one by itself can never loop.
 const rx = (p) => p.replace(/^\//, "").replace(/[.]/g, "\\.");
 writeFileSync(join(out, ".htaccess"), `Options -Indexes
+DirectoryIndex index.html
 DirectorySlash Off
 ErrorDocument 404 /404.html
 AddType text/markdown .md
@@ -51,22 +61,30 @@ AddType text/markdown .md
 RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 ${redirects.map(([from, to]) => (from === "/index.html" ? `RewriteCond %{THE_REQUEST} \\s/index\\.html[\\s?]\nRewriteRule ^index\\.html$ / [R=301,L]` : `RewriteRule ^${rx(from)}$ ${to} [R=301,L]`)).join("\n")}
-RewriteCond %{REQUEST_URI} ^/(.+)/$
-RewriteCond %{DOCUMENT_ROOT}/%1.html -f
-RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(.+[^/])$ $1.html [L]
+RewriteRule ^(.+?)/?$ /$1.html [L]
+RewriteCond %{DOCUMENT_ROOT}/_pages/$1.html -f
+RewriteRule ^(.+?)/?$ /_pages/$1.html [L]
+RewriteCond %{DOCUMENT_ROOT}/_pages/$1 -f
+RewriteRule ^(.+)$ /_pages/$1 [L]
 
 <IfModule mod_headers.c>
 ${rows.map(([k, v]) => `Header always set ${k} "${v}"`).join("\n")}
 Header set Cache-Control "public, max-age=0, must-revalidate"
-<If "%{REQUEST_URI} =~ m#^(${longLived.join("|")})#">
+Header set X-Robots-Tag "index, follow"
+<FilesMatch "^(__next\\..*|${hidden.join("|")})$">
+Header set X-Robots-Tag "noindex, follow"
+</FilesMatch>
+<FilesMatch "\\.(webp|png|jpe?g|svg|ico|zip)$">
 Header set Cache-Control "${month}"
-</If>
-<If "%{REQUEST_URI} =~ m#^(${immutable.join("|")})#">
+</FilesMatch>
+<FilesMatch "\\.(js|css|woff2)$">
 Header set Cache-Control "${forever}"
-</If>
+</FilesMatch>
 </IfModule>
 
 <IfModule mod_deflate.c>

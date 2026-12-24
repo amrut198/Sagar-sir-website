@@ -27,6 +27,7 @@ const eventLd = {
   "@context": "https://schema.org",
   "@type": "BusinessEvent",
   name: nextEvent.short,
+  description: `${nextEvent.short}, a three-day business event at ${nextEvent.venue}, ${nextEvent.city}, on ${nextEvent.dates}.`,
   startDate: nextEvent.starts,
   endDate: nextEvent.ends,
   eventStatus: "https://schema.org/EventScheduled",

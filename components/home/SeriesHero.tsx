@@ -151,7 +151,7 @@ export default function SeriesHero() {
               </span>
             ))}
           </motion.span>
-          <span className="sr-only">{t("Sagar Babar, Marathi Business Coach")}</span>
+          <span className="sr-only"> {t("Sagar Babar, Marathi Business Coach")}</span>
         </h1>
         <motion.p variants={item} className="mt-1 text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base" aria-hidden>
           {profile.lastName}

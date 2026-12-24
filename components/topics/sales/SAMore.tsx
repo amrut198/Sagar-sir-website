@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -21,7 +22,7 @@ export function SADiscount() {
     <ul aria-hidden className={`grid gap-1.5 sm:gap-3 ${count === 3 ? "grid-cols-3" : "grid-cols-5"}`}>
       {Array.from({ length: count }, (_, k) => (
         <motion.li key={k} {...rise(k * 0.08, 30)} className="relative h-40 overflow-hidden rounded-lg ring-1 ring-white/10 sm:h-60 lg:h-64 lg:rounded-xl">
-          <Image src={`/images/women/${k % 2 ? "needle" : "sewing"}.webp`} alt="" fill sizes="(max-width: 1024px) 75vw, 42vw" quality={90} style={{ objectPosition: k % 2 ? "50% 55%" : crops[k] }} className={`object-cover ${k > 2 ? "grayscale" : ""}`} />
+          <Image src={`/images/women/${k % 2 ? "needle" : "sewing"}.webp`} alt={photoAlt(`/images/women/${k % 2 ? "needle" : "sewing"}.webp`)} fill sizes="(max-width: 1024px) 75vw, 42vw" quality={90} style={{ objectPosition: k % 2 ? "50% 55%" : crops[k] }} className={`object-cover ${k > 2 ? "grayscale" : ""}`} />
           {k > 2 && <span className="absolute inset-0 grid place-items-center bg-[#07070a]/55 px-1 text-center font-display text-[clamp(1.5rem,2.8vw,2.8rem)] leading-[0.95] tracking-wide text-paper">Extra work</span>}
         </motion.li>
       ))}
@@ -71,7 +72,7 @@ export function SABill() {
             <div className="relative grid grid-cols-2 gap-1.5">
               {[[p.a, p.ap, "rounded-l-2xl"], [p.b, p.bp, "rounded-r-2xl"]].map(([src, pos, r]) => (
                 <div key={src} className={`relative h-52 overflow-hidden sm:h-72 lg:h-60 ${r}`}>
-                  <Image src={src} alt="" fill sizes="(max-width: 1024px) 90vw, 34vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
+                  <Image src={src} alt={photoAlt(src)} fill sizes="(max-width: 1024px) 90vw, 34vw" quality={90} style={{ objectPosition: pos }} className="object-cover" />
                 </div>
               ))}
               <span aria-hidden className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-crimson text-white ring-4 ring-ink">
@@ -217,7 +218,7 @@ export function SAB2B() {
     <section aria-label="Selling to businesses" className="pt-16 lg:pt-24">
       <div className="gutter grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <motion.div {...rise(0, 40)} className="relative isolate overflow-hidden rounded-2xl px-5 py-10 sm:px-12 lg:py-14">
-          <Image src="/images/msme/reports.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-20 object-cover" />
+          <Image src="/images/msme/reports.webp" alt="A phone calculator lying on printed charts" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="-z-20 object-cover" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/55" />
           <div className="bg-paper p-6 text-[#0b0a0d] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] sm:p-9 lg:rotate-1">
             <p className="flex items-baseline justify-between gap-4 border-b-2 border-black pb-2">
@@ -330,7 +331,7 @@ export function SAMissed() {
   return (
     <section aria-label="Common sales mistakes" className="pt-16 lg:pt-24">
       <div className="relative isolate overflow-hidden bg-[#07070a] text-paper">
-        <Image src="/images/msme/dark-desk.webp" alt="" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
+        <Image src="/images/msme/dark-desk.webp" alt="An office desk and monitor in a dark room late in the evening" fill sizes="(max-width: 1024px) 187vw, 100vw" quality={90} className="-z-20 object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-[#07070a]/45" />
         <div className="gutter grid gap-9 py-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-16 lg:py-20">
           <motion.div {...rise()}>
@@ -380,7 +381,7 @@ export function SAHealth() {
         <div className="relative h-72 sm:h-96 lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
           <Image {...photo} alt="A large store full of packed orders" className="object-cover object-[50%_40%] brightness-75 grayscale" />
           <div aria-hidden className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - (n / 12) * 100}% 0 0)`, transition: reduced ? "none" : "clip-path 0.8s cubic-bezier(0.22,1,0.36,1)" }}>
-            <Image {...photo} alt="" className="object-cover object-[50%_40%]" />
+            <Image {...photo} alt="Colour photo of a store full of packed orders, uncovered as your answers improve" className="object-cover object-[50%_40%]" />
           </div>
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-45% lg:from-35% lg:to-90%" />
         </div>

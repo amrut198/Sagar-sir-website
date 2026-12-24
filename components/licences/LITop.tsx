@@ -14,6 +14,7 @@ import { CHECKED, paperOf, stages } from "@/lib/licences/papers";
 import type { Block } from "@/lib/templates/model";
 import { structureRows, structures } from "./data";
 import { useValues } from "./Values";
+import { SITE_URL } from "@/lib/site-config";
 
 const quick: [TradeId, string][] = [["tiffin", "Tiffin or baking"], ["shop", "A shop"], ["restaurant", "Hotel or café"], ["salon", "Salon or gym"], ["agency", "Office or agency"], ["masala", "Masala or snacks"], ["coaching", "Coaching class"], ["factory", "Workshop"]];
 
@@ -26,13 +27,13 @@ export function LIHero() {
     <section aria-labelledby="li-title" className="relative overflow-hidden pt-28 lg:pt-32">
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
         <motion.div {...up(0.15)} className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl ring-1 ring-white/10 max-lg:order-last max-lg:aspect-[4/3] lg:max-h-[38rem]">
-          <Image src="/images/course-canvas.webp" alt="Sagar Babar at his desk" fill priority sizes="(max-width: 1024px) 92vw, 40vw" quality={90} className="object-cover object-[50%_20%]" />
+          <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk with a laptop" fill priority sizes="(max-width: 1024px) 92vw, 40vw" quality={90} className="object-cover object-[50%_20%]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 via-45% to-transparent" />
           <p className="absolute inset-x-0 bottom-0 p-6 font-serif text-[1.6rem] italic leading-[1.2] text-paper sm:p-8 sm:text-[1.9rem]">Do not pay an agent for a paper that you do not need.</p>
         </motion.div>
         <div>
-          <motion.p {...up(0)} className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Business license in Maharashtra</motion.p>
-          <motion.h1 {...up(0.08)} id="li-title" className="mt-4 font-display uppercase leading-[0.86] tracking-wide text-bone" style={{ fontSize: "clamp(3.2rem, 7vw, 6.8rem)" }}>Which papers <span className="block font-serif text-[0.9em] normal-case italic leading-[1] tracking-normal text-crimson-2">do you really need?</span></motion.h1>
+          <motion.h1 id="li-title" {...up(0)} className="flex items-center gap-3 text-sm font-semibold text-crimson-2"><span aria-hidden className="h-px w-8 bg-crimson-2" /> Business licence in Maharashtra</motion.h1>
+          <motion.p {...up(0.08)} className="mt-4 font-display uppercase leading-[0.86] tracking-wide text-bone" style={{ fontSize: "clamp(3.2rem, 7vw, 6.8rem)" }}>Which papers <span className="block font-serif text-[0.9em] normal-case italic leading-[1] tracking-normal text-crimson-2">do you really need?</span></motion.p>
           <motion.p {...up(0.16)} className="mt-6 max-w-xl text-base leading-relaxed text-mist">It depends on what you sell, where you sit and how big you are. Tell us what you are opening. You will get your own list in the right order, with the fee, the last date and the official website.</motion.p>
           <motion.div {...up(0.24)} className="mt-7">
             <h2 className="text-lg font-semibold text-bone">What are you opening?</h2>
@@ -76,7 +77,7 @@ export function LIChecklist() {
       const list = items.filter((i) => paperOf(i.id).stage === s.id);
       return list.length ? [{ t: "head", text: s.title }, { t: "table", head: ["Paper", "Why", "Fee and last date", "Done"], rows: list.map((i) => { const p = paperOf(i.id); return [`**${p.name}**\n${i.status === "need" ? "Get this" : "Ask if you need it"}`, i.why, [p.fee, i.by, p.portal?.label].filter(Boolean).join("\n"), ""]; }), widths: [3, 4.4, 3.6, 0.9] }] : [];
     }),
-    { t: "p", text: `Rules checked on ${CHECKED}. Confirm each one on the official website before you pay. Made on sagarbabar.com/licences`, small: true },
+    { t: "p", text: `Rules checked on ${CHECKED}. Confirm each one on the official website before you pay. Made on ${SITE_URL.replace("https://", "")}/licences`, small: true },
   ];
   const word = async () => {
     try {

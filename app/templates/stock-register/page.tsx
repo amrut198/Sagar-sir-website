@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Stock Register Format in Excel"
+      title="Stock Register Format in Excel with Formula"
       description={description}
       intro="What is on the shelf, what came in, what went out and what must be ordered today? Change the sample below and take the register with you in Excel, Word or on paper."
       app={<StockRegisterApp />}

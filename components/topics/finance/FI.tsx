@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -71,7 +72,7 @@ export function FIHero() {
           <div aria-hidden className="absolute -inset-12 -z-10 hidden rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.28),transparent)] lg:block light:opacity-40" />
           {fan.map((f) => (
             <motion.div key={f.src} aria-hidden className="absolute inset-0 hidden overflow-hidden rounded-2xl ring-1 ring-white/10 lg:block" initial={{ x: 0, rotate: 0, scale: 0.92, opacity: reduced ? 1 : 0 }} animate={{ x: f.x, rotate: f.r, scale: 0.92, opacity: 1 }} transition={{ duration: reduced ? 0 : 1.1, delay: reduced ? 0 : 0.55, ease: EASE }}>
-              <Image src={f.src} alt="" fill sizes="45vw" quality={90} className="object-cover" style={{ objectPosition: f.pos }} />
+              <Image src={f.src} alt={photoAlt(f.src)} fill sizes="45vw" quality={90} className="object-cover" style={{ objectPosition: f.pos }} />
               <span className="absolute inset-0 bg-black/35" />
               <Original />
             </motion.div>
@@ -321,7 +322,7 @@ const questions: Question[] = [
     doThis: "Keep three columns: sold, received and spent. Fill them in on the same day. Use a separate bank account for the business, and pay yourself a fixed salary from it.",
     close: "You see it the same week, not at the end of the month.",
     palette: silver,
-    img: { src: "/images/course-canvas.webp", alt: "Sagar Babar at his desk", pos: "52% 20%" },
+    img: { src: "/images/course-canvas.webp", alt: "Sagar Babar at an office desk with a laptop", pos: "52% 20%" },
     over: "More out than in, in one week",
     big: "₹8,100",
     line: "Sold ₹32,400. Received ₹21,600. Spent ₹29,700.",
@@ -411,7 +412,7 @@ export function FIDecisions() {
             <div className="relative z-10 h-[90%] min-w-0 flex-1 overflow-hidden rounded-xl bg-[#07070a] text-paper ring-1 ring-white/10 transition duration-500 group-hover:-translate-y-2 group-hover:ring-white/30 lg:shadow-[-12px_0_30px_rgba(0,0,0,0.6)]">
               <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">
                 <span className="absolute inset-x-0 top-0 h-[74%]">
-                  <Image src={`/images/${d.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: d.pos }} />
+                  <Image src={`/images/${d.img}.webp`} alt={photoAlt(`/images/${d.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover" style={{ objectPosition: d.pos }} />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/60 via-25% to-transparent to-55%" />
                 </span>
               </span>

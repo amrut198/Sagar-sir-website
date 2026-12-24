@@ -33,7 +33,7 @@ export const excellence = [
 /* About Sagar */
 export const about = {
   badge: { title: "Impact Leader", sub: "Top 100 - 2021" },
-  image: { src: "/images/sagar-about.webp", width: 1100, height: 1099, alt: "Sagar Babar" },
+  image: { src: "/images/sagar-about.webp", width: 1100, height: 1099, alt: "Sagar Babar smiling with his arms folded, in a light blue blazer" },
   paragraphs: [
     "I grew up in Junnar, studied computer science at Pune University and then worked for IBM in America and Britain for close to a decade. IBM also sponsored my Executive MBA in Germany.",
     "Today I am co-founder, President and Chief AI Officer of Comsense Technologies, a data and AI company with 100+ clients in five countries. I teach Marathi business owners the basics nobody taught them: how to pick the right idea, sell it, manage the cash, and keep the business standing.",

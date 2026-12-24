@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Check, X } from "lucide-react";
@@ -46,7 +47,7 @@ export function SUReasons() {
         {reasons.map((r, k) => (
           <motion.article key={r.head} {...rise(0, 40)} className="grid lg:grid-cols-2 lg:items-center">
             <div className={`relative h-60 overflow-hidden sm:h-80 lg:h-[25rem] ${k % 2 ? "lg:order-2" : ""}`}>
-              <Image src={r.img} alt="" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
+              <Image src={r.img} alt={photoAlt(r.img)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
             </div>
             <div className="gutter pt-6 lg:px-16 lg:pt-0 xl:px-20">
               <h3 className="font-display text-[clamp(2.1rem,3.2vw,3.2rem)] leading-[0.95] tracking-wide text-bone">{r.head}</h3>

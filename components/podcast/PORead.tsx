@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Play } from "lucide-react";
@@ -31,7 +32,7 @@ export function PONotes() {
           return (
             <motion.article key={n.id} {...rise(0, 30)} className="mb-10 break-inside-avoid after:clear-both after:block lg:mb-14">
               <div className={`relative size-32 overflow-hidden rounded-full ring-2 ring-crimson-2/60 [shape-outside:circle(50%)] sm:size-40 ${k % 2 ? "float-right mb-2 ml-5" : "float-left mb-2 mr-5"}`}>
-                <Image src={`/images/podcast-guests/round-${n.id}.webp`} alt={e.name} fill sizes="200px" quality={90} className="object-cover" />
+                <Image src={`/images/podcast-guests/round-${n.id}.webp`} alt={photoAlt(`/images/podcast-guests/round-${n.id}.webp`)} fill sizes="200px" quality={90} className="object-cover" />
               </div>
               <h3 className="font-display text-[clamp(1.9rem,2.5vw,2.5rem)] leading-none tracking-wide text-bone">{e.name}</h3>
               <p className="mt-2.5 text-base leading-[1.75] text-mist">{n.text}</p>

@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="GST Invoice Format"
+      title="GST Invoice Format in Excel, Word and PDF"
       description={description}
       intro="Change the sample to your own sale. The paper works out CGST and SGST or IGST, rounds the total and writes it in words."
       app={<GstInvoiceApp />}

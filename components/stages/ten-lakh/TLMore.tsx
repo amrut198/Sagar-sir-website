@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -90,7 +91,7 @@ export function TLBack() {
         slides={back.map((r, i) => (
           <article key={r.k} className="group relative aspect-[4/5] w-[84vw] shrink-0 overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25 sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[44vw] xl:w-[40vw]">
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
-              <Image src={`/images/${r.img}.webp`} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
+              <Image src={`/images/${r.img}.webp`} alt={photoAlt(`/images/${r.img}.webp`)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: r.pos }} />
             </div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 via-38% to-black/10" />
             <span aria-hidden className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold sm:right-7 sm:top-7">{String(i + 1).padStart(2, "0")}</span>
@@ -225,11 +226,11 @@ export function TLCourse() {
             <Link href="/courses/business-1.0" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-blaze-deep">VIEW THE COURSE <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
           <div className="relative h-72 sm:h-96 lg:h-auto">
-            <Image src="/images/sagar-about.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[45%_25%]" />
+            <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} className="object-cover object-[45%_25%]" />
           </div>
         </motion.div>
         <motion.figure {...rise()} className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <Image src="/images/avatar-vanita.webp" alt="" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
+          <Image src="/images/avatar-vanita.webp" alt="Vanita Kanade, course learner" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
           <div>
             <blockquote className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-[1.2] text-bone">“It provided clear mentorship and direction for growing my business.”</blockquote>
             <figcaption className="mt-2 text-base text-mist"><span className="font-semibold text-bone">Vanita Kanade</span>, home food business, Pune</figcaption>

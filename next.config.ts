@@ -3,9 +3,11 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import { redirects, securityHeaders } from "./lib/site-rules.mjs";
 import { widths } from "./lib/image-sizes.mjs";
+import { siteUrl } from "./lib/site-url.mjs";
 
 const shared: NextConfig = {
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_SITE_URL: siteUrl() },
   images: {
     // The sizes are made by scripts/make-images.mjs, because a static site has no server to resize photos.
     loader: "custom",
@@ -33,7 +35,10 @@ const shared: NextConfig = {
 const development: NextConfig = {
   ...shared,
   redirects: async () => redirects.map(([source, destination]) => ({ source, destination, permanent: false })),
-  headers: async () => [{ source: "/:path*", headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })) }],
+  headers: async () => [
+    { source: "/:path*", headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })) },
+    { source: "/((?!masterclass|_next).*)", headers: [{ key: "X-Robots-Tag", value: "index, follow" }] },
+  ],
   rewrites: async () => [
     { source: "/blogs", destination: "/blog-static/index.html" },
     { source: "/blogs/api/posts.json", destination: "/blog-static/posts/api/posts.json" },

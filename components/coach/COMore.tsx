@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -40,7 +41,7 @@ export function COMethod() {
             >
               <button type="button" disabled={!desktop} aria-expanded={on} onFocus={() => setOpen(k)} onClick={() => setOpen(k)} className="relative block h-[38rem] w-full overflow-hidden rounded-3xl bg-black text-left ring-1 ring-white/10 lg:h-full">
                 <span className="absolute inset-x-0 top-0 block h-[25rem] lg:h-full">
-                  <Image src={p.photo} alt="" fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-[0.55] grayscale"}`} style={{ objectPosition: p.position }} />
+                  <Image src={p.photo} alt={photoAlt(p.photo)} fill sizes="(max-width: 1024px) 100vw, 60vw" quality={90} className={`object-cover transition duration-700 ${on ? "" : "brightness-[0.55] grayscale"}`} style={{ objectPosition: p.position }} />
                 </span>
                 <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black from-36% via-black/60 via-48% to-transparent to-62% lg:from-8% lg:via-black/65 lg:via-35% lg:to-65%" />
                 <span aria-hidden className={`absolute inset-x-0 bottom-0 h-2 origin-left bg-crimson transition-transform duration-700 ${on ? "scale-x-100" : "scale-x-0"}`} />
@@ -168,7 +169,7 @@ export function COCourses() {
         ))}
         outro={
           <Link href="/mentorship" className="group relative flex aspect-[4/5] w-[84vw] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-2xl p-7 ring-1 ring-white/15 sm:aspect-[16/12] sm:w-[62vw] lg:aspect-auto lg:h-[66vh] lg:w-[38vw]">
-            <Image src="/images/sagar-lounge.webp" alt="" fill sizes="(max-width: 1024px) 84vw, 40vw" quality={90} className="object-cover object-[27%_30%] transition-transform duration-[1.4s] group-hover:scale-105" />
+            <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting in an armchair by an office window" fill sizes="(max-width: 1024px) 84vw, 40vw" quality={90} className="object-cover object-[27%_30%] transition-transform duration-[1.4s] group-hover:scale-105" />
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
             <span className="relative font-serif text-xl italic text-[#ff8496]">Already have a team and turnover?</span>
             <span className="relative mt-1 font-display text-[clamp(2.6rem,4.6vw,4.4rem)] leading-[0.88] tracking-wide text-paper">6-Month Mentorship</span>

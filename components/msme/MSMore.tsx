@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -26,7 +27,7 @@ export function MSDesk() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative isolate overflow-hidden rounded-3xl bg-[#0a0705] text-paper ring-1 ring-white/10">
           <div aria-hidden className="absolute inset-0 -z-10 lg:left-[46%]">
-            <Image src={desk.img} alt="" fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover object-[50%_74%] transition-[filter] duration-1000 max-lg:opacity-40 lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]" style={{ filter: `brightness(${0.4 + given.length * 0.2})` }} />
+            <Image src={desk.img} alt={photoAlt(desk.img)} fill sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover object-[50%_74%] transition-[filter] duration-1000 max-lg:opacity-40 lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]" style={{ filter: `brightness(${0.4 + given.length * 0.2})` }} />
           </div>
           <div className="flex min-h-[25rem] flex-col p-5 sm:p-8 lg:min-h-[23rem] lg:w-[60%] lg:p-10">
             <p aria-live="polite" className="font-serif text-2xl italic text-[#d9b46a]">{clear ? "Nothing is waiting for you" : `${left.length} jobs waiting for you`}</p>
@@ -113,7 +114,7 @@ export function MSAreas() {
         {areas.map((a, k) => (
           <motion.li key={a.title} {...rise(k * 0.07, 50)} className="w-[62vw] shrink-0 snap-start sm:w-[36vw] lg:w-auto">
             <div className={`group relative isolate flex h-[25rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper lg:h-[min(29rem,58vh)] ${k % 2 ? "lg:translate-y-10" : ""}`}>
-              <Image src={a.img} alt="" fill sizes="(max-width: 1024px) 80vw, 40vw" style={{ objectPosition: a.pos }} className="-z-20 object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
+              <Image src={a.img} alt={photoAlt(a.img)} fill sizes="(max-width: 1024px) 80vw, 40vw" style={{ objectPosition: a.pos }} className="-z-20 object-cover transition-transform duration-1000 ease-out group-hover:scale-105" />
               <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black from-10% via-black/60 via-45% to-transparent" />
               <h3 className="font-display text-[clamp(2.1rem,2.7vw,2.8rem)] leading-[0.92] tracking-wide">{a.title}</h3>
               <p className="mt-2 text-base leading-snug text-paper/90 lg:min-h-[4.2rem]">{a.text}</p>

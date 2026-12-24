@@ -3,9 +3,15 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import tailwindcss from "@tailwindcss/vite";
+import { siteUrl } from "../lib/site-url.mjs";
 
 const here = (path) => fileURLToPath(new URL(path, import.meta.url));
-const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://sagarbabar.com").replace(/\/$/, "");
+try {
+  process.loadEnvFile(here("../.env.local"));
+} catch {
+  // Servers set their variables in their own settings.
+}
+const SITE = siteUrl();
 
 // Blog-only app. Its static output is copied into the Next.js site's public folder by scripts/merge-astro-blog.mjs.
 export default defineConfig({

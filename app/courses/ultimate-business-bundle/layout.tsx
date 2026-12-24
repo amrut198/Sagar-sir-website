@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import { ubFaqs, ubEnrolUrl } from "@/components/course-page/bundle";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Ultimate Business Course Bundle in Marathi | ₹3,499";
 const description =
@@ -11,8 +11,8 @@ const description =
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: absoluteUrl("/courses/ultimate-business-bundle") },
-  openGraph: { title, description, url: absoluteUrl("/courses/ultimate-business-bundle"), images: [SHARE_IMAGE] },
+  alternates: alternatesFor("/courses/ultimate-business-bundle"),
+  openGraph: { title, description, url: absoluteUrl("/courses/ultimate-business-bundle"), ...OPEN_GRAPH },
 };
 
 export default function BundleLayout({ children }: { children: ReactNode }) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
@@ -28,7 +29,7 @@ export function OCDues() {
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="grid overflow-hidden rounded-2xl ring-1 ring-veil/10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
           <div className="relative isolate flex min-h-[27rem] flex-col justify-end overflow-hidden p-6 text-paper sm:p-9 lg:order-last">
-            <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk" fill sizes="(max-width: 1024px) 194vw, 130vw" quality={90} className="-z-20 object-cover object-[66%_50%]" />
+            <Image src="/images/course-s4.webp" alt="Sagar Babar in a yellow T-shirt at his desk in the evening" fill sizes="(max-width: 1024px) 194vw, 130vw" quality={90} className="-z-20 object-cover object-[66%_50%]" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] from-12% via-[#07070a]/75 via-36% to-transparent to-64%" />
             <p className="text-base font-semibold text-paper/90">Bills the consultancy had sent, unpaid for over 60 days</p>
             <p className="mt-1 font-display text-[clamp(3.4rem,6vw,4.6rem)] leading-[0.9] tracking-wide">₹6,00,000</p>
@@ -175,7 +176,7 @@ export function OCCrore() {
                 </dl>
               </div>
               <div className="relative isolate h-64 overflow-hidden sm:h-80 lg:h-auto">
-                <Image src={c.img} alt="" fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
+                <Image src={c.img} alt={photoAlt(c.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: c.pos }} className="-z-20 object-cover" />
                 <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/90 to-transparent to-45%" />
                 <p className="absolute inset-x-6 bottom-5 font-serif text-[1.7rem] italic leading-tight text-paper">{c.watch}</p>
               </div>
@@ -211,7 +212,7 @@ export function OCPlan() {
         slides={plan.map((m) => (
           <article key={m.when} className="group relative h-[33rem] w-[84vw] shrink-0 overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-shadow duration-500 hover:ring-white/25 sm:w-[62vw] lg:h-[68vh] lg:w-[44vw] xl:w-[40vw]">
             <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]">
-              <Image src={m.img} alt="" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: m.pos }} />
+              <Image src={m.img} alt={photoAlt(m.img)} fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} draggable={false} className="object-cover" style={{ objectPosition: m.pos }} />
             </div>
             <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] from-20% via-[#07070a]/80 via-48% to-black/5 to-80%" />
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
@@ -283,7 +284,7 @@ export function OCCourse() {
       <div className="gutter">
         <motion.div {...rise(0, 40)} className="grid overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative isolate flex min-h-[24rem] flex-col justify-end overflow-hidden p-6 text-paper sm:p-9">
-            <Image src="/images/course-bundle.webp" alt="" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="-z-20 object-cover object-[36%_30%]" />
+            <Image src="/images/course-bundle.webp" alt="Sagar Babar in a blue suit, sitting by a window above the city" fill sizes="(max-width: 1024px) 96vw, 48vw" quality={90} className="-z-20 object-cover object-[36%_30%]" />
             <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a] via-[#07070a]/70 via-34% to-transparent to-65%" />
             <h3 className="font-display text-[clamp(2.3rem,3.6vw,3.4rem)] leading-[0.9] tracking-wide">Ultimate Business Bundle</h3>
             <p className="mt-2 text-lg font-bold">₹3,499 <span className="text-base font-normal text-paper/80">for all three, ₹4,497 if you buy them one by one</span></p>
@@ -306,7 +307,7 @@ export function OCCourse() {
           </div>
         </motion.div>
         <motion.figure {...rise()} className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <Image src="/images/avatar-rishikesh.webp" alt="" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
+          <Image src="/images/avatar-rishikesh.webp" alt="Rishikesh Mane, course learner" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
           <div>
             <blockquote className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-[1.2] text-bone">“Sagar Sir’s course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions.”</blockquote>
             <figcaption className="mt-2 text-base text-mist"><span className="font-semibold text-bone">Rishikesh Mane</span>, HR consultancy, Pune. The consultancy in the example above is not his.</figcaption>

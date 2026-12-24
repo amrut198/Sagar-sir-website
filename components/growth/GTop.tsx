@@ -88,7 +88,7 @@ export function GHero() {
           <h1 id="growth-title" className="mt-2">
             <motion.span {...fade(0.25)} className="block font-display text-[clamp(3.6rem,8.2vw,8rem)] uppercase leading-[0.84] tracking-wide text-bone">
               The Growth Community
-            </motion.span>
+            </motion.span>{" "}
             <motion.span {...fade(0.4)} className="mt-3 block text-lg font-semibold text-bone sm:text-xl">
               A free Marathi business WhatsApp group
             </motion.span>
@@ -293,7 +293,7 @@ export function GWhy() {
           viewport={{ once: true, margin: "-10% 0px" }}
           transition={{ duration: 1.1, ease: EASE }}
         >
-          <Image src="/images/sagar-about.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-[50%_20%]" />
+          <Image src="/images/sagar-about.webp" alt="Sagar Babar smiling with his arms folded, in a light blue blazer" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-[50%_20%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
           <p className="absolute bottom-6 left-6">
             <span className="block font-display text-4xl leading-none tracking-wide text-paper">Sagar Babar</span>

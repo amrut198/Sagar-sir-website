@@ -5,7 +5,7 @@ import { Table } from "@/components/tools/Prose";
 
 const slug = "mudra-loan-project-report";
 const description = "Make a Mudra loan project report for a running shop or small unit. Loan use, 12-month cash, EMI check and repayment in Word, Excel or PDF. Free, no sign-up.";
-export const metadata = templateMetadata(slug, "Mudra Loan Project Report Format: Word, Excel and PDF", description);
+export const metadata = templateMetadata(slug, "Mudra Loan Project Report Format in Excel, Word and PDF", description);
 
 const faqs = [
   { q: "Is a project report necessary for a small Mudra loan?", a: "The Kishor and Tarun checklist asks for one. A Shishu loan of up to ₹50,000 usually needs a simpler form and fewer papers. Even then, one page with the use of the money and your monthly sales helps the officer to say yes." },
@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Mudra Loan Project Report Format"
+      title="Mudra Loan Project Report Format in Excel, Word and PDF"
       description={description}
       intro="Your shop is running, and you need stock or a machine. Put in your sales, your quotations and your costs. You get a short report that shows what the money will buy and how the shop will pay it back."
       app={<MudraReportApp />}

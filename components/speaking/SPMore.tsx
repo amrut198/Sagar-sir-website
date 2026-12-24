@@ -21,7 +21,7 @@ export function SPLives() {
       <SectionHeading kicker="A mixed hall is fine" title="One Speaker, Four Working Lives" />
       <div className="gutter grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
         <div className="relative mx-auto aspect-[1134/1200] w-full max-w-[34rem] overflow-hidden rounded-2xl bg-[radial-gradient(90%_70%_at_50%_35%,#6e0d1d,#24060b_60%,#09070a)] ring-1 ring-white/10 lg:order-2">
-          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-top pt-8" />
+          <Image src="/images/sagar-blazer.webp" alt="Sagar Babar in a navy blazer and white shirt" fill sizes="(max-width: 1024px) 100vw, 40vw" quality={90} className="object-cover object-top pt-8" />
         </div>
         <div className="grid gap-8 lg:order-1 lg:gap-20 lg:text-right">{[0, 1].map((k) => fact(k, ""))}</div>
         <div className="grid gap-8 lg:order-3 lg:gap-20">{[2, 3].map((k) => fact(k, ""))}</div>

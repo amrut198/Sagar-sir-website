@@ -1,9 +1,9 @@
 /** One stylesheet for the paper on screen and for printing. Always black on white, in both site modes. */
 export const paperCss = `
 .paper{background:#fff;color:#16141a;font:400 14px/1.55 Calibri,"Segoe UI","Nirmala UI","Noto Sans Devanagari",Arial,sans-serif;overflow-wrap:break-word}
-.paper h3{font-size:22px;line-height:1.25;font-weight:700;text-align:center;margin:0 0 4px}
-.paper h4{font-size:16px;line-height:1.3;font-weight:700;margin:20px 0 6px;break-after:avoid}
 .paper p{margin:0 0 8px}
+.paper .title{font-size:22px;line-height:1.25;font-weight:700;text-align:center;margin:0 0 4px}
+.paper .head{font-size:16px;line-height:1.3;font-weight:700;margin:20px 0 6px;break-after:avoid}
 .paper .sub{text-align:center;margin-bottom:16px}
 .paper .small{font-size:12px}
 .paper .sides{display:flex;justify-content:space-between;gap:24px;margin:0 0 14px}

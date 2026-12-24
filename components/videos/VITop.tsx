@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -20,7 +21,7 @@ export function VIHero() {
   return (
     <section aria-labelledby="videos-title" className="relative isolate overflow-hidden pb-4 pt-24 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:pb-10 lg:pt-28">
       <div aria-hidden className="absolute inset-0 -z-10 hidden lg:block">
-        <Image key={problems[i].video.id} src={thumb(problems[i].video.id)} alt="" fill sizes="30vw" className="scale-110 object-cover opacity-45 blur-3xl light:opacity-20" />
+        <Image key={problems[i].video.id} src={thumb(problems[i].video.id)} alt={photoAlt(thumb(problems[i].video.id))} fill sizes="30vw" className="scale-110 object-cover opacity-45 blur-3xl light:opacity-20" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink from-15% via-ink/50 via-60% to-ink/70" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink" />
       </div>
@@ -30,7 +31,7 @@ export function VIHero() {
             Free business videos in Marathi
           </motion.p>
           <motion.h1 {...fade(0.12)} id="videos-title" className="mt-2 font-display uppercase leading-[0.86] tracking-wide text-bone">
-            <span className="block text-[clamp(1.6rem,2.6vw,2.6rem)] leading-none">Sagar Babar YouTube</span>
+            <span className="block text-[clamp(1.6rem,2.6vw,2.6rem)] leading-none">Sagar Babar YouTube</span>{" "}
             <span className="mt-2 block text-balance text-[clamp(3.6rem,8vw,8.4rem)]">One problem at a time</span>
           </motion.h1>
           <motion.p {...fade(0.2)} className="mt-4 max-w-md text-base leading-relaxed text-bone/90 lg:mt-6">
@@ -154,7 +155,7 @@ export function VILibrary() {
               <li key={x.id}>
                 <button type="button" onClick={() => show(x.id)} className="group block w-full text-left">
                   <span className="relative block aspect-video overflow-hidden rounded-2xl ring-1 ring-white/15">
-                    <Image src={thumb(x.id)} alt="" fill sizes="(max-width: 1024px) 50vw, 32vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                    <Image src={thumb(x.id)} alt={photoAlt(thumb(x.id))} fill sizes="(max-width: 1024px) 50vw, 32vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                   </span>
                   <span className="mt-2 block text-base font-semibold leading-snug text-bone group-hover:text-crimson-2">
                     {x.title} <span className="whitespace-nowrap font-normal text-mist">{x.len}</span>

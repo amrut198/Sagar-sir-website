@@ -22,7 +22,7 @@ export default function Page() {
   return (
     <TemplatePage
       slug={slug}
-      title="Business Model Canvas Template"
+      title="Business Model Canvas Template in Marathi and English"
       description={description}
       intro="Put your whole business on one page. Change the sample, look at the nine boxes together, and download the page in English or Marathi."
       app={<BusinessCanvasApp />}

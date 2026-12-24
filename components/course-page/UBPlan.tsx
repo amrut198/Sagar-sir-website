@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -272,7 +273,7 @@ export function UBNotIncluded() {
             </span>
             <blockquote className="mt-5 font-serif text-xl italic leading-snug text-paper">{ubQuote.quote}</blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
-              <Image src={ubQuote.avatar} alt="" width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-white/20" />
+              <Image src={ubQuote.avatar} alt={photoAlt(ubQuote.avatar)} width={48} height={48} className="size-12 rounded-full object-cover ring-2 ring-white/20" />
               <span>
                 <span className="block text-base font-semibold text-paper">{ubQuote.name}</span>
                 <span className="block text-sm text-haze">{ubQuote.business}</span>

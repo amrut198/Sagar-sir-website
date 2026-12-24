@@ -8,11 +8,11 @@ import { TPBank, TPCanvas, TPMistakes } from "@/components/templates/hub/TPRead"
 import { TPOrder } from "@/components/templates/hub/TPOrder";
 import { TPFinder, TPHero } from "@/components/templates/hub/TPTop";
 import { templates } from "@/components/templates/registry";
-import { SHARE_IMAGE, absoluteUrl } from "@/lib/site-config";
+import { OPEN_GRAPH, absoluteUrl, alternatesFor } from "@/lib/site-config";
 
 const title = "Free Business Templates in Marathi: Word, Excel, PDF";
 const description = "12 free business templates in Marathi and English: quotation, GST invoice, PMEGP and CMEGP project report, offer letter and more. Add your name and download.";
-export const metadata: Metadata = { title, description, alternates: { canonical: absoluteUrl("/templates") }, openGraph: { title, description, url: absoluteUrl("/templates"), images: [SHARE_IMAGE] } };
+export const metadata: Metadata = { title, description, alternates: alternatesFor("/templates"), openGraph: { title, description, url: absoluteUrl("/templates"), ...OPEN_GRAPH } };
 
 const faqs = [
   { q: "Do I have to give my phone number or email?", a: "No. Open a template, fill it in and download it. The paper is made in your own browser, so there is nothing for us to send you." },

@@ -1,5 +1,6 @@
 "use client";
 
+import { photoAlt } from "@/lib/photo-alt";
 import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -30,12 +31,12 @@ export function EVHero() {
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-60% lg:from-10% lg:via-[#07070a]/75 lg:via-50% lg:to-[#07070a]/20 lg:to-100%" />
       </div>
       <div className="gutter relative -mt-10 lg:mt-0 lg:pt-40">
-        <motion.p {...fade(0.1)} className="font-serif text-balance text-[clamp(1.4rem,2.6vw,2.5rem)] italic leading-tight text-[#ff3d5a]">
+        <motion.h1 id="events-title" {...fade(0.1)} className="font-serif text-balance text-[clamp(1.4rem,2.6vw,2.5rem)] italic leading-tight text-[#ff3d5a]">
           Business meetups in Pune and near you
-        </motion.p>
-        <motion.h1 {...fade(0.2)} id="events-title" className="mt-2 max-w-[15ch] text-balance font-display text-[clamp(3.5rem,9.4vw,9.6rem)] uppercase leading-[0.86] tracking-wide">
-          Meet owners who get it
         </motion.h1>
+        <motion.p {...fade(0.2)} className="mt-2 max-w-[15ch] text-balance font-display text-[clamp(3.5rem,9.4vw,9.6rem)] uppercase leading-[0.86] tracking-wide">
+          Meet owners who get it
+        </motion.p>
         <motion.p {...fade(0.3)} className="mt-4 max-w-xl text-base leading-relaxed text-paper/90 lg:text-lg">
           When a customer has not paid for three months, who do you ask? Spend a day with owners who have faced the same thing.
         </motion.p>
@@ -118,7 +119,7 @@ export function EVFormats() {
         {formats.map((f, k) => (
           <li key={f.name} className={`relative h-[21rem] overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:h-full lg:min-w-0 lg:basis-0 ${k === i ? "lg:grow-[3]" : "lg:grow"}`}>
             <button type="button" aria-pressed={k === i} onClick={() => setI(k)} onMouseEnter={() => setI(k)} onFocus={() => setI(k)} className="absolute inset-0 size-full text-left max-lg:pointer-events-none">
-              <Image src={photo(f.img)} alt="" fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} style={{ objectPosition: f.pos }} className="object-cover" />
+              <Image src={photo(f.img)} alt={photoAlt(photo(f.img))} fill sizes="(max-width: 1024px) 96vw, 55vw" quality={90} style={{ objectPosition: f.pos }} className="object-cover" />
               <span aria-hidden className={`absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/10 transition-colors duration-500 ${k === i ? "" : "lg:bg-black/35"}`} />
               <span className="absolute inset-x-0 bottom-0 block p-5 xl:p-7">
                 <span className={`block font-display leading-[0.9] tracking-wide ${k === i ? "text-[clamp(2.6rem,4.6vw,4.6rem)] lg:whitespace-nowrap" : "text-[2.6rem] lg:text-[clamp(1.6rem,2.6vw,2.8rem)]"}`}>{f.name}</span>

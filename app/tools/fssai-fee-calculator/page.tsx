@@ -5,8 +5,8 @@ import ToolPage, { toolMetadata } from "@/components/tools/ToolPage";
 import { FSSAI_CHECKED } from "@/lib/tools/fssai";
 
 const slug = "fssai-fee-calculator";
-const description = "Find out if you need FSSAI registration, a State Licence or a Central Licence. See the yearly government fee and the papers under the April 2026 rules.";
-export const metadata = toolMetadata(slug, "FSSAI Fee Calculator 2026: Registration or Licence?", description);
+const description = "Check FSSAI registration and license fees for one year or more. See if you need registration, a State or a Central licence, and the papers, by 2026 rules.";
+export const metadata = toolMetadata(slug, "FSSAI License Fees Calculator: Registration, State, Central", description);
 
 const faqs = [
   { q: "What is the FSSAI registration fee now?", a: "The government fee is ₹100 a year for the basic registration. It covers most small food businesses with yearly sales up to ₹1.5 crore. A hawker pays nothing." },
@@ -24,7 +24,7 @@ export default function Page() {
   return (
     <ToolPage
       slug={slug}
-      title="FSSAI Licence and Fee Calculator"
+      title="FSSAI License Fees Calculator"
       description={description}
       intro="Choose your food business and enter your yearly sales. You will see which FSSAI registration or licence you need, the government fee and the papers to keep ready."
       calculator={<Fssai />}

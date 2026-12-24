@@ -61,7 +61,7 @@ npm run dev                        # http://localhost:3000
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin used in the sitemap, robots, llms.txt and RSS. Default `https://sagarbabar.com` |
+| `NEXT_PUBLIC_SITE_URL` | Address used in canonicals, hreflang, share tags, schema, the sitemap, robots, llms.txt and RSS. It is read at build time. Without it, the build uses the domain Railway gives it, else `https://sagarbabar.com` |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_POSTHOG_KEY` | Analytics (not wired up yet) |
 | `LEAD_WEBHOOK_URL` | Server-side lead capture endpoint (not wired up yet) |
 | `INDEXNOW_KEY` | IndexNow submissions (not wired up yet) |

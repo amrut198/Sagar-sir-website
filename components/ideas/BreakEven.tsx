@@ -58,7 +58,7 @@ export default function BreakEven() {
             )}
           </div>
           <div className="relative min-h-[18rem] sm:min-h-[24rem]">
-            <Image src="/images/course-linkedin.webp" alt="Sagar Babar" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[46%_18%]" />
+            <Image src="/images/course-linkedin.webp" alt="Sagar Babar in a light blue blazer in his office" fill sizes="(max-width: 1024px) 96vw, 40vw" quality={90} className="object-cover object-[46%_18%]" />
           </div>
         </div>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-mist"><span className="font-semibold text-bone">Now say the number aloud.</span> Fifteen masala packets a day, every day, in your area. If that sounds like too many, change the price, the cost or the idea before you buy the grinder. This sum works in your browser and nothing is saved.</p>

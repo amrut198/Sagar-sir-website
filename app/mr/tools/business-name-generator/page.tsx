@@ -27,7 +27,7 @@ export default function Page() {
     <ToolPage
       lang="mr"
       slug={slug}
-      title="दुकान आणि व्यवसायासाठी मराठी नावे"
+      title="दुकानाचे नाव सुचवा: मराठी व्यवसाय नावे"
       description={description}
       intro="तुमचा व्यवसाय निवडा आणि नाव कसे वाटायला हवे ते सांगा. खऱ्या मराठी शब्दांपासून तयार केलेली नावे, त्यांचा अर्थ आणि इंग्रजी स्पेलिंग लगेच मिळेल."
       calculator={<BusinessNameTool lang="mr" />}

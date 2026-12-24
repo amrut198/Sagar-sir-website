@@ -58,7 +58,7 @@ export function MTHero() {
           <h1 id="mt-title" className="mt-4">
             <motion.span {...fade(0.3)} className="block font-display text-[clamp(3.4rem,6.8vw,6.8rem)] uppercase leading-[0.84] tracking-wide text-bone">
               Business Mentorship
-            </motion.span>
+            </motion.span>{" "}
             <motion.span {...fade(0.45)} className="mt-2 block font-serif text-[clamp(1.6rem,3vw,2.6rem)] italic leading-tight text-crimson-2">
               {mtHero.accent}
             </motion.span>
