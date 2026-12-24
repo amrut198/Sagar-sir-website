@@ -22,7 +22,7 @@ const wall: { id: string; img: string; pos: string; cls: string }[] = [
 /* 1. Hero: one wall made of six photos and the title. Every photo is a group of trades and leads to it; the food photo is twice as tall and the property photo twice as wide. */
 export function SEHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const rise = (delay: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: EASE } });
   return (
     <section aria-labelledby="se-title" className="pt-24 lg:pt-[5.6rem]">
@@ -30,17 +30,17 @@ export function SEHero() {
         <div className="col-span-2 flex flex-col justify-center pb-5 lg:row-span-2 lg:pb-0 lg:pr-8">
           <motion.p {...rise(0)} lang={lang} className="flex items-center gap-3 text-base font-semibold text-crimson-2">
             <span aria-hidden className="h-px w-8 shrink-0 bg-crimson-2" />
-            {lang === "mr" ? "उद्योगानुसार व्यवसाय मार्गदर्शन" : "24 trades in six groups"}
+            {lang === "mr" ? "उद्योगानुसार व्यवसाय मार्गदर्शन" : t("24 trades in six groups")}
           </motion.p>
           <motion.h1 {...rise(0.08)} id="se-title" className="mt-3 font-display text-[clamp(3.6rem,6.2vw,6.4rem)] leading-[0.88] tracking-wide text-bone">
-            Business Guide <span className="block">by Industry</span> <span className="mt-1.5 block text-balance font-serif text-[0.52em] normal-case italic leading-[1.06] tracking-normal text-crimson-2">where the money gets stuck in yours</span>
+            <span className="hero-line block">{t("Business Guide")} <span className="block">{t("by Industry")}</span></span> <span className="mt-1.5 block text-balance font-serif text-[0.52em] normal-case italic leading-[1.06] tracking-normal text-crimson-2">{t("where the money gets stuck in yours")}</span>
           </motion.h1>
           <motion.p {...rise(0.16)} className="mt-4 max-w-xl text-base leading-relaxed text-bone/85">
-            Advice that worked for your cousin’s agency may do nothing for your restaurant. One loses money in unpaid invoices, the other in wasted food. Choose your trade.
+            {t("Advice that worked for your cousin’s agency may do nothing for your restaurant. One loses money in unpaid invoices, the other in wasted food. Choose your trade.")}
           </motion.p>
           <motion.div {...rise(0.24)} className="mt-5">
             <a href="#cash-is-short" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-blaze-deep">
-              WHY CASH IS SHORT <ArrowDown className="size-4 shrink-0" aria-hidden />
+              {t("WHY CASH IS SHORT")} <ArrowDown className="size-4 shrink-0" aria-hidden />
             </a>
           </motion.div>
         </div>
@@ -50,8 +50,8 @@ export function SEHero() {
             <motion.a key={w.id} href={`#${w.id}`} initial={{ opacity: 0, scale: reduced ? 1 : 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: reduced ? 0 : 0.1 + i * 0.07, ease: EASE }} className={`group relative isolate flex h-44 flex-col justify-end overflow-hidden rounded-xl p-4 text-paper sm:h-56 sm:p-5 lg:h-auto lg:rounded-2xl ${w.cls}`}>
               <Image src={w.img} alt={photoAlt(w.img)} fill preload={i < 3} sizes="(max-width: 1024px) 90vw, 50vw" quality={90} style={{ objectPosition: w.pos }} className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105" />
               <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#07070a]/95 to-transparent to-70%" />
-              <span className="font-display text-[clamp(1.7rem,2.5vw,2.5rem)] leading-[0.94] tracking-wide">{g.name}</span>
-              <span className="mt-1 flex items-center gap-2 text-base font-semibold text-paper/90">{g.trades.length} trades <ArrowDown className="size-4 transition-transform group-hover:translate-y-1" aria-hidden /></span>
+              <span className="font-display text-[clamp(1.7rem,2.5vw,2.5rem)] leading-[0.94] tracking-wide">{t(g.name)}</span>
+              <span className="mt-1 flex items-center gap-2 text-base font-semibold text-paper/90">{t("{n} trades").replace("{n}", String(g.trades.length))} <ArrowDown className="size-4 transition-transform group-hover:translate-y-1" aria-hidden /></span>
             </motion.a>
           );
         })}
@@ -62,6 +62,7 @@ export function SEHero() {
 
 /* 2 to 7. One chapter for each group: a wide photo with the name and how money moves, and the trades in columns below it, each with the number to watch. */
 export function SEGroup({ index }: { index: number }) {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const g = groups[index];
   return (
@@ -74,22 +75,22 @@ export function SEGroup({ index }: { index: number }) {
           </div>
           <div className="px-6 pb-7 sm:px-9 lg:grid lg:min-h-[27rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-12 lg:p-10">
             <div>
-              <p className="font-serif text-[clamp(1.4rem,2vw,1.8rem)] italic leading-tight">{g.line}</p>
-              <h2 id={`se-${g.id}`} className="mt-1.5 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.88] tracking-wide">{g.name}</h2>
+              <p className="font-serif text-[clamp(1.4rem,2vw,1.8rem)] italic leading-tight">{t(g.line)}</p>
+              <h2 id={`se-${g.id}`} className="mt-1.5 font-display text-[clamp(2.8rem,6vw,5rem)] leading-[0.88] tracking-wide">{t(g.name)}</h2>
             </div>
-            <p className="mt-4 text-base leading-relaxed text-paper/95 lg:mt-0">{g.money}</p>
+            <p className="mt-4 text-base leading-relaxed text-paper/95 lg:mt-0">{t(g.money)}</p>
           </div>
         </div>
       </motion.div>
       <ul className={`gutter mt-8 grid gap-x-10 gap-y-9 sm:grid-cols-2 ${g.trades.length === 2 ? "" : "lg:grid-cols-3"}`}>
-        {g.trades.map((t, i) => (
-          <motion.li key={t.k} {...rise((i % 3) * 0.07)} className="flex flex-col border-t border-veil/20 pt-4">
-            <h3 className="font-display text-[clamp(1.9rem,2.4vw,2.3rem)] leading-none tracking-wide text-bone">{t.k}</h3>
-            <p className="mt-2.5 text-base leading-relaxed text-mist">{t.v}</p>
-            <p className="mt-3 text-base leading-snug text-bone"><span className="font-semibold text-crimson-2">Watch: </span><span className="font-semibold">{t.watch}</span></p>
-            {t.link && (
-              <Link href={t.link.href} className="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-base font-semibold text-bone underline decoration-crimson-2 decoration-2 underline-offset-4">
-                {t.link.label} <ArrowRight className="size-4" aria-hidden />
+        {g.trades.map((x, i) => (
+          <motion.li key={x.k} {...rise((i % 3) * 0.07)} className="flex flex-col border-t border-veil/20 pt-4">
+            <h3 className="font-display text-[clamp(1.9rem,2.4vw,2.3rem)] leading-none tracking-wide text-bone">{t(x.k)}</h3>
+            <p className="mt-2.5 text-base leading-relaxed text-mist">{t(x.v)}</p>
+            <p className="mt-3 text-base leading-snug text-bone"><span className="font-semibold text-crimson-2">{t("Watch:")} </span><span className="font-semibold">{t(x.watch)}</span></p>
+            {x.link && (
+              <Link href={x.link.href} className="mt-1 inline-flex min-h-11 items-center gap-2 self-start text-base font-semibold text-bone underline decoration-crimson-2 decoration-2 underline-offset-4">
+                {t(x.link.label)} <ArrowRight className="size-4" aria-hidden />
               </Link>
             )}
           </motion.li>

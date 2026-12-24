@@ -1,4 +1,4 @@
-import { addMonths, dateError, numberError, onlyErrors, parseDate, parseNumber, type Errors } from "./core";
+import { addMonths, dateError, numberError, onlyErrors, parseDate, parseNumber, type Errors, type ToolLang } from "./core";
 
 /** RBI Bank Rate from each date. Check rbi.org.in after every policy meeting and add a row when it changes. */
 export const BANK_RATES: [from: string, rate: number][] = [
@@ -13,14 +13,20 @@ export const bankRateOn = (day: number) => steps.findLast((s) => s.from <= day)!
 
 export type MsmeValues = { amount: string; accepted: string; agreement: "yes" | "no"; days: string; until: string };
 
-export function checkMsme(v: MsmeValues): Errors<MsmeValues> {
+const names = {
+  en: { amount: "the unpaid amount", accepted: "the date the goods were accepted", days: "the agreed number of days", until: "the date to calculate up to" },
+  mr: { amount: "थकलेली रक्कम", accepted: "माल स्वीकारल्याची तारीख", days: "ठरलेले दिवस", until: "कोणत्या तारखेपर्यंत ते" },
+};
+
+export function checkMsme(v: MsmeValues, lang: ToolLang = "en"): Errors<MsmeValues> {
+  const w = names[lang];
   const errors: Errors<MsmeValues> = onlyErrors({
-    amount: numberError(v.amount, "the unpaid amount", { min: 1, max: 1_000_000_000, money: true }),
-    accepted: dateError(v.accepted, "the date the goods were accepted", { min: "2020-01-01" }),
-    days: v.agreement === "yes" ? numberError(v.days, "the agreed number of days", { min: 0, max: 365, integer: true }) : undefined,
-    until: dateError(v.until, "the date to calculate up to", { min: "2020-01-01" }),
+    amount: numberError(v.amount, w.amount, { min: 1, max: 1_000_000_000, money: true }, lang),
+    accepted: dateError(v.accepted, w.accepted, { min: "2020-01-01" }, lang),
+    days: v.agreement === "yes" ? numberError(v.days, w.days, { min: 0, max: 365, integer: true }, lang) : undefined,
+    until: dateError(v.until, w.until, { min: "2020-01-01" }, lang),
   });
-  if (!errors.accepted && !errors.until && parseDate(v.until) < parseDate(v.accepted)) errors.until = "This date is before the goods were accepted.";
+  if (!errors.accepted && !errors.until && parseDate(v.until) < parseDate(v.accepted)) errors.until = lang === "mr" ? "ही तारीख माल स्वीकारण्याआधीची आहे." : "This date is before the goods were accepted.";
   return errors;
 }
 

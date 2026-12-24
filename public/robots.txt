@@ -15,6 +15,7 @@ Disallow: /private/
 Disallow: /tmp/
 Disallow: /search/
 Disallow: /cdn-cgi/
+Disallow: /blog-mr/
 Disallow: /*.php$
 
 # Files made for AI assistants and feed readers

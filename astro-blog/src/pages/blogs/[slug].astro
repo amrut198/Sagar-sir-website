@@ -1,23 +1,15 @@
 ---
-import CopyPageMenu from "@blog/components/CopyPageMenu";
+import ArticleMain from "@blog/components/ArticleMain.astro";
 import Layout from "@blog/layouts/Layout.astro";
 import { articleOf, posts } from "@blog/lib/posts";
-import { CONTACT_EMAIL, SITE_URL, absoluteUrl } from "@/lib/site-config";
+import { SITE_URL, absoluteUrl } from "@/lib/site-config";
 
 export function getStaticPaths() {
   return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
 }
 
-const next: Record<string, { label: string; href: string }[]> = {
-  schemes: [{ label: "Test your idea before you borrow", href: "/topics/startup" }, { label: "Work out profit, cash and break-even", href: "/topics/finance" }, { label: "Coaching for women who run a business", href: "/business-coach-for-women" }, { label: "Which course suits you?", href: "/courses/which-course" }],
-  money: [{ label: "Profit, cash and break-even with examples", href: "/topics/finance" }, { label: "Checklists that staff can follow", href: "/topics/operations" }, { label: "Coaching for MSME owners", href: "/business-coach-for-msme" }, { label: "The six-month mentorship", href: "/mentorship" }],
-  selling: [{ label: "Answer “it is too expensive”", href: "/topics/sales" }, { label: "Get found without paid ads", href: "/topics/marketing" }, { label: "Sales and Marketing course in Marathi", href: "/courses/sales-marketing" }, { label: "Free WhatsApp community for owners", href: "/growth" }],
-};
-
 const { post } = Astro.props;
-const { tldr, before, faqs, after, headings } = articleOf(post.slug);
-const others = posts.filter((p) => p.slug !== post.slug);
-const related = [...others.filter((p) => p.category.slug === post.category.slug), ...others.filter((p) => p.category.slug !== post.category.slug)].slice(0, 3);
+const { before, faqs, after } = articleOf(post.slug);
 const path = `/blogs/${post.slug}`;
 const url = absoluteUrl(path);
 const pictures = [...`${before}${after}`.matchAll(/<img[^>]*>/g)].map(([tag], i) => {
@@ -32,85 +24,11 @@ const graph = [
 ];
 ---
 <Layout path={path} title={post.seoTitle} description={post.excerpt} image={post.image} preload={post.thumb} preloadSet={post.thumbSet} preloadSizes="(max-width: 1024px) 80vw, 64rem" type="article" published={post.iso} modified={post.updated} section={post.category.title} graph={graph}>
-  <main class="pb-20 pt-28 lg:pt-32">
-    <article class="gutter mx-auto max-w-[84rem]">
-      <div class="flex flex-wrap items-center justify-between gap-4">
-        <nav aria-label="Breadcrumb" class="text-sm text-mist"><a href="/" class="inline-block py-1 hover:text-bone">Home</a> <span aria-hidden="true">/</span> <a href="/blogs" class="inline-block py-1 hover:text-bone">Blog</a> <span aria-hidden="true">/</span> <span class="text-bone">{post.category.title}</span></nav>
-        <CopyPageMenu client:load slug={post.slug} title={post.title} url={url} />
-      </div>
-      <header class="mx-auto mt-9 max-w-5xl text-center">
-        <p class="text-sm text-mist"><span class="font-semibold text-crimson-2">{post.category.title}</span> · <time datetime={post.iso.slice(0, 10)}>{post.date}</time> · {post.readTime}</p>
-        <h1 class="mt-4 text-balance font-display text-[clamp(2.6rem,5.4vw,4.8rem)] leading-[0.92] tracking-wide text-bone">{post.title}</h1>
-        <p class="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-mist">{post.excerpt}</p>
-        <p class="mx-auto mt-7 flex max-w-3xl items-center justify-center gap-3 border-y border-veil/15 py-4 text-base font-semibold text-bone"><span aria-hidden="true" class="grid size-9 place-items-center rounded-full bg-crimson text-xs font-bold text-white">SB</span> {post.author}</p>
-      </header>
-      <img src={post.thumb} srcset={post.thumbSet} sizes="(max-width: 1024px) 80vw, 64rem" alt={`Cover photo of the article: ${post.title}`} width="1200" height="675" fetchpriority="high" class="mx-auto mt-8 aspect-video w-full max-w-5xl rounded-2xl object-cover ring-1 ring-veil/10" />
-
-      <div class="mt-10 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-14 xl:gap-20">
-        <div class="min-w-0 lg:max-w-[50rem]">
-          {tldr && <section aria-labelledby="tldr" class="article rounded-2xl border border-veil/15 border-l-4 border-l-crimson bg-ink-2 p-6 sm:p-8"><h2 id="tldr" style="margin-top:0">TL;DR</h2><Fragment set:html={tldr} /></section>}
-          <details class="mt-6 rounded-2xl border border-veil/15 p-5 lg:hidden">
-            <summary class="cursor-pointer text-lg font-semibold text-bone">On this page</summary>
-            <ol class="mt-3 space-y-2.5">{headings.map((h) => <li><a href={`#${h.id}`} class="text-base text-mist">{h.text}</a></li>)}</ol>
-          </details>
-          <div class="article mt-10"><Fragment set:html={before} /></div>
-          {faqs.length > 0 && (
-            <section class="article mt-12" aria-labelledby="faqs">
-              <h2 id="faqs">FAQs</h2>
-              <div class="mt-6 border-t border-veil/20">
-                {faqs.map((f, i) => (
-                  <details class="group border-b border-veil/20" open={i === 0}>
-                    <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-5 py-4 text-lg font-semibold leading-snug text-bone hover:text-crimson-2">{f.q}<span aria-hidden="true" class="shrink-0 text-2xl font-normal leading-none text-crimson-2 transition-transform group-open:rotate-45">+</span></summary>
-                    <div class="pb-5 [&>p:first-child]:mt-0"><Fragment set:html={f.html} /></div>
-                  </details>
-                ))}
-              </div>
-            </section>
-          )}
-          <div class="article mt-12"><Fragment set:html={after} /></div>
-
-          <section class="mt-14 border-t-2 border-bone pt-7" aria-label="About the author">
-            <h2 class="text-xl font-semibold text-bone sm:text-2xl">Written by {post.author}</h2>
-            <p class="mt-2 text-base leading-relaxed text-mist">We are the people behind Sagar Babar’s courses, podcast and mentorship for small business owners in Maharashtra. We link the sources of each article and write the date on which we checked them. If you find a mistake, write to <a class="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will correct it.</p>
-          </section>
-          <section class="mt-10" aria-labelledby="next-steps">
-            <h2 id="next-steps" class="text-xl font-semibold text-bone sm:text-2xl">Where to go next</h2>
-            <ul class="mt-3 border-t border-veil/20">{(next[post.category.slug] ?? next.money).map((n) => <li class="border-b border-veil/20"><a href={n.href} class="group flex min-h-13 items-center justify-between gap-4 py-3 text-base font-semibold text-bone hover:text-crimson-2">{n.label} <span aria-hidden="true" class="text-crimson-2 transition-transform group-hover:translate-x-1">→</span></a></li>)}</ul>
-          </section>
-          <section class="mt-10 rounded-2xl bg-crimson p-7 text-white sm:p-9" aria-label="Business 1.0">
-            <h2 class="font-display text-[clamp(2.2rem,3.8vw,3.3rem)] leading-[0.94] tracking-wide">Learn the basics nobody taught you</h2>
-            <p class="mt-3 max-w-xl text-base leading-relaxed">Business 1.0 covers pricing, cash flow, team and sales in simple Marathi. You get 15 modules, worksheets and lifetime access for ₹999.</p>
-            <a href="/courses/business-1.0" class="mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-7 text-sm font-bold tracking-[0.08em] text-[#0b0a0d] transition hover:bg-[#f4f1ec]">SEE BUSINESS 1.0</a>
-          </section>
-        </div>
-        <aside class="hidden lg:block">
-          <nav aria-label="On this page" class="sticky top-28 max-h-[calc(100vh-9rem)] overflow-y-auto rounded-2xl border border-veil/15 bg-ink-2 p-5" data-toc>
-            <p class="text-lg font-semibold text-bone">On this page</p>
-            <ol class="mt-3">{headings.map((h) => <li><a href={`#${h.id}`} class="block border-l-2 border-veil/20 py-1.5 pl-4 text-sm leading-snug text-mist transition-colors hover:text-bone aria-[current]:border-crimson-2 aria-[current]:font-semibold aria-[current]:text-bone">{h.text}</a></li>)}</ol>
-          </nav>
-        </aside>
-      </div>
-    </article>
-
-    <section class="gutter mx-auto mt-20 max-w-[84rem]" aria-labelledby="related">
-      <h2 id="related" class="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">Related articles</h2>
-      <ul class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {related.map((p) => (
-          <li><a href={`/blogs/${p.slug}`} class="group flex h-full flex-col rounded-2xl border border-veil/15 bg-ink-2 p-4 transition-colors hover:border-veil/40 sm:p-5">
-            <img src={p.thumb} srcset={p.thumbSet} sizes="(max-width: 640px) 80vw, 24rem" alt={`Cover photo of the article: ${p.title}`} width="1200" height="675" loading="lazy" class="aspect-video w-full rounded-lg object-cover" />
-            <span class="mt-5 block text-sm font-semibold text-crimson-2">{p.category.title}</span>
-            <span class="mt-2 block text-lg font-semibold leading-snug text-bone group-hover:text-crimson-2">{p.title}</span>
-            <span class="mt-2 line-clamp-3 text-base leading-relaxed text-mist">{p.excerpt}</span>
-          </a></li>
-        ))}
-      </ul>
-      <p class="mt-9"><a href="/blogs" class="text-base font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">Back to all articles</a></p>
-    </section>
-  </main>
+  <ArticleMain slug={post.slug} lang="en" />
   <script>
-    const links = new Map([...document.querySelectorAll<HTMLAnchorElement>("[data-toc] a")].map((a) => [a.hash.slice(1), a]));
-    const headings = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
-    const card = document.querySelector<HTMLElement>("[data-toc]");
+    let links = new Map<string, HTMLAnchorElement>();
+    let headings: HTMLElement[] = [];
+    let card: HTMLElement | null = null;
     let last: HTMLElement | undefined;
     const mark = () => {
       const now = headings.filter((h) => h.getBoundingClientRect().top < 160).pop() ?? headings[0];
@@ -120,7 +38,16 @@ const graph = [
       last = now;
       card.scrollTo({ top: link.getBoundingClientRect().top - card.getBoundingClientRect().top + card.scrollTop - card.clientHeight / 2, behavior: "smooth" });
     };
+    /* Reads the contents list of the article that is showing, and again after the language changes. */
+    const start = () => {
+      card = document.querySelector<HTMLElement>("main:not([hidden]) [data-toc]");
+      links = new Map([...(card?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].map((a) => [a.hash.slice(1), a]));
+      headings = [...links.keys()].map((id) => document.getElementById(id)).filter((h): h is HTMLElement => !!h);
+      last = undefined;
+      mark();
+    };
     addEventListener("scroll", mark, { passive: true });
-    mark();
+    addEventListener("blog:language", start);
+    start();
   </script>
 </Layout>

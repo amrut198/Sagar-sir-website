@@ -1,7 +1,7 @@
 ---
-import BlogGrid from "@blog/components/BlogGrid";
+import IndexMain from "@blog/components/IndexMain.astro";
 import Layout from "@blog/layouts/Layout.astro";
-import { categories, posts } from "@blog/lib/posts";
+import { posts } from "@blog/lib/posts";
 import { pageDates } from "@/lib/page-dates";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config";
 
@@ -14,28 +14,5 @@ const graph = [
 ];
 ---
 <Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} published={first} modified={pageDates("/blogs")!.modified} preload={posts[0].thumb} preloadSet={posts[0].thumbSet} preloadSizes="(max-width: 1024px) 80vw, 60vw" graph={graph}>
-  <main class="pb-20 pt-28 lg:pt-36">
-    <header class="gutter mb-10 text-center lg:mb-12">
-      <h1 class="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">The Sagar Babar <span class="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">blog</span></h1>
-      <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-mist">A rule changes, a scheme opens, a buyer does not pay. We read the notices and the reports, and tell you what it means for a small business in Maharashtra. Every article lists its sources, so that you can check them yourself.</p>
-    </header>
-    <BlogGrid client:load posts={posts} categories={categories} />
-    <section class="gutter mt-20" aria-labelledby="all-articles">
-      <div class="border-t-2 border-bone pt-6 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-        <h2 id="all-articles" class="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">All articles by topic</h2>
-        <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:mt-1">
-          {categories.map((c) => (
-            <div>
-              <h3 class="text-lg font-semibold text-bone">{c.title}</h3>
-              <ul class="mt-2">
-                {posts.filter((p) => p.category.slug === c.slug).map((p) => (
-                  <li class="border-t border-veil/15 py-3"><a class="text-base leading-snug text-mist hover:text-crimson-2" href={`/blogs/${p.slug}`}>{p.title}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  </main>
+  <IndexMain lang="en" />
 </Layout>

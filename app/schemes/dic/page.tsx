@@ -22,7 +22,7 @@ const sections = [
 
 export default function DicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/schemes/dic" name="District Industries Centres in Maharashtra" parent={{ name: "Government Schemes", path: "/schemes" }} description={description} faqs={diFaqs} />
       <main>
         <DIHero />

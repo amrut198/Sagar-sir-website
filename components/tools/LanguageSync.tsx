@@ -13,6 +13,7 @@ export default function LanguageSync({ page, other }: { page: "en" | "mr"; other
   useEffect(() => {
     if (lang === page) matched.current = true;
     else if (matched.current) router.push(other);
+    else if (page === "en") router.replace(other);
     else setLang(page);
   }, [lang, page, other, router, setLang]);
   return null;

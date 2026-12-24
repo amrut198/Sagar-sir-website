@@ -12,7 +12,7 @@ export const situations = [
 
 export const shFaqs: Faq[] = [
   { q: "Nobody at home has done business before. Will I follow this?", a: "Yes. These pages assume that you are hearing words like margin and working capital for the first time, and explain them with small sums from everyday businesses.", link: { label: "Look up 60 business words", href: "/glossary" } },
-  { q: "Is everything in Marathi?", a: "The courses are in Marathi, with worksheets in Marathi and English. The podcast is in Marathi. Many pages on this site are in English for now, and Marathi versions are being added." },
+  { q: "Is everything in Marathi?", a: "The courses are in Marathi, with worksheets in Marathi and English. The podcast is in Marathi. You can read the pages of this site in English or in Marathi. Choose your language at the top." },
   { q: "How do I start if I have no idea yet?", a: "Begin with the first situation on this page. Shortlist three ideas, do the money check on each one, and talk to ten possible buyers before you spend anything." },
   { q: "Every idea looks risky. Which business should I choose?", a: "Match each idea to your skills, your contacts and the money you can afford to lose. Test first the one that passes the money check and gets real interest from buyers.", link: { label: "See the money side of 24 trades", href: "/sectors" } },
   { q: "My business does not fit any situation exactly. What do I do?", a: "Pick the one closest to your yearly turnover, because turnover decides most of your priorities. If you do all the work yourself, read the situation before it as well." },

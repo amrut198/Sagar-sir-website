@@ -40,7 +40,7 @@ export function parseDate(raw: string) {
 }
 export const isoDate = (day: number) => new Date(day * DAY).toISOString().slice(0, 10);
 export const showDate = (day: number, lang: ToolLang = "en") =>
-  new Intl.DateTimeFormat(lang === "mr" ? "mr-IN" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(day * DAY);
+  new Intl.DateTimeFormat(lang === "mr" ? "mr-IN-u-nu-latn" : "en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(day * DAY);
 
 export const shortDate = (day: number) => new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "2-digit", timeZone: "UTC" }).format(day * DAY);
 

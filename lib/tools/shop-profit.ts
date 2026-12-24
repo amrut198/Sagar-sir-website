@@ -1,16 +1,16 @@
-import { numberError, onlyErrors, parseNumber, type Errors } from "./core";
+import { numberError, onlyErrors, parseNumber, type Errors, type ToolLang } from "./core";
 
 export const ROWS = [1, 2, 3, 4, 5, 6] as const;
 export type Row = (typeof ROWS)[number];
 
 export const COSTS = [
-  { key: "rent", label: "Rent" },
-  { key: "salaries", label: "Staff salaries" },
-  { key: "electricity", label: "Electricity" },
-  { key: "emi", label: "Loan EMI" },
-  { key: "delivery", label: "Delivery and transport" },
-  { key: "wastage", label: "Expired and damaged goods" },
-  { key: "other", label: "Other costs" },
+  { key: "rent", label: "Rent", mr: "भाडे" },
+  { key: "salaries", label: "Staff salaries", mr: "कर्मचाऱ्यांचे पगार" },
+  { key: "electricity", label: "Electricity", mr: "वीज" },
+  { key: "emi", label: "Loan EMI", mr: "कर्जाचा EMI" },
+  { key: "delivery", label: "Delivery and transport", mr: "डिलिव्हरी आणि वाहतूक" },
+  { key: "wastage", label: "Expired and damaged goods", mr: "मुदत संपलेला आणि खराब माल" },
+  { key: "other", label: "Other costs", mr: "इतर खर्च" },
 ] as const;
 export type CostKey = (typeof COSTS)[number]["key"];
 
@@ -25,19 +25,20 @@ export const marginOnSelling = (rate: number, basis: ShopValues["basis"]) => (ba
 
 const cost = (raw: string) => (raw.trim() ? parseNumber(raw) : 0);
 
-export function checkShop(v: ShopValues): Errors<ShopValues> {
+export function checkShop(v: ShopValues, lang: ToolLang = "en"): Errors<ShopValues> {
+  const say = (en: string, mr: string) => (lang === "mr" ? mr : en);
   const errors: Errors<ShopValues> = {
-    days: numberError(v.days, "the number of days", { min: 1, max: 31, integer: true }),
-    owner: numberError(v.owner, "your own pay", { optional: true, max: 10_000_000, money: true }),
+    days: numberError(v.days, say("the number of days", "दिवस"), { min: 1, max: 31, integer: true }, lang),
+    owner: numberError(v.owner, say("your own pay", "तुमचा पगार"), { optional: true, max: 10_000_000, money: true }, lang),
   };
-  for (const c of COSTS) errors[c.key] = numberError(v[c.key], c.label, { optional: true, max: 100_000_000, money: true });
+  for (const c of COSTS) errors[c.key] = numberError(v[c.key], say(c.label, c.mr), { optional: true, max: 100_000_000, money: true }, lang);
   const rows = shownRows(v);
   for (const i of rows) {
-    if (!v[`name${i}`].trim()) errors[`name${i}`] = "Give this group a name.";
-    errors[`sales${i}`] = numberError(v[`sales${i}`], "the monthly sales", { max: 1_000_000_000, money: true });
-    errors[`margin${i}`] = numberError(v[`margin${i}`], "the margin", { max: v.basis === "cost" ? 900 : 90 });
+    if (!v[`name${i}`].trim()) errors[`name${i}`] = say("Give this group a name.", "या गटाला नाव द्या.");
+    errors[`sales${i}`] = numberError(v[`sales${i}`], say("the monthly sales", "महिन्याची विक्री"), { max: 1_000_000_000, money: true }, lang);
+    errors[`margin${i}`] = numberError(v[`margin${i}`], say("the margin", "मार्जिन"), { max: v.basis === "cost" ? 900 : 90 }, lang);
   }
-  if (rows.length && rows.every((i) => !errors[`sales${i}`] && parseNumber(v[`sales${i}`]) === 0)) errors[`sales${rows[0]}`] = "At least one group needs sales above ₹0.";
+  if (rows.length && rows.every((i) => !errors[`sales${i}`] && parseNumber(v[`sales${i}`]) === 0)) errors[`sales${rows[0]}`] = say("At least one group needs sales above ₹0.", "किमान एका गटाची विक्री ₹0 पेक्षा जास्त हवी.");
   return onlyErrors(errors);
 }
 
@@ -98,3 +99,5 @@ export const shopSample: ShopValues = {
   owner: "15000",
   days: "30",
 };
+
+export const shopSampleMr: ShopValues = { ...shopSample, name1: "तांदूळ, आटा, डाळ आणि तेल", name2: "बिस्किटे आणि स्नॅक्स", name3: "दूध आणि ब्रेड", name4: "साबण आणि पर्सनल केअर", name5: "सुटे मसाले आणि सुकामेवा" };

@@ -24,7 +24,7 @@ const after = [
 
 export default function StartHerePage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/start-here" name="Start Here" description={description} faqs={shFaqs} />
       <main>
         <SHHero />

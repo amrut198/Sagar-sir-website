@@ -3,7 +3,9 @@
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import Link from "@/components/shared/SiteLink";
 import { useInView } from "motion/react";
+import { useLanguage } from "@/app/i18n";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
+import { Rich } from "@/components/tools/T";
 import MiniPaper from "../MiniPaper";
 import { templateBySlug } from "../registry";
 
@@ -38,6 +40,7 @@ const paths: { who: string; line: string; steps: Step[] }[] = [
 
 /* 5. Which paper first: five situations as large tabs, and under them the three papers themselves, in order, joined by one line. */
 export function TPOrder() {
+  const { t } = useLanguage();
   const [at, setAt] = useState(0);
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
@@ -54,17 +57,17 @@ export function TPOrder() {
   };
 
   return (
-    <section aria-label="Which paper to fill first" className="py-14 sm:py-20">
-      <SectionHeading kicker="In this order" title="Which paper first?" aside={<p className="max-w-xl text-base leading-relaxed text-mist">Do not download all of them. Three papers that you really use are worth more than twelve in a folder.</p>} />
+    <section aria-label={t("Which paper to fill first")} className="py-14 sm:py-20">
+      <SectionHeading kicker="In this order" title="Which paper first?" aside={<p className="max-w-xl text-base leading-relaxed text-mist">{t("Do not download all of them. Three papers that you really use are worth more than twelve in a folder.")}</p>} />
       <div ref={ref} className="gutter">
-        <div role="tablist" aria-label="Your situation" onKeyDown={key} className="-mx-[var(--gutter)] flex gap-7 overflow-x-auto border-b border-veil/15 px-[var(--gutter)] [scrollbar-width:none] lg:mx-0 lg:justify-between lg:gap-4 lg:px-0">
+        <div role="tablist" aria-label={t("Your situation")} onKeyDown={key} className="-mx-[var(--gutter)] flex gap-7 overflow-x-auto border-b border-veil/15 px-[var(--gutter)] [scrollbar-width:none] lg:mx-0 lg:justify-between lg:gap-4 lg:px-0">
           {paths.map((x, i) => (
-            <button key={x.who} ref={(el) => { tabs.current[i] = el; }} id={`${id}-t${i}`} type="button" role="tab" aria-selected={i === at} aria-controls={`${id}-p`} tabIndex={i === at ? 0 : -1} onClick={() => setAt(i)} className={`shrink-0 border-b-4 pb-3 font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-none tracking-wide transition-colors ${i === at ? "border-crimson text-bone" : "border-transparent text-smoke hover:text-bone"}`}>{x.who}</button>
+            <button key={x.who} ref={(el) => { tabs.current[i] = el; }} id={`${id}-t${i}`} type="button" role="tab" aria-selected={i === at} aria-controls={`${id}-p`} tabIndex={i === at ? 0 : -1} onClick={() => setAt(i)} className={`shrink-0 border-b-4 pb-3 font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-none tracking-wide transition-colors ${i === at ? "border-crimson text-bone" : "border-transparent text-smoke hover:text-bone"}`}>{t(x.who)}</button>
           ))}
         </div>
 
         <div id={`${id}-p`} role="tabpanel" aria-labelledby={`${id}-t${at}`} className="pt-7">
-          <p className="max-w-3xl text-base leading-relaxed text-mist">{p.line}</p>
+          <p className="max-w-3xl text-base leading-relaxed text-mist">{t(p.line)}</p>
           <ol className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-3 md:gap-7 lg:gap-10">
             {p.steps.map((s, i) => {
               const info = templateBySlug(s.slug);
@@ -76,10 +79,10 @@ export function TPOrder() {
                   </div>
                   <Link href={`/templates/${s.slug}`} className="group block">
                     <MiniPaper slug={s.slug} load={near} className="h-64 lg:h-80" />
-                    <span className="mt-4 block text-lg font-semibold leading-snug text-bone group-hover:text-crimson-2">{info.name}</span>
+                    <span className="mt-4 block text-lg font-semibold leading-snug text-bone group-hover:text-crimson-2">{t(info.name)}</span>
                   </Link>
-                  <p className="mt-1 text-base leading-relaxed text-mist">{s.why}</p>
-                  {s.or && <p className="mt-2 text-base text-mist">Or take {s.or.map((o, k) => <span key={o}>{k > 0 && " or "}<Link href={`/templates/${o}`} className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{templateBySlug(o).name}</Link></span>)}.</p>}
+                  <p className="mt-1 text-base leading-relaxed text-mist">{t(s.why)}</p>
+                  {s.or && <p className="mt-2 text-base text-mist"><Rich text="Or take {list}." parts={{ list: s.or.map((o, k) => <span key={o}>{k > 0 && ` ${t("or")} `}<Link href={`/templates/${o}`} className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{t(templateBySlug(o).name)}</Link></span>) }} /></p>}
                 </li>
               );
             })}

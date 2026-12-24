@@ -179,7 +179,7 @@ export const mrOneCrore: Record<string, string> = {
   "SEE THE BUNDLE": "बंडल पहा",
   "Need only the selling part?": "फक्त विक्रीचा भाग हवा आहे?",
   "Sales & Marketing is ₹2,999": "सेल्स आणि मार्केटिंग ₹2,999 ला आहे",
-  "“Sagar Sir’s course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions.”": "“सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकूरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले.”",
+  "“Sagar Sir’s course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions.”": "“सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकुरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले.”",
   "HR consultancy, Pune. The consultancy in the example above is not his.": "एचआर कन्सल्टन्सी, पुणे. वरच्या उदाहरणातील कन्सल्टन्सी त्यांची नाही.",
   "Questions at the ₹10 lakh to ₹1 crore stage": "₹10 लाख ते ₹1 कोटी टप्प्यावरचे प्रश्न",
   "People, loans and branches": "माणसे, कर्ज आणि शाखा",

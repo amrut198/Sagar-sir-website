@@ -21,6 +21,18 @@ import { mrTwoCrore } from "./i18n.mr.twocrore";
 import { mrTenCrore } from "./i18n.mr.tencrore";
 import { mrTenPlus } from "./i18n.mr.tenplus";
 import { mrStages } from "./i18n.mr.stages";
+import { mrStart } from "./i18n.mr.start";
+import { mrGlossary } from "./i18n.mr.glossary";
+import { mrIdeas } from "./i18n.mr.ideas";
+import { mrProblems } from "./i18n.mr.problems";
+import { mrSectors } from "./i18n.mr.sectors";
+import { mrSchemes } from "./i18n.mr.schemes";
+import { mrDic } from "./i18n.mr.dic";
+import { mrLicences } from "./i18n.mr.licences";
+import { mrMasterclass } from "./i18n.mr.masterclass";
+import { mrAi } from "./i18n.mr.ai";
+import { mrTools } from "./i18n.mr.tools";
+import { mrTemplates } from "./i18n.mr.templates";
 
 /** Loaded only for visitors who read the site in Marathi. */
 export const mr: Record<string, string> = {
@@ -47,6 +59,18 @@ export const mr: Record<string, string> = {
   ...mrTenCrore,
   ...mrTenPlus,
   ...mrStages,
+  ...mrStart,
+  ...mrGlossary,
+  ...mrIdeas,
+  ...mrProblems,
+  ...mrSectors,
+  ...mrSchemes,
+  ...mrDic,
+  ...mrLicences,
+  ...mrMasterclass,
+  ...mrAi,
+  ...mrTools,
+  ...mrTemplates,
   "common.home": "मुख्यपृष्ठ",
   "header.aboutMe": "माझ्याबद्दल",
   "header.courses": "अभ्यासक्रम",
@@ -316,12 +340,12 @@ export const mr: Record<string, string> = {
   Pune: "पुणे",
   "HR Consultancy": "एचआर कन्सल्टन्सी",
   "Sagar Sir's course provided clear guidance for my HR consultancy. The Marathi content made it easy to understand business problems and solutions. It gave me a clear vision for growth, this isn't just teaching, it's real guidance.":
-    "सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकूरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले. वाढीसाठी स्पष्ट दृष्टी मिळाली हे केवळ शिकवणे नाही, तर खरे मार्गदर्शन आहे.",
+    "सागर यांच्या अभ्यासक्रमाने माझ्या एचआर कन्सल्टन्सीसाठी स्पष्ट मार्गदर्शन मिळाले. मराठी मजकुरामुळे व्यवसायातील समस्या आणि उपाय समजणे सोपे झाले. वाढीसाठी स्पष्ट दृष्टी मिळाली हे केवळ शिकवणे नाही, तर खरे मार्गदर्शन आहे.",
   "Rohan Deshmukh": "रोहन देशमुख",
   Mumbai: "मुंबई",
   "Digital Marketing Agency": "डिजिटल मार्केटिंग एजन्सी",
   "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!":
-    "या अभ्यासक्रमातील धोरणे व्यावहारिक आणि परिणामकारक आहेत. माझी एजन्सी वाढवण्याचा प्रयत्न करताना मी अडचणीत होतो, पण सागर यांनी दिलेल्या फ्रेमवर्कमुळे मला एक नवी दृष्टी मिळाली. मराठी मजकूरामुळे क्लिष्ट व्यवसाय संकल्पना समजणे आणखी सोपे झाले. सेवा व्यवसाय वाढवू इच्छिणाऱ्या प्रत्येकासाठी खूप शिफारस करतो!",
+    "या अभ्यासक्रमातील धोरणे व्यावहारिक आणि परिणामकारक आहेत. माझी एजन्सी वाढवण्याचा प्रयत्न करताना मी अडचणीत होतो, पण सागर यांनी दिलेल्या फ्रेमवर्कमुळे मला एक नवी दृष्टी मिळाली. मराठी मजकुरामुळे क्लिष्ट व्यवसाय संकल्पना समजणे आणखी सोपे झाले. सेवा व्यवसाय वाढवू इच्छिणाऱ्या प्रत्येकासाठी खूप शिफारस करतो!",
   "Datta Dhige": "दत्त ढिगे",
   "Chikhli, Buldhana": "चिखली, बुलढाणा",
   "Organic Vegetables": "ऑरगॅनिक भाज्या",

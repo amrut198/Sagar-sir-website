@@ -24,7 +24,7 @@ const sections = [
 
 export default function BusinessIdeasPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/business-ideas" name="Business Ideas in Marathi" description={description} faqs={biFaqs} />
       <main>
         <BIHero />

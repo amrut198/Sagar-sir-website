@@ -1,0 +1,34 @@
+---
+import BlogGrid from "@blog/components/BlogGrid";
+import { categoriesIn, postsIn } from "@blog/lib/posts";
+import { words, type Lang } from "@blog/lib/words";
+
+const { lang } = Astro.props as { lang: Lang };
+const w = words[lang];
+const posts = postsIn(lang);
+const categories = categoriesIn(lang);
+---
+<main class="mr-type pb-20 pt-28 lg:pt-36" lang={lang} data-blog={lang}>
+  <header class="gutter mb-10 text-center lg:mb-12">
+    <h1 class="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">{w.title[0]} <span class="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">{w.title[1]}</span></h1>
+    <p class="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-mist">{w.intro}</p>
+  </header>
+  <BlogGrid client:load lang={lang} posts={posts} categories={categories} />
+  <section class="gutter mt-20" aria-labelledby={`${lang}-all-articles`}>
+    <div class="border-t-2 border-bone pt-6 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+      <h2 id={`${lang}-all-articles`} class="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{w.byTopic}</h2>
+      <div class="mt-6 grid gap-8 sm:grid-cols-2 lg:mt-1">
+        {categories.map((c) => (
+          <div>
+            <h3 class="text-lg font-semibold text-bone">{c.title}</h3>
+            <ul class="mt-2">
+              {posts.filter((p) => p.category.slug === c.slug).map((p) => (
+                <li class="border-t border-veil/15 py-3"><a class="text-base leading-snug text-mist hover:text-crimson-2" href={`/blogs/${p.slug}`}>{p.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,6 +1,8 @@
-import { addMonths, dateError, numberError, onlyErrors, parseDate, parseNumber, type Errors } from "./core";
+import { addMonths, dateError, numberError, onlyErrors, parseDate, parseNumber, type Errors, type ToolLang } from "./core";
 
 export const PT_CHECKED = "23 December 2026";
+/** The same date for the Marathi page. */
+export const PT_CHECKED_MR = "23 डिसेंबर 2026";
 
 export type PtValues = {
   kind: "monthly" | "annual" | "ptec";
@@ -19,6 +21,7 @@ export type PtValues = {
 };
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const MONTHS_MR = ["जानेवारी", "फेब्रुवारी", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टेंबर", "ऑक्टोबर", "नोव्हेंबर", "डिसेंबर"];
 export const PT_YEARS = [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020];
 const nth = (value: string) => Number(value.slice(1));
 /** The first day on which the due dates of the February 2026 notification apply. */
@@ -32,13 +35,14 @@ export function ptDueDate(v: PtValues) {
   return fifteenth > NEW_RULE ? fifteenth : day(year, month + 1, 0);
 }
 
-export function checkPt(v: PtValues): Errors<PtValues> {
+export function checkPt(v: PtValues, lang: ToolLang = "en"): Errors<PtValues> {
+  const say = (en: string, mr: string) => (lang === "mr" ? mr : en);
   const lateEnrolment = v.kind === "ptec" && v.enrolled === "no";
   return onlyErrors<PtValues>({
-    tax: v.kind === "ptec" ? numberError(v.tax, "the unpaid tax", { min: 1, max: 2500, money: true }) : numberError(v.tax, "the unpaid tax, or 0", { min: 0, max: 1_000_000_000, money: true }),
-    ownDue: v.dueMode === "own" && !lateEnrolment ? dateError(v.ownDue, "the due date", { min: "2020-01-01" }) : undefined,
-    paid: dateError(v.paid, "the payment date", { min: "2020-01-01" }),
-    filed: v.kind === "ptec" ? undefined : dateError(v.filed, "the return date", { min: "2020-01-01" }),
+    tax: v.kind === "ptec" ? numberError(v.tax, say("the unpaid tax", "थकलेला कर"), { min: 1, max: 2500, money: true }, lang) : numberError(v.tax, say("the unpaid tax, or 0", "थकलेला कर किंवा 0"), { min: 0, max: 1_000_000_000, money: true }, lang),
+    ownDue: v.dueMode === "own" && !lateEnrolment ? dateError(v.ownDue, say("the due date", "शेवटची तारीख"), { min: "2020-01-01" }, lang) : undefined,
+    paid: dateError(v.paid, say("the payment date", "कर भरण्याची तारीख"), { min: "2020-01-01" }, lang),
+    filed: v.kind === "ptec" ? undefined : dateError(v.filed, say("the return date", "रिटर्नची तारीख"), { min: "2020-01-01" }, lang),
   });
 }
 

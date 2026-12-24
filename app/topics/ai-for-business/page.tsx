@@ -10,7 +10,7 @@ import { description } from "./meta";
 
 export default function AiTopicPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/topics/ai-for-business" name="AI for Small Business in Marathi" description={description} faqs={aiFaqs} />
       <main>
         <AIHero />

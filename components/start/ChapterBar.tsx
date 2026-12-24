@@ -1,10 +1,12 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { useEffect, useRef, useState } from "react";
 import { situations } from "./data";
 
 /* A slim bar that stays under the site header while the five situations are on screen. It marks the one being read, and jumps to the others. */
 export default function ChapterBar() {
+  const { t } = useLanguage();
   const [on, setOn] = useState<string>("");
   const row = useRef<HTMLOListElement>(null);
 
@@ -22,13 +24,13 @@ export default function ChapterBar() {
   }, [on]);
 
   return (
-    <nav aria-label="The five situations" className="sticky top-[4.6rem] z-40 bg-ink max-lg:top-[4.9rem]">
+    <nav aria-label={t("The five situations")} className="sticky top-[4.6rem] z-40 bg-ink max-lg:top-[4.9rem]">
       <ol ref={row} className="rail gutter relative flex overflow-x-auto border-y border-veil/15 lg:grid lg:grid-cols-5">
         {situations.map((s, i) => (
           <li key={s.id} data-id={s.id} className="shrink-0">
             <a href={`#${s.id}`} aria-current={on === s.id ? "location" : undefined} className={`flex min-h-12 items-center gap-2 whitespace-nowrap border-b-2 pr-6 text-base transition-colors ${on === s.id ? "border-crimson-2 font-semibold text-bone" : "border-transparent text-mist hover:text-bone"}`}>
               <span className={`font-display text-xl ${on === s.id ? "text-crimson-2" : ""}`}>{i + 1}</span>
-              {s.short}
+              {t(s.short)}
             </a>
           </li>
         ))}

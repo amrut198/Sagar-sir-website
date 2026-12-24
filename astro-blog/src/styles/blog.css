@@ -72,3 +72,4 @@
   vertical-align: top;
 }
 .article th { border-bottom: 2px solid var(--bone); color: var(--bone); font-weight: 600; }
+[lang="mr"] .article h2 { letter-spacing: 0; line-height: 1.18; }

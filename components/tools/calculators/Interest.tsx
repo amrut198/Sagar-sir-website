@@ -67,7 +67,7 @@ export default function Interest({ lang = "en" }: { lang?: ToolLang }) {
             <summary className="min-h-11 cursor-pointer py-2 text-base font-semibold text-bone">{w.payments}</summary>
             <p className="text-sm leading-snug text-mist">{w.paymentsHint}</p>
             {payments.map(([date, paid], i) => (
-              <div key={date} className="mt-5 grid gap-4 sm:grid-cols-2">
+              <div key={date} className="mt-5 grid items-end gap-4 sm:grid-cols-2">
                 <DateField {...pair(date, paid)} label={w.payDate(i + 1)} />
                 <NumberField {...pair(paid, date)} label={w.payAmount(i + 1)} prefix="₹" />
               </div>

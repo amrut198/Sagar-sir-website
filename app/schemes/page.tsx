@@ -22,7 +22,7 @@ const sections = [
 
 export default function SchemesPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/schemes" name="Business Loan Schemes in Maharashtra" description={description} faqs={scFaqs} />
       <main>
         <SCHero />

@@ -21,7 +21,7 @@ const sections = [
 
 export default function MasterclassPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/masterclass" name="Free Business Masterclass in Marathi" description={description} faqs={mcFaqs} />
       <PlayerProvider>
         <main>

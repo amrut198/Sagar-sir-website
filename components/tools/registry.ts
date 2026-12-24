@@ -1,3 +1,6 @@
+export type Lang = "en" | "mr";
+export const toolPath = (slug: string, lang: Lang = "en") => (lang === "mr" ? `/mr/tools/${slug}` : `/tools/${slug}`);
+
 export type ToolGroup = "due" | "schemes" | "open" | "profit";
 export type Tool = {
   slug: string;
@@ -10,6 +13,7 @@ export type Tool = {
   /** Course ids from the home data; the first one is shown large. */
   courses: string[];
   related: string[];
+  /** Set when the tool also has its own Marathi address under /mr/tools. */
   mr?: { name: string; short: string };
 };
 

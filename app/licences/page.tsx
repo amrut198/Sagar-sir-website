@@ -9,7 +9,7 @@ import { description } from "./meta";
 
 export default function LicencesPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/licences" name="Business License in Maharashtra" description={description} faqs={liFaqs} />
       <main>
         <ValuesProvider>

@@ -1,4 +1,4 @@
-import { numberError, onlyErrors, parseNumber, type Errors } from "./core";
+import { numberError, onlyErrors, parseNumber, type Errors, type ToolLang } from "./core";
 
 const FEE_GST = 0.18;
 const TCS = 0.005;
@@ -11,25 +11,26 @@ export type MeeshoValues = {
   returns: string; rto: string; resale: string; orders: string; target: string;
 };
 
-export function checkMeesho(v: MeeshoValues): Errors<MeeshoValues> {
+export function checkMeesho(v: MeeshoValues, lang: ToolLang = "en"): Errors<MeeshoValues> {
+  const say = (en: string, mr: string) => (lang === "mr" ? mr : en);
   const money = { max: 1_000_000, money: true };
   const share = { max: 100 };
   const errors: Errors<MeeshoValues> = onlyErrors({
-    price: numberError(v.price, "your price", { ...money, min: 1 }),
-    cost: numberError(v.cost, "the product cost", money),
-    packing: numberError(v.packing, "the packing cost, or 0", money),
-    shipping: numberError(v.shipping, "the shipping charge, or 0", money),
-    returnFee: numberError(v.returnFee, "the return charge, or 0", money),
-    rtoFee: numberError(v.rtoFee, "the RTO charge, or 0", money),
-    commission: numberError(v.commission, "the commission, or 0", { max: 50 }),
-    ads: numberError(v.ads, "the ad cost, or 0", money),
-    returns: numberError(v.returns, "the customer returns, or 0", share),
-    rto: numberError(v.rto, "the RTO orders, or 0", share),
-    resale: numberError(v.resale, "how many pieces you can sell again", share),
-    orders: numberError(v.orders, "the orders you send in a month", { min: 1, max: 1_000_000, integer: true }),
-    target: numberError(v.target, "the profit you want, or 0", money),
+    price: numberError(v.price, say("your price", "तुमची किंमत"), { ...money, min: 1 }, lang),
+    cost: numberError(v.cost, say("the product cost", "वस्तूचा खर्च"), money, lang),
+    packing: numberError(v.packing, say("the packing cost, or 0", "पॅकिंगचा खर्च किंवा 0"), money, lang),
+    shipping: numberError(v.shipping, say("the shipping charge, or 0", "शिपिंग शुल्क किंवा 0"), money, lang),
+    returnFee: numberError(v.returnFee, say("the return charge, or 0", "रिटर्नचे शुल्क किंवा 0"), money, lang),
+    rtoFee: numberError(v.rtoFee, say("the RTO charge, or 0", "RTO शुल्क किंवा 0"), money, lang),
+    commission: numberError(v.commission, say("the commission, or 0", "कमिशन किंवा 0"), { max: 50 }, lang),
+    ads: numberError(v.ads, say("the ad cost, or 0", "जाहिरात खर्च किंवा 0"), money, lang),
+    returns: numberError(v.returns, say("the customer returns, or 0", "ग्राहकांचे रिटर्न किंवा 0"), share, lang),
+    rto: numberError(v.rto, say("the RTO orders, or 0", "RTO ऑर्डर किंवा 0"), share, lang),
+    resale: numberError(v.resale, say("how many pieces you can sell again", "किती नग पुन्हा विकता येतील ते"), share, lang),
+    orders: numberError(v.orders, say("the orders you send in a month", "महिन्यात पाठवलेल्या ऑर्डर"), { min: 1, max: 1_000_000, integer: true }, lang),
+    target: numberError(v.target, say("the profit you want, or 0", "हवा असलेला नफा किंवा 0"), money, lang),
   });
-  if (!errors.returns && !errors.rto && parseNumber(v.returns) + parseNumber(v.rto) >= 100) errors.rto = "Returns and RTO together must be below 100%.";
+  if (!errors.returns && !errors.rto && parseNumber(v.returns) + parseNumber(v.rto) >= 100) errors.rto = say("Returns and RTO together must be below 100%.", "रिटर्न आणि RTO मिळून 100% पेक्षा कमी असायला हवेत.");
   return errors;
 }
 

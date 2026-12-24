@@ -29,15 +29,17 @@ export function checkRequest(v: RequestValues) {
   return errors;
 }
 
-export function buildRequest(v: RequestValues) {
+/** The finished request. `t` turns it into the language of the page. */
+export function buildRequest(v: RequestValues, t: (key: string) => string = (key) => key) {
   const j = jobs.find((x) => x.id === v.job)!;
   const language = { "Simple Marathi": "simple spoken Marathi, in Devanagari", English: "simple English", "Marathi and English": "simple spoken Marathi first, and then the same in simple English", Hindi: "simple spoken Hindi" }[v.language];
-  const each = ["replies", "festival"].includes(v.job) ? " each" : "";
+  const fill = (key: string, values: Record<string, string>) => t(key).replace(/\{(\w+)\}/g, (_, name: string) => values[name]);
+  const rule = ["replies", "festival"].includes(v.job) ? "Write in {language}. Style: {style}, under {words} words each, no emojis." : "Write in {language}. Style: {style}, under {words} words, no emojis.";
   return [
-    `I run ${v.who.trim().replace(/\.$/, "")}.`,
-    j.ask,
-    `Details: ${v.details.trim()}`,
-    `Write in ${language}. Style: ${v.style.toLowerCase()}, under ${Number(v.words)} words${each}, no emojis.`,
-    "Use only the facts I have given. If something important is missing, ask me before you write.",
+    fill("I run {who}.", { who: v.who.trim().replace(/\.$/, "") }),
+    t(j.ask),
+    fill("Details: {details}", { details: v.details.trim() }),
+    fill(rule, { language: t(language), style: t(v.style.toLowerCase()), words: String(Number(v.words)) }),
+    t("Use only the facts I have given. If something important is missing, ask me before you write."),
   ].join("\n\n");
 }

@@ -1,6 +1,7 @@
 ---
 // The site's own header, footer and theme around every blog page, plus the SEO tags.
 import "@blog/styles/blog.css";
+import BlogMarathi from "@blog/components/BlogMarathi";
 import { SiteFooter, SiteHeader } from "@blog/components/SiteChrome";
 import { ORG, siteNodes } from "@/lib/schema/base";
 import { STAGING, SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site-config";
@@ -58,6 +59,7 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [...
   <body class="flex min-h-full flex-col bg-background font-sans text-foreground">
     <SiteHeader client:load />
     <div class="series-root flex-1 bg-ink text-bone"><slot /></div>
+    <BlogMarathi client:load file={`/blog-mr/${path === "/blogs" ? "all" : path.split("/").pop()}.html`} />
     <SiteFooter client:idle />
   </body>
 </html>

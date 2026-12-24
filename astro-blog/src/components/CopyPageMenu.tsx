@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Copy, Download, ExternalLink, FileText } from "lucide-react";
+import { words, type Lang } from "@blog/lib/words";
 
 /* Copies the article as Markdown, opens or downloads it, or hands the page to an AI assistant. */
-export default function CopyPageMenu({ slug, title, url }: { slug: string; title: string; url: string }) {
+export default function CopyPageMenu({ slug, title, url, lang }: { lang: Lang; slug: string; title: string; url: string }) {
+  const w = words[lang];
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   const box = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const raw = `/blogs/${slug}.md`;
+  const raw = lang === "mr" ? `/blog-mr/${slug}.md` : `/blogs/${slug}.md`;
 
   useEffect(() => {
     if (!open) return;
@@ -43,23 +45,23 @@ export default function CopyPageMenu({ slug, title, url }: { slug: string; title
     }
     window.setTimeout(() => setState("idle"), 1800);
   };
-  const ask = (base: string) => `${base}${encodeURIComponent(`Read this page and help me understand it: ${title} ${url}`)}`;
-  const label = { idle: "Copy page", copied: "Copied", failed: "Could not copy" }[state];
+  const ask = (base: string) => `${base}${encodeURIComponent(`${w.prompt} ${title} ${url}`)}`;
+  const label = { idle: w.copy, copied: w.copied, failed: w.failed }[state];
   const item = "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 text-left text-base text-bone transition-colors hover:bg-veil/[0.07] focus-visible:bg-veil/[0.07]";
 
   return (
     <div ref={box} className="relative">
       <button ref={button} type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-veil/25 bg-ink-2 px-4 text-base font-medium text-bone transition hover:border-bone">
-        <Copy className="size-4 text-crimson-2" aria-hidden /> Copy page
+        <Copy className="size-4 text-crimson-2" aria-hidden /> {w.copy}
         <ChevronDown className={`size-4 text-mist transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
       </button>
       {open && (
-        <div role="menu" aria-label="Copy page" className="absolute right-0 z-40 mt-2 w-60 rounded-xl border border-veil/15 bg-ink-2 p-1.5 shadow-2xl shadow-black/40 max-sm:left-0 max-sm:right-auto">
+        <div role="menu" aria-label={w.copy} className="absolute right-0 z-40 mt-2 w-60 rounded-xl border border-veil/15 bg-ink-2 p-1.5 shadow-2xl shadow-black/40 max-sm:left-0 max-sm:right-auto">
           <button type="button" role="menuitem" onClick={copy} className={item}>{state === "copied" ? <Check className="size-4 text-crimson-2" aria-hidden /> : <Copy className="size-4 text-mist" aria-hidden />} {label}</button>
-          <a role="menuitem" href={raw} target="_blank" rel="noopener" onClick={() => setOpen(false)} className={item}><FileText className="size-4 text-mist" aria-hidden /> View as Markdown</a>
-          <a role="menuitem" href={raw} download={`${slug}.md`} onClick={() => setOpen(false)} className={item}><Download className="size-4 text-mist" aria-hidden /> Download as .md</a>
-          <a role="menuitem" href={ask("https://chatgpt.com/?q=")} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={item}><ExternalLink className="size-4 text-mist" aria-hidden /> Open in ChatGPT</a>
-          <a role="menuitem" href={ask("https://claude.ai/new?q=")} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={item}><ExternalLink className="size-4 text-mist" aria-hidden /> Open in Claude</a>
+          <a role="menuitem" href={raw} target="_blank" rel="noopener" onClick={() => setOpen(false)} className={item}><FileText className="size-4 text-mist" aria-hidden /> {w.view}</a>
+          <a role="menuitem" href={raw} download={`${slug}.md`} onClick={() => setOpen(false)} className={item}><Download className="size-4 text-mist" aria-hidden /> {w.download}</a>
+          <a role="menuitem" href={ask("https://chatgpt.com/?q=")} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={item}><ExternalLink className="size-4 text-mist" aria-hidden /> {w.ask("ChatGPT")}</a>
+          <a role="menuitem" href={ask("https://claude.ai/new?q=")} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className={item}><ExternalLink className="size-4 text-mist" aria-hidden /> {w.ask("Claude")}</a>
         </div>
       )}
       <p role="status" className="sr-only">{state === "idle" ? "" : label}</p>

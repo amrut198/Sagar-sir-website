@@ -21,13 +21,13 @@ const luhn = (digits: string) => [...digits].reverse().reduce((sum, d, i) => {
 
 /* Earlier rules win when two match the same letters. A rule with a group marks only that group. */
 const rules: { kind: FindKind; re: RegExp; ok?: (digits: string) => boolean }[] = [
-  { kind: "secret", re: /(?<![\p{L}\p{M}])(?:otp|pin(?![\s-]*code)|password|passcode|cvv|ओटीपी|पासवर्ड|पिन)\s*(?:code|number|no\.?|is|हा|आहे)?\s*[:=-]?\s*((?=\S*\d)[^\s,;]{3,20})/giu },
+  { kind: "secret", re: /(?<![\p{L}\p{M}])(?:otp|pin(?![\s-]*code)|password|passcode|cvv|ओटीपी|पासवर्ड|पिन)\s*(?:code|number|no\.?|is|नंबर|क्रमांक|हा|आहे)?\s*[:=-]?\s*((?=\S*\d)[^\s,;]{3,20})/giu },
   { kind: "email", re: /[\w.+-]+@[\w-]+(?:\.[a-z]{2,})+/giu },
   { kind: "upi", re: /(?<![\w.])[\w.-]{2,}@[a-z][a-z0-9]{1,}(?![\w.]*\.[a-z])/giu },
   { kind: "gstin", re: /(?<!\w)\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z](?!\w)/giu },
   { kind: "ifsc", re: /(?<!\w)[A-Z]{4}0[A-Z0-9]{6}(?!\w)/giu, ok: (t) => /\d/.test(t.slice(5)) || /^[A-Z]{4}0/.test(t) },
   { kind: "pan", re: /(?<!\w)[A-Z]{5}\d{4}[A-Z](?!\w)/giu },
-  { kind: "account", re: /(?:a\/c|acc(?:ount)?|खाते|खाता)\.?\s*(?:number|no\.?|क्रमांक|क्र\.?)?\s*[:=-]?\s*(\d{9,18})(?!\d)/giu },
+  { kind: "account", re: /(?:a\/c|acc(?:ount)?|अकाउंट|खाते|खाता)\.?\s*(?:number|no\.?|नंबर|क्रमांक|क्र\.?)?\s*[:=-]?\s*(\d{9,18})(?!\d)/giu },
   { kind: "card", re: /(?<!\d)\d(?:[ -]?\d){12,18}(?!\d)/gu, ok: luhn },
   { kind: "phone", re: /(?<!\d)(?:\+?91[ -]?|0)?[6-9]\d{4}[ -]?\d{5}(?!\d)/gu },
   { kind: "phone", re: /(?<!\d)(?:\+?91[ -]?)?[6-9]\d{2}[ -]\d{3}[ -]\d{4}(?!\d)/gu },
@@ -53,11 +53,11 @@ export function findPrivate(raw: string): Find[] {
   return found.sort((a, b) => a.start - b.start);
 }
 
-export function hidePrivate(raw: string, found = findPrivate(raw)) {
+export function hidePrivate(raw: string, found = findPrivate(raw), t: (key: string) => string = (key) => key) {
   let out = "";
   let at = 0;
   for (const f of found) {
-    out += raw.slice(at, f.start) + kinds[f.kind].put;
+    out += raw.slice(at, f.start) + t(kinds[f.kind].put);
     at = f.end;
   }
   return out + raw.slice(at);

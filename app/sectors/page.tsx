@@ -21,7 +21,7 @@ const sections = [
 
 export default function SectorsPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/sectors" name="Business Guide by Industry" description={description} faqs={seFaqs} />
       <PlayerProvider>
         <main>

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "@/components/shared/SiteLink";
+import { useLanguage } from "@/app/i18n";
 import { CourseArt } from "@/components/home/sections/CoursePoster";
 import { courses } from "@/components/home/sections/data";
 import { ubEnrolUrl } from "@/components/course-page/bundle";
@@ -13,19 +16,20 @@ const mr = { title: "मराठीतील कोर्स", all: "सर्�
 const en = { title: "Our courses", all: "Compare all courses", buy: (price: string) => `Buy now for ${price}`, row: "Buy now" };
 
 /** The course that fits the page is shown large, the others as rows. Buttons and rows open the buy page. */
-export default function CourseRail({ ids, lang = "en" }: { ids: string[]; lang?: "en" | "mr" }) {
+export default function CourseRail({ ids }: { ids: string[] }) {
+  const { lang, t } = useLanguage();
   const [first, ...others] = ids.map((id) => courses.find((c) => c.id === id)!);
   const w = lang === "mr" ? mr : en;
   return (
     <section aria-labelledby="tool-courses">
-      <h2 id="tool-courses" className={lang === "mr" ? "text-2xl font-bold text-bone" : "font-display text-[2.2rem] leading-none tracking-wide text-bone"}>{w.title}</h2>
+      <h2 id="tool-courses" className="font-display text-[2.2rem] leading-none tracking-wide text-bone">{w.title}</h2>
       <div className="mt-4 overflow-hidden rounded-2xl bg-[#0b0a0d] ring-1 ring-white/10">
         <Link href={first.href} className="group block">
         <span className="relative block aspect-[16/11] overflow-hidden"><CourseArt course={first} sizes="(max-width: 1024px) 92vw, 22rem" className="transition-transform duration-700 group-hover:scale-[1.04]" /></span>
         <span className="block px-5 pt-5">
-          {first.badge && <span className="block text-sm font-semibold text-[#ff3d5a]">{first.badge}</span>}
-          <span className="mt-1 block font-display text-[2rem] leading-none tracking-wide text-paper">{first.title}</span>
-          <span className="mt-2 block text-base leading-relaxed text-haze">{first.logline}</span>
+          {first.badge && <span className="block text-sm font-semibold text-[#ff3d5a]">{t(first.badge)}</span>}
+          <span className="mt-1 block font-display text-[2rem] leading-none tracking-wide text-paper">{t(first.title)}</span>
+          <span className="mt-2 block text-base leading-relaxed text-haze">{t(first.logline)}</span>
           <span className="mt-4 flex items-baseline gap-2.5"><span className="text-lg font-semibold text-paper">{first.price}</span>{first.mrp && <s className="text-sm text-haze">{first.mrp}</s>}</span>
         </span>
         </Link>
@@ -36,7 +40,7 @@ export default function CourseRail({ ids, lang = "en" }: { ids: string[]; lang?:
           <li key={c.id} className="border-b border-veil/15">
             <a href={buyUrl[c.id]} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-4">
               <span className="relative block h-16 w-20 shrink-0 overflow-hidden rounded-lg"><CourseArt course={c} sizes="80px" /></span>
-              <span className="min-w-0"><span className="block text-base font-semibold leading-snug text-bone group-hover:text-crimson-2">{c.title}</span><span className="mt-0.5 block text-sm text-mist">{c.price}{c.mrp && <> <s>{c.mrp}</s></>}</span><span className="mt-0.5 block text-sm font-semibold text-crimson-2">{w.row}</span></span>
+              <span className="min-w-0"><span className="block text-base font-semibold leading-snug text-bone group-hover:text-crimson-2">{t(c.title)}</span><span className="mt-0.5 block text-sm text-mist">{c.price}{c.mrp && <> <s>{c.mrp}</s></>}</span><span className="mt-0.5 block text-sm font-semibold text-crimson-2">{w.row}</span></span>
             </a>
           </li>
         ))}

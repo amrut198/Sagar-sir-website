@@ -27,7 +27,7 @@ const faqs = [
 
 export default function TemplatesPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/templates" name="Free Business Templates" description={description} faqs={faqs} />
       <script
         type="application/ld+json"
@@ -42,7 +42,7 @@ export default function TemplatesPage() {
         <TPCanvas />
         <TPFiles />
         <TPCourses />
-        <section aria-label="Questions about the templates" className="py-14 sm:py-20"><Faq items={faqs} kicker="Before you download" title="Questions About the Templates" intro="Privacy, languages, banks and what to fill first." /></section>
+        <section className="py-14 sm:py-20"><Faq items={faqs} kicker="Before you download" title="Questions About the Templates" intro="Privacy, languages, banks and what to fill first." /></section>
         <ClosingCta id="templates-cta-title" lead="The paper is ready." title="Now run the business." primary={{ label: "Start Business 1.0 for ₹999", href: "/courses/business-1.0" }} secondary={{ label: "Open the free tools", href: "/tools" }} />
       </main>
     </SeriesRoot>

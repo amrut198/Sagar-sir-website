@@ -1,0 +1,9 @@
+---
+import ArticleMain from "@blog/components/ArticleMain.astro";
+import { posts } from "@blog/lib/posts";
+
+/* Only the article in Marathi, without a page around it. BlogMarathi puts it into the English page. */
+export const partial = true;
+export const getStaticPaths = () => posts.map((p) => ({ params: { slug: p.slug } }));
+---
+<ArticleMain slug={Astro.params.slug} lang="mr" />

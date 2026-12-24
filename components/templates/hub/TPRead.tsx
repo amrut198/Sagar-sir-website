@@ -1,6 +1,10 @@
+"use client";
+
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
+import { useLanguage } from "@/app/i18n";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
+import { Rich } from "@/components/tools/T";
 
 const mistakes = [
   { paper: "Quotation", href: "/templates/quotation-format", wrong: "Payment: as per discussion", right: "Payment: 50% in advance, the rest on delivery", why: "Without a written term, the customer may take 30 days, and you may expect the money at the door. Neither of you is lying." },
@@ -11,19 +15,20 @@ const mistakes = [
 
 /* 3. One wrong line: a strip cut from four papers, with the usual line crossed out and a better one under it. */
 export function TPMistakes() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Lines that cost money" className="py-14 sm:py-20">
-      <SectionHeading kicker="Before you fill one" title="The line that costs you money" aside={<p className="max-w-xl text-base leading-relaxed text-mist">A form does not protect you if one line in it is vague. These four are the ones to get right.</p>} />
+    <section aria-label={t("Lines that cost money")} className="py-14 sm:py-20">
+      <SectionHeading kicker="Before you fill one" title="The line that costs you money" aside={<p className="max-w-xl text-base leading-relaxed text-mist">{t("A form does not protect you if one line in it is vague. These four are the ones to get right.")}</p>} />
       <ul className="gutter">
         {mistakes.map((m) => (
           <li key={m.paper} className="grid gap-5 border-t border-veil/15 py-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-14">
             <div>
-              <h3 className="text-lg font-semibold text-bone"><Link href={m.href} className="underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{m.paper}</Link></h3>
-              <p className="mt-2 text-base leading-relaxed text-mist">{m.why}</p>
+              <h3 className="text-lg font-semibold text-bone"><Link href={m.href} className="underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{t(m.paper)}</Link></h3>
+              <p className="mt-2 text-base leading-relaxed text-mist">{t(m.why)}</p>
             </div>
             <div className="paper self-start rounded-lg px-6 py-5 sm:px-8" style={{ fontSize: 17 }}>
-              <p><s className="decoration-[#e5132b] decoration-2">{m.wrong}</s><span className="sr-only"> is the usual line. Better:</span></p>
-              <p style={{ margin: 0 }}><strong>{m.right}</strong></p>
+              <p><s className="decoration-[#e5132b] decoration-2">{t(m.wrong)}</s><span className="sr-only"> {t("is the usual line. Better:")}</span></p>
+              <p style={{ margin: 0 }}><strong>{t(m.right)}</strong></p>
             </div>
           </li>
         ))}
@@ -41,6 +46,7 @@ const officer = [
 
 /* 4. The bank officer: one wide photo of Sagar by the window, the title on its dark side and four notes in columns under it. */
 export function TPBank() {
+  const { t } = useLanguage();
   return (
     <section aria-labelledby="bank-title" className="py-14 sm:py-20">
       <div className="gutter">
@@ -48,14 +54,14 @@ export function TPBank() {
           <Image src="/images/sagar-lounge.webp" alt="Sagar Babar sitting by an office window" fill sizes="96vw" className="-z-20 object-cover object-[50%_35%]" />
           <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/10 lg:bg-gradient-to-l lg:via-black/45 lg:to-transparent" />
           <div className="p-6 sm:p-10 lg:ml-auto lg:w-[54%]">
-            <h2 id="bank-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-paper">What a bank officer looks for</h2>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-paper/85">A neat report does not get a loan. Figures that you can explain do. The officer will ask you about these four, so check them first.</p>
+            <h2 id="bank-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-paper">{t("What a bank officer looks for")}</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-paper/85">{t("A neat report does not get a loan. Figures that you can explain do. The officer will ask you about these four, so check them first.")}</p>
           </div>
         </div>
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
-          {officer.map((o) => <li key={o.t} className="border-b border-veil/15 py-6"><h3 className="text-lg font-semibold text-bone">{o.t}</h3><p className="mt-2 text-base leading-relaxed text-mist">{o.d}</p></li>)}
+          {officer.map((o) => <li key={o.t} className="border-b border-veil/15 py-6"><h3 className="text-lg font-semibold text-bone">{t(o.t)}</h3><p className="mt-2 text-base leading-relaxed text-mist">{t(o.d)}</p></li>)}
         </ul>
-        <p className="mt-6 max-w-3xl text-base leading-relaxed text-mist">Banks and DIC offices sometimes have their own form. Prepare your numbers here, then ask the branch which format it wants. To see the subsidy and the EMI first, use the <Link href="/tools/cmegp-subsidy-calculator" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">CMEGP</Link> or <Link href="/tools/pmegp-subsidy-calculator" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">PMEGP calculator</Link>.</p>
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-mist"><Rich text="Banks and DIC offices sometimes have their own form. Prepare your numbers here, then ask the branch which format it wants. To see the subsidy and the EMI first, use the {cmegp} or {pmegp}." parts={{ cmegp: <Link href="/tools/cmegp-subsidy-calculator" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">CMEGP</Link>, pmegp: <Link href="/tools/pmegp-subsidy-calculator" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{t("PMEGP calculator")}</Link> }} /></p>
       </div>
     </section>
   );
@@ -72,15 +78,19 @@ const box: Record<string, [string, string]> = {
   cost: ["Cost structure", "Ingredients, packing, gas, delivery, and her own time."],
   revenue: ["Revenue streams", "Weekly orders, bulk festival orders and gift boxes."],
 };
-const Box = ({ k, className = "" }: { k: keyof typeof box; className?: string }) => (
-  <div className={`border-b border-r border-veil/20 p-5 ${className}`}><h3 className="text-base font-semibold text-crimson-2">{box[k][0]}</h3><p className="mt-1.5 text-base leading-relaxed text-bone">{box[k][1]}</p></div>
-);
+const Box = ({ k, className = "" }: { k: keyof typeof box; className?: string }) => {
+  const { t } = useLanguage();
+  return (
+    <div className={`border-b border-r border-veil/20 p-5 ${className}`}><h3 className="text-base font-semibold text-crimson-2">{t(box[k][0])}</h3><p className="mt-1.5 text-base leading-relaxed text-bone">{t(box[k][1])}</p></div>
+  );
+};
 
 /* 6. One canvas, filled: the real nine boxes across the page, and under them what the owner saw. */
 export function TPCanvas() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="A filled Business Model Canvas" className="py-14 sm:py-20">
-      <SectionHeading kicker="A filled example" title="Nine boxes from Kolhapur" aside={<p className="max-w-xl text-base leading-relaxed text-mist">A made-up home business that sells ladoo and chakli, on one Business Model Canvas. Read it from the right: the customer comes first.</p>} />
+    <section aria-label={t("A filled Business Model Canvas")} className="py-14 sm:py-20">
+      <SectionHeading kicker="A filled example" title="Nine boxes from Kolhapur" aside={<p className="max-w-xl text-base leading-relaxed text-mist">{t("A made-up home business that sells ladoo and chakli, on one Business Model Canvas. Read it from the right: the customer comes first.")}</p>} />
       <div className="gutter">
         <div className="grid border-l border-t border-veil/20 sm:grid-cols-2 lg:grid-cols-10">
           <Box k="partners" className="lg:col-span-2 lg:row-span-2" />
@@ -94,8 +104,8 @@ export function TPCanvas() {
           <Box k="revenue" className="sm:col-span-2 lg:col-span-5" />
         </div>
         <div className="mt-8 grid gap-6 text-base leading-relaxed text-mist lg:grid-cols-2 lg:gap-14">
-          <p>With everything on one page, she saw two things. Her best income came from bulk orders at festivals. And the small weekly orders, which took most of her time, hardly covered their own cost. Both facts were already in her phone, in hundreds of order messages. She had never seen them next to each other.</p>
-          <p>So she kept the weekly orders for only one day, and began to take festival bookings a month early. She did not need a new product or a loan for that. <Link href="/templates/business-model-canvas" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">Fill your own canvas</Link> for one kind of customer first. If you write “everybody” in the customer box, the other eight boxes will be vague too.</p>
+          <p>{t("With everything on one page, she saw two things. Her best income came from bulk orders at festivals. And the small weekly orders, which took most of her time, hardly covered their own cost. Both facts were already in her phone, in hundreds of order messages. She had never seen them next to each other.")}</p>
+          <p><Rich text="So she kept the weekly orders for only one day, and began to take festival bookings a month early. She did not need a new product or a loan for that. {link} for one kind of customer first. If you write “everybody” in the customer box, the other eight boxes will be vague too." parts={{ link: <Link href="/templates/business-model-canvas" className="font-semibold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">{t("Fill your own canvas")}</Link> }} /></p>
         </div>
       </div>
     </section>

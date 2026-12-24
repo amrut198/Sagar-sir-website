@@ -1,4 +1,4 @@
-import { emi, numberError, onlyErrors, parseNumber, type Errors } from "./core";
+import { emi, numberError, onlyErrors, parseNumber, type Errors, type ToolLang } from "./core";
 
 export const PMEGP_CHECKED = "23 December 2026";
 /** The bank keeps the subsidy in a deposit for this many months before it reduces the loan. */
@@ -22,11 +22,17 @@ export type PmegpValues = {
   years: string;
 };
 
-export function checkPmegp(v: PmegpValues): Errors<PmegpValues> {
+const names = {
+  en: { cost: "the project cost", rate: "the interest rate", years: "the loan period in years" },
+  mr: { cost: "प्रकल्पाचा खर्च", rate: "व्याजदर", years: "कर्जाची मुदत वर्षांत" },
+};
+
+export function checkPmegp(v: PmegpValues, lang: ToolLang = "en"): Errors<PmegpValues> {
+  const w = names[lang];
   return onlyErrors({
-    cost: numberError(v.cost, "the project cost", { min: 10_000, max: v.unit === "second" ? PMEGP_LIMITS.second[v.sector] : 100_000_000, money: true }),
-    rate: numberError(v.rate, "the interest rate", { min: 1, max: 30 }),
-    years: numberError(v.years, "the loan period in years", { min: 3, max: 10, integer: true }),
+    cost: numberError(v.cost, w.cost, { min: 10_000, max: v.unit === "second" ? PMEGP_LIMITS.second[v.sector] : 100_000_000, money: true }, lang),
+    rate: numberError(v.rate, w.rate, { min: 1, max: 30 }, lang),
+    years: numberError(v.years, w.years, { min: 3, max: 10, integer: true }, lang),
   });
 }
 

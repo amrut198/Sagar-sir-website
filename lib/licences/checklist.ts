@@ -1,4 +1,4 @@
-import { addDays, dateError, numberError, onlyErrors, parseDate, parseNumber, showDate, type Errors } from "@/lib/tools/core";
+import { addDays, dateError, numberError, onlyErrors, parseDate, parseNumber, showDate, type Errors, type ToolLang } from "@/lib/tools/core";
 import { paperOf, stages, type PaperId } from "./papers";
 
 /** goods: sells only goods. food: needs FSSAI. unit: makes or processes. scale: sells by weight. */
@@ -31,18 +31,19 @@ export type LicenceValues = {
   opens: string;
 };
 
-export const checkLicence = (v: LicenceValues): Errors<LicenceValues> =>
+export const checkLicence = (v: LicenceValues, lang: ToolLang = "en"): Errors<LicenceValues> =>
   onlyErrors({
-    workers: numberError(v.workers, "the number of workers", { min: 0, max: 100_000, integer: true }),
-    sales: numberError(v.sales, "the yearly sales", { min: 0, max: 5_000_000_000, money: true }),
-    opens: v.opens ? dateError(v.opens, "the opening date", { min: "2020-01-01" }) : undefined,
+    workers: numberError(v.workers, lang === "mr" ? "कामगारांची संख्या" : "the number of workers", { min: 0, max: 100_000, integer: true }, lang),
+    sales: numberError(v.sales, lang === "mr" ? "वर्षाची विक्री" : "the yearly sales", { min: 0, max: 5_000_000_000, money: true }, lang),
+    opens: v.opens ? dateError(v.opens, lang === "mr" ? "सुरू करण्याची तारीख" : "the opening date", { min: "2020-01-01" }, lang) : undefined,
   });
 
 export type Item = { id: PaperId; /** need: get it. ask: find out if it applies to you. */ status: "need" | "ask"; why: string; by?: string };
 const GOODS_LIMIT = 4_000_000;
 const SERVICE_LIMIT = 2_000_000;
 
-export function checklist(v: LicenceValues): Item[] {
+/** `say` turns each sentence into the visitor’s language. */
+export function checklist(v: LicenceValues, say: (key: string) => string = (x) => x, lang: ToolLang = "en"): Item[] {
   const t: Trade = trades[v.trade];
   const workers = parseNumber(v.workers);
   const sales = parseNumber(v.sales);
@@ -50,7 +51,7 @@ export function checklist(v: LicenceValues): Item[] {
   const items: Item[] = [];
   const add = (id: PaperId, status: Item["status"], why: string) => {
     const { within } = paperOf(id);
-    items.push({ id, status, why, by: within ? (Number.isNaN(opens) ? `Within ${within} days of opening` : `By ${showDate(addDays(opens, within))}`) : undefined });
+    items.push({ id, status, why: say(why), by: within ? (Number.isNaN(opens) ? say("Within {n} days of opening").replace("{n}", String(within)) : say("By {date}").replace("{date}", showDate(addDays(opens, within), lang))) : undefined });
   };
 
   add("place", v.place === "home" ? "ask" : "need", v.place === "home" ? "If customers come to your home or you put up a board, ask the society and the local office." : "Ask for the permitted use of the place in writing, before you pay the deposit.");
@@ -71,11 +72,10 @@ export function checklist(v: LicenceValues): Item[] {
   add("profTax", workers > 0 ? "need" : "ask", workers > 0 ? "You have staff. Check the salaries for PTRC, and take PTEC for the business." : "Most owners have to pay PTEC, even without staff. Confirm your case with a CA.");
 
   const limit = t.goods ? GOODS_LIMIT : SERVICE_LIMIT;
-  const words = t.goods ? "₹40 lakh for goods" : "₹20 lakh with services";
-  if (sales > limit) add("gst", "need", `Your sales are above the limit of ${words}.`);
+  if (sales > limit) add("gst", "need", t.goods ? "Your sales are above the limit of ₹40 lakh for goods." : "Your sales are above the limit of ₹20 lakh with services.");
   else if (t.goods && v.sells === "marketplace") add("gst", "need", "Marketplaces ask for it. A small seller of goods who sells only inside Maharashtra can use an enrolment number in its place.");
   else if (t.goods && (v.sells === "states" || v.sells === "abroad")) add("gst", "need", "Goods sent outside the state need GST, whatever your sales are.");
-  else add("gst", "ask", v.trade === "agency" ? `You are below ${words}. But business clients often want a GST bill, so ask yours.` : `You are below ${words}, so you can wait. Look at your sales every three months.`);
+  else add("gst", "ask", v.trade === "agency" ? "You are below ₹20 lakh with services. But business clients often want a GST bill, so ask yours." : t.goods ? "You are below ₹40 lakh for goods, so you can wait. Look at your sales every three months." : "You are below ₹20 lakh with services, so you can wait. Look at your sales every three months.");
 
   if (v.packs === "yes") add("metrology", "need", "Your name is on a sealed pack.");
   else if (t.scale) add("metrology", "ask", "You need this only for your own packs. But if you weigh in the shop, get the scale checked.");

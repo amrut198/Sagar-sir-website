@@ -56,6 +56,7 @@ next-env.d.ts
 /astro-blog/.astro/
 /public/_astro/
 /public/blog-static/
+/public/blog-mr/
 /public/blog-covers/
 /public/blog-thumbs/
 /public/blog-images/

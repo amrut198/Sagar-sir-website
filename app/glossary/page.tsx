@@ -20,7 +20,7 @@ const sections = [
 
 export default function GlossaryPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/glossary" name="Business Terms in Marathi" description={description} faqs={glFaqs} />
       <main>
         <GLHero />
