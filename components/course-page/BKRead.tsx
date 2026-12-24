@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "motion/react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
@@ -50,30 +49,6 @@ export function BKSpread() {
           </div>
         </div>
       </motion.div>
-    </section>
-  );
-}
-
-/* 12. The other two books: Sagar at his desk in the middle, one book explained on each side of him. */
-export function BKOthers() {
-  const { rise } = useRise();
-  return (
-    <section aria-label="The Sales and Marketing book and the bundle book" className="pt-16 lg:pt-24">
-      <div className="gutter grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end lg:gap-12">
-        <motion.div {...rise()}>
-          <h2 className="font-display text-[clamp(2.1rem,3.4vw,3.4rem)] leading-[0.95] tracking-wide text-bone">In the Sales Book</h2>
-          <p className="mt-4 text-base leading-[1.75] text-mist">You draw your own funnel and put real counts at each step for one month. You write the three objections you hear most often and the answer you will give next time.</p>
-          <p className="mt-3 text-base leading-[1.75] text-mist">There is space for notes from ten customers, a line about what you want to be known for, a study of two competitors, and a marketing plan for four weeks.</p>
-        </motion.div>
-        <motion.div {...rise(0.06, 40)} className="relative h-96 overflow-hidden rounded-2xl ring-1 ring-white/10 max-lg:order-first lg:h-[34rem]">
-          <Image src="/images/course-canvas.webp" alt="Sagar Babar at an office desk with a laptop" fill sizes="(max-width: 1024px) 96vw, 50vw" quality={90} className="object-cover object-[50%_20%]" />
-        </motion.div>
-        <motion.div {...rise(0.12)}>
-          <h2 className="font-display text-[clamp(2.1rem,3.4vw,3.4rem)] leading-[0.95] tracking-wide text-bone">In the Bundle Book</h2>
-          <p className="mt-4 text-base leading-[1.75] text-mist">It brings the Business 1.0 and sales worksheets together and adds the canvas pages. Fill in the canvas twice, once for the business as it is today and once for the business you want.</p>
-          <p className="mt-3 text-base leading-[1.75] text-mist">Put the two next to each other. The differences show you what has to change first, such as a new kind of customer, another way to reach them, or a cost you can bring down.</p>
-        </motion.div>
-      </div>
     </section>
   );
 }

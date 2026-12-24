@@ -116,6 +116,81 @@ export const fit = {
   less: ["People who already keep everything in spreadsheets and never print", "People who have not bought the course yet: the book follows the lessons and makes little sense without them"],
 };
 
+/* Both examples are illustrations. The shop is the Latur mobile repair shop from `cashPage`. */
+export const salesBook = {
+  kicker: "The other two books",
+  title: "In the Sales Book",
+  intro: "Six exercises from the book, filled in the way the mobile repair shop in Latur might do it. Your book comes blank.",
+  funnel: {
+    title: "Your sales funnel",
+    ask: "Write the real count at each step for one month.",
+    rows: [
+      { k: "Asked about a repair", n: "160" },
+      { k: "Were told a price", n: "110", mark: true },
+      { k: "Left the phone with you", n: "64" },
+      { k: "Came back or sent a friend", n: "18" },
+    ],
+    note: "50 people never got a price! Reply on WhatsApp the same hour.",
+  },
+  objections: {
+    title: "Three objections",
+    ask: "What do customers say before they leave, and what will you answer next time?",
+    rows: [
+      { says: "The other shop is cheaper", answer: "Ask which screen they quoted. Show both, and give the price of each." },
+      { says: "I will come tomorrow", answer: "Offer to check the phone now, free. It takes ten minutes." },
+      { says: "Will my photos be safe?", answer: "Repair it in front of them. Take a backup before opening it." },
+    ],
+  },
+  customers: {
+    title: "Ten customers",
+    ask: "Ask ten people in your market what bothers them. Four of the answers:",
+    rows: [
+      { who: "College student", said: "Can't be without a phone for two days" },
+      { who: "Office manager", said: "Wants one bill for all staff phones" },
+      { who: "Shop owner next door", said: "Last repair failed in a week" },
+      { who: "Retired teacher", said: "Wants someone to explain the bill" },
+    ],
+  },
+  rivals: {
+    title: "Two competitors",
+    ask: "What do they do well, and what gap do they leave?",
+    rows: [
+      { k: "Shop near the bus stand", v: "Cheap, but gives no bill" },
+      { k: "Company service centre", v: "Trusted, but takes five days" },
+      { k: "The gap for you", v: "Same day, with a written bill", key: true },
+    ],
+  },
+  plan: {
+    title: "Four weeks of marketing",
+    ask: "Mix local and online. Keep it small enough to finish.",
+    weeks: ["New signboard: same-day repair", "Visit five offices with a rate card", "Ask 20 happy customers for a Google review", "WhatsApp message to old customers"],
+  },
+  known: { ask: "I want to be known for", line: "Same-day repair, with a written bill." },
+  note: "An example written for this page. The printed layout may look a little different.",
+};
+
+export const bundleBook = {
+  title: "In the Bundle Book",
+  intro: "It has the Business 1.0 and sales worksheets, and adds the canvas pages. You fill in the canvas twice: once for the business as it is, and once for the business you want.",
+  now: "Today",
+  next: "The business you want",
+  rows: [
+    { k: "Who buys", now: "People walking past the shop", next: "Three offices nearby, for all their staff" },
+    { k: "How they find you", now: "The signboard", next: "A WhatsApp list and office visits" },
+    { k: "Biggest cost", now: "Parts bought one at a time", next: "Parts ordered once a week" },
+  ],
+  note: "Put the two side by side and the differences show you what to change first.",
+};
+
+export const bkPricing = {
+  title: "Books From ₹99",
+  ask: "Do you already have the course?",
+  have: "I have the course",
+  need: "I need the course too",
+  noteHave: "Each book is for people who have bought the matching course. You enter your delivery address at checkout on course.sagarbabar.com.",
+  noteNeed: "Buy the course first, then order its book. They are two separate payments on course.sagarbabar.com.",
+};
+
 export const ordering = [
   { title: "Buy the matching course", text: "On course.sagarbabar.com, if you haven't already." },
   { title: "Open the book's page", text: "Use the order buttons on this page and place the order." },

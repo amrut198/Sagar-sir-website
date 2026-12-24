@@ -18,7 +18,7 @@ const dates: Record<string, [published: string, modified: string]> = {
   "/courses/sales-marketing": ["2026-12-21T16:09:10.000Z", "2026-12-23T05:03:33.000Z"],
   "/courses/ultimate-business-bundle": ["2026-12-22T05:14:42.000Z", "2026-12-23T05:03:33.000Z"],
   "/courses/which-course": ["2026-12-22T05:14:42.000Z", "2026-12-23T05:03:33.000Z"],
-  "/courses/worksheet-books": ["2026-12-22T05:14:42.000Z", "2026-12-23T05:03:33.000Z"],
+  "/courses/worksheet-books": ["2026-12-22T05:14:42.000Z", "2026-12-24T08:59:08.921Z"],
   "/disclaimer": ["2026-12-21T10:37:04.000Z", "2026-12-23T11:02:59.000Z"],
   "/events": ["2026-12-23T05:03:33.000Z", "2026-12-24T04:51:08.000Z"],
   "/gallery": ["2026-12-22T09:39:28.000Z", "2026-12-23T05:03:33.000Z"],

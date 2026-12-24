@@ -2,7 +2,10 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import ClosingCta from "@/components/shared/ClosingCta";
 import { BKCashPage, BKDayOne, BKHero, BKWhyPaper, BKYear } from "@/components/course-page/BK";
-import { BKOthers, BKSpread } from "@/components/course-page/BKRead";
+import { BKSpread } from "@/components/course-page/BKRead";
+import { BKBundle } from "@/components/course-page/BKBundle";
+import { BKPricing } from "@/components/course-page/BKPricing";
+import { BKSalesPages } from "@/components/course-page/BKSalesPages";
 import { BKBooks } from "@/components/course-page/BKBooks";
 import { BKDoDont, BKFaq, BKOrdering, BKPaperDigital, BKPeople } from "@/components/course-page/BKGuide";
 
@@ -13,10 +16,12 @@ const sections = [
   { id: "day-one", el: <BKDayOne /> },
   { id: "example", el: <BKCashPage /> },
   { id: "year", el: <BKYear /> },
-  { id: "other-books", el: <BKOthers /> },
+  { id: "sales-book", el: <BKSalesPages /> },
+  { id: "bundle-book", el: <BKBundle /> },
   { id: "do-dont", el: <BKDoDont /> },
   { id: "paper-digital", el: <BKPaperDigital /> },
   { id: "people", el: <BKPeople /> },
+  { id: "pricing-wrap", el: <BKPricing /> },
   { id: "ordering", el: <BKOrdering /> },
   { id: "questions", el: <BKFaq /> },
 ];

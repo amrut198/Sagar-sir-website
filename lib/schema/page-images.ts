@@ -8,7 +8,7 @@ export const pageImages: Record<string, string[]> = {
   "/courses/sales-marketing": ["sagar-office-team", "gallery/conclave-02", "course-sales-marketing"],
   "/courses/ultimate-business-bundle": ["course-canvas", "course-business-1", "course-sales-marketing", "avatar-rishikesh"],
   "/courses/which-course": ["course-canvas", "course-business-1", "course-sales-marketing", "course-linkedin", "course-bundle"],
-  "/courses/worksheet-books": ["course-business-1", "course-sales-marketing", "course-bundle", "course-canvas"],
+  "/courses/worksheet-books": ["course-business-1", "course-sales-marketing", "course-bundle", "sagar-lounge"],
   "/mr/tools/business-name-generator": ["course-canvas", "course-business-1", "course-sales-marketing"],
   "/mr/tools/interest-calculator": ["course-business-1", "course-canvas", "course-bundle"],
   "/schemes/dic": ["course-canvas", "msme/bills", "course-s1", "course-linkedin", "women/masala", "course-s4"],
