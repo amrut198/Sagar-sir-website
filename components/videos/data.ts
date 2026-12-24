@@ -16,13 +16,6 @@ const capital = v("K-fVraCjXEY", "Where do you get capital for a business?", "4:
 const scaling = v("KmK1s3d32Gc", "Dr. Prasad Pradhaan on going from ₹1 crore to ₹1,000 crore", "45:21");
 const nibe = v("HAWqseDSg8A", "Ganesh Nibe, from selling sugarcane juice to owning a company", "1:14:12");
 
-export const problems = [
-  { label: "Cash runs out", video: cashFlow },
-  { label: "Sales are slow", video: selling },
-  { label: "No new customers", video: marketing },
-  { label: "Stuck in a job", video: vinod },
-];
-
 export const fifteen = [
   { word: "Capital", video: capital },
   { word: "Planning", video: planning },
@@ -44,21 +37,25 @@ export const fifteen = [
 export const topics = [
   {
     name: "Money",
+    note: "For the month when sales look fine and rent day still worries you.",
     videos: [v("MCaxFRY7624", "How to raise capital for your business", "4:35"), capital, cashFlow],
     next: { label: "Write your cash down every day with the worksheet books", href: "/courses/worksheet-books" },
   },
   {
     name: "Sales",
+    note: "For owners who would rather do the work than sell it.",
     videos: [selling, v("YbREiVQ-8_0", "A strategy to beat your competitor", "7:01"), v("H4pFpFZRD9I", "Why are Marwari businesses so successful?", "2:30")],
     next: { label: "Go deeper with the Sales & Marketing course", href: "/courses/sales-marketing" },
   },
   {
     name: "Marketing",
+    note: "For a good shop that not enough people know about.",
     videos: [marketing, fifteen[9].video, fifteen[3].video],
     next: { label: "Go deeper with the Sales & Marketing course", href: "/courses/sales-marketing" },
   },
   {
     name: "Growth",
+    note: "For a business that has stood at the same number for a year.",
     videos: [notGrowing, v("4CLnSkJwGws", "Five skills more useful than an MBA degree", "6:27"), v("84Vhig0wESA", "Five business lessons from the Titan series", "5:18")],
     next: { label: "Put your plan on one page with the Business Canvas course", href: "/courses/business-canvas" },
   },
@@ -84,10 +81,10 @@ export const stages = [
 ];
 
 export const weeks = [
-  { topic: "Money", act: "Spend thirty minutes listing everyone who owes you money, and the date they promised to pay. Then work out what will come in and go out over the next three months.", video: cashFlow },
-  { topic: "Selling", act: "Write down the five questions customers ask most often before they buy, with a truthful answer to each. This list can become your sales script.", video: selling },
-  { topic: "Customers", act: "Call five customers who have not bought from you in a while. Ask them politely why, and write down exactly what they say.", video: marketing },
-  { topic: "Review", act: "Look at what you changed in the first three weeks. Keep what worked, and choose one more problem for next month.", video: planning },
+  { topic: "Money", act: "Spend thirty minutes listing everyone who owes you money, and the date they promised to pay. Then work out what will come in and go out over the next three months.", shop: "The stationery shop owner lists everyone who owes him money. Three schools have still not paid for bulk orders from last term, and he had stopped thinking about them.", video: cashFlow },
+  { topic: "Selling", act: "Write down the five questions customers ask most often before they buy, with a truthful answer to each. This list can become your sales script.", shop: "He writes down what customers ask before they buy. He notices that his staff never mention the photocopy and binding service to students who come in for notebooks.", video: selling },
+  { topic: "Customers", act: "Call five customers who have not bought from you in a while. Ask them politely why, and write down exactly what they say.", shop: "He calls old customers in the quiet hour after lunch, asks why they stopped coming, and writes their answers down as they say them.", video: marketing },
+  { topic: "Review", act: "Look at what you changed in the first three weeks. Keep what worked, and choose one more problem for next month.", shop: "He decides what to work on next: collecting on time, and telling every notebook customer about the binding. He did not need to put any new money into the shop for either of them.", video: planning },
 ];
 
 export const viFaqs: Faq[] = [
@@ -109,7 +106,10 @@ export const viFaqs: Faq[] = [
   },
   { q: "Can I show these videos in a college or training programme?", a: "For use in an institution, please write to contact@sagarbabar.com first." },
   { q: "Who are these videos for?", a: "Small business owners who want business tips in Marathi, people planning their first business, students who are curious about how real businesses work, and team members whose owner has told them to watch something and say what they think." },
-  { q: "Which video should I watch first?", a: "If money is tight, watch the one on cash flow. If sales are slow, watch the one on selling. If you have no business yet, begin with a founder’s story. The section on what to watch first will give you two videos for your stage." },
+  { q: "How do I find a video on this page?", a: "Drag the wall of posters at the top in any direction, or choose a subject such as Money, Sales or Founders to bring those posters forward. Press a poster and the video plays on this page. The arrows under it take you to the next one in the same subject, and the cross brings you back to where you were." },
+  { q: "How long are the videos?", a: "Most lessons in the 15 Problems series take one to two minutes. The other lessons run from about two to ten minutes. The founder conversations are long, from about forty minutes to an hour and twenty minutes, so keep them for a drive or a free evening. Every poster shows its length before you press play." },
+  { q: "Do I have to watch the 15 Problems in order?", a: "No. Each one stands on its own, so begin with the problem you have today. If you are planning a new business, start with Capital, Planning and Cash flow. If your shop is already running, No growth, Marketing and Ownership are good ones to discuss with your family or your partner." },
+  { q: "Which video should I watch first?", a: "If money is tight, watch the one on cash flow. If sales are slow, watch the one on selling. If you have no business yet, begin with a founder’s story. The four posters under What to Watch First give you two videos for your stage." },
   { q: "Are the short reels on Instagram the same as these videos?", a: "No. The reels at @sagarbabar are under a minute and are mostly reminders about money, mistakes and mindset. If one of them interests you, look for the same topic here or on YouTube, where it is explained properly." },
   { q: "Can watching videos replace a course?", a: "For one small problem, a video is often enough. When you want to go from an idea to a working business in the right order, with worksheets to fill in, a course will save you time." },
   { q: "How do I remember what I watched?", a: "Write one sentence about your own business while you watch, and act on it within a week. Keep a short list of the videos that helped you, and watch them again after six months." },
