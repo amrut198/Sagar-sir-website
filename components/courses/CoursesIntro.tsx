@@ -68,7 +68,7 @@ export default function CoursesIntro() {
   });
 
   return (
-    <section aria-labelledby="courses-title" className="relative isolate overflow-hidden pb-4 pt-28 lg:pt-32">
+    <section aria-labelledby="courses-title" className="relative isolate overflow-hidden pb-4 pt-28">
       <div className="gutter grid items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div>
           <motion.p {...rise(0)} lang={lang} className="flex items-center gap-3 text-sm font-semibold text-crimson-2">

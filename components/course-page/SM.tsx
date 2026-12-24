@@ -38,7 +38,7 @@ export function SMHero() {
   const load = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
 
   return (
-    <section aria-labelledby="sm-title" className="relative isolate overflow-hidden pb-16 pt-28 lg:pt-36">
+    <section aria-labelledby="sm-title" className="relative isolate overflow-hidden pb-16 pt-24">
       <div aria-hidden className="absolute -left-40 top-20 -z-10 hidden size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.18),transparent)] lg:block light:opacity-50" />
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
         <div className="min-w-0">

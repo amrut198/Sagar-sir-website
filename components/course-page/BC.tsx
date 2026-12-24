@@ -72,7 +72,7 @@ export function BCHero() {
   return (
     <section
       aria-labelledby="bc-title"
-      className="relative isolate overflow-hidden pb-16 pt-28 lg:pt-36"
+      className="relative isolate overflow-hidden pb-16 pt-28"
     >
       <div
         aria-hidden
@@ -138,28 +138,6 @@ export function BCHero() {
               See the nine blocks <ArrowDown className="size-4" aria-hidden />
             </a>
           </motion.div>
-          <motion.dl
-            {...load(0.36)}
-            className="mt-10 flex flex-wrap gap-x-10 gap-y-4"
-          >
-            {[
-              ["9", "Blocks"],
-              ["1", "Page"],
-              [course.price, "One-time payment"],
-            ].map(([n, l]) => (
-              <div key={l} className="flex flex-col-reverse">
-                <dt className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-smoke">
-                  {l}
-                  {l === "One-time payment" && course.mrp && (
-                    <s className="ml-2">{course.mrp}</s>
-                  )}
-                </dt>
-                <dd className="font-display text-4xl leading-none tracking-wide text-bone">
-                  {n}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
         </div>
 
         <motion.div

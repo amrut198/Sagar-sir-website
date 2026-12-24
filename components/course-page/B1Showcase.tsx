@@ -83,7 +83,7 @@ export function B1Hero() {
   const load = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
 
   return (
-    <section aria-labelledby="b1-title" className="relative isolate overflow-hidden pb-16 pt-28 lg:pt-36">
+    <section aria-labelledby="b1-title" className="relative isolate overflow-hidden pb-16 pt-28">
       <div aria-hidden className="absolute -right-40 top-10 -z-10 hidden size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.2),transparent)] lg:block light:opacity-50" />
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         <div>
