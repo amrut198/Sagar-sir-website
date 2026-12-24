@@ -34,22 +34,22 @@ export function SMCount() {
   );
 }
 
-const skip = [
-  ["You have not started yet.", "If you are still choosing between ideas, take Business 1.0 first and come back to this course when you have customers to talk to."],
-  ["You want to become an ads expert.", "The course covers Google, Instagram and WhatsApp for a small budget. It does not go deep into running paid campaigns."],
-  ["You will not call people back.", "Most of the improvement comes from small jobs done every day, such as replying on time and filling in one line of the report before you close the shop."],
+const fits = [
+  ["You already have customers.", "People ask, some of them buy, and you want more of them to say yes. If you are still choosing an idea, Business 1.0 is the better first step."],
+  ["You want marketing on a small budget.", "You will use Google, Instagram and WhatsApp in simple ways, along with referrals and local tie-ups that cost very little."],
+  ["You can give it a few minutes a day.", "Most of the improvement comes from small jobs, such as replying on time and filling in one line of the report before you close the shop."],
 ];
 
-/* 10. Who should wait: Sagar outdoors on the right, running off the edge of the screen, and three honest reasons on the left. */
-export function SMSkip() {
+/* 10. Who it suits: Sagar outdoors on the right, running off the edge of the screen, and three signs that the course fits on the left. */
+export function SMFits() {
   const { rise } = useRise();
   return (
-    <section aria-label="Who should wait before buying this course" className="pt-16 lg:pt-24">
+    <section aria-label="Who this course is for" className="pt-16 lg:pt-24">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <motion.div {...rise()} className="gutter lg:pr-0">
-          <h2 className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-[0.9] tracking-wide text-bone">Don’t Buy This Course If</h2>
+          <h2 className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-[0.9] tracking-wide text-bone">This Course Is for You If</h2>
           <dl className="mt-6 space-y-6">
-            {skip.map(([k, v]) => (
+            {fits.map(([k, v]) => (
               <div key={k}>
                 <dt className="font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] italic leading-tight text-crimson-2">{k}</dt>
                 <dd className="mt-2 max-w-2xl text-base leading-[1.75] text-mist lg:text-lg">{v}</dd>

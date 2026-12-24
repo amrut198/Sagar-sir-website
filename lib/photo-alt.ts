@@ -102,6 +102,7 @@ const photos: Record<string, string> = {
   "podcast-guests/round-c_7NsnEfHLU": "Sundeep Waslekar, guest on the Conversations That Matter podcast",
   "sagar-about": "Sagar Babar smiling with his arms folded, in a light blue blazer",
   "sagar-blazer": "Sagar Babar in a navy blazer and white shirt",
+  "sagar-cutout-bw": "Sagar Babar in a blazer, smiling, in black and white",
   "sagar-lounge": "Sagar Babar sitting in an armchair by an office window",
   "sagar-office-team": "Sagar Babar in his office with his team at work behind him",
   "topics/office-staff": "Two young men working at their desks in an office",

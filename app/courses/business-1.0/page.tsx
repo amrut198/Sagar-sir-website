@@ -3,14 +3,15 @@ import Scene from "@/components/home/sections/Scene";
 import ClosingCta from "@/components/shared/ClosingCta";
 import { business1 } from "@/components/course-page/business-1";
 import { B1Faq, B1Problem, B1StudyPlan, B1Teacher, B1Voices } from "@/components/course-page/B1";
-import { B1Built, B1CashBand, B1Hero, B1ModuleTable, B1Plans, B1QuickAnswer, B1SectionNav, B1Steps } from "@/components/course-page/B1Showcase";
+import { B1Modules } from "@/components/course-page/B1Modules";
+import { B1Built, B1CashBand, B1Hero, B1Plans, B1QuickAnswer, B1SectionNav, B1Steps } from "@/components/course-page/B1Showcase";
 
 const sections = [
   { id: "overview", el: <B1QuickAnswer /> },
   { id: "teacher", el: <B1Teacher /> },
   { id: "problem", el: <B1Problem /> },
   { id: "built", el: <B1Built /> },
-  { id: "modules-wrap", el: <B1ModuleTable /> },
+  { id: "modules-wrap", el: <B1Modules /> },
   { id: "study-plan", el: <B1StudyPlan /> },
   { id: "cash-flow", el: <B1CashBand /> },
   { id: "pricing-wrap", el: <B1Plans /> },

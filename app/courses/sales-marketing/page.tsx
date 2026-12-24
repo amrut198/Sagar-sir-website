@@ -2,8 +2,10 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import ClosingCta from "@/components/shared/ClosingCta";
 import { smEnrolUrl } from "@/components/course-page/sales-marketing";
-import { SMCount, SMSkip } from "@/components/course-page/SMRead";
-import { SMCalendar, SMChevrons, SMFaq, SMHero, SMLeaks, SMPlaybook, SMProof, SMTeacher, SMTopics } from "@/components/course-page/SM";
+import { SMCount, SMFits } from "@/components/course-page/SMRead";
+import { SMPricing } from "@/components/course-page/SMPricing";
+import { SMPlaybook } from "@/components/course-page/SMPlaybook";
+import { SMChevrons, SMFaq, SMHero, SMLeaks, SMProof, SMTeacher, SMTopics } from "@/components/course-page/SM";
 
 const sections = [
   { id: "teacher", el: <SMTeacher /> },
@@ -11,10 +13,10 @@ const sections = [
   { id: "count-first", el: <SMCount /> },
   { id: "topics-wrap", el: <SMTopics /> },
   { id: "examples", el: <SMPlaybook /> },
-  { id: "study-plan", el: <SMCalendar /> },
-  { id: "who-should-wait", el: <SMSkip /> },
-  { id: "after-pay", el: <SMChevrons /> },
+  { id: "who-it-fits", el: <SMFits /> },
   { id: "proof", el: <SMProof /> },
+  { id: "pricing-wrap", el: <SMPricing /> },
+  { id: "after-pay", el: <SMChevrons /> },
   { id: "questions", el: <SMFaq /> },
 ];
 

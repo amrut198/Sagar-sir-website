@@ -10,7 +10,7 @@ import { EASE, Magnetic, SectionHeading, Tilt, useReducedMotionPref } from "@/co
 import { useLanguage } from "@/app/i18n";
 import { PlayerProvider, Screen, usePlayVideo } from "@/components/videos/Player";
 import { fifteen } from "@/components/videos/data";
-import { ACCESS_URL, business1 as page, modules } from "./business-1";
+import { ACCESS_URL, business1 as page } from "./business-1";
 
 const byId = (id: string) => courses.find((c) => c.id === id)!;
 const course = byId("business-1");
@@ -443,65 +443,6 @@ export function B1Built() {
             </div>
           );
         })}
-      </div>
-    </section>
-  );
-}
-
-/* 5. All 15 modules as a comparison-style table (stacked cards on mobile). */
-export function B1ModuleTable() {
-  const { rise } = useRise();
-  return (
-    <section id="modules" aria-label="The 15 modules" className="scroll-mt-40 pt-24">
-      <SectionHeading
-        kicker="15 modules"
-        title="In the Order a Real Business Grows"
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">For each module: what it covers, the exercise you do on the worksheet, and the mistake it is meant to prevent.</p>}
-      />
-      <div className="gutter">
-        <motion.div {...rise()} className="hidden overflow-hidden rounded-2xl ring-1 ring-veil/10 md:block">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-ink-2 text-[11px] uppercase tracking-[0.18em] text-smoke">
-              <tr>
-                <th scope="col" className="px-5 py-4 font-bold">Module</th>
-                <th scope="col" className="px-5 py-4 font-bold">What it covers</th>
-                <th scope="col" className="px-5 py-4 font-bold">You do</th>
-                <th scope="col" className="px-5 py-4 font-bold">Prevents</th>
-              </tr>
-            </thead>
-            <tbody>
-              {modules.map((m, i) => (
-                <tr key={m.title} className={`border-t border-veil/10 align-top transition-colors hover:bg-veil/[0.03] ${i % 5 === 0 ? "border-t-veil/25" : ""}`}>
-                  <th scope="row" className="w-52 px-5 py-4">
-                    <span className="flex items-baseline gap-3">
-                      <span className="font-display text-2xl leading-none text-crimson-2">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="text-base font-semibold text-bone">{m.title}</span>
-                    </span>
-                    {i % 5 === 0 && <span className="mt-1 block pl-9 text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">Week {i / 5 + 1}</span>}
-                  </th>
-                  <td className="px-5 py-4 leading-relaxed text-bone/85">{m.covers}</td>
-                  <td className="px-5 py-4 leading-relaxed text-mist">{m.does}</td>
-                  <td className="px-5 py-4 font-semibold leading-relaxed text-crimson-2">{m.prevents}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </motion.div>
-        <ol className="space-y-3 md:hidden">
-          {modules.map((m, i) => (
-            <li key={m.title} className="rounded-2xl bg-ink-2 p-5 ring-1 ring-veil/10">
-              <p className="flex items-baseline gap-3">
-                <span className="font-display text-2xl leading-none text-crimson-2">{String(i + 1).padStart(2, "0")}</span>
-                <span className="text-lg font-semibold text-bone">{m.title}</span>
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-bone/85">{m.covers}</p>
-              <p className="mt-2 text-sm leading-relaxed text-mist">
-                <span className="font-semibold text-bone">You do:</span> {m.does}
-              </p>
-              <p className="mt-2 text-sm font-semibold leading-relaxed text-crimson-2">Prevents: {m.prevents}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

@@ -104,38 +104,6 @@ export const monthlyNumbers = [
   "The top three reasons people said no",
 ];
 
-export const smStudy = {
-  weeks: [
-    {
-      label: "Week 1",
-      title: "Sales",
-      days: [
-        { d: 1, t: "Start the daily report", habit: true },
-        { d: 2, t: "Funnel topic, on real enquiries" },
-        { d: 3, t: "Objection topic, on real enquiries" },
-        { d: 4, t: "Follow up the same day", habit: true },
-        { d: 5, t: "Upsell and cross-sell" },
-        { d: 6, t: "Daily report again", habit: true },
-        { d: 7, t: "Count where people dropped off" },
-      ],
-    },
-    {
-      label: "Week 2",
-      title: "Marketing",
-      days: [
-        { d: 8, t: "Talk to ten customers" },
-        { d: 9, t: "Talk to two suppliers" },
-        { d: 10, t: "Positioning in one sentence" },
-        { d: 11, t: "Google Business Profile" },
-        { d: 12, t: "WhatsApp Business" },
-        { d: 13, t: "Daily report and follow-ups", habit: true },
-        { d: 14, t: "A four-week marketing calendar" },
-      ],
-    },
-  ],
-  tip: "After two weeks, keep only two habits if you keep nothing else: the daily report and the follow-up within the same day.",
-};
-
 export const smAfterPay = [
   { title: "Checkout", text: "Checkout happens on course.sagarbabar.com." },
   { title: "Log in", text: "Log in with the details used at checkout.", access: true },
