@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -19,6 +20,7 @@ export default function DIHero() {
     <section aria-labelledby="di-title" className="pt-28 lg:flex lg:min-h-[100svh] lg:items-center lg:pb-8 lg:pt-24">
       <div className="gutter grid w-full gap-9 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-center lg:gap-14">
         <div>
+          <Breadcrumb parent={{ name: "Government Schemes", path: "/schemes" }} here="DIC Offices" />
           <motion.p {...rise(0)} lang={lang} className="flex items-center gap-3 text-base font-semibold text-crimson-2">
             <span aria-hidden className="h-px w-8 shrink-0 bg-crimson-2" />
             {lang === "mr" ? "जिल्हा उद्योग केंद्र" : "All 36 districts of Maharashtra"}

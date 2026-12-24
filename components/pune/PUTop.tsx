@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
@@ -21,6 +22,7 @@ export function PUHero() {
   return (
     <section aria-labelledby="pune-title" className="relative isolate overflow-hidden pt-24 lg:flex lg:min-h-[100svh] lg:flex-col lg:pt-28">
       <div aria-hidden className="absolute inset-0 -z-10 hidden bg-[radial-gradient(42%_60%_at_50%_55%,rgba(229,19,43,0.26),transparent_72%)] lg:block" />
+      <Breadcrumb parent={{ name: "Business Coach", path: "/business-coach" }} here="Pune" className="gutter relative z-10 mb-3" />
       <h1 id="pune-title" className="sr-only">
         Business Coach in Pune {hero.accent}
       </h1>

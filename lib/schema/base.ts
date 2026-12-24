@@ -15,8 +15,11 @@ const logo = { "@type": "ImageObject", "@id": `${SITE_URL}/#logo`, url: absolute
 /** The public address of a photo in public/images. The build keeps only its resized copies. */
 export const photoUrl = (name: string) => absoluteUrl(sizedPath(`/images/${name}.webp`, (sizes as Record<string, number>)[`${name}.webp`] ?? usualWidth));
 
-const at = (day: string) => `${day}T00:00:00+05:30`;
-export const datesOf = (path: string) => ({ datePublished: at(pageDates(path).published), dateModified: at(pageDates(path).modified) });
+export const datesOf = (path: string) => {
+  const day = pageDates(path);
+  if (!day) throw new Error(`Add ${path} to lib/page-dates.ts`);
+  return { datePublished: day.published, dateModified: day.modified };
+};
 export const languageOf = (path: string) => (path.startsWith("/mr/") ? "mr-IN" : "en-IN");
 
 /** The website, the organization and the person: the same three on every page. */
@@ -54,12 +57,13 @@ export const siteNodes: Node[] = [
   },
 ];
 
-/** The page itself and its main image. */
+/** The page itself, its main image and the other photos on it. */
 export function pageNodes(path: string, name: string, description: string, type = "WebPage"): Node[] {
   const url = absoluteUrl(path);
-  const photo = pageImages[path];
+  const [photo, ...others] = pageImages[path] ?? [];
   const image = { "@id": `${url}#primaryimage` };
   const link = photo ? photoUrl(photo) : SHARE_IMAGE.url;
+  const more = others.map((name) => ({ "@type": "ImageObject", "@id": `${url}#image-${name.replaceAll("/", "-")}`, url: photoUrl(name), contentUrl: photoUrl(name), caption: photoAlt(`/images/${name}.webp`) }));
   return [
     {
       "@type": type === "WebPage" ? type : ["WebPage", type],
@@ -71,11 +75,12 @@ export function pageNodes(path: string, name: string, description: string, type 
       isPartOf: SITE,
       publisher: ORG,
       primaryImageOfPage: image,
-      image,
+      image: more.length ? [image, ...more.map((m) => ({ "@id": m["@id"] }))] : image,
       ...datesOf(path),
       ...(type === "ProfilePage" ? { mainEntity: PERSON } : { author: PERSON }),
-      ...(path !== "/" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+      breadcrumb: { "@id": `${url}#breadcrumb` },
     },
     { "@type": "ImageObject", ...image, url: link, contentUrl: link, caption: photo ? photoAlt(`/images/${photo}.webp`) : SHARE_IMAGE.alt, ...(!photo && { width: SHARE_IMAGE.width, height: SHARE_IMAGE.height }) },
+    ...more,
   ];
 }

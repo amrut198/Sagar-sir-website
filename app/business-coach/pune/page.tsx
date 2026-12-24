@@ -25,7 +25,7 @@ const sections = [
 export default function PuneCoachPage() {
   return (
     <SeriesRoot className="flex-1 bg-ink text-bone">
-      <PageJsonLd path="/business-coach/pune" name="Business Coach in Pune" description={description} parent={{ name: "Marathi Business Coach", path: "/business-coach" }} faqs={puneFaqs} />
+      <PageJsonLd path="/business-coach/pune" name="Business Coach in Pune" description={description} parent={{ name: "Business Coach", path: "/business-coach" }} faqs={puneFaqs} />
       <main>
         <PUHero />
         {sections.map((s) => (

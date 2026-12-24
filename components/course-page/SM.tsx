@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "motion/react";
@@ -41,6 +42,7 @@ export function SMHero() {
       <div aria-hidden className="absolute -left-40 top-20 -z-10 hidden size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.18),transparent)] lg:block light:opacity-50" />
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-16">
         <div className="min-w-0">
+          <Breadcrumb parent={{ name: "Courses", path: "/courses" }} here="Sales & Marketing" />
           <motion.span {...load(0)} className="inline-flex items-center gap-2 rounded-full border border-crimson-2/30 bg-crimson-2/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-crimson-2">
             <MessagesSquare className="size-3.5" aria-hidden /> Sales & marketing course
           </motion.span>

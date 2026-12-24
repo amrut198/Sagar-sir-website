@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "@/components/shared/SiteLink";
 import { animate, motion, useInView } from "motion/react";
@@ -86,6 +87,7 @@ export function B1Hero() {
       <div aria-hidden className="absolute -right-40 top-10 -z-10 hidden size-[44rem] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.2),transparent)] lg:block light:opacity-50" />
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16">
         <div>
+          <Breadcrumb parent={{ name: "Courses", path: "/courses" }} here="Business 1.0" />
           <motion.span {...load(0)} className="inline-flex items-center gap-2 rounded-full border border-crimson-2/30 bg-crimson-2/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-crimson-2">
             <span className="size-1.5 rounded-full bg-crimson-2" /> Business course in Marathi
           </motion.span>

@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useEffect, useRef } from "react";
 import Link from "@/components/shared/SiteLink";
 import { animate, motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
@@ -90,6 +91,7 @@ export function UBHero() {
     <section aria-labelledby="ub-title" className="relative isolate overflow-hidden pb-16 pt-28">
       <div className="gutter grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
         <div className="min-w-0">
+          <Breadcrumb parent={{ name: "Courses", path: "/courses" }} here="Ultimate Business Bundle" />
           <motion.p {...load(0)} lang={lang} className="flex items-center gap-3 text-sm font-semibold text-crimson-2">
             <span className="h-px w-8 shrink-0 bg-crimson-2" />
             {lang === "mr" ? ubHero.kickerMr : ubHero.kickerEn}

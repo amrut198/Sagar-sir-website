@@ -2,16 +2,18 @@
 import BlogGrid from "@blog/components/BlogGrid";
 import Layout from "@blog/layouts/Layout.astro";
 import { categories, posts } from "@blog/lib/posts";
+import { pageDates } from "@/lib/page-dates";
 import { SITE_NAME, SITE_URL, absoluteUrl } from "@/lib/site-config";
 
 const description = "The Sagar Babar blog: schemes, payment rules, tax dates and tools explained in plain words for small business owners in Maharashtra.";
 const first = posts[posts.length - 1].iso;
 const graph = [
   { "@type": "BreadcrumbList", "@id": `${absoluteUrl("/blogs")}#breadcrumb`, itemListElement: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })) },
-  { "@type": "Blog", "@id": `${absoluteUrl("/blogs")}#blog`, name: `${SITE_NAME} Blog`, description, url: absoluteUrl("/blogs"), publisher: { "@id": `${SITE_URL}/#organization` }, datePublished: first, dateModified: posts[0].iso, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: absoluteUrl(`/blogs/${p.slug}`), datePublished: p.iso })) },
+  ...posts.map((p) => ({ "@type": "ImageObject", "@id": `${absoluteUrl("/blogs")}#image-${p.slug}`, url: absoluteUrl(p.thumb), contentUrl: absoluteUrl(p.thumb), caption: `Cover photo of the article: ${p.title}` })),
+  { "@type": "Blog", "@id": `${absoluteUrl("/blogs")}#blog`, name: `${SITE_NAME} Blog`, description, url: absoluteUrl("/blogs"), publisher: { "@id": `${SITE_URL}/#organization` }, datePublished: first, dateModified: pageDates("/blogs")!.modified, blogPost: posts.map((p) => ({ "@type": "BlogPosting", headline: p.title, image: { "@id": `${absoluteUrl("/blogs")}#image-${p.slug}` }, url: absoluteUrl(`/blogs/${p.slug}`), datePublished: p.iso })) },
 ];
 ---
-<Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} published={first} modified={posts[0].iso} preload={posts[0].thumb} preloadSet={posts[0].thumbSet} preloadSizes="(max-width: 1024px) 80vw, 60vw" graph={graph}>
+<Layout path="/blogs" title="Sagar Babar Blog: News and Lessons for Owners" description={description} published={first} modified={pageDates("/blogs")!.modified} preload={posts[0].thumb} preloadSet={posts[0].thumbSet} preloadSizes="(max-width: 1024px) 80vw, 60vw" graph={graph}>
   <main class="pb-20 pt-28 lg:pt-36">
     <header class="gutter mb-10 text-center lg:mb-12">
       <h1 class="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">The Sagar Babar <span class="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">blog</span></h1>

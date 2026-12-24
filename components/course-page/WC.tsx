@@ -1,5 +1,6 @@
 "use client";
 
+import Breadcrumb from "@/components/shared/Breadcrumb";
 import { useRef, useState } from "react";
 import Link from "@/components/shared/SiteLink";
 import { AnimatePresence, motion } from "motion/react";
@@ -185,6 +186,7 @@ export function WCHero() {
       <div aria-hidden className="absolute -right-40 top-10 -z-10 hidden size-[42rem] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.18),transparent)] lg:block light:opacity-50" />
       <div className="gutter grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-14">
         <div className="min-w-0 lg:pt-6">
+          <Breadcrumb parent={{ name: "Courses", path: "/courses" }} here="Which Course to Choose" />
           <motion.p {...load(0)} lang={lang} className="flex items-center gap-3 text-sm font-semibold text-crimson-2">
             <span className="h-px w-8 shrink-0 bg-crimson-2" />
             {lang === "mr" ? wcHero.kickerMr : wcHero.kickerEn}

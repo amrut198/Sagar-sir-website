@@ -8,6 +8,7 @@ export default function HomeJsonLd({ name, description }: { name: string; descri
   const graph = [
     ...siteNodes,
     ...pageNodes("/", name, description),
+    { "@type": "BreadcrumbList", "@id": `${SITE_URL}#breadcrumb`, itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL }] },
     { "@type": "ItemList", "@id": `${SITE_URL}/#courses`, name: "Courses", itemListElement: courses.map((c, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/courses/${c}`) })) },
     { "@type": "FAQPage", "@id": `${SITE_URL}/#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
   ];

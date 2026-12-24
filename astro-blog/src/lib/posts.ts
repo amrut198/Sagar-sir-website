@@ -1,3 +1,4 @@
+import { pageDates } from "@/lib/page-dates";
 import { existsSync } from "node:fs";
 import { marked } from "marked";
 import { isPublished, parseFrontmatter } from "./frontmatter";
@@ -12,6 +13,7 @@ export type Post = {
   author: string;
   date: string;
   iso: string;
+  updated: string;
   readTime: string;
   image: string;
   thumb: string;
@@ -36,7 +38,8 @@ const all = Object.entries(files).map(([file, raw]) => {
     category: { title: data.category, slug: data.categorySlug },
     author: data.author,
     date: data.date,
-    iso: new Date(time).toISOString(),
+    iso: pageDates(`/blogs/${data.slug}`)?.published ?? new Date(time).toISOString(),
+    updated: pageDates(`/blogs/${data.slug}`)?.modified ?? new Date(time).toISOString(),
     readTime: data.readTime,
     image: data.image,
     // The cover has words on it and is used for sharing; pages show the photo without words when there is one.

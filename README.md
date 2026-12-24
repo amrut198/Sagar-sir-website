@@ -96,7 +96,7 @@ app/
 ├── globals.css           Tailwind theme tokens, header frost, button animation
 ├── i18n.tsx              EN / मराठी language provider and dictionary
 ├── favicon.ico, icon.png, apple-icon.png   Site icons (Sagar Babar signature)
-├── robots.ts             /robots.txt
+├── ../public/robots.txt  /robots.txt
 ├── sitemap.ts            /sitemap.xml
 ├── llms.txt/route.ts     /llms.txt (guide for AI assistants)
 └── rss.xml/route.ts      /rss.xml (feed, ready for posts)
@@ -130,7 +130,7 @@ tests/smoke.spec.ts       Playwright smoke tests
 | Route | Status | Notes |
 |---|---|---|
 | `/` | ✅ Built | Home page |
-| `/robots.txt` | ✅ Built | Allows AI search bots (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot); blocks training-only crawlers (Bytespider, CCBot) |
+| `/robots.txt` | ✅ Built | Allows AI search bots (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot); blocks training-only crawlers. Edit `public/robots.txt`; its two addresses must change with the domain |
 | `/sitemap.xml` | ✅ Built | Lists existing pages only (home for now) |
 | `/llms.txt` | ✅ Built | Plain-text summary of Sagar, the courses (real prices and checkout links) and contact details |
 | `/rss.xml` | ✅ Built | Valid RSS 2.0 feed with no items yet |

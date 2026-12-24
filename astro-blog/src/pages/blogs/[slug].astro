@@ -20,13 +20,18 @@ const others = posts.filter((p) => p.slug !== post.slug);
 const related = [...others.filter((p) => p.category.slug === post.category.slug), ...others.filter((p) => p.category.slug !== post.category.slug)].slice(0, 3);
 const path = `/blogs/${post.slug}`;
 const url = absoluteUrl(path);
+const pictures = [...`${before}${after}`.matchAll(/<img[^>]*>/g)].map(([tag], i) => {
+  const src = absoluteUrl(tag.match(/ src="([^"]*)"/)![1]);
+  return { "@type": "ImageObject", "@id": `${url}#image-${i + 1}`, url: src, contentUrl: src, caption: tag.match(/ alt="([^"]*)"/)?.[1], width: 1200, height: 675 };
+});
 const graph = [
   { "@type": "BreadcrumbList", "@id": `${absoluteUrl(path)}#breadcrumb`, itemListElement: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blogs" }, { name: post.title, path }].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(c.path) })) },
-  { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.excerpt, image: { "@id": `${url}#primaryimage` }, url, datePublished: post.iso, dateModified: post.iso, articleSection: post.category.title, inLanguage: "en-IN", mainEntityOfPage: { "@id": `${url}#webpage` }, author: { "@type": "Organization", name: post.author, url: SITE_URL }, publisher: { "@id": `${SITE_URL}/#organization` } },
+  { "@type": "BlogPosting", "@id": `${url}#article`, headline: post.title, description: post.excerpt, image: [{ "@id": `${url}#primaryimage` }, ...pictures.map((x) => ({ "@id": x["@id"] }))], url, datePublished: post.iso, dateModified: post.updated, articleSection: post.category.title, inLanguage: "en-IN", mainEntityOfPage: { "@id": `${url}#webpage` }, author: { "@type": "Organization", name: post.author, url: SITE_URL }, publisher: { "@id": `${SITE_URL}/#organization` } },
+  ...pictures,
   ...(faqs.length ? [{ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }] : []),
 ];
 ---
-<Layout path={path} title={post.seoTitle} description={post.excerpt} image={post.image} preload={post.thumb} preloadSet={post.thumbSet} preloadSizes="(max-width: 1024px) 80vw, 64rem" type="article" published={post.iso} section={post.category.title} graph={graph}>
+<Layout path={path} title={post.seoTitle} description={post.excerpt} image={post.image} preload={post.thumb} preloadSet={post.thumbSet} preloadSizes="(max-width: 1024px) 80vw, 64rem" type="article" published={post.iso} modified={post.updated} section={post.category.title} graph={graph}>
   <main class="pb-20 pt-28 lg:pt-32">
     <article class="gutter mx-auto max-w-[84rem]">
       <div class="flex flex-wrap items-center justify-between gap-4">

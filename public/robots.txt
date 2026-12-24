@@ -1,0 +1,272 @@
+# =============================================================================
+# Robots.txt for Sagar Babar
+# Marathi business coach: courses, mentorship and free business tools
+# Last Updated: December 2026
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# UNIVERSAL RULES
+# -----------------------------------------------------------------------------
+User-agent: *
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /private/
+Disallow: /tmp/
+Disallow: /search/
+Disallow: /cdn-cgi/
+Disallow: /*.php$
+
+# Files made for AI assistants and feed readers
+Allow: /llms.txt
+Allow: /rss.xml
+Allow: /blogs/*.md$
+Allow: /blogs/api/posts.json
+Allow: /.well-known/
+
+# Block tracking parameters to prevent duplicate content
+Disallow: /*?utm_
+Disallow: /*?fbclid
+Disallow: /*?gclid
+Disallow: /*?ref
+Disallow: /*?source
+Disallow: /*?campaign
+Disallow: /*?via
+Disallow: /*?__from__
+Disallow: /*?__hstc
+Disallow: /*?__hssc
+Disallow: /*?__hsfp
+Disallow: /*?_gl
+Disallow: /*?_gcl
+Disallow: /*?hExp
+Disallow: /*?page_variant
+Disallow: /*?neo_offering
+Disallow: /*?domain_name
+Disallow: /*?source_hook
+Disallow: /*?alternateEmail
+Disallow: /*?lsVID
+Disallow: /*?optimizely
+Disallow: /*?tribe-bar
+Disallow: /*?eventDisplay
+Disallow: /*?filter-
+Disallow: /*?keywords
+Disallow: /*?onlycontent
+Disallow: /*?spc-source
+Disallow: /*?compare
+Disallow: /*?query
+Disallow: /*?submit
+Disallow: /*?sort
+Disallow: /*?categories
+Disallow: /*?mode=agent
+
+# Block hash-like pagination parameters (e.g., ?0ecc245e_page=2)
+Disallow: /*?*_page=
+
+# Do NOT block the files that pages need to show correctly
+Allow: /_next/static/
+Allow: /_astro/
+Allow: /_img/
+Allow: /fonts/
+Allow: /press/
+
+# Allow essential assets
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.png$
+Allow: /*.gif$
+Allow: /*.svg$
+Allow: /*.webp$
+Allow: /*.ico$
+Allow: /*.woff$
+Allow: /*.woff2$
+
+Crawl-delay: 1
+
+# -----------------------------------------------------------------------------
+# GOOGLE
+# -----------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Googlebot-Mobile
+Allow: /
+
+# -----------------------------------------------------------------------------
+# OTHER SEARCH ENGINES
+# -----------------------------------------------------------------------------
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: Baiduspider
+Allow: /
+Crawl-delay: 2
+
+User-agent: Brave-Search-Bot
+Allow: /
+
+# -----------------------------------------------------------------------------
+# AI / LLM BOTS: allowed, because they answer questions and link to the source
+# -----------------------------------------------------------------------------
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# -----------------------------------------------------------------------------
+# AI TRAINING CRAWLERS: blocked, as the AI Policy page says (/ai-policy)
+# -----------------------------------------------------------------------------
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# -----------------------------------------------------------------------------
+# SEO TOOLS
+# -----------------------------------------------------------------------------
+User-agent: AhrefsBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: SemrushBot
+Allow: /
+Crawl-delay: 2
+
+User-agent: MJ12bot
+Allow: /
+Crawl-delay: 2
+
+User-agent: rogerbot
+Allow: /
+
+# -----------------------------------------------------------------------------
+# SOCIAL MEDIA PREVIEW BOTS
+# -----------------------------------------------------------------------------
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+# -----------------------------------------------------------------------------
+# BAD BOTS (BLOCK)
+# -----------------------------------------------------------------------------
+User-agent: HTTrack
+Disallow: /
+
+User-agent: WebCopier
+Disallow: /
+
+User-agent: Offline Explorer
+Disallow: /
+
+User-agent: EmailCollector
+Disallow: /
+
+User-agent: EmailSiphon
+Disallow: /
+
+User-agent: EmailWolf
+Disallow: /
+
+User-agent: ExtractorPro
+Disallow: /
+
+User-agent: CherryPicker
+Disallow: /
+
+User-agent: ChinaClaw
+Disallow: /
+
+User-agent: Grabber
+Disallow: /
+
+User-agent: Teleport
+Disallow: /
+
+User-agent: Wget
+Disallow: /
+
+# -----------------------------------------------------------------------------
+# CANONICAL HOST (for Yandex and other search engines)
+# -----------------------------------------------------------------------------
+# Change this address and the sitemap address below when the site moves to sagarbabar.com.
+Host: https://sagar-sir-website-production.up.railway.app
+
+# -----------------------------------------------------------------------------
+# CLEAN PARAMS (strip tracking parameters from URLs)
+# -----------------------------------------------------------------------------
+Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content&ref&fbclid&gclid&msclkid
+
+# -----------------------------------------------------------------------------
+# SITEMAPS
+# -----------------------------------------------------------------------------
+Sitemap: https://sagar-sir-website-production.up.railway.app/sitemap.xml
+
+# =============================================================================
+# END
+# =============================================================================
