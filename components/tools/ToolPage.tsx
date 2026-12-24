@@ -59,7 +59,7 @@ export default function ToolPage({ slug, title, description, intro, calculator, 
     inLanguage: lang === "mr" ? "mr-IN" : "en-IN",
     isAccessibleForFree: true,
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR" },
-    publisher: { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL },
+    publisher: { "@type": "Organization", "@id": `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL },
   };
 
   return (

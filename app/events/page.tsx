@@ -41,7 +41,7 @@ export default function EventsPage() {
   return (
     <SeriesRoot className="flex-1 bg-ink text-bone">
       <PageJsonLd path="/events" name="Events" description={description} faqs={evFaqs} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventLd).replace(/</g, "\\u003c") }} />
+      {new Date() < new Date(`${nextEvent.ends}T23:59:59+05:30`) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventLd).replace(/</g, "\\u003c") }} />}
       <main>
         <EVHero />
         {sections.map((s) => (

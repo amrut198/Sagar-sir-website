@@ -16,8 +16,9 @@ type Props = {
 
 export default function PageJsonLd({ path, name, description, parent, course, faqs, type, list }: Props) {
   const url = absoluteUrl(path);
-  const crumbs = [{ name: "Home", path: "/" }, ...(parent ? [parent] : []), { name, path }];
-  const provider = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL };
+  const crumbs = [{ name: path.startsWith("/mr/") ? "मुख्यपृष्ठ" : "Home", path: "/" }, ...(parent ? [parent] : []), { name, path }];
+  const provider = { "@type": "Organization", ...ORG, name: SITE_NAME, url: SITE_URL };
+  const instructor = { "@type": "Person", "@id": `${SITE_URL}/#person`, name: SITE_NAME, url: absoluteUrl("/about") };
 
   const graph: object[] = [
     ...siteNodes,
@@ -41,7 +42,7 @@ export default function PageJsonLd({ path, name, description, parent, course, fa
       image: { "@id": `${url}#primaryimage` },
       ...(path === "/courses/ultimate-business-bundle" && { hasPart: ["business-1.0", "sales-marketing", "business-canvas"].map((c) => ({ "@id": `${absoluteUrl(`/courses/${c}`)}#course` })) }),
       offers: { "@type": "Offer", category: "Paid", price: course.price, priceCurrency: "INR", url: course.url, seller: ORG },
-      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", instructor: provider, ...(course.workload && { courseWorkload: course.workload }) },
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", instructor, ...(course.workload && { courseWorkload: course.workload }) },
     });
   }
   if (faqs) {

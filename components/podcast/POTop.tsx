@@ -153,7 +153,6 @@ export function POLibrary() {
   const grid = useRef<HTMLUListElement>(null);
   const needle = q.trim().toLowerCase();
   const found = episodes.filter((x) => (!theme || x.themes.includes(theme)) && (!needle || `${x.name} ${x.title}`.toLowerCase().includes(needle)));
-  const shown = all ? found : found.slice(0, FIRST);
   const showAll = () => {
     setAll(true);
     window.setTimeout(() => grid.current?.querySelectorAll<HTMLButtonElement>("button")[FIRST]?.focus({ preventScroll: true }), 0);
@@ -183,10 +182,10 @@ export function POLibrary() {
       </p>
       {found.length ? (
         <ul ref={grid} className="gutter mt-6 grid gap-x-4 gap-y-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-9">
-          {shown.map((x) => {
+          {found.map((x, i) => {
             const on = x.id === current.id;
             return (
-              <li key={x.id}>
+              <li key={x.id} hidden={!all && i >= FIRST}>
                 <button type="button" onClick={() => play(x.id)} className="group block w-full text-left max-sm:grid max-sm:grid-cols-[9.5rem_minmax(0,1fr)] max-sm:gap-3">
                   <span className={`relative block aspect-video overflow-hidden rounded-xl ring-1 sm:rounded-2xl ${on ? "ring-2 ring-crimson-2" : "ring-white/15"}`}>
                     <Image src={thumb(x.id)} alt={photoAlt(thumb(x.id))} fill sizes="(max-width: 640px) 160px, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
