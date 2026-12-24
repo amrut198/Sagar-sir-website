@@ -68,7 +68,7 @@ export function SPWatch() {
             <motion.article key={talk.stage} {...rise(k * 0.1, 40)}>
               <Screen slot={`talk-${k}`} video={talk.video} sizes={k ? "(max-width: 1024px) 100vw, 38vw" : "(max-width: 1024px) 100vw, 60vw"} />
               <h3 className={`mt-4 font-display leading-[0.9] tracking-wide text-bone ${k ? "text-[clamp(2.2rem,3.2vw,3.2rem)]" : "text-[clamp(2.6rem,4.6vw,4.6rem)]"}`}>{t(talk.stage)}</h3>
-              <p className="mt-2 max-w-xl text-base leading-relaxed text-mist lg:text-lg">{t(talk.title)}</p>
+              <p className="mt-2 max-w-xl text-base leading-relaxed text-mist">{t(talk.title)}</p>
             </motion.article>
           ))}
         </div>

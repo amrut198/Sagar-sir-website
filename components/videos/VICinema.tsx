@@ -63,6 +63,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
           close();
         }}
         onKeyDown={(e) => {
+          if (list.length < 2) return;
           if (e.key === "ArrowRight") go(1);
           if (e.key === "ArrowLeft") go(-1);
         }}
@@ -96,7 +97,7 @@ export function CinemaProvider({ children }: { children: ReactNode }) {
                   <h2 aria-live="polite" className="text-balance font-display text-[clamp(1.8rem,3vw,2.8rem)] leading-[0.95] tracking-wide">
                     {t(show.video.title)}
                   </h2>
-                  <div className="flex gap-2">
+                  <div className={list.length > 1 ? "flex gap-2" : "hidden"}>
                     <button type="button" onClick={() => go(-1)} aria-label={t("Previous video")} className={round}>
                       <ArrowLeft className="size-5" aria-hidden />
                     </button>

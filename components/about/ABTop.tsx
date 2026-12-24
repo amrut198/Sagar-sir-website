@@ -1,134 +1,204 @@
 "use client";
 
-import { photoAlt } from "@/lib/photo-alt";
-import { useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import Link from "@/components/shared/SiteLink";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
-import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
+import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowRight, Play } from "lucide-react";
+import { EASE, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
-import { heroFacts, journey } from "./data";
+import Link from "@/components/shared/SiteLink";
+import { useCinema } from "@/components/videos/VICinema";
+import { photoAlt } from "@/lib/photo-alt";
+import { heroFacts, onScreen, steps, story, storyVideo } from "./data";
 
-/* 1. Hero: the Comsense office fills the screen, he stands on the left and the text on the right, with four facts along the bottom. */
+/* 1. Hero: a large photo of him at his company, three short lines about what he has done, and his numbers. His own story on video starts from the corner. */
 export function ABHero() {
   const reduced = useReducedMotionPref();
-  const fade = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: reduced ? 0 : d, ease: EASE } });
+  const open = useCinema();
+  const fade = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 26 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: reduced ? 0 : d, ease: EASE } });
   return (
-    <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-[#07070a] text-paper lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-end">
-      <div className="relative h-[25rem] sm:h-[32rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
-        <Image src="/images/sagar-office-team.webp" alt="Sagar Babar at the Comsense office, with his team at work behind him" fill preload sizes="(max-width: 1024px) 130vw, 100vw" quality={90} className="object-cover object-[27%_0%] lg:object-[0%_8%]" />
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#07070a] to-transparent to-40% lg:to-55%" />
-        <div aria-hidden className="absolute inset-0 hidden bg-[linear-gradient(270deg,rgba(7,7,10,0.92)_12%,rgba(7,7,10,0.7)_42%,transparent_64%)] lg:block" />
-        <div aria-hidden className="absolute inset-x-0 top-0 hidden h-28 bg-gradient-to-b from-[#07070a]/75 to-transparent lg:block" />
-      </div>
-      <div className="gutter relative -mt-10 lg:mt-0 lg:pt-32">
-        <div className="lg:ml-auto lg:w-[47%]">
-          <h1 id="about-title">
-            <motion.span {...fade(0.08)} className="block font-serif text-[clamp(1.4rem,2vw,1.9rem)] italic leading-tight text-[#ff3d5a]">
+    <section aria-labelledby="about-title" className="relative isolate overflow-hidden bg-ink text-bone">
+      <div className="lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:flex-col lg:justify-end">
+        <div className="relative h-[27rem] overflow-hidden sm:h-[36rem] lg:absolute lg:inset-y-0 lg:right-0 lg:-z-10 lg:h-auto lg:w-[66%]">
+          <motion.div className="absolute inset-0 origin-[45%_30%]" initial={{ scale: reduced ? 1 : 1.1 }} animate={{ scale: 1 }} transition={{ duration: 2.4, ease: EASE }}>
+            <Image src="/images/course-linkedin.webp" alt="Sagar Babar in a light blue blazer at the Comsense office" fill preload sizes="(max-width: 1024px) 110vw, 75vw" quality={90} className="object-cover object-[38%_22%]" />
+          </motion.div>
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink to-transparent to-25% lg:bg-gradient-to-r lg:from-ink lg:from-2% lg:via-ink/60 lg:via-20% lg:to-40%" />
+          <div aria-hidden className="absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-ink via-ink/65 to-transparent lg:block" />
+        </div>
+        <div className="gutter relative -mt-12 pb-9 lg:mt-0 lg:w-[56%] lg:pb-12 lg:pt-28">
+          <h1 id="about-title" className="font-display uppercase tracking-wide">
+            <motion.span {...fade(0.05)} className="block font-sans text-lg font-semibold normal-case tracking-normal text-crimson-2">
               Sagar Babar, business coach
             </motion.span>{" "}
-            <motion.span {...fade(0.16)} className="mt-2 block text-balance font-display text-[clamp(3.4rem,6.6vw,6.8rem)] uppercase leading-[0.88] tracking-wide">
-              I teach business in Marathi
+            <motion.span {...fade(0.12)} className="mt-2 block text-[clamp(4rem,7.6vw,7.4rem)] max-[374px]:text-[3.5rem] leading-[0.86]">
+              Worked at IBM.
+            </motion.span>{" "}
+            <motion.span {...fade(0.22)} className="block text-[clamp(4rem,7.6vw,7.4rem)] max-[374px]:text-[3.5rem] leading-[0.86]">
+              Built Comsense.
+            </motion.span>{" "}
+            <motion.span {...fade(0.32)} className="block text-[clamp(4rem,7.6vw,7.4rem)] max-[374px]:text-[3.5rem] leading-[0.86] text-crimson-2">
+              Now I teach you.
             </motion.span>
           </h1>
-          <motion.p {...fade(0.26)} className="mt-4 max-w-lg text-base leading-relaxed text-paper/90 lg:mt-5 lg:text-lg">
-            Most advice on running a business is in English and written for someone else’s market. I grew up in Junnar, worked at IBM abroad and co-founded a technology company. I teach what I learned, in the language you think in.
+          <motion.p {...fade(0.42)} className="mt-5 max-w-md text-base leading-relaxed text-mist">
+            I grew up in Junnar, a small town. Today I run a technology company in Pune, and I teach business in Marathi, the language you think in.
           </motion.p>
-          <motion.div {...fade(0.34)} className="mt-6 flex flex-wrap gap-3">
-            <Link href="/courses/business-1.0" className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-6 text-base font-bold text-white transition hover:bg-blaze-deep">
+          <motion.div {...fade(0.5)} className="mt-6 flex flex-wrap gap-2.5">
+            <Link href="/courses/business-1.0" className="inline-flex min-h-14 items-center gap-2 rounded-full bg-crimson px-7 text-base font-bold text-white transition hover:bg-blaze-deep">
               Start with Business 1.0 <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <a href="#journey" className="inline-flex min-h-12 items-center rounded-full border border-white/35 px-6 text-base font-bold transition hover:border-white hover:bg-white/10">
-              My journey
-            </a>
           </motion.div>
+          <motion.dl {...fade(0.58)} className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-veil/20 pt-5 sm:grid-cols-4">
+            {heroFacts.map((f) => (
+              <div key={f.big} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm leading-snug text-mist">{f.text}</dt>
+                <dd className="whitespace-nowrap font-display text-4xl leading-none xl:text-5xl tracking-wide">{f.big}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
+        <button
+          type="button"
+          onClick={(e) => open({ video: storyVideo, list: [], from: e.currentTarget.getBoundingClientRect() })}
+          className="group flex w-full items-center gap-5 bg-[#0e0e13] px-5 py-5 text-left text-paper transition-colors hover:bg-[#16161d] sm:px-8 lg:absolute lg:bottom-[4.5rem] lg:right-0 lg:w-auto lg:py-6"
+        >
+          <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson text-white transition-transform duration-500 group-hover:scale-110">
+            <Play className="size-5 fill-current" aria-hidden />
+          </span>
+          <span>
+            <span className="block font-display text-[1.9rem] leading-none tracking-wide">Why I left my job abroad</span>
+            <span className="mt-1.5 block text-base text-haze">Watch the interview, {storyVideo.len}</span>
+          </span>
+        </button>
       </div>
-      <motion.ul {...fade(0.44)} className="gutter relative mt-9 grid grid-cols-2 gap-y-5 pb-9 lg:mt-12 lg:grid-cols-4 lg:pb-10">
-        {heroFacts.map((f) => (
-          <li key={f.big} className="border-l-2 border-crimson pl-4">
-            <span className="block font-display text-4xl leading-none tracking-wide sm:text-5xl">{f.big}</span>
-            <span className="mt-1.5 block max-w-[13rem] text-sm leading-snug text-paper/85">{f.text}</span>
-          </li>
-        ))}
-      </motion.ul>
+      <p className="gutter flex min-h-[4.5rem] items-center bg-[#6e0d1d] py-4 font-serif text-[clamp(1.25rem,1.9vw,1.6rem)] italic leading-snug text-paper">“An invoice is not money until it is paid.”</p>
     </section>
   );
 }
 
-/* 2. Journey: one photo panel and five steps under it. */
+/* 2. Journey: he stands large at the left by a window, and a line with years grows down the other side as you scroll. */
 export function ABJourney() {
-  const { reduced, rise } = useRise();
-  const [i, setI] = useState(0);
-  const j = journey[i];
-  const arrow = "grid size-12 place-items-center rounded-full border border-white/30 transition hover:border-white hover:bg-white/10 disabled:pointer-events-none disabled:opacity-30";
+  const { rise, reduced } = useRise();
+  const list = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: list, offset: ["start 0.75", "end 0.6"] });
+  const grow = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
-    <section aria-label="My journey" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="My journey" title="From Junnar to Five Countries" aside={<p className="max-w-sm text-base leading-relaxed text-mist">Five steps, and what each one taught me about business.</p>} />
-      <motion.div {...rise(0, 40)} className="gutter">
-        <div className="overflow-hidden rounded-2xl bg-[#0e0e13] text-paper ring-1 ring-white/10 lg:grid lg:h-[31rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-          <div className="relative h-[20rem] overflow-hidden sm:h-[27rem] lg:h-full">
-            <AnimatePresence initial={false}>
-              <motion.div key={i} className="absolute inset-0" initial={{ opacity: 0, scale: reduced ? 1 : 1.05 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.7, ease: EASE }}>
-                <Image src={j.img} alt={j.alt} fill sizes="(max-width: 1024px) 96vw, 58vw" quality={90} style={{ objectPosition: j.pos }} className="object-cover" />
-              </motion.div>
-            </AnimatePresence>
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0e0e13] to-transparent to-30% lg:bg-gradient-to-l lg:to-25%" />
-          </div>
-          <div className="flex flex-col justify-between gap-6 p-5 sm:p-8 lg:p-10">
-            <div aria-live="polite" className="grid">
-              {journey.map((x, k) => (
-                <div key={x.step} inert={k !== i} className={`col-start-1 row-start-1 transition-opacity ${reduced ? "duration-0" : "duration-500"} ${k === i ? "opacity-100" : "opacity-0"}`}>
-                  <h3 className="text-balance font-display text-[clamp(2.1rem,3.2vw,3.2rem)] leading-[0.94] tracking-wide">{x.title}</h3>
-                  <p className="mt-4 text-base leading-relaxed text-paper/90">{x.text}</p>
-                  <p className="mt-5 border-l-2 border-[#d9b46a] pl-4 font-serif text-[clamp(1.35rem,1.7vw,1.65rem)] italic leading-snug text-[#d9b46a]">{x.lesson}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex gap-2">
-              <button type="button" aria-label="Previous step" disabled={i === 0} onClick={() => setI(i - 1)} className={arrow}>
-                <ArrowLeft className="size-5" aria-hidden />
-              </button>
-              <button type="button" aria-label="Next step" disabled={i === journey.length - 1} onClick={() => setI(i + 1)} className={arrow}>
-                <ArrowRight className="size-5" aria-hidden />
-              </button>
-            </div>
+    <section aria-labelledby="ab-journey-title" className="bg-ink text-bone">
+      <div className="lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
+        <div>
+          <div className="relative h-[26rem] overflow-hidden sm:h-[34rem] lg:sticky lg:top-0 lg:h-[100svh]">
+            <Image src="/images/course-business-1.webp" alt="Portrait of Sagar Babar by a window" fill sizes="(max-width: 1024px) 130vw, 110vw" quality={90} className="object-cover object-[44%_60%]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink to-transparent to-20% lg:bg-gradient-to-l lg:to-18%" />
           </div>
         </div>
-        <div role="group" aria-label="Steps" className="rail mt-4 flex gap-3 overflow-x-auto p-1 lg:grid lg:grid-cols-5 lg:overflow-visible">
-          {journey.map((x, k) => (
-            <button key={x.step} type="button" aria-pressed={k === i} onClick={() => setI(k)} className={`group flex w-[13rem] shrink-0 items-center gap-3 rounded-xl p-2 text-left transition-colors lg:w-auto ${k === i ? "bg-crimson text-white" : "bg-ink-2 text-bone ring-1 ring-inset ring-veil/10 hover:bg-ink-3"}`}>
-              <span className="relative size-14 shrink-0 overflow-hidden rounded-lg">
-                <Image src={x.img} alt={photoAlt(x.img)} fill sizes="80px" style={{ objectPosition: x.pos }} className="object-cover" />
+        <div className="gutter pb-16 pt-6 lg:pb-28 lg:pl-10 lg:pt-28">
+          <motion.h2 {...rise()} id="ab-journey-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide">
+            From Junnar <span className="block text-crimson-2">to Five Countries</span>
+          </motion.h2>
+          <ol ref={list} className="relative mt-9 lg:mt-14">
+            <span aria-hidden className="absolute bottom-0 left-[0.4375rem] top-3 w-0.5 bg-veil/15" />
+            <motion.span aria-hidden style={{ scaleY: reduced ? 1 : grow }} className="absolute bottom-0 left-[0.4375rem] top-3 w-0.5 origin-top bg-crimson" />
+            {steps.map((s) => (
+              <motion.li key={s.when} {...rise(0, 30)} className="relative pb-10 pl-10 last:pb-0 lg:pb-14 lg:pl-14">
+                <span aria-hidden className="absolute left-0 top-2.5 size-4 rounded-full border-[3px] border-ink bg-crimson ring-2 ring-crimson" />
+                <p className="font-display text-[clamp(2.4rem,3.8vw,3.7rem)] leading-[0.9] tracking-wide">{s.when}</p>
+                <h3 className="mt-1.5 text-lg font-semibold leading-snug text-crimson-2">{s.title}</h3>
+                <p className="mt-2 max-w-lg text-base leading-[1.7] text-mist">{s.text}</p>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* 3. Why: the question he keeps hearing, set large over him at his desk. */
+export function ABWhy() {
+  const { rise } = useRise();
+  return (
+    <section aria-labelledby="ab-why-title" className="relative isolate overflow-hidden bg-[#0b0a0d] text-paper lg:flex lg:min-h-[56rem] lg:items-end">
+      <div className="relative h-[26rem] sm:h-[36rem] lg:absolute lg:inset-0 lg:-z-10 lg:h-auto">
+        <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, ready to record a lesson" fill sizes="(max-width: 1024px) 190vw, 110vw" quality={90} className="object-cover object-[64%_40%] lg:object-[50%_35%]" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b0a0d] to-transparent to-35% lg:bg-[linear-gradient(to_right,#0b0a0d_8%,rgba(11,10,13,0.72)_38%,transparent_66%)]" />
+      </div>
+      <div className="gutter relative -mt-8 pb-14 lg:mt-0 lg:pb-20 lg:pt-28">
+        <motion.h2 {...rise(0, 40)} id="ab-why-title" className="max-w-[14ch] font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide lg:max-w-[12ch]">
+          “My shop is full. <span className="text-[#ff3d5a]">Where does the money go?”</span>
+        </motion.h2>
+        <motion.div {...rise(0.12, 30)} className="mt-6 max-w-lg lg:mt-8">
+          <p className="text-base leading-[1.7]">I hear this from owners every time I go home. They run shops, farms, agencies and home kitchens, and they know their trade well. Nobody had taught them pricing, hiring or cash flow. The good lessons were in English, for big-city startups. The Marathi ones were mostly motivation.</p>
+          <p className="mt-4 text-lg font-semibold">So I started teaching in Marathi.</p>
+          <Link href="/videos" className="mt-6 inline-flex min-h-14 items-center gap-2.5 rounded-full bg-paper px-7 text-base font-bold text-[#0b0a0d] transition hover:bg-white">
+            <Play className="size-4 fill-current" aria-hidden /> Watch a free lesson
+          </Link>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+/* 4. The story, and where people have heard it: real interviews that play here, then four short parts in his own words. */
+export function ABStory() {
+  const { rise } = useRise();
+  const open = useCinema();
+  const [first, ...rest] = onScreen;
+  const start = (v: (typeof onScreen)[number]) => (e: { currentTarget: HTMLElement }) => open({ video: v.video, list: [], from: e.currentTarget.getBoundingClientRect() });
+  return (
+    <section aria-labelledby="ab-story-title" className="bg-ink py-16 text-bone lg:py-28">
+      <motion.div {...rise()} className="gutter flex flex-wrap items-end justify-between gap-5">
+        <h2 id="ab-story-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide">
+          Hear Me <span className="text-crimson-2">on Other Stages</span>
+        </h2>
+        <p className="max-w-sm text-base leading-relaxed text-mist">One TEDxPune talk and four interviews. Press any of them and it plays here, on this page.</p>
+      </motion.div>
+      <motion.div {...rise(0, 50)} className="gutter mt-7 grid gap-6 lg:mt-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <button type="button" onClick={start(first)} aria-label={`Play video: ${first.video.title} (${first.video.len})`} className="group relative block min-h-[20rem] w-full overflow-hidden rounded-2xl bg-[#0b0a0d] text-left text-paper sm:min-h-[27rem]">
+          <Image src={first.img} alt={photoAlt(first.img)} fill sizes="(max-width: 1024px) 130vw, 75vw" quality={90} style={{ objectPosition: first.pos }} className="object-cover brightness-125 transition-transform duration-700 group-hover:scale-[1.04]" />
+          <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 to-transparent to-55%" />
+          <span className="absolute inset-x-0 bottom-0 flex items-center gap-4 p-5 lg:p-8">
+            <span className="grid size-14 shrink-0 place-items-center rounded-full bg-crimson text-white">
+              <Play className="size-5 fill-current" aria-hidden />
+            </span>
+            <span>
+              <span className="block font-display text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none tracking-wide">{first.show}</span>
+              <span className="mt-1 block text-base">
+                {first.line}, {first.video.len}
               </span>
-              <span className="text-base font-semibold leading-tight">{x.step}</span>
+            </span>
+          </span>
+        </button>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-6">
+          {rest.map((v) => (
+            <button key={v.show} type="button" onClick={start(v)} aria-label={`Play video: ${v.video.title} (${v.video.len})`} className="group block self-start text-left">
+              <span className="relative block aspect-video overflow-hidden rounded-xl bg-[#0b0a0d]">
+                <Image src={v.img} alt={photoAlt(v.img)} fill sizes="(max-width: 1024px) 50vw, 25vw" quality={90} className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              </span>
+              <span className="mt-3 flex items-start gap-2.5">
+                <Play className="mt-1 size-4 shrink-0 fill-crimson-2 text-crimson-2" aria-hidden />
+                <span>
+                  <span className="block text-lg font-semibold leading-tight text-bone transition-colors group-hover:text-crimson-2">{v.show}</span>
+                  <span className="mt-0.5 block text-sm leading-snug text-mist">
+                    {v.line}, {v.video.len}
+                  </span>
+                </span>
+              </span>
             </button>
           ))}
         </div>
       </motion.div>
-    </section>
-  );
-}
-
-/* 3. Why Marathi: him recording a lesson, and the reason he started. */
-export function ABWhy() {
-  const { rise } = useRise();
-  return (
-    <section aria-label="Why I teach in Marathi" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Why I teach" title="Nobody Had Taught Them Cash Flow" />
-      <div className="gutter grid gap-7 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14">
-        <motion.div {...rise(0, 40)} className="relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10 lg:aspect-[16/11]">
-          <Image src="/images/course-s4.webp" alt="Sagar Babar at his desk, ready to record a lesson" fill sizes="(max-width: 1024px) 122vw, 95vw" quality={90} className="object-cover object-[64%_50%]" />
-        </motion.div>
-        <motion.div {...rise(0.1)}>
-          <p className="font-serif text-[clamp(1.6rem,2.4vw,2.3rem)] italic leading-tight text-bone">Every time I went home, I met owners who had learned their trade well.</p>
-          <p className="mt-5 text-base leading-relaxed text-mist">They ran shops, farms, agencies and home kitchens. Nobody had taught them pricing, hiring or cash flow.</p>
-          <p className="mt-4 text-base leading-relaxed text-mist">The good business lessons were in English, for big-city startups. The Marathi ones were mostly motivation. So I started teaching in Marathi. The first lessons were on YouTube and Instagram. The courses and the mentorship came later, when people asked for something they could follow from start to finish.</p>
-          <Link href="/videos" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-6 text-base font-bold text-white transition hover:bg-blaze-deep">
-            <Play className="size-4 fill-current" aria-hidden /> Watch a free lesson
-          </Link>
-        </motion.div>
+      <div className="gutter mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
+        {story.map((s, k) => (
+          <motion.div key={s.head} {...rise(k * 0.07)} className="border-t border-veil/20 pt-5">
+            <h3 className="text-balance font-display text-[clamp(1.9rem,2.4vw,2.3rem)] leading-[0.92] tracking-wide">{s.head}</h3>
+            {s.text.map((t) => (
+              <p key={t} className="mt-3 text-base leading-[1.7] text-mist">
+                {t}
+              </p>
+            ))}
+          </motion.div>
+        ))}
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 /* When each page was first written and when its words last changed, in UTC. The times come from the git history. The page tags and the schema use them; the sitemap shows the build time.
    When you change what a page says, set its second time to now. Do not change it for design or code work: Google stops trusting the dates. */
 const dates: Record<string, [published: string, modified: string]> = {
-  "/about": ["2026-12-23T05:03:33.000Z", "2026-12-24T04:51:08.000Z"],
+  "/about": ["2026-12-23T05:03:33.000Z", "2026-12-24T11:07:29.000Z"],
   "/ai-policy": ["2026-12-21T10:37:04.000Z", "2026-12-21T10:37:04.000Z"],
   "/business-coach-for-msme": ["2026-12-23T05:03:33.000Z", "2026-12-24T04:51:08.000Z"],
   "/business-coach-for-startups": ["2026-12-23T05:03:33.000Z", "2026-12-23T05:03:33.000Z"],
@@ -26,7 +26,7 @@ const dates: Record<string, [published: string, modified: string]> = {
   "/growth": ["2026-12-22T06:33:56.000Z", "2026-12-23T05:03:33.000Z"],
   "/licences": ["2026-12-23T11:16:32.000Z", "2026-12-24T04:51:08.000Z"],
   "/masterclass": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
-  "/media": ["2026-12-23T05:03:33.000Z", "2026-12-23T05:03:33.000Z"],
+  "/media": ["2026-12-23T05:03:33.000Z", "2026-12-24T10:38:02.000Z"],
   "/mentorship": ["2026-12-22T05:54:59.000Z", "2026-12-24T04:51:08.000Z"],
   "/mr/tools/business-name-generator": ["2026-12-23T11:16:32.000Z", "2026-12-24T04:51:08.000Z"],
   "/mr/tools/interest-calculator": ["2026-12-23T11:16:32.000Z", "2026-12-23T11:16:32.000Z"],
@@ -39,7 +39,7 @@ const dates: Record<string, [published: string, modified: string]> = {
   "/schemes/dic": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
   "/schemes": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
   "/sectors": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
-  "/speaking": ["2026-12-23T05:03:33.000Z", "2026-12-23T05:03:33.000Z"],
+  "/speaking": ["2026-12-23T05:03:33.000Z", "2026-12-24T10:27:00.000Z"],
   "/stages/0-to-10-lakh": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
   "/stages/1-to-2-crore": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
   "/stages/10-crore-plus": ["2026-12-23T11:02:59.000Z", "2026-12-24T04:51:08.000Z"],
@@ -80,7 +80,7 @@ const dates: Record<string, [published: string, modified: string]> = {
   "/topics/sales": ["2026-12-23T05:03:33.000Z", "2026-12-24T04:51:08.000Z"],
   "/topics/startup": ["2026-12-23T05:03:33.000Z", "2026-12-24T04:51:08.000Z"],
   "/topics/team": ["2026-12-23T05:03:33.000Z", "2026-12-23T05:03:33.000Z"],
-  "/videos": ["2026-12-23T05:03:33.000Z", "2026-12-23T05:03:33.000Z"],
+  "/videos": ["2026-12-23T05:03:33.000Z", "2026-12-24T10:15:58.000Z"],
   "/blogs/ecommerce-rules-january-2027-small-online-sellers": ["2026-12-23T06:07:36.000Z", "2026-12-23T06:07:36.000Z"],
   "/blogs/msme-late-payment-new-law-2026-recover-money": ["2026-12-23T06:07:36.000Z", "2026-12-24T04:51:08.000Z"],
   "/blogs/new-rules-1-january-2027-small-business": ["2026-12-23T06:07:36.000Z", "2026-12-23T06:07:36.000Z"],

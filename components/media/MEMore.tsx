@@ -30,7 +30,7 @@ export function MEFacts() {
               <PosterBackdrop palette={f.palette} />
             </div>
             <div className="p-5 pb-0 sm:p-8 sm:pb-0 lg:sticky lg:top-24 lg:self-start lg:p-10">
-              <h3 className="font-display text-[clamp(3.4rem,6.4vw,6.4rem)] leading-[0.84] tracking-wide">{f.word}</h3>
+              <h3 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.84] tracking-wide">{f.word}</h3>
               <p className="mt-3 max-w-xs font-serif text-2xl italic leading-tight" style={{ color: f.palette.accent }}>
                 {f.note}
               </p>
@@ -64,7 +64,7 @@ export function MEShows() {
               <div className={k ? "mt-3" : "mt-4 lg:mt-0 lg:pb-2"}>
                 <p className="text-base font-semibold text-crimson-2">{s.when}</p>
                 <h3 className={`mt-1 font-display leading-[0.92] tracking-wide text-bone ${k ? "text-[clamp(1.9rem,2.3vw,2.3rem)]" : "text-[clamp(2.6rem,4.6vw,4.6rem)]"}`}>{s.show}</h3>
-                <p className={`mt-2 leading-relaxed text-mist ${k ? "text-base" : "text-base lg:text-lg"}`}>{s.line}</p>
+                <p className="mt-2 text-base leading-relaxed text-mist">{s.line}</p>
               </div>
             </motion.article>
           ))}

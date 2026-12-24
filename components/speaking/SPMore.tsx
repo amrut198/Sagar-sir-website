@@ -15,7 +15,7 @@ export function SPLives() {
   const fact = (k: number, side: string) => (
     <motion.div key={lives[k].big} {...rise((k % 2) * 0.1, 40)} className={side}>
       <h3 className="font-display text-[clamp(2.4rem,4.2vw,4.4rem)] leading-[0.9] tracking-wide text-bone">{t(lives[k].big)}</h3>
-      <p className="mt-3 text-base leading-relaxed text-mist lg:text-lg">{t(lives[k].text)}</p>
+      <p className="mt-3 text-base leading-relaxed text-mist">{t(lives[k].text)}</p>
     </motion.div>
   );
   return (

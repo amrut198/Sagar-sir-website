@@ -1,123 +1,119 @@
 "use client";
 
-import { photoAlt } from "@/lib/photo-alt";
-import { useState } from "react";
 import Image from "next/image";
-import Link from "@/components/shared/SiteLink";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, Check, X } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { EASE, SectionHeading } from "@/components/home/sections/sectionFx";
 import Faq from "@/components/home/sections/Faq";
 import { useRise } from "@/components/mentorship/MT";
-import { abFaqs, expect, roles, wall, ways } from "./data";
+import Link from "@/components/shared/SiteLink";
+import { photoAlt } from "@/lib/photo-alt";
+import { abFaqs, changes, expect, ways } from "./data";
 
-/* 4. People and places: his roles beside a wall of named photos. */
-export function ABPeople() {
-  const { rise } = useRise();
+/* 6. How he teaches: one tiffin fills the left of the screen; on the right the same woman describes her work before and after each step. */
+export function ABMethod() {
+  const { rise, reduced } = useRise();
   return (
-    <section aria-label="People and places" className="pt-16 lg:pt-24">
-      <SectionHeading
-        kicker="People and places"
-        title="The Rooms I Work In"
-        aside={
-          <Link href="/gallery" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-veil/30 px-6 text-base font-bold text-bone transition hover:border-bone">
-            See all photos <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        }
-      />
-      <div className="gutter grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,9fr)] lg:gap-10">
-        <motion.div {...rise()} className="lg:sticky lg:top-24 lg:self-start">
-          <dl>
-            {roles.map((r) => (
-              <div key={r.org} className="border-t border-veil/15 py-4">
-                <dt className="text-lg font-semibold leading-snug text-bone">{r.org}</dt>
-                <dd className="mt-1 text-base leading-snug text-mist">{r.role}</dd>
-              </div>
+    <section aria-label="How I teach" className="pt-20 lg:pt-32">
+      <div className="bg-[#07070a] text-paper lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div>
+          <div className="relative h-72 sm:h-[26rem] lg:sticky lg:top-0 lg:h-[100svh]">
+            <Image src="/images/women/tiffin.webp" alt="A steel tiffin plate with roti, vegetables and chutney" fill sizes="(max-width: 1024px) 110vw, 100vw" quality={90} className="object-cover object-[28%_50%]" />
+          </div>
+        </div>
+        <div className="gutter py-10 lg:py-20 lg:pl-16">
+          <motion.div {...rise()}>
+            <h2 className="text-balance font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide">Twenty-Five Tiffins in Nashik</h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper/85">This is how I teach, with one example. Think of a woman who cooks for 25 regular customers. She is made up, and the changes come in this order.</p>
+          </motion.div>
+          <ol className="mt-7 lg:mt-10">
+            {changes.map((c) => (
+              <li key={c.name} className="border-t border-white/25 py-7 lg:py-8">
+                <p className="text-lg font-semibold text-[#d9b46a]">{c.name}</p>
+                <p className="mt-2 font-serif text-[clamp(1.3rem,1.8vw,1.6rem)] italic leading-snug text-haze">{c.before}</p>
+                <motion.p
+                  initial={{ clipPath: reduced ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)" }}
+                  whileInView={{ clipPath: "inset(0 0% 0 0)" }}
+                  viewport={{ once: true, margin: "200% 0px -12% 0px" }}
+                  transition={{ duration: 0.9, delay: 0.25, ease: EASE }}
+                  className="mt-1 text-balance font-display text-[clamp(2.2rem,3.8vw,3.7rem)] leading-[0.95] tracking-wide"
+                >
+                  {c.after}
+                </motion.p>
+                <p className="mt-3 max-w-2xl text-base leading-[1.7] text-paper/85">{c.text}</p>
+              </li>
             ))}
-          </dl>
-          <Link href="/speaking" className="mt-3 inline-flex min-h-12 items-center gap-2 text-base font-bold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">
-            Invite me to speak <ArrowRight className="size-4" aria-hidden />
-          </Link>
-        </motion.div>
-        <ul className="grid auto-rows-[15rem] grid-cols-2 gap-3 sm:auto-rows-[19rem] lg:auto-rows-[17rem] lg:grid-cols-6 lg:gap-4">
-          {wall.map((w, k) => (
-            <motion.li key={w.name} {...rise((k % 3) * 0.07, 36)} className={`group relative overflow-hidden rounded-2xl text-paper ring-1 ring-white/10 ${w.span}`}>
-              <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
-              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent" />
-              <p className="absolute inset-x-0 bottom-0 p-4 lg:p-5">
-                <span className="block text-lg font-semibold leading-tight">{w.name}</span>
-                <span className="mt-0.5 block text-sm text-paper/85">{w.note}</span>
-              </p>
-            </motion.li>
-          ))}
-        </ul>
+          </ol>
+          <p className="max-w-2xl border-t border-white/25 pt-6 text-base leading-[1.7]">I teach in this order for a reason. It is hard to keep a routine for a business you do not take seriously yet, and even a good routine cannot save a price that is too low. All my courses follow the same three steps. In the mentorship we work through them on your own numbers.</p>
+        </div>
       </div>
     </section>
   );
 }
 
-/* 5. What to expect: one portrait panel, switched between what he offers and what he never sells. */
+/* 7. What to expect: his word, on one crimson page, signed with his own signature. */
 export function ABExpect() {
-  const { reduced, rise } = useRise();
-  const [side, setSide] = useState<"yes" | "no">("yes");
-  const Icon = side === "yes" ? Check : X;
+  const { rise, reduced } = useRise();
+  const group = (title: string, items: { head: string; text: string }[]) => (
+    <div>
+      <h3 className="text-lg font-semibold text-white">{title}</h3>
+      <ul className="mt-3">
+        {items.map((e) => (
+          <li key={e.head} className="border-t border-white/35 py-5">
+            <p className="font-display text-[clamp(1.9rem,2.7vw,2.6rem)] leading-[0.95] tracking-wide">{e.head}</p>
+            <p className="mt-2 text-base leading-relaxed text-white/90 [overflow-wrap:anywhere]">{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
   return (
-    <section aria-label="What to expect from me" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Before you learn with me" title="What You Can Expect" />
-      <motion.div {...rise(0, 40)} className="gutter">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-[#0b1119] text-paper ring-1 ring-white/10 lg:min-h-[35rem]">
-          <div className="relative h-[20rem] sm:h-[27rem] lg:absolute lg:inset-y-0 lg:left-0 lg:-z-10 lg:h-auto lg:w-[60%]">
-            <Image src="/images/course-business-1.webp" alt="Portrait of Sagar Babar by a window" fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} className="object-cover object-[40%_30%]" />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#0b1119] to-transparent to-35% lg:bg-gradient-to-l lg:to-55%" />
-          </div>
-          <div className="relative p-5 sm:p-8 lg:ml-auto lg:w-[52%] lg:p-12">
-            <div role="group" aria-label="Show" className="inline-flex rounded-full bg-white/10 p-1">
-              {(["yes", "no"] as const).map((s) => (
-                <button key={s} type="button" aria-pressed={side === s} onClick={() => setSide(s)} className={`min-h-11 whitespace-nowrap rounded-full px-6 text-base font-bold transition-colors ${side === s ? "bg-crimson text-white" : "text-paper/85 hover:text-white"}`}>
-                  {s === "yes" ? "I always" : "I never"}
-                </button>
-              ))}
-            </div>
-            <div aria-live="polite" className="mt-6 min-h-[25rem] sm:min-h-[20rem] lg:min-h-[23rem]">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.ul key={side} initial={{ opacity: 0, y: reduced ? 0 : 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.35, ease: EASE }}>
-                  {expect[side].map((e) => (
-                    <li key={e.head} className="flex gap-4 border-t border-white/15 py-5 first:border-t-0">
-                      <span className={`mt-0.5 grid size-9 shrink-0 place-items-center rounded-full ${side === "yes" ? "bg-[#d9b46a] text-[#0b0a0d]" : "bg-crimson text-white"}`}>
-                        <Icon className="size-5" strokeWidth={3} aria-hidden />
-                      </span>
-                      <span>
-                        <span className="block font-display text-[clamp(1.8rem,2.4vw,2.4rem)] leading-none tracking-wide">{e.head}</span>
-                        <span className="mt-2 block text-base leading-relaxed text-paper/90 [overflow-wrap:anywhere]">{e.text}</span>
-                      </span>
-                    </li>
-                  ))}
-                </motion.ul>
-              </AnimatePresence>
-            </div>
-          </div>
+    <section aria-labelledby="ab-word-title" className="gutter pt-16 lg:pt-28">
+      <motion.div {...rise(0, 50)} className="rounded-2xl bg-[#6e0d1d] p-6 text-paper sm:p-10 lg:p-16">
+        <h2 id="ab-word-title" className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.88] tracking-wide">
+          You Have My Word
+        </h2>
+        <div className="mt-8 grid gap-9 lg:mt-12 lg:grid-cols-2 lg:gap-16">
+          {group("When you learn with me, I will", expect.yes)}
+          {group("And I will not", expect.no)}
         </div>
+        <motion.div
+          initial={{ clipPath: reduced ? "inset(-10% 0% -10% 0%)" : "inset(-10% 100% -10% 0%)" }}
+          whileInView={{ clipPath: "inset(-10% 0% -10% 0%)" }}
+          viewport={{ once: true, margin: "200% 0px -12% 0px" }}
+          transition={{ duration: 2, delay: 0.2, ease: [0.4, 0, 0.3, 1] }}
+          className="mt-8 w-64 lg:ml-auto lg:mt-4 lg:w-[26rem]"
+        >
+          <Image src="/logo-white.png" alt="Signature of Sagar Babar" width={868} height={324} sizes="(max-width: 1024px) 256px, 416px" className="h-auto w-full" />
+        </motion.div>
       </motion.div>
     </section>
   );
 }
 
-/* 6. Three ways to learn, as photo cards. */
+const tones = ["bg-[#d6d3cc] text-[#0b0a0d]", "bg-[#34343c] text-paper", "bg-[#f4f1ec] text-[#0b0a0d]"];
+
+/* 8. Three ways to learn: full-width rows with no gaps. The photo at the end of a row pushes in when you reach for it. */
 export function ABWays() {
   const { rise } = useRise();
   return (
-    <section aria-label="Learn with me" className="pt-16 lg:pt-24">
+    <section aria-label="Learn with me" className="pt-16 lg:pt-28">
       <SectionHeading kicker="Three ways" title="Learn With Me" />
-      <ul className="gutter grid gap-4 lg:grid-cols-3">
+      <ul>
         {ways.map((w, k) => (
-          <motion.li key={w.name} {...rise(k * 0.08, 40)}>
-            <Link href={w.href} className="group relative flex h-[27rem] flex-col justify-end overflow-hidden rounded-2xl p-5 text-paper ring-1 ring-white/10 sm:p-6 lg:h-[31rem]">
-              <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover transition-transform duration-1000 group-hover:scale-[1.04]" />
-              <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black via-black/55 via-40% to-transparent to-75%" />
-              <span className="relative font-display text-[clamp(2.4rem,3.3vw,3.3rem)] leading-[0.92] tracking-wide">{w.name}</span>
-              <span className="relative mt-2 min-h-[3.2rem] text-base leading-relaxed text-paper/90">{w.line}</span>
-              <span className="relative mt-4 inline-flex min-h-12 items-center gap-2 self-start rounded-full bg-paper px-6 text-base font-bold text-[#0b0a0d] transition group-hover:bg-crimson group-hover:text-white">
-                {w.cta} <ArrowRight className="size-4" aria-hidden />
+          <motion.li key={w.name} {...rise(0, 40)}>
+            <Link href={w.href} className={`group flex flex-col-reverse lg:h-[19rem] lg:flex-row ${tones[k]}`}>
+              <span className="gutter flex flex-1 flex-col justify-center gap-3 py-7 lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:gap-10">
+                <span className="font-display text-[clamp(2.6rem,4.6vw,4.6rem)] leading-[0.88] tracking-wide">{w.name}</span>
+                <span className="block text-base leading-relaxed">
+                  {w.line}
+                  <span className="mt-3 flex items-center gap-2 text-lg font-semibold underline decoration-crimson decoration-[3px] underline-offset-4">
+                    {w.cta} <ArrowRight className="size-5 transition-transform duration-500 group-hover:translate-x-2" aria-hidden />
+                  </span>
+                </span>
+              </span>
+              <span className="relative block h-56 shrink-0 overflow-hidden transition-[width] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-80 lg:h-full lg:w-[24%] lg:group-hover:w-[36%] lg:group-focus-visible:w-[36%]">
+                <Image src={w.img} alt={photoAlt(w.img)} fill sizes="(max-width: 1024px) 100vw, 36vw" quality={90} style={{ objectPosition: w.pos }} className="object-cover" />
               </span>
             </Link>
           </motion.li>

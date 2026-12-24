@@ -99,11 +99,11 @@ export function MEHero() {
           <motion.span {...fade(0.1)} className="block text-lg font-semibold">
             Sagar Babar
           </motion.span>{" "}
-          <motion.span {...fade(0.16)} className="mt-2 block font-display text-[clamp(3.8rem,8.4vw,8rem)] uppercase leading-[0.84] tracking-wide">
+          <motion.span {...fade(0.16)} className="mt-2 block font-display text-[clamp(4rem,8.4vw,8rem)] uppercase leading-[0.84] tracking-wide">
             Press and Media
           </motion.span>
         </h1>
-        <motion.p {...fade(0.24)} className="mt-5 max-w-md text-base leading-relaxed text-paper/90 lg:text-lg">
+        <motion.p {...fade(0.24)} className="mt-5 max-w-md text-base leading-relaxed text-paper/90">
           Writing about him on a deadline? Crop a photo to your page, copy a checked bio, and see which facts are safe to print.
         </motion.p>
         <motion.div {...fade(0.32)} className="mt-7 border-t border-white/25 pt-5">
