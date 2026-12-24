@@ -14,6 +14,13 @@ import { mrFinance } from "./i18n.mr.finance";
 import { mrTeam } from "./i18n.mr.team";
 import { mrOperations } from "./i18n.mr.operations";
 import { mrMindset } from "./i18n.mr.mindset";
+import { mrIdea } from "./i18n.mr.idea";
+import { mrTenLakh } from "./i18n.mr.tenlakh";
+import { mrOneCrore } from "./i18n.mr.onecrore";
+import { mrTwoCrore } from "./i18n.mr.twocrore";
+import { mrTenCrore } from "./i18n.mr.tencrore";
+import { mrTenPlus } from "./i18n.mr.tenplus";
+import { mrStages } from "./i18n.mr.stages";
 
 /** Loaded only for visitors who read the site in Marathi. */
 export const mr: Record<string, string> = {
@@ -33,6 +40,13 @@ export const mr: Record<string, string> = {
   ...mrTeam,
   ...mrOperations,
   ...mrMindset,
+  ...mrIdea,
+  ...mrTenLakh,
+  ...mrOneCrore,
+  ...mrTwoCrore,
+  ...mrTenCrore,
+  ...mrTenPlus,
+  ...mrStages,
   "common.home": "मुख्यपृष्ठ",
   "header.aboutMe": "माझ्याबद्दल",
   "header.courses": "अभ्यासक्रम",
@@ -198,7 +212,7 @@ export const mr: Record<string, string> = {
   "Write down the jobs that would stop. The first one on that list is the first one to hand over.": "कोणती कामं थांबतील ते लिहून काढा. यादीतलं पहिलं काम सर्वात आधी दुसऱ्याकडे सोपवा.",
   "Is business money kept apart from household money?": "व्यवसायाचे पैसे घरखर्चापासून वेगळे ठेवता का?",
   "A second bank account is enough to begin. Without it you cannot tell if the business earned anything.": "सुरुवातीला दुसरं बँक खातं पुरेसं आहे. त्याशिवाय व्यवसायाने काही कमावलं का, ते कळत नाही.",
-  "Mostly no? Business 1.0 covers pricing, cash flow, customers and team in that order. If you said yes to most of them and growth has still stopped, the trouble is usually in sales or in systems, so look at Sales & Marketing or the mentorship. If you were not sure how to answer, begin by writing down your sales every evening for two weeks.": "जास्त उत्तरं नाही आहेत? बिझनेस १.० मध्ये किंमत, कॅश फ्लो, ग्राहक आणि टीम हे विषय याच क्रमाने येतात. बहुतेक उत्तरं हो असूनही वाढ थांबली असेल, तर अडचण सहसा विक्रीत किंवा कामाच्या पद्धतीत असते. त्यासाठी सेल्स आणि मार्केटिंग कोर्स किंवा मेंटरशिप पाहा. उत्तर देता आलं नसेल, तर दोन आठवडे रोज संध्याकाळी विक्री लिहून ठेवा.",
+  "Mostly no? Business 1.0 covers pricing, cash flow, customers and team in that order. If you said yes to most of them and growth has still stopped, the trouble is usually in sales or in systems, so look at Sales & Marketing or the mentorship. If you were not sure how to answer, begin by writing down your sales every evening for two weeks.": "जास्त उत्तरं नाही आहेत? बिझनेस 1.0 मध्ये किंमत, कॅश फ्लो, ग्राहक आणि टीम हे विषय याच क्रमाने येतात. बहुतेक उत्तरं हो असूनही वाढ थांबली असेल, तर अडचण सहसा विक्रीत किंवा कामाच्या पद्धतीत असते. त्यासाठी सेल्स आणि मार्केटिंग कोर्स किंवा मेंटरशिप पाहा. उत्तर देता आलं नसेल, तर दोन आठवडे रोज संध्याकाळी विक्री लिहून ठेवा.",
   "Eka Dishecha Shodh": "एका दिशेचा शोध",
   "Switch to light mode": "लाइट मोड वापरा",
   "Switch to dark mode": "डार्क मोड वापरा",
@@ -380,18 +394,18 @@ export const mr: Record<string, string> = {
   "Connect": "संपर्कात राहा",
   "Join the free WhatsApp Growth Community": "मोफत व्हॉट्सॲप ग्रोथ कम्युनिटीमध्ये सामील व्हा",
   "Already enrolled? Access your courses": "आधीच नोंदणी केली आहे? तुमचे अभ्यासक्रम पहा",
-  "Learn to start and grow a business in simple Marathi. Courses, a 6-month mentorship and free tools from business coach Sagar Babar.": "सोप्या मराठीत व्यवसाय सुरू करायला आणि वाढवायला शिका. बिझनेस कोच सागर बाबर यांचे अभ्यासक्रम, ६ महिन्यांचे मार्गदर्शन आणि मोफत साधने.",
+  "Learn to start and grow a business in simple Marathi. Courses, a 6-month mentorship and free tools from business coach Sagar Babar.": "सोप्या मराठीत व्यवसाय सुरू करायला आणि वाढवायला शिका. बिझनेस कोच सागर बाबर यांचे अभ्यासक्रम, 6 महिन्यांचे मार्गदर्शन आणि मोफत साधने.",
   "Course titles such as “Zero to ₹2 Crore” describe a learning goal, not a promised result. Business outcomes depend on your own effort, market and decisions. Information on government schemes can change, so always confirm it on the official portal.": "“Zero to ₹2 Crore” सारखी अभ्यासक्रमांची नावे शिकण्याचे ध्येय सांगतात, निकालाची हमी नाहीत. व्यवसायाचे परिणाम तुमची मेहनत, बाजार आणि निर्णयांवर अवलंबून असतात. सरकारी योजनांची माहिती बदलू शकते, त्यामुळे ती नेहमी अधिकृत पोर्टलवर तपासा.",
   "Sitemap": "साइटमॅप",
   "AI Policy": "AI धोरण",
-  "5,000+ learners mentored": "५,०००+ जणांना मार्गदर्शन",
+  "5,000+ learners mentored": "5,000+ जणांना मार्गदर्शन",
 
   /* ---------- hero ---------- */
   "Sagar Babar, Marathi Business Coach": "सागर बाबर, मराठी बिझनेस कोच",
   "Start with Business 1.0 (₹999)": "बिझनेस 1.0 सुरू करा (₹999)",
   "Learners mentored": "जणांना मार्गदर्शन",
   "On Instagram": "इंस्टाग्रामवर",
-  "6-Month Mentorship": "६ महिन्यांचे मार्गदर्शन",
+  "6-Month Mentorship": "6 महिन्यांचे मार्गदर्शन",
   /* ---------- home page: sections added later ---------- */
   "Top 100 - 2021": "टॉप 100 - 2021",
   "I grew up in Junnar, studied computer science at Pune University and then worked for IBM in America and Britain for close to a decade. IBM also sponsored my Executive MBA in Germany.": "मी जुन्नरमध्ये वाढलो. पुणे विद्यापीठात संगणकशास्त्र शिकलो आणि नंतर जवळपास दहा वर्षे अमेरिका आणि ब्रिटनमध्ये IBM साठी काम केले. जर्मनीतील माझे Executive MBA देखील IBM ने प्रायोजित केले.",

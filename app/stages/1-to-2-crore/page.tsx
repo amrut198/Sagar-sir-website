@@ -24,7 +24,7 @@ const sections = [
 
 export default function TwoCroreStagePage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/stages/1-to-2-crore" name="₹1 to ₹2 Crore Business Stage" description={description} faqs={tcFaqs} />
       <PlayerProvider>
         <main>

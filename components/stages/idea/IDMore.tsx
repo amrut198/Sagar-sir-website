@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { PosterBackdrop } from "@/components/home/sections/CoursePoster";
 import { crimson, ember, gold, rose, silver, type Palette } from "@/components/home/sections/data";
+import { useLanguage } from "@/app/i18n";
 import { EASE, SectionHeading } from "@/components/home/sections/sectionFx";
 import Faq from "@/components/home/sections/Faq";
 import { useRise } from "@/components/mentorship/MT";
@@ -23,11 +24,12 @@ const five: { q: string; t: string; palette: Palette }[] = [
 
 /* 8. Fit: a top-5 rail, the home page's How I Help. */
 export function IDFit() {
+  const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const { reduced } = useRise();
   return (
-    <section aria-label="Does the idea fit your life" className="pt-20 lg:pt-28">
-      <SectionHeading kicker="Five questions to answer on paper" title="Does It Fit Your Life?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">People often choose an idea because somebody they know did well with it. It is a fair place to begin and a poor reason to finish. If these answers make you uncomfortable, change the size of the plan before you change the idea.</p>} />
+    <section aria-label={t("Does the idea fit your life")} className="pt-20 lg:pt-28">
+      <SectionHeading kicker="Five questions to answer on paper" title="Does It Fit Your Life?" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("People often choose an idea because somebody they know did well with it. It is a fair place to begin and a poor reason to finish. If these answers make you uncomfortable, change the size of the plan before you change the idea.")}</p>} />
       <div ref={rail} className="rail gutter flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-2 overflow-x-auto pb-2">
         {five.map((f, i) => (
           <motion.div key={f.q} className="group relative flex h-[340px] shrink-0 snap-start items-end sm:h-[420px]" initial={{ opacity: 0, x: reduced ? 0 : 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "0px -5% 0px 0px" }} transition={{ duration: 0.7, delay: reduced ? 0 : i * 0.06, ease: EASE }}>
@@ -37,8 +39,8 @@ export function IDFit() {
                 <PosterBackdrop palette={f.palette} />
               </div>
               <div className="absolute inset-0 flex flex-col justify-end p-5">
-                <h3 className="font-display text-[2rem] leading-[0.92] tracking-wide text-paper sm:text-[2.3rem]">{f.q}</h3>
-                <p className="mt-2.5 text-base leading-snug text-paper/85">{f.t}</p>
+                <h3 className="font-display text-[2rem] leading-[0.92] tracking-wide text-paper sm:text-[2.3rem]">{t(f.q)}</h3>
+                <p className="mt-2.5 text-base leading-snug text-paper/85">{t(f.t)}</p>
               </div>
             </div>
           </motion.div>
@@ -57,23 +59,24 @@ const flags = [
 
 /* 9. Advice: warnings as running text on the left, and on the right one founder who began with nothing, to listen to in its place. */
 export function IDAdvice() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Advice to be careful with" className="pt-20 lg:pt-28">
+    <section aria-label={t("Advice to be careful with")} className="pt-20 lg:pt-28">
       <SectionHeading kicker="Before you believe a video" title="Who Is Selling You the Idea?" />
       <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-16">
         <ul>
           {flags.map((f) => (
             <motion.li key={f.k} {...rise(0, 18)} className="border-t border-veil/15 py-5 last:border-b">
-              <h3 className="text-lg font-semibold leading-snug text-bone">{f.k}</h3>
-              <p className="mt-1.5 text-base leading-relaxed text-mist">{f.v}</p>
+              <h3 className="text-lg font-semibold leading-snug text-bone">{t(f.k)}</h3>
+              <p className="mt-1.5 text-base leading-relaxed text-mist">{t(f.v)}</p>
             </motion.li>
           ))}
         </ul>
         <motion.div {...rise(0.1, 40)}>
           <Screen slot="id-atul" video={{ id: "MNBSxvriNJg", title: "Atul Shirodkar: born in a slum, now in real estate", len: "41:40" }} sizes="(max-width: 1024px) 100vw, 48vw" />
-          <h3 className="mt-4 font-display text-[clamp(2rem,2.8vw,2.6rem)] leading-none tracking-wide text-bone">Listen to Atul Shirodkar</h3>
-          <p className="mt-2 max-w-xl text-base leading-relaxed text-mist">He was born in a slum and is now in real estate. Nobody at home had done business before him. If you compare yourself with founders who began with family money, spend forty minutes with him first. The conversation is in Marathi.</p>
+          <h3 className="mt-4 font-display text-[clamp(2rem,2.8vw,2.6rem)] leading-none tracking-wide text-bone">{t("Listen to Atul Shirodkar")}</h3>
+          <p className="mt-2 max-w-xl text-base leading-relaxed text-mist">{t("He was born in a slum and is now in real estate. Nobody at home had done business before him. If you compare yourself with founders who began with family money, spend forty minutes with him first. The conversation is in Marathi.")}</p>
         </motion.div>
       </div>
     </section>
@@ -88,21 +91,22 @@ const verdict: { k: string; when: string; do: string; palette: Palette; drop: st
 
 /* 10. Verdict: three posters on rising steps, the home page's Who I Work With. */
 export function IDVerdict() {
+  const { lang, t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Stop, change or go" className="pt-20 lg:pt-28">
-      <SectionHeading kicker="At the end of the test" title="Stop, Change or Go" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">Watch only three numbers during the test: how many possible customers you spoke to, how many paid, and what they paid. Together they will tell you which of these you are.</p>} />
+    <section aria-label={t("Stop, change or go")} className="pt-20 lg:pt-28">
+      <SectionHeading kicker="At the end of the test" title="Stop, Change or Go" aside={<p className="max-w-2xl text-base leading-relaxed text-mist">{t("Watch only three numbers during the test: how many possible customers you spoke to, how many paid, and what they paid. Together they will tell you which of these you are.")}</p>} />
       <ol className="gutter grid gap-4 text-paper lg:-mt-6 lg:grid-cols-3 lg:gap-5">
         {verdict.map((v, i) => (
           <motion.li key={v.k} {...rise(i * 0.1, 50)} className={`relative flex flex-col overflow-hidden rounded-2xl p-6 ring-1 ring-white/10 sm:p-8 ${v.drop}`}>
             <PosterBackdrop palette={v.palette} />
-            <h3 className="relative font-display text-[clamp(3.4rem,5.4vw,4.6rem)] leading-[0.85] tracking-wide" style={{ color: v.palette.accent }}>{v.k}</h3>
-            <p className="relative mt-5 text-lg font-semibold leading-snug lg:min-h-[7rem]">{v.when}</p>
-            <p className="relative mt-4 border-t border-white/20 pt-4 text-base leading-relaxed text-paper/90">{v.do}</p>
+            <h3 className="relative font-display text-[clamp(3.4rem,5.4vw,4.6rem)] leading-[0.85] tracking-wide" style={{ color: v.palette.accent }}>{lang === "mr" ? t(`${v.k} verdict`) : v.k}</h3>
+            <p className="relative mt-5 text-lg font-semibold leading-snug lg:min-h-[7rem]">{t(v.when)}</p>
+            <p className="relative mt-4 border-t border-white/20 pt-4 text-base leading-relaxed text-paper/90">{t(v.do)}</p>
           </motion.li>
         ))}
       </ol>
-      <motion.p {...rise()} className="gutter mt-8 text-base leading-relaxed text-mist"><span className="block max-w-3xl"><span className="font-semibold text-bone">Two more reasons to pause.</span> You would have to borrow more than you could repay from a salary if the business closed. Or you have spent more time on the logo and the Instagram page than with buyers.</span></motion.p>
+      <motion.p {...rise()} className="gutter mt-8 text-base leading-relaxed text-mist"><span className="block max-w-3xl"><span className="font-semibold text-bone">{t("Two more reasons to pause.")}</span> {t("You would have to borrow more than you could repay from a salary if the business closed. Or you have spent more time on the logo and the Instagram page than with buyers.")}</span></motion.p>
     </section>
   );
 }
@@ -115,9 +119,10 @@ const next = [
 
 /* 11. After the test: a wide photo of him by the window, and what changes at stage 2 in three columns of text under it. */
 export function IDNext() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Moving to the next stage" className="pt-20 lg:pt-28">
+    <section aria-label={t("Moving to the next stage")} className="pt-20 lg:pt-28">
       <SectionHeading kicker="Stage 2: ₹0 to ₹10 lakh" title="After the First Ten Customers" />
       <motion.div {...rise(0, 40)} className="gutter">
         <div className="relative h-64 overflow-hidden rounded-2xl sm:h-96 lg:h-[min(30rem,60vh)]">
@@ -127,14 +132,14 @@ export function IDNext() {
       <ul className="gutter mt-8 grid gap-x-10 gap-y-7 lg:grid-cols-3">
         {next.map((n, i) => (
           <motion.li key={n.k} {...rise(i * 0.08)}>
-            <h3 className="text-lg font-semibold leading-snug text-bone">{n.k}</h3>
-            <p className="mt-2 text-base leading-relaxed text-mist">{n.v}</p>
+            <h3 className="text-lg font-semibold leading-snug text-bone">{t(n.k)}</h3>
+            <p className="mt-2 text-base leading-relaxed text-mist">{t(n.v)}</p>
           </motion.li>
         ))}
       </ul>
       <p className="gutter mt-7">
         <Link href="/stages/0-to-10-lakh" className="group inline-flex min-h-11 items-center gap-2 text-base font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2">
-          Go to stage 2: ₹0 to ₹10 lakh <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          {t("Go to stage 2: ₹0 to ₹10 lakh")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
         </Link>
       </p>
     </section>
@@ -143,30 +148,31 @@ export function IDNext() {
 
 /* 12. Two courses for this stage, the joined panels of "Courses or Mentorship?" on the courses page, with a learner's words under them. */
 export function IDCourses() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Courses for the idea stage" className="pt-20 lg:pt-28">
+    <section aria-label={t("Courses for the idea stage")} className="pt-20 lg:pt-28">
       <SectionHeading kicker="If you want help with the test" title="One Page or the Whole Road?" />
       <div className="gutter">
         <div className="grid overflow-hidden rounded-2xl lg:grid-cols-2">
           <motion.div {...rise()} className="flex flex-col items-start bg-ink-2 p-6 sm:p-10">
-            <h3 className="font-display text-[clamp(2.4rem,4vw,3.8rem)] leading-[0.92] tracking-wide text-bone">Business Canvas</h3>
+            <h3 className="font-display text-[clamp(2.4rem,4vw,3.8rem)] leading-[0.92] tracking-wide text-bone">{t("Business Canvas")}</h3>
             <p className="mt-1 font-display text-3xl leading-none tracking-wide text-crimson-2">₹499</p>
-            <p className="mb-7 mt-4 max-w-lg text-base leading-relaxed text-mist">For when you have one idea and want to put it on one page. You fill nine boxes and see the weak ones before you spend.</p>
-            <Link href="/courses/business-canvas" className="mt-auto inline-flex min-h-12 items-center gap-2 rounded-full border border-veil/30 px-7 text-sm font-bold tracking-[0.12em] text-bone transition hover:border-bone">SEE THE CANVAS <ArrowRight className="size-4" aria-hidden /></Link>
+            <p className="mb-7 mt-4 max-w-lg text-base leading-relaxed text-mist">{t("For when you have one idea and want to put it on one page. You fill nine boxes and see the weak ones before you spend.")}</p>
+            <Link href="/courses/business-canvas" className="mt-auto inline-flex min-h-12 items-center gap-2 rounded-full border border-veil/30 px-7 text-sm font-bold tracking-[0.12em] text-bone transition hover:border-bone">{t("SEE THE CANVAS")} <ArrowRight className="size-4" aria-hidden /></Link>
           </motion.div>
           <motion.div {...rise(0.08)} className="flex flex-col items-start bg-crimson p-6 text-white sm:p-10">
-            <h3 className="font-display text-[clamp(2.4rem,4vw,3.8rem)] leading-[0.92] tracking-wide">Business 1.0</h3>
+            <h3 className="font-display text-[clamp(2.4rem,4vw,3.8rem)] leading-[0.92] tracking-wide">{t("Business 1.0")}</h3>
             <p className="mt-1 font-display text-3xl leading-none tracking-wide">₹999</p>
-            <p className="mb-7 mt-4 max-w-lg text-base leading-relaxed">For when you want every step in order. 15 modules in Marathi, about three hours in all. It begins with Idea, Passion, Market Research and Niche, and goes on to money, marketing and sales.</p>
-            <Link href="/courses/business-1.0" className="mt-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-7 text-sm font-bold tracking-[0.12em] text-[#0b0a0d] transition hover:bg-white">SEE BUSINESS 1.0 <ArrowRight className="size-4" aria-hidden /></Link>
+            <p className="mb-7 mt-4 max-w-lg text-base leading-relaxed">{t("For when you want every step in order. 15 modules in Marathi, about three hours in all. It begins with Idea, Passion, Market Research and Niche, and goes on to money, marketing and sales.")}</p>
+            <Link href="/courses/business-1.0" className="mt-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-paper px-7 text-sm font-bold tracking-[0.12em] text-[#0b0a0d] transition hover:bg-white">{t("SEE BUSINESS 1.0")} <ArrowRight className="size-4" aria-hidden /></Link>
           </motion.div>
         </div>
         <motion.figure {...rise()} className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
           <Image src="/images/avatar-datta.webp" alt="Datta Dhige, organic vegetable seller and course learner" width={112} height={112} quality={90} className="size-20 shrink-0 rounded-full object-cover sm:size-24" />
           <div>
-            <blockquote className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-[1.2] text-bone">“The real-life examples made everything clear, and applying this knowledge has directly benefited my business.”</blockquote>
-            <figcaption className="mt-2 text-base text-mist"><span className="font-semibold text-bone">Datta Dhige</span>, organic vegetables, Chikhli, Buldhana</figcaption>
+            <blockquote className="max-w-4xl font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-[1.2] text-bone">{t("“The real-life examples made everything clear, and applying this knowledge has directly benefited my business.”")}</blockquote>
+            <figcaption className="mt-2 text-base text-mist"><span className="font-semibold text-bone">{t("Datta Dhige")}</span>{t(", organic vegetables, Chikhli, Buldhana")}</figcaption>
           </div>
         </motion.figure>
       </div>
@@ -176,8 +182,9 @@ export function IDCourses() {
 
 /* The site's standard FAQ. */
 export function IDFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Questions at the idea stage" className="pb-14 pt-20 sm:pb-20 lg:pt-28">
+    <section aria-label={t("Questions at the idea stage")} className="pb-14 pt-20 sm:pb-20 lg:pt-28">
       <Faq items={idFaqs} kicker="Before you spend" title="Questions About Testing an Idea" intro="Proof, loans, family and your job, answered simply." />
     </section>
   );

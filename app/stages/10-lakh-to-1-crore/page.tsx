@@ -25,7 +25,7 @@ const sections = [
 
 export default function OneCroreStagePage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/stages/10-lakh-to-1-crore" name="₹10 Lakh to ₹1 Crore Business Stage" description={description} faqs={ocFaqs} />
       <PlayerProvider>
         <main>

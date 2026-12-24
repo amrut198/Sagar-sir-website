@@ -26,7 +26,7 @@ const sections = [
 
 export default function TenLakhStagePage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/stages/0-to-10-lakh" name="₹0 to ₹10 Lakh Business Stage" description={description} faqs={tlFaqs} />
       <PlayerProvider>
         <main>

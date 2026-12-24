@@ -225,7 +225,7 @@ html[lang="mr"] .mr-type .hero-line {
 }
 
 /* Marathi letters overlap where they join, so an outline would draw lines inside the word. Plain colour instead. */
-html[lang="mr"] .mr-type .text-outline:not([aria-hidden]) {
+html[lang="mr"] .mr-type .text-outline:not([aria-hidden], .leading-\[0\.78\]) {
   color: color-mix(in oklab, var(--bone) 50%, var(--ink));
   -webkit-text-stroke-width: 0 !important;
 }
