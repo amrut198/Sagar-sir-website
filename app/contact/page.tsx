@@ -9,7 +9,7 @@ import { honest } from "@/components/contact/data";
 
 export default function ContactPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd
         type="ContactPage"
         path="/contact"

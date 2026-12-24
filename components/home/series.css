@@ -218,3 +218,8 @@ html[lang="mr"] .mr-type .font-display.leading-\[0\.8\] {
 html[lang="mr"] .mr-type h1#gallery-title {
   font-size: clamp(3.2rem, 8.6vw, 8.6rem);
 }
+html[lang="mr"] .mr-type .hero-line {
+  max-width: none;
+  font-size: clamp(2.4rem, 5.6vw, 5.6rem);
+  line-height: 1.12;
+}
