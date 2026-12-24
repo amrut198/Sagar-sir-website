@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import { redirects, securityHeaders } from "./lib/site-rules.mjs";
 import { widths } from "./lib/image-sizes.mjs";
-import { siteUrl } from "./lib/site-url.mjs";
+import { isStaging, siteUrl } from "./lib/site-url.mjs";
 
 const shared: NextConfig = {
   poweredByHeader: false,
@@ -37,7 +37,7 @@ const development: NextConfig = {
   redirects: async () => redirects.map(([source, destination]) => ({ source, destination, permanent: false })),
   headers: async () => [
     { source: "/:path*", headers: Object.entries(securityHeaders).map(([key, value]) => ({ key, value })) },
-    { source: "/((?!masterclass|_next).*)", headers: [{ key: "X-Robots-Tag", value: "index, follow" }] },
+    { source: "/((?!masterclass|_next).*)", headers: [{ key: "X-Robots-Tag", value: isStaging(siteUrl()) ? "noindex, nofollow" : "index, follow" }] },
   ],
   rewrites: async () => [
     { source: "/blogs", destination: "/blog-static/index.html" },

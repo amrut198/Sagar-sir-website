@@ -16,6 +16,9 @@ if (!existsSync(join(out, "index.html"))) throw new Error("out/ is empty. Run `n
 
 const hiddenPages = new Set(readdirSync(out, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".html")).map((f) => join(out, f)).filter((f) => isHidden(readFileSync(f, "utf8"))));
 
+// A hidden home page means the whole site is staging, so its pictures and files stay out of search too.
+const staging = hiddenPages.has(join(out, "index.html"));
+
 createServer((req, res) => {
   const send = (status, headers = {}) => res.writeHead(status, { ...securityHeaders, ...headers });
   if (req.method !== "GET" && req.method !== "HEAD") return send(405, { Allow: "GET, HEAD" }).end();
@@ -35,7 +38,7 @@ createServer((req, res) => {
   const file = !inside || hidden || path.includes("\0") ? undefined : [path === "/" ? join(out, "index.html") : base, `${base}.html`, join(out, "_pages", path), `${join(out, "_pages", path)}.html`].find(isFile);
   const body = file ?? join(out, "404.html");
   const type = types[extname(body)] ?? "application/octet-stream";
-  const headers = { "Content-Type": type, "Cache-Control": file ? cacheFor(path) : "no-store", Vary: "Accept-Encoding", "X-Robots-Tag": !file || hiddenPages.has(file) || path.includes("/__next.") ? "noindex, follow" : "index, follow" };
+  const headers = { "Content-Type": type, "Cache-Control": file ? cacheFor(path) : "no-store", Vary: "Accept-Encoding", "X-Robots-Tag": staging ? "noindex, nofollow" : !file || hiddenPages.has(file) || path.includes("/__next.") ? "noindex, follow" : "index, follow" };
   const { size, mtime } = statSync(body);
   const etag = `"${size.toString(36)}-${mtime.getTime().toString(36)}"`;
   if (file) headers.ETag = etag;

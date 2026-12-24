@@ -37,6 +37,7 @@ const empty = (dir) => readdirSync(dir, { withFileTypes: true }).filter((e) => e
 empty(join(out, "images"));
 
 const rows = Object.entries(securityHeaders);
+const staging = isHidden(readFileSync(join(out, "index.html"), "utf8"));
 const hidden = list(out).filter((f) => f.endsWith(".html") && isHidden(readFileSync(join(out, f), "utf8"))).map((f) => f.split("/").pop().replaceAll(".", "\\."));
 const forever = "public, max-age=31536000, immutable";
 const month = "public, max-age=2592000";
@@ -75,9 +76,9 @@ RewriteRule ^(.+)$ /_pages/$1 [L]
 <IfModule mod_headers.c>
 ${rows.map(([k, v]) => `Header always set ${k} "${v}"`).join("\n")}
 Header set Cache-Control "public, max-age=0, must-revalidate"
-Header set X-Robots-Tag "index, follow"
+Header set X-Robots-Tag "${staging ? "noindex, nofollow" : "index, follow"}"
 <FilesMatch "^(__next\\..*|${hidden.join("|")})$">
-Header set X-Robots-Tag "noindex, follow"
+Header set X-Robots-Tag "${staging ? "noindex, nofollow" : "noindex, follow"}"
 </FilesMatch>
 <FilesMatch "\\.(webp|png|jpe?g|svg|ico|zip)$">
 Header set Cache-Control "${month}"

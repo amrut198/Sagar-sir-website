@@ -3,12 +3,13 @@
 import "@blog/styles/blog.css";
 import { SiteFooter, SiteHeader } from "@blog/components/SiteChrome";
 import { ORG, siteNodes } from "@/lib/schema/base";
-import { SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site-config";
+import { STAGING, SITE_NAME, SITE_URL, X_HANDLE, absoluteUrl } from "@/lib/site-config";
 import { themeInitScript } from "@/lib/theme";
 
 type Props = { path: string; preload?: string; preloadSet?: string; preloadSizes?: string; title: string; description: string; image?: string; type?: "website" | "article"; published?: string; modified?: string; section?: string; graph: object[] };
 const { path, preload, preloadSet, preloadSizes, title, description, image = "/og-sagar-babar.jpg", type = "website", published, modified = published, section, graph } = Astro.props;
 const url = absoluteUrl(path);
+const robots = STAGING ? "noindex, nofollow" : "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1";
 const img = absoluteUrl(image);
 const webpage = { "@type": type === "article" ? "WebPage" : ["WebPage", "CollectionPage"], "@id": `${url}#webpage`, url, name: title, description, inLanguage: "en-IN", isPartOf: { "@id": `${SITE_URL}/#website` }, publisher: ORG, primaryImageOfPage: { "@id": `${url}#primaryimage` }, breadcrumb: { "@id": `${url}#breadcrumb` }, ...(published && { datePublished: published, dateModified: modified }) };
 const primaryImage = { "@type": "ImageObject", "@id": `${url}#primaryimage`, url: img, contentUrl: img, width: 1200, height: type === "article" ? 675 : 630, caption: title };
@@ -30,8 +31,8 @@ const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [...
     {preload && <link rel="preload" as="image" href={preload} imagesrcset={preloadSet} imagesizes={preloadSizes} fetchpriority="high" />}
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} blog`} href="/rss.xml" />
-    <meta name="robots" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
-    <meta name="googlebot" content="index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1" />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={title} />

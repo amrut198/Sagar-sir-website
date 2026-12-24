@@ -1,3 +1,5 @@
+import { isStaging } from "./site-url.mjs";
+
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://sagarbabar.com").replace(/\/$/, "");
 export const SITE_NAME = "Sagar Babar";
 export const COURSE_PLATFORM_URL = "https://course.sagarbabar.com";
@@ -28,7 +30,8 @@ export const HOME = { title: "Sagar Babar | Marathi Business Coach and Courses",
 /** Sagar's X (Twitter) username, such as "@name", for the twitter:site and twitter:creator tags. Empty means both tags are left out. */
 export const X_HANDLE: string = "@sagarsbabar";
 
-export const ROBOTS = { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large" as const, "max-snippet": -1 };
+export const STAGING = isStaging(SITE_URL);
+export const ROBOTS = STAGING ? { index: false, follow: false } : { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large" as const, "max-snippet": -1 };
 
 /** Next replaces the whole openGraph object of the layout, so every page adds these itself. */
 export const OPEN_GRAPH = { type: "website" as const, locale: "en_IN", siteName: SITE_NAME, images: [SHARE_IMAGE] };
