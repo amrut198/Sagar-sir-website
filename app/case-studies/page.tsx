@@ -22,7 +22,7 @@ const sections = [
 
 export default function CaseStudiesPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/case-studies" name="Case Studies" description={description} faqs={stFaqs} />
       <main>
         <STHero />

@@ -22,7 +22,7 @@ const sections = [
 
 export default function AboutPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd type="ProfilePage" path="/about" name="My Story" description={description} faqs={abFaqs} />
       <main>
         <CinemaProvider>

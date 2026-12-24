@@ -19,3 +19,6 @@ export type LegalDoc = {
   sections: LegalSection[];
   ctas: { label: string; href: string }[];
 };
+
+/* The translated text of a policy. Search titles and descriptions stay in English. */
+export type LegalText = Omit<LegalDoc, "seoTitle" | "description">;

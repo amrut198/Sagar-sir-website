@@ -22,7 +22,7 @@ const sections = [
 
 export default function PodcastPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/podcast" name="Podcast" description={description} faqs={poFaqs} />
       <main>
         <PodcastProvider>

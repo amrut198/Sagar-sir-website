@@ -254,7 +254,7 @@ export const privacy: LegalDoc = {
       "blocks": [
         {
           "type": "p",
-          "text": "5.1 We use cookies and similar browser storage to keep the site working, remember your choices such as language (English or मराठी) and light or dark mode, count visits and measure our ads."
+          "text": "5.1 We use cookies and similar browser storage to keep the site working, remember your choices such as language (English or Marathi) and light or dark mode, count visits and measure our ads."
         },
         {
           "type": "p",

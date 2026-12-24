@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/app/i18n";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
@@ -13,19 +14,20 @@ import { prints, roles } from "./data";
 
 /* 5. People: named photo prints lie loose on one table. They can be picked up and moved; the one in hand comes to the top. */
 export function ABPeople() {
+  const { t } = useLanguage();
   const { rise, reduced } = useRise();
   const wide = useDesktopLayout();
   const table = useRef<HTMLUListElement>(null);
   const [order, setOrder] = useState(prints.map((_, k) => k));
   const lift = (k: number) => setOrder((o) => [...o.filter((x) => x !== k), k]);
   return (
-    <section aria-label="People and places" className="overflow-clip pt-16 lg:pt-28">
+    <section aria-label={t("People and places")} className="overflow-clip pt-16 lg:pt-28">
       <SectionHeading
         kicker="People and places"
         title="The Rooms I Work In"
         aside={
           <Link href="/gallery" className="inline-flex min-h-12 items-center gap-2 rounded-full border border-veil/30 px-6 text-base font-bold text-bone transition hover:border-bone">
-            See all photos <ArrowRight className="size-4" aria-hidden />
+            {t("See all photos")} <ArrowRight className="size-4" aria-hidden />
           </Link>
         }
       />
@@ -50,8 +52,8 @@ export function ABPeople() {
               <Image src={p.img} alt={photoAlt(p.img)} fill sizes="(max-width: 1024px) 96vw, 45vw" quality={90} draggable={false} style={{ objectPosition: p.pos }} className="object-cover" />
             </div>
             <p className="px-1 pt-3 leading-tight">
-              <span className="block text-base font-semibold lg:text-lg">{p.name}</span>
-              <span className="mt-0.5 block text-sm text-[#57555e]">{p.note}</span>
+              <span className="block text-base font-semibold lg:text-lg">{t(p.name)}</span>
+              <span className="mt-0.5 block text-sm text-[#57555e]">{t(p.note)}</span>
             </p>
           </motion.li>
         ))}
@@ -59,8 +61,8 @@ export function ABPeople() {
       <motion.dl {...rise()} className="gutter mt-10 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-5">
         {roles.map((r) => (
           <div key={r.org}>
-            <dt className="font-display text-[1.8rem] leading-[0.95] tracking-wide text-bone">{r.org}</dt>
-            <dd className="mt-1.5 text-base leading-snug text-mist">{r.role}</dd>
+            <dt className="font-display text-[1.8rem] leading-[0.95] tracking-wide text-bone">{t(r.org)}</dt>
+            <dd className="mt-1.5 text-base leading-snug text-mist">{t(r.role)}</dd>
           </div>
         ))}
       </motion.dl>

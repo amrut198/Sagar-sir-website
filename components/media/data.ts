@@ -117,7 +117,7 @@ export const promises = [
 
 export const meFaqs: Faq[] = [
   { q: "How do I send a media enquiry?", a: "Email contact@sagarbabar.com with “Media:” and the name of your publication or show in the subject. Tell us the topic, the format and your deadline." },
-  { q: "How should his name be spelled?", a: "Sagar Babar, with one b in the middle. In Marathi it is सागर बाबर. Some published titles say “Babbar”, which is wrong." },
+  { q: "How should his name be spelled?", a: "Sagar Babar, with one b in the middle. Some published titles say “Babbar”, which is wrong." },
   { q: "Can I use the photos on this website?", a: "Yes, the press kit photos, with the credit “Photo: Sagar Babar”. Photos from the gallery need permission first, because other people are in them.", link: { label: "Ask for a photo", href: "/contact" } },
   { q: "Do you need to approve the article before it is published?", a: "No. We may ask to check facts and figures about his companies or courses, to avoid errors." },
   { q: "I need a bio of a different length. What should I do?", a: "Ask us and we will write it. Please do not cut the bio in a way that drops important facts, and do not mix in details from older profiles." },

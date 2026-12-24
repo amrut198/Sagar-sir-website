@@ -117,7 +117,7 @@ export function DragRail({ children, label, slideClassName = "" }: { children: R
       <div
         ref={rail}
         role="region"
-        aria-label={label}
+        aria-label={t(label)}
         data-cursor="drag"
         className="rail gutter flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto pb-4 select-none"
         {...drag}

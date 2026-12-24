@@ -183,7 +183,7 @@ export const aiPolicy: LegalDoc = {
         },
         {
           "type": "p",
-          "text": "**Expert review.** Every page is read and approved by a person before it goes live. Sections presented as Sagar's personal view, such as \"सागर सरांचा सल्ला\" on guide pages, are his own words, recorded or written by him and not generated."
+          "text": "**Expert review.** Every page is read and approved by a person before it goes live. Sections presented as Sagar's personal view, such as \"Sagar's advice\" on guide pages, are his own words, recorded or written by him and not generated."
         },
         {
           "type": "p",

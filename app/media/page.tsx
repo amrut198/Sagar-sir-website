@@ -25,7 +25,7 @@ const sections = [
 
 export default function MediaPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/media" name="Media" description={description} faqs={meFaqs} />
       <main>
         <MEHero />
