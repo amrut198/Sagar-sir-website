@@ -38,6 +38,9 @@ export default function SeriesHero() {
   const fine = useFinePointer();
   const desktop = useDesktopLayout();
   const { t } = useLanguage();
+  const first = t(profile.firstName);
+  // Marathi letters are joined by a line on top, so the word moves in as one piece.
+  const pieces = /[\u0900-\u097f]/.test(first) ? [first] : first.split("");
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -143,7 +146,7 @@ export default function SeriesHero() {
 
         <h1 className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: "clamp(4rem, 12vw, 11rem)" }}>
           <motion.span className="inline-flex [perspective:800px]" variants={letters} aria-hidden>
-            {profile.firstName.split("").map((ch, i) => (
+            {pieces.map((ch, i) => (
               <span key={i} className="inline-block overflow-hidden pb-[0.04em]">
                 <motion.span className="shimmer-text inline-block" variants={letter}>
                   {ch}
@@ -154,7 +157,7 @@ export default function SeriesHero() {
           <span className="sr-only"> {t("Sagar Babar, Marathi Business Coach")}</span>
         </h1>
         <motion.p variants={item} className="mt-1 text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base" aria-hidden>
-          {profile.lastName}
+          {t(profile.lastName)}
         </motion.p>
 
         <motion.div variants={item} className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist sm:mt-5">
@@ -245,6 +248,7 @@ function RotatingRole() {
   const reduced = useReducedMotionPref();
   const { t } = useLanguage();
   const [i, setI] = useState(0);
+  const suffix = t("hero.roleSuffix");
 
   useEffect(() => {
     if (reduced) return;
@@ -256,7 +260,7 @@ function RotatingRole() {
     <>
       <span className="text-bone/60">{t("hero.rolePrefix")}</span>
       <span className="relative inline-flex h-[1.4em] min-w-[14ch] items-center overflow-hidden text-crimson-2">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="popLayout" initial={false}>
           <motion.span
             key={profile.roles[i]}
             className="inline-block whitespace-nowrap"
@@ -266,10 +270,10 @@ function RotatingRole() {
             transition={{ duration: 0.5, ease: EASE }}
           >
             {t(profile.roles[i])}
+            {suffix && <span className="text-bone/60"> {suffix}</span>}
           </motion.span>
         </AnimatePresence>
       </span>
-      <span>{t("hero.roleSuffix")}</span>
       <span className="sr-only">{profile.roles.map((r) => t(r)).join(", ")}</span>
     </>
   );

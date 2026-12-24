@@ -139,3 +139,63 @@ html[data-mode="light"] .series-root .glass {
   background: #ffffff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
 }
+
+/* Marathi letters have signs above and below the line, and a line on top that joins them. English heading spacing cuts the signs off and
+   letter spacing breaks the line, so the home page gets its own spacing in Marathi. */
+html[lang="mr"] #top .font-display:not(h1) {
+  line-height: 1.18;
+  letter-spacing: 0 !important;
+}
+html[lang="mr"] #top :is([class*="tracking-["], .tracking-wide, .tracking-wider, .tracking-widest) {
+  letter-spacing: 0.01em;
+}
+html[lang="mr"] #top :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) {
+  font-size: 12px;
+}
+
+html[lang="mr"] #top .font-serif {
+  font-style: normal;
+  line-height: 1.35;
+}
+
+/* Outlined Marathi letters show a line inside every join, so these names are plain and dim instead. */
+html[lang="mr"] #top .text-outline.truncate {
+  -webkit-text-stroke: 0;
+  color: color-mix(in oklab, var(--bone) 50%, transparent);
+}
+
+html[lang="mr"] #contact h2.font-display {
+  font-size: clamp(2.6rem, 8.4vw, 7.6rem) !important;
+}
+html[lang="mr"] #top h2.text-4xl {
+  line-height: 1.25;
+}
+
+html[lang="mr"] #top h1.font-display {
+  font-size: clamp(3.8rem, 10vw, 9rem) !important;
+  letter-spacing: 0;
+  line-height: 0.98;
+}
+html[lang="mr"] #top h1 > span[aria-hidden] {
+  display: flex;
+}
+html[lang="mr"] #top h1 ~ div .text-crimson-2 .whitespace-nowrap,
+html[lang="mr"] #top h1 ~ div:has(.whitespace-nowrap) {
+  font-size: 14px;
+}
+html[lang="mr"] #top h1 + p {
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+/* Room for the signs above and below Marathi letters inside the box that hides a word before it slides in. */
+html[lang="mr"] .reveal-mask {
+  margin-block: -0.35em -0.2em;
+  padding-block: 0.35em 0.28em;
+}
+
+/* The same room for one-line text that is cut with dots. */
+html[lang="mr"] #top .truncate,
+html[lang="mr"] header .line-clamp-1 {
+  line-height: 1.6;
+}

@@ -117,7 +117,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap justify-between gap-4 text-center">
           <span className={`text-balance text-base ${MUTED}`}>
-            © <CurrentYear /> Sagar Babar. {t("All rights reserved.")}
+            © <CurrentYear /> {t("Sagar Babar")}. {t("All rights reserved.")}
           </span>
 
           <div className="flex flex-wrap items-center gap-4">

@@ -54,7 +54,7 @@ export default function FinalCta() {
         viewport={{ once: true, margin: "-10% 0px" }}
         transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
       >
-        <p className="text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">SAGAR BABAR</p>
+        <p className="text-2xl font-semibold tracking-[0.2em] text-bone sm:text-3xl">{t("SAGAR BABAR")}</p>
         <p className="mt-4 text-base leading-relaxed text-mist">
           {t("You don't need to fix everything at once. Choose the one problem that costs you the most money right now, and start there this week.")}
         </p>

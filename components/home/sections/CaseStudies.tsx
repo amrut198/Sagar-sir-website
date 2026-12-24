@@ -11,13 +11,14 @@ import { useLanguage } from "@/app/i18n";
 const DURATION = 8000;
 const COUNT = caseStudies.length;
 
-const initials = (name: string) =>
-  name
-    .replace(/^Dr\.\s*/, "")
-    .split(" ")
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join("");
+const nameParts = (name: string) => name.replace(/^(Dr|डॉ)\.\s*/, "").split(" ");
+
+// A Marathi letter keeps its joined consonants and vowel sign (प्र, सु), so one is enough for the badge.
+const initials = (name: string) => {
+  const parts = nameParts(name);
+  const marathi = parts[0].match(/^(?:[क-ह]्)*[ऄ-ह][ऀ-ःऺ-ॏ]*/);
+  return marathi ? marathi[0] : parts.map((w) => w[0]).slice(0, 2).join("");
+};
 
 export default function CaseStudies() {
   const { t } = useLanguage();
@@ -123,9 +124,9 @@ export default function CaseStudies() {
                       style={{ background: `linear-gradient(150deg, ${c.palette.via}, ${c.palette.from})` }}
                       aria-hidden
                     >
-                      {initials(c.name)}
+                      {initials(t(c.name))}
                     </div>
-                    <p className="absolute inset-x-0 bottom-3 text-center font-serif text-lg italic text-[#0b0a0d]">{c.name.replace(/^Dr\.\s*/, "").split(" ")[0]}</p>
+                    <p className="absolute inset-x-0 bottom-3 text-center font-serif text-lg italic text-[#0b0a0d]">{nameParts(t(c.name))[0]}</p>
                   </div>
                   <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/30 px-3 py-1.5 text-sm text-paper/85">
                     <Mic className="size-4" style={{ color: hue }} aria-hidden />
@@ -186,7 +187,7 @@ export default function CaseStudies() {
                   style={{ background: `linear-gradient(150deg, ${s.palette.via}, ${s.palette.from})`, boxShadow: on ? `0 0 0 2px ${s.palette.accent}` : undefined }}
                   aria-hidden
                 >
-                  {initials(s.name)}
+                  {initials(t(s.name))}
                 </span>
                 <span className="min-w-0">
                   <span className={`block truncate text-base font-semibold ${on ? "text-bone" : "text-bone/75"}`}>{t(s.name)}</span>

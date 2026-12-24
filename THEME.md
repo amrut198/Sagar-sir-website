@@ -154,7 +154,7 @@ The gradient repeats exactly at 50%, so the loop is seamless. Keep that symmetry
 
 **Notes:**
 - The font files are in `public/fonts`, trimmed to Latin letters and punctuation. The site and the blog share them. The ₹ sign has its own tiny font inside `app/fonts.css`. Give a changed file a new number, because browsers keep the old one for a year.
-- **Marathi:** none of these fonts include Devanagari, so Marathi text falls back to the device's system font. When Marathi pages are built, add `Noto Sans Devanagari` or `Mukta` with `subsets: ["devanagari"]`.
+- **Marathi:** headings use Khand (`public/fonts/khand-marathi-1.woff2`, downloaded only when a heading has Marathi in it). Body text uses the device font. On the home page, `components/home/series.css` gives Marathi its own line height and no letter spacing, because English heading spacing cuts the signs off.
 
 ### 2.2 Header type scale (Inter, weight 400, sentence case, no bold)
 
