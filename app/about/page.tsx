@@ -14,7 +14,7 @@ const sections = [
   { id: "why-marathi", el: <ABWhy /> },
   { id: "longer-story", el: <ABStory /> },
   { id: "people", el: <ABPeople /> },
-  { id: "method", el: <ABMethod /> },
+  // { id: "method", el: <ABMethod /> },
   { id: "expect", el: <ABExpect /> },
   { id: "learn", el: <ABWays /> },
   { id: "questions", el: <ABFaq /> },
