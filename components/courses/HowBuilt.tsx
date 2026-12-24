@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { FileSpreadsheet, Languages, PenLine, Store, Timer, type LucideIcon } from "lucide-react";
+import { useLanguage } from "@/app/i18n";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 const points: { title: string; text: string; icon: LucideIcon; span: string }[] = [
@@ -38,9 +39,10 @@ const points: { title: string; text: string; icon: LucideIcon; span: string }[] 
 ];
 
 export default function HowBuilt() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="How the courses are built" className="pt-16">
+    <section aria-label={t("How the courses are built")} className="pt-16">
       <SectionHeading kicker="The format" title="How the Courses Are Built" />
       <div className="gutter">
         <ol className="grid gap-px overflow-hidden rounded-2xl bg-veil/10 sm:grid-cols-2 lg:grid-cols-6">
@@ -61,8 +63,8 @@ export default function HowBuilt() {
                     <Icon className="size-5" aria-hidden />
                   </span>
                 </div>
-                <p className={`mt-5 font-semibold leading-snug text-bone ${i < 2 ? "text-xl sm:text-2xl" : "text-lg"}`}>{p.title}</p>
-                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-mist">{p.text}</p>
+                <p className={`mt-5 font-semibold leading-snug text-bone ${i < 2 ? "text-xl sm:text-2xl" : "text-lg"}`}>{t(p.title)}</p>
+                <p className="mt-2 max-w-[60ch] text-base leading-relaxed text-mist">{t(p.text)}</p>
               </motion.li>
             );
           })}

@@ -29,6 +29,7 @@ export function useRise() {
 
 /* A book cover drawn in the course's colours: a spine on the left, the title on the front. */
 export function BookCover({ id, title, className = "" }: { id: string; title: string; className?: string }) {
+  const { t } = useLanguage();
   return (
     <div className={`relative aspect-[3/4] overflow-hidden rounded-[4px_14px_14px_4px] ring-1 ring-white/15 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.85)] ${className}`}>
       <PosterBackdrop palette={palette(id)} />
@@ -37,12 +38,12 @@ export function BookCover({ id, title, className = "" }: { id: string; title: st
       <div className="absolute inset-0 flex flex-col justify-between p-5 pl-8">
         <span className="flex items-center gap-2">
           <span className="font-display text-lg leading-none text-[#ff3d5a]">S</span>
-          <span className="text-[9px] font-bold tracking-[0.34em] text-paper/80">WORKSHEET BOOK</span>
+          <span className="text-[9px] font-bold tracking-[0.34em] text-paper/80">{t("WORKSHEET BOOK")}</span>
         </span>
         <span>
-          <span className="block font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[0.9] tracking-wide text-paper">{title}</span>
+          <span className="block font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-[0.9] tracking-wide text-paper">{t(title)}</span>
           <span className="mt-2 block h-0.5 w-10 bg-[#ff3d5a]" />
-          <span className="mt-2 block text-[10px] font-bold uppercase tracking-[0.24em] text-haze">Sagar Babar</span>
+          <span className="mt-2 block text-[10px] font-bold uppercase tracking-[0.24em] text-haze">{t("Sagar Babar")}</span>
         </span>
       </div>
     </div>
@@ -52,7 +53,7 @@ export function BookCover({ id, title, className = "" }: { id: string; title: st
 /* 1. Hero: the promise on the left; the three books standing in a fanned stack on the right. */
 export function BKHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const load = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
   const fan = [
     { x: 0, y: 0, r: 0 },
@@ -71,20 +72,20 @@ export function BKHero() {
             {lang === "mr" ? bkHero.kickerMr : bkHero.kickerEn}
           </motion.p>
           <motion.h1 {...load(0.08)} id="bk-title" className="mt-5 font-display text-[clamp(2.9rem,6.4vw,6rem)] leading-[0.88] tracking-wide text-bone">
-            {bkHero.title} <span className="font-serif text-[0.66em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">{bkHero.accent}</span>
+            {t(bkHero.title)} <span className="font-serif text-[0.66em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">{t(bkHero.accent)}</span>
           </motion.h1>
           <motion.p {...load(0.16)} className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
-            {bkHero.sub}
+            {t(bkHero.sub)}
           </motion.p>
           <motion.p {...load(0.2)} className="mt-3 max-w-2xl text-sm leading-relaxed text-mist">
-            {bkHero.note}
+            {t(bkHero.note)}
           </motion.p>
           <motion.div {...load(0.28)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <a href="#books" className="sb-slide-btn shine-sweep group inline-flex min-h-12 items-center gap-2 overflow-hidden rounded-full px-7 text-sm font-bold tracking-[0.12em] text-white lg:shadow-[0_0_40px_rgba(229,19,43,0.4)]">
-              ▶ SEE THE THREE BOOKS <ArrowDown className="size-4" aria-hidden />
+              ▶ {t("SEE THE THREE BOOKS")} <ArrowDown className="size-4" aria-hidden />
             </a>
             <Link href="/courses/which-course" className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2">
-              No course yet? Help me choose
+              {t("No course yet? Help me choose")}
             </Link>
           </motion.div>
           <motion.dl {...load(0.34)} className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-xl bg-veil/10">
@@ -94,7 +95,7 @@ export function BKHero() {
               ["76", "Pages, Business 1.0"],
             ].map(([n, l]) => (
               <div key={l} className="flex flex-col-reverse bg-ink-2 p-4 sm:p-5">
-                <dt className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-[0.2em] text-smoke">{l}</dt>
+                <dt className="mt-2 text-[10px] font-bold uppercase leading-snug tracking-[0.2em] text-smoke">{t(l)}</dt>
                 <dd className="font-display text-3xl leading-none tracking-wide text-bone sm:text-4xl">{n}</dd>
               </div>
             ))}
@@ -126,10 +127,11 @@ export function BKHero() {
 
 /* 3. Why paper helps: five reasons, icon-led, in one band. */
 export function BKWhyPaper() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const icons = [PenLine, Share2, Eye, History, Smartphone];
   return (
-    <section aria-label="Why paper helps" className="pt-24">
+    <section aria-label={t("Why paper helps")} className="pt-24">
       <SectionHeading kicker="Why paper helps" title="Written Down, Followed Through" />
       <ul className="gutter grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {whyPaper.map((w, i) => {
@@ -139,8 +141,8 @@ export function BKWhyPaper() {
               <span className="grid size-12 place-items-center rounded-xl bg-crimson text-white transition-transform group-hover:scale-110">
                 <Icon className="size-5" aria-hidden />
               </span>
-              <h3 className="mt-5 text-lg font-semibold leading-snug text-bone">{w.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-mist">{w.text}</p>
+              <h3 className="mt-5 text-lg font-semibold leading-snug text-bone">{t(w.title)}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-mist">{t(w.text)}</p>
             </motion.li>
           );
         })}
@@ -151,11 +153,12 @@ export function BKWhyPaper() {
 
 /* 4. Day one: three pages to fill first, in order, then back to page one. */
 export function BKDayOne() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   const icons = [Users, Wallet, CalendarCheck];
   return (
-    <section aria-label="A simple way to start on day one" className="pt-24">
-      <SectionHeading kicker="When the book arrives" title="Start With These Three Pages" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Don&apos;t start at page one and try to fill everything. These three alone give you a clearer picture than many owners have after years.</p>} />
+    <section aria-label={t("A simple way to start on day one")} className="pt-24">
+      <SectionHeading kicker="When the book arrives" title="Start With These Three Pages" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Don't start at page one and try to fill everything. These three alone give you a clearer picture than many owners have after years.")}</p>} />
       <div className="gutter">
         <ol className="relative grid grid-cols-1 gap-4 md:grid-cols-3">
           <motion.span
@@ -176,15 +179,15 @@ export function BKDayOne() {
                   </span>
                   <span className="font-display text-5xl leading-none text-veil/20">{i + 1}</span>
                 </span>
-                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-2">{d.tag}</p>
-                <h3 className="mt-1 font-display text-3xl leading-none tracking-wide text-bone">{d.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist">{d.text}</p>
+                <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.22em] text-crimson-2">{t(d.tag)}</p>
+                <h3 className="mt-1 font-display text-3xl leading-none tracking-wide text-bone">{t(d.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-mist">{t(d.text)}</p>
               </motion.li>
             );
           })}
         </ol>
         <motion.p {...rise(0.1)} className="mt-6 font-serif text-xl italic text-bone">
-          Then go back to page one and follow the course in order.
+          {t("Then go back to page one and follow the course in order.")}
         </motion.p>
       </div>
     </section>
@@ -193,6 +196,7 @@ export function BKDayOne() {
 
 /* 5. One filled page, told in three steps: what the page showed, why, and the decision. Each step is a poster card with its own small picture. */
 export function BKCashPage() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const ref = useRef<HTMLOListElement>(null);
   const on = useInView(ref, { once: true, margin: "-15% 0px" });
@@ -202,8 +206,8 @@ export function BKCashPage() {
   const card = "relative flex min-h-[26rem] flex-col overflow-hidden rounded-2xl p-6 ring-1 ring-white/10 sm:p-7";
 
   return (
-    <section aria-label="Example of one filled page" className="pt-24">
-      <SectionHeading kicker="Example" title="One Filled Page, One Decision" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{cashPage.who}. An illustration written for this page; the real layout may differ.</p>} />
+    <section aria-label={t("Example of one filled page")} className="pt-24">
+      <SectionHeading kicker="Example" title="One Filled Page, One Decision" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(cashPage.who)}. {t("An illustration written for this page; the real layout may differ.")}</p>} />
       <ol ref={ref} className="gutter relative grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
         <motion.span
           aria-hidden
@@ -217,11 +221,11 @@ export function BKCashPage() {
           <PosterBackdrop palette={palette("ultimate-bundle")} />
           <div className="relative flex h-full flex-col">
             <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-[#ff3d5a]">
-              <span className="font-display text-3xl leading-none tracking-normal">01</span> What the page showed
+              <span className="font-display text-3xl leading-none tracking-normal">01</span> {t("What the page showed")}
             </p>
-            <p className="mt-6 text-sm text-haze">Cash at the end of Week 2</p>
+            <p className="mt-6 text-sm text-haze">{t("Cash at the end of Week 2")}</p>
             <p className="font-display text-7xl leading-none text-[#ff6b80]">{rupee(low.end)}</p>
-            <p className="mt-2 text-sm text-haze">The lowest of the month, down from {rupee(low.start)}.</p>
+            <p className="mt-2 text-sm text-haze">{t("The lowest of the month, down from {price}.").replace("{price}", rupee(low.start))}</p>
             <div aria-hidden className="mt-auto flex h-24 items-end gap-2 pt-6">
               {cashPage.weeks.map((w, i) => (
                 <div key={i} className="flex h-full flex-1 flex-col">
@@ -234,7 +238,7 @@ export function BKCashPage() {
                       transition={{ duration: 0.6, delay: at(0.3 + i * 0.1), ease: EASE }}
                     />
                   </span>
-                  <span className={`mt-1 text-center text-[10px] font-bold ${i === 1 ? "text-[#ff6b80]" : "text-haze"}`}>W{i + 1}</span>
+                  <span className={`mt-1 text-center text-[10px] font-bold ${i === 1 ? "text-[#ff6b80]" : "text-haze"}`}>{t("W")}{i + 1}</span>
                 </div>
               ))}
             </div>
@@ -245,9 +249,9 @@ export function BKCashPage() {
           <PosterBackdrop palette={palette("business-canvas")} />
           <div className="relative flex h-full flex-col">
             <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-[#ff3d5a]">
-              <span className="font-display text-3xl leading-none tracking-normal">02</span> Why
+              <span className="font-display text-3xl leading-none tracking-normal">02</span> {t("Why")}
             </p>
-            <p className="mt-6 font-display text-5xl leading-[0.92] tracking-wide text-paper">Rent is due in Week 2</p>
+            <p className="mt-6 font-display text-5xl leading-[0.92] tracking-wide text-paper">{t("Rent is due in Week 2")}</p>
             <div aria-hidden className="mt-6 space-y-1.5">
               {cashPage.weeks.map((_, i) => (
                 <motion.div
@@ -257,17 +261,17 @@ export function BKCashPage() {
                   animate={on ? { opacity: 1, x: 0 } : undefined}
                   transition={{ duration: 0.4, delay: at(0.6 + i * 0.1), ease: EASE }}
                 >
-                  <span className={`w-8 text-[10px] font-bold ${i === 1 ? "text-white" : "text-haze"}`}>W{i + 1}</span>
+                  <span className={`w-8 text-[10px] font-bold ${i === 1 ? "text-white" : "text-haze"}`}>{t("W")}{i + 1}</span>
                   <span className="grid flex-1 grid-cols-7 gap-1">
                     {Array.from({ length: 7 }, (_, d) => (
                       <span key={d} className={`h-2.5 rounded-sm ${i === 1 ? "bg-white/70" : "bg-white/15"}`} />
                     ))}
                   </span>
-                  {i === 1 && <span className="text-[9px] font-bold uppercase tracking-wider text-white">Rent</span>}
+                  {i === 1 && <span className="text-[9px] font-bold uppercase tracking-wider text-white">{t("Rent")}</span>}
                 </motion.div>
               ))}
             </div>
-            <p className="mt-auto pt-6 font-serif text-lg italic leading-snug text-paper">&ldquo;Week 2 is always tight because rent is due.&rdquo;</p>
+            <p className="mt-auto pt-6 font-serif text-lg italic leading-snug text-paper">&ldquo;{t("Week 2 is always tight because rent is due.")}&rdquo;</p>
           </div>
         </motion.li>
 
@@ -275,12 +279,12 @@ export function BKCashPage() {
           <PosterBackdrop palette={palette("business-1")} />
           <div className="relative flex h-full flex-col">
             <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-[#ff3d5a]">
-              <span className="font-display text-3xl leading-none tracking-normal">03</span> The decision
+              <span className="font-display text-3xl leading-none tracking-normal">03</span> {t("The decision")}
             </p>
-            <p className="mt-6 text-sm text-haze">Pay the parts supplier on the</p>
+            <p className="mt-6 text-sm text-haze">{t("Pay the parts supplier on the")}</p>
             <p className="flex items-baseline gap-3 font-display leading-none">
-              <span className="text-4xl text-paper/45 line-through decoration-[#ff3d5a] decoration-4">5th</span>
-              <span className="text-7xl text-paper">15th</span>
+              <span className="text-4xl text-paper/45 line-through decoration-[#ff3d5a] decoration-4">{t("5th")}</span>
+              <span className="text-7xl text-paper">{t("15th")}</span>
             </p>
             <div aria-hidden className="mt-6 grid grid-cols-7 gap-1.5">
               {Array.from({ length: 21 }, (_, k) => {
@@ -299,7 +303,7 @@ export function BKCashPage() {
                 );
               })}
             </div>
-            <p className="mt-auto pt-6 text-sm leading-relaxed text-haze">One page, one decision, written in the owner&apos;s own hand. That is how the book is meant to be used.</p>
+            <p className="mt-auto pt-6 text-sm leading-relaxed text-haze">{t("One page, one decision, written in the owner's own hand. That is how the book is meant to be used.")}</p>
           </div>
         </motion.li>
       </ol>
@@ -320,10 +324,11 @@ function Laurel({ side }: { side: "l" | "r" }) {
 
 /* 6. Keeping the book useful for a year: four rhythms as laurel cards, in the style of the home page's Top Moments. */
 export function BKYear() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="Keeping the book useful for a year" className="pt-24">
-      <SectionHeading kicker="After the course" title="Keeping the Book Useful for a Year" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">A worksheet book is most valuable after the course is over.</p>} />
+    <section aria-label={t("Keeping the book useful for a year")} className="pt-24">
+      <SectionHeading kicker="After the course" title="Keeping the Book Useful for a Year" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("A worksheet book is most valuable after the course is over.")}</p>} />
       <div className="gutter grid gap-4 sm:grid-cols-2 lg:grid-cols-4 [perspective:1400px]">
         {yearRoutine.map((r, i) => (
           <motion.div
@@ -339,12 +344,12 @@ export function BKYear() {
                 <div aria-hidden className="absolute -top-24 left-1/2 h-48 w-48 -translate-x-1/2 rounded-full bg-[#d9b46a]/10 blur-3xl transition duration-700 group-hover:bg-[#d9b46a]/25" />
                 <div className="relative flex items-center gap-1">
                   <Laurel side="l" />
-                  <p className="px-1 text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{r.dots === 1 ? "Once a year" : `${r.dots} times a year`}</p>
+                  <p className="px-1 text-[9px] font-bold uppercase leading-tight tracking-[0.24em] text-[#d9b46a]">{r.dots === 1 ? t("Once a year") : t("{n} times a year").replace("{n}", String(r.dots))}</p>
                   <Laurel side="r" />
                 </div>
-                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-paper">{r.when}</h3>
-                <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{r.pages}</p>
-                <p className="relative mt-4 text-base leading-relaxed text-paper/70">{r.text}</p>
+                <h3 className="relative mt-6 font-display text-[2.1rem] leading-[0.92] tracking-wide text-paper">{t(r.when)}</h3>
+                <p className="relative mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#d9b46a]">{t(r.pages)}</p>
+                <p className="relative mt-4 text-base leading-relaxed text-paper/70">{t(r.text)}</p>
               </article>
             </Tilt>
           </motion.div>

@@ -360,7 +360,7 @@ export function SMProof() {
             <Marked text={t(smQuote.quote)} marks={smQuote.highlights.map(t)} />
           </blockquote>
           <figcaption className="mt-6 flex items-center gap-3">
-            <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-crimson to-ink-3 font-display text-xl text-paper">{t(smQuote.name).charAt(0)}</span>
+            <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-crimson to-[#5e0b1b] font-display text-xl text-paper">{t(smQuote.name).charAt(0)}</span>
             <span>
               <span className="block text-base font-semibold text-bone">{t(smQuote.name)}</span>
               <span className="block text-sm text-mist">{t(smQuote.business)}</span>

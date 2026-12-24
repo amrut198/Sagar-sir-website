@@ -146,6 +146,7 @@ export function DragRail({ children, label, slideClassName = "" }: { children: R
 }
 
 export function RailButtons({ rail }: { rail: RefObject<HTMLDivElement | null> }) {
+  const { t } = useLanguage();
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
 
@@ -176,12 +177,12 @@ export function RailButtons({ rail }: { rail: RefObject<HTMLDivElement | null> }
   return (
     <>
       {canLeft && (
-        <button type="button" aria-label="Scroll left" onClick={() => page(-1)} className={`${base} left-0 from-ink/90 to-transparent`}>
+        <button type="button" aria-label={t("Scroll left")} onClick={() => page(-1)} className={`${base} left-0 from-ink/90 to-transparent`}>
           ‹
         </button>
       )}
       {canRight && (
-        <button type="button" aria-label="Scroll right" onClick={() => page(1)} className={`${base} right-0 from-transparent to-ink/90`}>
+        <button type="button" aria-label={t("Scroll right")} onClick={() => page(1)} className={`${base} right-0 from-transparent to-ink/90`}>
           ›
         </button>
       )}

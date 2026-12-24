@@ -5,6 +5,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform } from "moti
 import { useLenis } from "lenis/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useMouseDrag } from "@/components/home/sections/Rail";
+import { useLanguage } from "@/app/i18n";
 import { RevealText, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 /* The home page's "Our Courses" rail, for any set of slides: pinned and scrolled sideways on desktop, a swipe rail elsewhere. */
@@ -24,14 +25,15 @@ function useDesktop() {
 }
 
 function SlideButtons({ onPrev, onNext, canPrev, canNext, label }: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean; label: string }) {
+  const { t } = useLanguage();
   const cls =
     "grid size-12 place-items-center rounded-full border border-veil/25 text-bone transition hover:border-bone hover:bg-veil/10 disabled:pointer-events-none disabled:opacity-30";
   return (
     <div className="flex gap-2">
-      <button type="button" onClick={onPrev} disabled={!canPrev} aria-label={`Previous ${label}`} className={cls}>
+      <button type="button" onClick={onPrev} disabled={!canPrev} aria-label={t(`Previous ${label}`)} className={cls}>
         <ArrowLeft className="size-5" />
       </button>
-      <button type="button" onClick={onNext} disabled={!canNext} aria-label={`Next ${label}`} className={cls}>
+      <button type="button" onClick={onNext} disabled={!canNext} aria-label={t(`Next ${label}`)} className={cls}>
         <ArrowRight className="size-5" />
       </button>
     </div>
@@ -39,22 +41,24 @@ function SlideButtons({ onPrev, onNext, canPrev, canNext, label }: { onPrev: () 
 }
 
 function Intro({ kicker, title, intro, hint, buttons }: { kicker: string; title: string; intro: string; hint: string; buttons: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[34vw]">
       <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-        <span className="h-px w-8 bg-crimson-2" /> {kicker}
+        <span className="h-px w-8 bg-crimson-2" /> {t(kicker)}
       </p>
-      <RevealText as="h2" text={title} className="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.85] text-bone" />
-      <p className="mt-4 max-w-md text-base leading-relaxed text-mist">{intro}</p>
+      <RevealText as="h2" text={t(title)} className="font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.85] text-bone" />
+      <p className="mt-4 max-w-md text-base leading-relaxed text-mist">{t(intro)}</p>
       <div className="mt-6 flex items-center gap-4">
         {buttons}
-        <p className="text-xs tracking-[0.24em] text-smoke">{hint}</p>
+        <p className="text-xs tracking-[0.24em] text-smoke">{t(hint)}</p>
       </div>
     </div>
   );
 }
 
 function Pinned({ kicker, title, intro, label, slides, outro }: Props) {
+  const { t } = useLanguage();
   const lenis = useLenis();
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -154,7 +158,7 @@ function Pinned({ kicker, title, intro, label, slides, outro }: Props) {
           )}
         </motion.div>
         <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-4">
-          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-smoke">{label}s</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-smoke">{t(`${label}s`)}</span>
           <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
             <motion.div className="h-full origin-left bg-crimson" style={{ scaleX: scrollYProgress }} />
           </div>
@@ -165,6 +169,7 @@ function Pinned({ kicker, title, intro, label, slides, outro }: Props) {
 }
 
 function Swipe({ kicker, title, intro, label, slides, outro }: Props) {
+  const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const startLeft = useRef(0);
   const [progress, setProgress] = useState(0);
@@ -243,7 +248,7 @@ function Swipe({ kicker, title, intro, label, slides, outro }: Props) {
         )}
       </div>
       <div className="gutter flex items-center gap-4">
-        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-smoke">{label}s</span>
+        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-smoke">{t(`${label}s`)}</span>
         <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
           <div className="h-full origin-left bg-crimson transition-transform duration-150" style={{ transform: `scaleX(${Math.max(0.06, progress)})` }} />
         </div>

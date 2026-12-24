@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowRightCircle, Mail } from "lucide-react";
+import { useLanguage } from "@/app/i18n";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 const ACCESS_URL = "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
@@ -15,9 +16,10 @@ const steps = [
 ];
 
 export default function HowBuying() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="How buying works" className="pt-16">
+    <section aria-label={t("How buying works")} className="pt-16">
       <SectionHeading kicker="Five steps" title="How Buying Works" />
 
       <div className="gutter">
@@ -49,8 +51,8 @@ export default function HowBuying() {
                 {i + 1}
               </motion.span>
               <div className="lg:mt-5">
-                <p className="text-lg font-semibold text-bone">{s.title}</p>
-                <p className="mt-1.5 text-base leading-relaxed text-mist">{s.text}</p>
+                <p className="text-lg font-semibold text-bone">{t(s.title)}</p>
+                <p className="mt-1.5 text-base leading-relaxed text-mist">{t(s.text)}</p>
                 {s.access && (
                   <a
                     href={ACCESS_URL}
@@ -58,7 +60,7 @@ export default function HowBuying() {
                     rel="noopener noreferrer"
                     className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 transition-colors hover:text-crimson-2"
                   >
-                    Access your courses <ArrowRightCircle className="size-4" aria-hidden />
+                    {t("Access your courses")} <ArrowRightCircle className="size-4" aria-hidden />
                   </a>
                 )}
               </div>
@@ -71,7 +73,7 @@ export default function HowBuying() {
             <Mail className="size-5" aria-hidden />
           </span>
           <p className="flex-1 text-base leading-relaxed text-mist">
-            <span className="font-semibold text-bone">Problem with payment or login?</span> Write to us with your name, the course, and the phone number or email used at checkout.
+            <span className="font-semibold text-bone">{t("Problem with payment or login?")}</span> {t("Write to us with your name, the course, and the phone number or email used at checkout.")}
           </p>
           <a
             href="mailto:contact@sagarbabar.com"

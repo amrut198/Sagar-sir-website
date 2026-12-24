@@ -18,7 +18,7 @@ const sections = [
 
 export default function WhichCoursePage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <WCHero />
         {sections.map((s) => (

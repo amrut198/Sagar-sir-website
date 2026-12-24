@@ -502,7 +502,7 @@ export function LGFits() {
             </span>
             <blockquote className="mt-5 font-serif text-[clamp(1.3rem,2.2vw,1.8rem)] italic leading-snug text-bone">{t(lgQuote.quote)}</blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
-              <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-crimson to-ink-3 font-display text-xl text-paper">{t(lgQuote.name).charAt(0)}</span>
+              <span className="grid size-12 place-items-center rounded-full bg-gradient-to-br from-crimson to-[#5e0b1b] font-display text-xl text-paper">{t(lgQuote.name).charAt(0)}</span>
               <span>
                 <span className="block text-base font-semibold text-bone">{t(lgQuote.name)}</span>
                 <span className="block text-sm text-mist">{t(lgQuote.business)}</span>

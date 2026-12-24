@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Link from "@/components/shared/SiteLink";
 import { motion, useInView } from "motion/react";
 import { Check } from "lucide-react";
+import { useLanguage } from "@/app/i18n";
 import { courses } from "@/components/home/sections/data";
 import {
   EASE,
@@ -46,23 +47,24 @@ const rows: { label: string; cells: Cell[] }[] = [
 ];
 
 function Value({ v }: { v: Cell }) {
+  const { t } = useLanguage();
   if (v === true)
     return (
       <span className="inline-grid size-7 place-items-center rounded-full bg-crimson text-white">
         <Check className="size-4" strokeWidth={3} aria-hidden />
-        <span className="sr-only">Included</span>
+        <span className="sr-only">{t("Included")}</span>
       </span>
     );
   if (v === "")
     return (
       <span className="text-smoke">
         <span aria-hidden>–</span>
-        <span className="sr-only">Not included</span>
+        <span className="sr-only">{t("Not included")}</span>
       </span>
     );
   if (v === "?")
-    return <span className="text-xs text-smoke">See course page</span>;
-  return <span className="text-sm font-medium text-bone">{v}</span>;
+    return <span className="text-xs text-smoke">{t("See course page")}</span>;
+  return <span className="text-sm font-medium text-bone">{t(v)}</span>;
 }
 
 /* Wraps a cell's content so the table builds itself: ticks pop, everything else fades up. */
@@ -101,12 +103,13 @@ function Pop({
 }
 
 export default function CompareTable() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, margin: "-15% 0px" });
 
   return (
-    <section aria-label="Compare the courses" className="pt-16">
+    <section aria-label={t("Compare the courses")} className="pt-16">
       <SectionHeading kicker="Side by side" title="Compare at a Glance" />
 
       <div className="gutter">
@@ -114,12 +117,12 @@ export default function CompareTable() {
           ref={ref}
           className="rail -mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] pb-2"
           role="region"
-          aria-label="Course comparison table"
+          aria-label={t("Course comparison table")}
           tabIndex={0}
         >
           <table className="w-full min-w-[760px] border-separate border-spacing-0 text-left">
             <caption className="sr-only">
-              What each course covers, with prices
+              {t("What each course covers, with prices")}
             </caption>
             <thead>
               <tr>
@@ -127,7 +130,7 @@ export default function CompareTable() {
                   scope="col"
                   className="sticky left-0 z-10 w-36 bg-ink sm:w-[24%] before:absolute before:inset-y-0 before:right-full before:w-[var(--gutter)] before:bg-ink before:content-[''] pb-4 pr-4 align-bottom text-[11px] font-bold uppercase tracking-[0.22em] text-smoke"
                 >
-                  Course
+                  {t("Course")}
                 </th>
                 {cols.map((c, i) => (
                   <th
@@ -138,11 +141,11 @@ export default function CompareTable() {
                     <Pop on={on} delay={i * 0.08} reduced={reduced}>
                       {i === BUNDLE && (
                         <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.24em] text-crimson-2">
-                          Best value
+                          {t("Best value")}
                         </span>
                       )}
                       <span className="block font-display text-[1.6rem] leading-[0.95] tracking-wide text-bone">
-                        {c.title}
+                        {t(c.title)}
                       </span>
                       <span className="mt-2 flex items-baseline justify-center gap-1.5">
                         <span className="text-lg font-bold text-bone">
@@ -167,7 +170,7 @@ export default function CompareTable() {
                     className="sticky left-0 z-10 border-t border-veil/10 bg-ink before:absolute before:inset-y-0 before:right-full before:w-[var(--gutter)] before:bg-ink before:content-[''] py-4 pr-4 text-sm font-semibold text-bone"
                   >
                     <Pop on={on} delay={0.3 + ri * 0.1} reduced={reduced}>
-                      {r.label}
+                      {t(r.label)}
                     </Pop>
                   </th>
                   {r.cells.map((v, i) => (
@@ -192,7 +195,7 @@ export default function CompareTable() {
                   scope="row"
                   className="sticky left-0 z-10 bg-ink py-4 pr-4 before:absolute before:inset-y-0 before:right-full before:w-[var(--gutter)] before:bg-ink before:content-['']"
                 >
-                  <span className="sr-only">Open a course</span>
+                  <span className="sr-only">{t("Open a course")}</span>
                 </th>
                 {cols.map((c, i) => (
                   <td
@@ -208,7 +211,7 @@ export default function CompareTable() {
                             : "border border-veil/25 text-bone hover:border-bone"
                         }`}
                       >
-                        VIEW<span className="sr-only"> {c.title}</span>
+                        {t("VIEW")}<span className="sr-only"> {t(c.title)}</span>
                       </Link>
                     </Pop>
                   </td>
@@ -218,16 +221,12 @@ export default function CompareTable() {
           </table>
         </div>
         <p className="mt-2 text-xs text-smoke sm:hidden">
-          Swipe the table sideways to see every course.
+          {t("Swipe the table sideways to see every course.")}
         </p>
 
         <p className="mt-8 max-w-3xl border-t border-veil/10 pt-5 text-sm leading-relaxed text-mist">
-          <span className="font-semibold text-bone">A note on prices.</span>{" "}
-          Each course shows two prices: the offer price you actually pay, and a
-          higher list price shown struck through. The offer price is what you
-          pay at checkout on course.sagarbabar.com. Prices on this page were
-          checked in December 2026 and may change; the checkout page always
-          shows the current price before you pay.
+          <span className="font-semibold text-bone">{t("A note on prices.")}</span>{" "}
+          {t("Each course shows two prices: the offer price you actually pay, and a higher list price shown struck through. The offer price is what you pay at checkout on course.sagarbabar.com. Prices on this page were checked in December 2026 and may change; the checkout page always shows the current price before you pay.")}
         </p>
       </div>
     </section>

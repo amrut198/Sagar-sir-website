@@ -9,7 +9,7 @@ import { courses } from "@/components/home/sections/data";
 import { CourseArt } from "@/components/home/sections/CoursePoster";
 import { useMouseDrag } from "@/components/home/sections/Rail";
 import { EASE, RevealText, Tilt, useReducedMotionPref } from "@/components/home/sections/sectionFx";
-import { BookCover } from "./BK";
+import { useLanguage } from "@/app/i18n";
 import { books } from "./worksheet-books";
 
 /* The books section, built like the home page's "Our Courses": pinned and scrolled sideways on desktop, a swipe rail elsewhere. */
@@ -27,14 +27,15 @@ function useDesktop() {
 }
 
 function SlideButtons({ onPrev, onNext, canPrev, canNext }: { onPrev: () => void; onNext: () => void; canPrev: boolean; canNext: boolean }) {
+  const { t } = useLanguage();
   const cls =
     "grid size-12 place-items-center rounded-full border border-veil/25 text-bone transition hover:border-bone hover:bg-veil/10 disabled:pointer-events-none disabled:opacity-30";
   return (
     <div className="flex gap-2">
-      <button type="button" onClick={onPrev} disabled={!canPrev} aria-label="Previous book" className={cls}>
+      <button type="button" onClick={onPrev} disabled={!canPrev} aria-label={t("Previous book")} className={cls}>
         <ArrowLeft className="size-5" />
       </button>
-      <button type="button" onClick={onNext} disabled={!canNext} aria-label="Next book" className={cls}>
+      <button type="button" onClick={onNext} disabled={!canNext} aria-label={t("Next book")} className={cls}>
         <ArrowRight className="size-5" />
       </button>
     </div>
@@ -42,22 +43,24 @@ function SlideButtons({ onPrev, onNext, canPrev, canNext }: { onPrev: () => void
 }
 
 function Intro({ hint, buttons }: { hint: string; buttons: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className="flex w-full shrink-0 flex-col justify-center lg:w-[34vw]">
       <p className="mb-3 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-        <span className="h-px w-8 bg-crimson-2" /> {books.length} Books
+        <span className="h-px w-8 bg-crimson-2" /> {books.length} {t("Books")}
       </p>
-      <RevealText as="h2" text="The Books" className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
-      <p className="mt-4 max-w-sm text-base leading-relaxed text-mist">One printed book for each course, sold to people who have bought the matching course.</p>
+      <RevealText as="h2" text={t("The Books")} className="font-display text-[clamp(3.5rem,9vw,8rem)] leading-[0.85] text-bone" />
+      <p className="mt-4 max-w-sm text-base leading-relaxed text-mist">{t("One printed book for each course, sold to people who have bought the matching course.")}</p>
       <div className="mt-6 flex items-center gap-4">
         {buttons}
-        <p className="text-xs tracking-[0.24em] text-smoke">{hint}</p>
+        <p className="text-xs tracking-[0.24em] text-smoke">{t(hint)}</p>
       </div>
     </div>
   );
 }
 
 function BookCard({ b, index }: { b: (typeof books)[number]; index: number }) {
+  const { t } = useLanguage();
   const course = courses.find((c) => c.id === b.id)!;
   return (
     <motion.article
@@ -74,7 +77,7 @@ function BookCard({ b, index }: { b: (typeof books)[number]; index: number }) {
           rel="noopener noreferrer"
           draggable={false}
           data-cursor="view"
-          aria-label={`Order the ${b.title} worksheet book, ${b.price}`}
+          aria-label={`${t("Order the book")}: ${t(b.title)}, ${b.price}`}
           className="relative block aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 transition duration-500 group-hover:shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] group-hover:ring-white/25 sm:aspect-[16/12] lg:aspect-auto lg:h-[66vh]"
         >
           <div className="absolute inset-0 overflow-hidden rounded-2xl">
@@ -85,23 +88,23 @@ function BookCard({ b, index }: { b: (typeof books)[number]; index: number }) {
 
           <div className="absolute left-5 top-5 flex items-center gap-2 sm:left-7 sm:top-7">
             <span className="font-display text-xl leading-none text-crimson-2">S</span>
-            <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">WORKSHEET BOOK</span>
+            <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">{t("WORKSHEET BOOK")}</span>
           </div>
           <span className="absolute right-5 top-5 rounded border border-white/30 px-1.5 py-px text-[10px] font-bold text-paper sm:right-7 sm:top-7">
             {String(index + 1).padStart(2, "0")}
           </span>
 
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 [transform:translateZ(40px)]">
-            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-haze">{b.meta ?? `Goes with ${b.goesWith}`}</p>
-            <h3 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-paper">{b.title}</h3>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-paper/75">{b.text}</p>
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-haze">{b.meta ? t(b.meta) : t("Goes with {course}").replace("{course}", t(b.goesWith))}</p>
+            <h3 className="font-display text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.88] tracking-wide text-paper">{t(b.title)}</h3>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-paper/75">{t(b.text)}</p>
             <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3">
-              <span className="flex min-h-11 items-center gap-2 rounded-md bg-paper px-5 text-sm font-bold text-[#0b0a0d] transition group-hover:bg-white">▶ Order the book</span>
+              <span className="flex min-h-11 items-center gap-2 rounded-md bg-paper px-5 text-sm font-bold text-[#0b0a0d] transition group-hover:bg-white">▶ {t("Order the book")}</span>
               <span className="flex items-baseline gap-2">
                 <span className="text-2xl font-bold text-paper">{b.price}</span>
                 <s className="text-sm text-haze">{b.mrp}</s>
               </span>
-              {b.meta && <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-paper backdrop-blur">For {b.goesWith}</span>}
+              {b.meta && <span className="rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-paper backdrop-blur">{t("Goes with {course}").replace("{course}", t(b.goesWith))}</span>}
             </div>
           </div>
         </a>
@@ -111,6 +114,7 @@ function BookCard({ b, index }: { b: (typeof books)[number]; index: number }) {
 }
 
 function Outro() {
+  const { t } = useLanguage();
   return (
     <Link
       href="/courses/which-course"
@@ -118,14 +122,15 @@ function Outro() {
       className="group flex aspect-[3/4] w-[70vw] shrink-0 snap-start flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-veil/15 p-6 text-center transition hover:border-crimson-2/60 sm:w-[44vw] lg:aspect-auto lg:h-[66vh] lg:w-[24vw]"
     >
       <span className="flex h-16 w-16 items-center justify-center rounded-full border border-veil/25 text-2xl text-bone transition group-hover:scale-110 group-hover:border-crimson-2 group-hover:text-crimson-2">↗</span>
-      <span className="font-display text-3xl tracking-wide text-bone">No course yet?</span>
-      <span className="text-sm text-mist">The books follow the lessons. Find the right course first.</span>
+      <span className="font-display text-3xl tracking-wide text-bone">{t("No course yet?")}</span>
+      <span className="text-sm text-mist">{t("The books follow the lessons. Find the right course first.")}</span>
     </Link>
   );
 }
 
 /* Desktop: page scroll moves the track sideways. Arrows and drag scroll the page to the matching point. */
 function PinnedBooks() {
+  const { t } = useLanguage();
   const lenis = useLenis();
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -217,7 +222,7 @@ function PinnedBooks() {
           </div>
         </motion.div>
         <div className="gutter absolute inset-x-0 bottom-8 flex items-center gap-4">
-          <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">BOOKS</span>
+          <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">{t("BOOKS")}</span>
           <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
             <motion.div className="h-full origin-left bg-crimson" style={{ scaleX: scrollYProgress }} />
           </div>
@@ -229,6 +234,7 @@ function PinnedBooks() {
 
 /* Mobile and reduced motion: a swipe slider with arrows and mouse drag. */
 function RailBooks() {
+  const { t } = useLanguage();
   const rail = useRef<HTMLDivElement>(null);
   const startLeft = useRef(0);
   const [progress, setProgress] = useState(0);
@@ -299,7 +305,7 @@ function RailBooks() {
         </div>
       </div>
       <div className="gutter flex items-center gap-4">
-        <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">BOOKS</span>
+        <span className="text-[10px] font-bold tracking-[0.3em] text-smoke">{t("BOOKS")}</span>
         <div className="h-[2px] flex-1 overflow-hidden rounded bg-veil/10">
           <div className="h-full origin-left bg-crimson transition-transform duration-150" style={{ transform: `scaleX(${Math.max(0.06, progress)})` }} />
         </div>
@@ -309,10 +315,11 @@ function RailBooks() {
 }
 
 export function BKBooks() {
+  const { t } = useLanguage();
   const desktop = useDesktop();
   const reduced = useReducedMotionPref();
   return (
-    <section id="books" aria-label="The books" className="scroll-mt-20 pt-16">
+    <section id="books" aria-label={t("The books")} className="scroll-mt-20 pt-16">
       {desktop && !reduced ? <PinnedBooks /> : <RailBooks />}
     </section>
   );

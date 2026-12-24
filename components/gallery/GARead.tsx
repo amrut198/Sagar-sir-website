@@ -6,6 +6,7 @@ import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import { useRise } from "@/components/mentorship/MT";
 
 const rooms = [
@@ -17,10 +18,11 @@ const rooms = [
 
 /* 8. Who comes: four white-bordered prints laid out at small angles, with the note written on the border of each one. */
 export function GARooms() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Who you will meet at each kind of event" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="Four kinds of rooms" title="Who Will Be Sitting Next to You?" aside={<p className="max-w-md text-base leading-relaxed text-mist">People often ask if a workshop is meant for someone like them. Look at the faces. Most of them run small businesses or are planning one.</p>} />
+    <section aria-label={t("Who you will meet at each kind of event")} className="pt-16 lg:pt-24">
+      <SectionHeading kicker="Four kinds of rooms" title="Who Will Be Sitting Next to You?" aside={<p className="max-w-md text-base leading-relaxed text-mist">{t("People often ask if a workshop is meant for someone like them. Look at the faces. Most of them run small businesses or are planning one.")}</p>} />
       <ul className="gutter grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {rooms.map((r, k) => (
           <motion.li key={r.title} {...rise(k * 0.07, 40)}>
@@ -28,8 +30,8 @@ export function GARooms() {
               <div className="relative aspect-[4/3] overflow-hidden lg:aspect-square">
                 <Image src={`/images/gallery/${r.img}.webp`} alt={photoAlt(`/images/gallery/${r.img}.webp`)} fill sizes="(max-width: 640px) 96vw, 45vw" quality={90} style={{ objectPosition: r.pos }} className="object-cover" />
               </div>
-              <h3 className="mt-4 px-2 font-serif text-3xl italic leading-none">{r.title}</h3>
-              <p className="mt-3 px-2 text-base leading-[1.65] text-black/80">{r.text}</p>
+              <h3 className="mt-4 px-2 font-serif text-3xl italic leading-none">{t(r.title)}</h3>
+              <p className="mt-3 px-2 text-base leading-[1.65] text-black/80">{t(r.text)}</p>
             </article>
           </motion.li>
         ))}
@@ -46,9 +48,10 @@ const carry = [
 
 /* 9. Getting more from the day: one photo of the hall cut into three frames, each frame opening its own note. */
 export function GACarry() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="How to get more from a workshop" className="pt-16 lg:pt-24">
+    <section aria-label={t("How to get more from a workshop")} className="pt-16 lg:pt-24">
       <SectionHeading kicker="If you plan to come" title="Make the Day Worth the Travel" />
       <div className="gutter grid gap-9 lg:grid-cols-3 lg:gap-3">
         {carry.map((c, k) => (
@@ -57,9 +60,9 @@ export function GACarry() {
               <Image src="/images/gallery/satara-02.webp" alt={k === 1 ? "A full hall of students in Satara, seen from the stage" : photoAlt("/images/gallery/satara-02.webp")} fill sizes="(max-width: 1024px) 96vw, 60vw" quality={90} style={{ objectPosition: c.pos }} className="object-cover" />
             </div>
             <div className="lg:pr-8">
-              <h3 className="mt-5 text-xl font-semibold leading-snug text-bone lg:text-2xl">{c.head}</h3>
-              {c.text.map((t) => (
-                <p key={t} className="mt-3 text-base leading-[1.75] text-mist">{t}</p>
+              <h3 className="mt-5 text-xl font-semibold leading-snug text-bone lg:text-2xl">{t(c.head)}</h3>
+              {c.text.map((para) => (
+                <p key={para} className="mt-3 text-base leading-[1.75] text-mist">{t(para)}</p>
               ))}
             </div>
           </motion.article>
@@ -79,9 +82,10 @@ const care = [
 
 /* 10. How photos are chosen: a black contact sheet with two frames ringed in crimson, and the four rules beside it. */
 export function GACare() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="How we take and use photos" className="pt-16 lg:pt-24">
+    <section aria-label={t("How we take and use photos")} className="pt-16 lg:pt-24">
       <div className="gutter grid gap-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
         <motion.div {...rise(0, 40)} className="grid grid-cols-2 gap-x-2 gap-y-5 rounded-lg bg-[#07070a] p-3 py-5 ring-1 ring-white/10 sm:grid-cols-4 sm:p-5 lg:grid-cols-2 lg:gap-x-4 lg:p-6">
           {frames.map((f, k) => (
@@ -92,13 +96,13 @@ export function GACare() {
           ))}
         </motion.div>
         <motion.div {...rise(0.1)}>
-          <h2 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.9] tracking-wide text-bone">How We Choose Which Photos to Show</h2>
-          <p className="mt-4 text-base leading-[1.75] text-mist">The people in these photos run businesses in their own towns, and their customers may see this page. So we follow a few rules.</p>
+          <h2 className="font-display text-[clamp(2.4rem,4.6vw,4.6rem)] leading-[0.9] tracking-wide text-bone">{t("How We Choose Which Photos to Show")}</h2>
+          <p className="mt-4 text-base leading-[1.75] text-mist">{t("The people in these photos run businesses in their own towns, and their customers may see this page. So we follow a few rules.")}</p>
           <dl className="mt-6 space-y-5">
             {care.map(([k, v]) => (
               <div key={k}>
-                <dt className="text-lg font-semibold leading-snug text-bone">{k}</dt>
-                <dd className="mt-1 text-base leading-[1.7] text-mist">{v}</dd>
+                <dt className="text-lg font-semibold leading-snug text-bone">{t(k)}</dt>
+                <dd className="mt-1 text-base leading-[1.7] text-mist">{t(v)}</dd>
               </div>
             ))}
           </dl>
@@ -110,19 +114,20 @@ export function GACare() {
 
 /* 11. For colleges: a walk through a lab fills the frame, and the text sits in a notch cut from its lower corner. */
 export function GAHost() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Bring a session to your college" className="pt-16 lg:pt-24">
+    <section aria-label={t("Bring a session to your college")} className="pt-16 lg:pt-24">
       <motion.div {...rise(0, 40)} className="gutter relative">
         <div className="relative h-72 overflow-hidden rounded-2xl sm:h-[28rem] lg:h-[46rem]">
           <Image src="/images/gallery/reci-06.webp" alt="Visitors walking through a college lab with students at work" fill sizes="(max-width: 1024px) 96vw, 96vw" quality={90} className="object-cover object-[50%_35%]" />
         </div>
         <div className="mt-6 bg-ink lg:absolute lg:-bottom-0.5 lg:right-[calc(var(--gutter)-2px)] lg:mt-0 lg:w-[56%] lg:rounded-tl-3xl lg:pl-12 lg:pt-10">
-          <h2 className="font-display text-[clamp(2.4rem,4.8vw,4.8rem)] leading-[0.9] tracking-wide text-bone">Bring a Session to Your College</h2>
-          <p className="mt-4 text-base leading-[1.75] text-mist">Many good business ideas in Maharashtra come from places far from Pune and Mumbai. If you teach, run an incubation centre or lead a trade association, you can invite Sagar to speak to your people in Marathi.</p>
-          <p className="mt-3 text-base leading-[1.75] text-mist">Tell us your city, the month you have in mind, how many people will come and what they already know about business. A talk of one hour works well for a large hall. If you want students to plan something on paper, keep half a day and a smaller group.</p>
+          <h2 className="font-display text-[clamp(2.4rem,4.8vw,4.8rem)] leading-[0.9] tracking-wide text-bone">{t("Bring a Session to Your College")}</h2>
+          <p className="mt-4 text-base leading-[1.75] text-mist">{t("Many good business ideas in Maharashtra come from places far from Pune and Mumbai. If you teach, run an incubation centre or lead a trade association, you can invite Sagar to speak to your people in Marathi.")}</p>
+          <p className="mt-3 text-base leading-[1.75] text-mist">{t("Tell us your city, the month you have in mind, how many people will come and what they already know about business. A talk of one hour works well for a large hall. If you want students to plan something on paper, keep half a day and a smaller group.")}</p>
           <Link href="/speaking" className="mt-5 inline-flex min-h-12 items-center gap-2 text-base font-bold text-bone underline decoration-crimson-2 underline-offset-8 hover:text-crimson-2">
-            See how to invite him <ArrowRight className="size-4" aria-hidden />
+            {t("See how to invite him")} <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
       </motion.div>

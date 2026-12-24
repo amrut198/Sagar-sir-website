@@ -12,6 +12,7 @@ import { useLanguage } from "@/app/i18n";
 const byId = (id: string) => courses.find((c) => c.id === id)!;
 
 function PosterFace({ course, sizes }: { course: Course; sizes: string }) {
+  const { t } = useLanguage();
   return (
     <>
       <div className="absolute inset-0">
@@ -19,7 +20,7 @@ function PosterFace({ course, sizes }: { course: Course; sizes: string }) {
       </div>
       <div className="absolute left-5 top-5 flex items-center gap-2">
         <span className="font-display text-xl leading-none text-crimson-2">S</span>
-        <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">ORIGINAL</span>
+        <span className="text-[10px] font-bold tracking-[0.34em] text-paper/80">{t("ORIGINAL")}</span>
       </div>
     </>
   );
@@ -59,7 +60,7 @@ function CountUp({ value, suffix = "", delay }: { value: number; suffix?: string
 
 export default function CoursesIntro() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const flagship = byId("business-1");
   const rise = (delay: number) => ({
     initial: { opacity: 0, y: reduced ? 0 : 24 },
@@ -77,24 +78,23 @@ export default function CoursesIntro() {
           </motion.p>
 
           <motion.h1 {...rise(0.08)} id="courses-title" className="mt-5 font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">
-            Pick a Business Course in{" "}
-            <span className="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">simple Marathi</span>
+            {t("Pick a Business Course in")}{" "}
+            <span className="whitespace-nowrap font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">{t("simple Marathi")}</span>
           </motion.h1>
 
           <motion.p {...rise(0.16)} className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
-            Pick the problem that costs you most: starting right, planning clearly, getting customers, or being found by business buyers. You get short lessons, worksheets for
-            your own business, and examples from shops, services and small units across Maharashtra. Courses start at ₹499.
+            {t("Pick the problem that costs you most: starting right, planning clearly, getting customers, or being found by business buyers. You get short lessons, worksheets for your own business, and examples from shops, services and small units across Maharashtra. Courses start at ₹499.")}
           </motion.p>
 
           <motion.dl {...rise(0.24)} className="mt-7 grid max-w-xl grid-cols-2 gap-px overflow-hidden rounded-xl bg-veil/10">
             <div className="flex flex-col-reverse bg-ink-2 p-5">
-              <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">Enrolled in Business 1.0 alone</dt>
+              <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">{t("Enrolled in Business 1.0 alone")}</dt>
               <dd className="font-display text-4xl leading-none tracking-wide text-bone sm:text-5xl">
                 <CountUp value={1698} delay={0.5} />
               </dd>
             </div>
             <div className="flex flex-col-reverse bg-ink-2 p-5">
-              <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">Learners and entrepreneurs</dt>
+              <dt className="mt-2 text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">{t("Learners and entrepreneurs")}</dt>
               <dd className="font-display text-4xl leading-none tracking-wide text-bone sm:text-5xl">
                 <CountUp value={5000} suffix="+" delay={0.65} />
               </dd>
@@ -106,13 +106,13 @@ export default function CoursesIntro() {
               href="/courses/which-course"
               className="inline-flex min-h-12 items-center gap-2 rounded-full bg-crimson px-7 text-sm font-bold tracking-[0.12em] text-white transition hover:bg-blaze-deep"
             >
-              HELP ME CHOOSE A COURSE <ArrowRight className="size-4" aria-hidden />
+              {t("HELP ME CHOOSE A COURSE")} <ArrowRight className="size-4" aria-hidden />
             </Link>
             <a
               href="#all-courses"
               className="inline-flex min-h-12 items-center rounded-full border border-veil/25 px-7 text-sm font-bold tracking-[0.12em] text-bone transition hover:border-bone hover:bg-veil/10"
             >
-              SEE ALL 5 COURSES
+              {t("SEE ALL 5 COURSES")}
             </a>
           </motion.div>
         </div>
@@ -140,7 +140,7 @@ export default function CoursesIntro() {
 
           <Link
             href={flagship.href}
-            aria-label={`${flagship.title}, ${flagship.price}: view course`}
+            aria-label={`${t(flagship.title)}, ${flagship.price}: ${t("View course")}`}
             className="group relative block aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/15 transition duration-500 hover:ring-white/30 lg:aspect-[3/4]"
           >
             <div className="absolute inset-0 transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]">
@@ -148,15 +148,15 @@ export default function CoursesIntro() {
             </div>
             {flagship.badge && (
               <span className="absolute right-5 top-5 rounded-full border border-white/25 bg-black/40 px-3 py-1 text-[11px] font-semibold text-paper backdrop-blur">
-                {flagship.badge}
+                {t(flagship.badge)}
               </span>
             )}
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-haze">Start here</p>
-              <p className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-[0.88] tracking-wide text-paper">{flagship.title}</p>
-              <p className="mt-2 text-sm leading-relaxed text-paper/75">{flagship.logline}</p>
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-haze">{t("Start here")}</p>
+              <p className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-[0.88] tracking-wide text-paper">{t(flagship.title)}</p>
+              <p className="mt-2 text-sm leading-relaxed text-paper/75">{t(flagship.logline)}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-                <span className="flex min-h-11 items-center gap-2 rounded-md bg-paper px-5 text-sm font-bold text-[#0b0a0d] transition group-hover:bg-white">▶ View course</span>
+                <span className="flex min-h-11 items-center gap-2 rounded-md bg-paper px-5 text-sm font-bold text-[#0b0a0d] transition group-hover:bg-white">▶ {t("View course")}</span>
                 <span className="flex items-baseline gap-2">
                   <span className="text-2xl font-bold text-paper">{flagship.price}</span>
                   {flagship.mrp && <s className="text-sm text-haze">{flagship.mrp}</s>}

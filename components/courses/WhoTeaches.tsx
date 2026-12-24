@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { useLanguage } from "@/app/i18n";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 const road = [
@@ -14,6 +15,7 @@ const road = [
 ];
 
 export default function WhoTeaches() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const rise = (delay = 0) => ({
     initial: { opacity: 0, y: reduced ? 0 : 24 },
@@ -23,7 +25,7 @@ export default function WhoTeaches() {
   });
 
   return (
-    <section aria-label="Who teaches these courses" className="pt-16">
+    <section aria-label={t("Who teaches these courses")} className="pt-16">
       <SectionHeading kicker="Who teaches these courses" title="Taught by Sagar Babar" />
 
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
@@ -53,22 +55,21 @@ export default function WhoTeaches() {
             </motion.div>
           </motion.div>
           <motion.figcaption {...rise(0.3)} className="mt-4 flex items-baseline justify-between gap-4 border-t border-veil/10 pt-4">
-            <span className="font-display text-2xl leading-none tracking-wide text-bone">Sagar Babar</span>
-            <span className="text-right text-sm text-mist">Marathi business coach</span>
+            <span className="font-display text-2xl leading-none tracking-wide text-bone">{t("Sagar Babar")}</span>
+            <span className="text-right text-sm text-mist">{t("Marathi business coach")}</span>
           </motion.figcaption>
         </figure>
 
         <div>
           <motion.p {...rise()} className="font-serif text-[clamp(1.6rem,3vw,2.5rem)] italic leading-[1.15] text-bone">
-            These courses exist because business basics are rarely taught in the language most owners in Maharashtra think in.
+            {t("These courses exist because business basics are rarely taught in the language most owners in Maharashtra think in.")}
           </motion.p>
           <motion.p {...rise(0.1)} className="mt-5 max-w-[62ch] text-base leading-relaxed text-bone/80">
-            A shopkeeper in Beed, a tiffin owner in Thane and a young engineer planning a startup in Pune all face the same questions about customers, pricing and cash. They
-            deserve answers they can follow without translating every second word in their heads, and examples from the kind of businesses they see on their own street.
+            {t("A shopkeeper in Beed, a tiffin owner in Thane and a young engineer planning a startup in Pune all face the same questions about customers, pricing and cash. They deserve answers they can follow without translating every second word in their heads, and examples from the kind of businesses they see on their own street.")}
           </motion.p>
 
           <motion.h3 {...rise()} className="mt-10 text-[11px] font-bold uppercase tracking-[0.28em] text-smoke">
-            The road here
+            {t("The road here")}
           </motion.h3>
           <ol className="mt-5">
             {road.map((r, i) => (
@@ -96,22 +97,22 @@ export default function WhoTeaches() {
                   {i + 1}
                 </motion.span>
                 <motion.div variants={{ hidden: { opacity: 0, x: reduced ? 0 : 20 }, show: { opacity: 1, x: 0, transition: { duration: 0.7, delay: 0.1, ease: EASE } } }}>
-                  <p className="font-display text-2xl leading-none tracking-wide text-bone">{r.place}</p>
-                  <p className={`mt-1.5 max-w-[60ch] text-base leading-relaxed ${i === road.length - 1 ? "font-semibold text-bone" : "text-mist"}`}>{r.text}</p>
+                  <p className="font-display text-2xl leading-none tracking-wide text-bone">{t(r.place)}</p>
+                  <p className={`mt-1.5 max-w-[60ch] text-base leading-relaxed ${i === road.length - 1 ? "font-semibold text-bone" : "text-mist"}`}>{t(r.text)}</p>
                 </motion.div>
               </motion.li>
             ))}
           </ol>
 
           <motion.p {...rise()} className="mt-10 max-w-[62ch] border-t border-veil/10 pt-6 text-base leading-relaxed text-mist">
-            Many people first hear how I teach through my Marathi videos and my podcast, <em className="font-serif text-lg text-bone">Conversations That Matter</em>.
+            {t("Many people first hear how I teach through my Marathi videos and my podcast,")} <em className="font-serif text-lg text-bone">{t("Conversations That Matter")}</em>.
           </motion.p>
           <motion.div {...rise(0.1)}>
             <Link
               href="/#about"
               className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 transition-colors hover:text-crimson-2"
             >
-              Read the full story <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+              {t("Read the full story")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
           </motion.div>
         </div>

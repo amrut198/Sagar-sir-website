@@ -17,7 +17,7 @@ import { courseFaqs } from "@/components/courses/data";
 
 export default function CoursesPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd
         type="CollectionPage"
         path="/courses"

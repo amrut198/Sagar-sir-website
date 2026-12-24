@@ -30,26 +30,28 @@ export function useRise() {
 
 /* A small chip naming a course (linked) or mentorship (plain). */
 export function PickChip({ p, strong = false }: { p: Pick; strong?: boolean }) {
+  const { t } = useLanguage();
   const cls = `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${strong ? "bg-crimson text-white" : "bg-crimson-2/10 text-crimson-2 ring-1 ring-crimson-2/25"}`;
-  if (p === "mentorship") return <span className={cls}>Mentorship</span>;
+  if (p === "mentorship") return <span className={cls}>{t("Mentorship")}</span>;
   const c = course(p)!;
   return (
     <Link href={c.href} className={`${cls} transition hover:brightness-110`}>
-      {c.title} · {c.price}
+      {t(c.title)} · {c.price}
     </Link>
   );
 }
 
 /* The recommendation at the end of the finder. */
 function Result({ pick, then, why, style }: { pick: Pick; then?: Pick; why: string; style: string }) {
+  const { t } = useLanguage();
   const c = pick === "mentorship" ? null : course(pick)!;
   return (
     <div className="space-y-4">
       <div className="relative overflow-hidden rounded-2xl ring-1 ring-white/15">
         <div className="absolute inset-0">{c ? <CourseArt course={c} sizes="(max-width: 1024px) 90vw, 30vw" /> : <PosterBackdrop palette={crimson} />}</div>
         <div className="relative flex min-h-56 flex-col justify-end p-5">
-          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-haze">Start here</p>
-          <p className="font-display text-[2.8rem] leading-[0.9] tracking-wide text-paper">{pickTitle(pick)}</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-haze">{t("Start here")}</p>
+          <p className="font-display text-[2.8rem] leading-[0.9] tracking-wide text-paper">{t(pickTitle(pick))}</p>
           {c && (
             <p className="mt-1 flex items-baseline gap-2">
               <span className="text-xl font-bold text-paper">{c.price}</span>
@@ -58,21 +60,24 @@ function Result({ pick, then, why, style }: { pick: Pick; then?: Pick; why: stri
           )}
         </div>
       </div>
-      <p className="text-sm leading-relaxed text-bone/85">{why}</p>
+      <p className="text-sm leading-relaxed text-bone/85">{t(why)}</p>
       {then && (
         <p className="flex flex-wrap items-center gap-2 text-sm text-mist">
-          Then: <PickChip p={then} />
+          {t("Then:")} <PickChip p={then} />
         </p>
       )}
-      {style === "checked" && pick !== "mentorship" && <p className="rounded-xl bg-crimson-2/[0.08] p-3 text-sm text-bone/90 ring-1 ring-crimson-2/20">You want someone checking your work, so mentorship may suit you better than a recorded course.</p>}
-      {style === "group" && <p className="rounded-xl bg-veil/[0.05] p-3 text-sm text-bone/90 ring-1 ring-veil/10">Whichever you pick, the free WhatsApp Growth Community keeps other owners around you.</p>}
+      {style === "checked" && pick !== "mentorship" && <p className="rounded-xl bg-crimson-2/[0.08] p-3 text-sm text-bone/90 ring-1 ring-crimson-2/20">{t("You want someone checking your work, so mentorship may suit you better than a recorded course.")}</p>}
+      {style === "group" && <p className="rounded-xl bg-veil/[0.05] p-3 text-sm text-bone/90 ring-1 ring-veil/10">{t("Whichever you pick, the free WhatsApp Growth Community keeps other owners around you.")}</p>}
       {c ? (
         <Link href={c.href} className="sb-slide-btn inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-sm font-bold tracking-[0.1em] text-white">
-          SEE {c.title.toUpperCase()} <ArrowRight className="size-4" aria-hidden />
+          {t("SEE {course}").replace("{course}", t(c.title).toUpperCase())} <ArrowRight className="size-4" aria-hidden />
         </Link>
       ) : (
         <p className="flex items-center gap-2 text-sm text-bone">
-          <Mail className="size-4 text-crimson-2" aria-hidden /> Write to <span className="font-semibold">{mentorship.contact}</span> to ask about mentorship.
+          <Mail className="size-4 text-crimson-2" aria-hidden />
+          <span>
+            {t("Write to")} <span className="font-semibold">{mentorship.contact}</span> {t("to ask about mentorship.")}
+          </span>
         </p>
       )}
     </div>
@@ -81,6 +86,7 @@ function Result({ pick, then, why, style }: { pick: Pick; then?: Pick; why: stri
 
 /* The course finder: stage, then (only between ₹10 lakh and ₹2 crore) the biggest problem, then how you like to learn. */
 function Finder() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const [stage, setStage] = useState<number | null>(null);
   const [problem, setProblem] = useState<number | null>(null);
@@ -126,8 +132,8 @@ function Finder() {
   return (
     <div id="finder" className="scroll-mt-28 rounded-3xl bg-[#0b0a0d] p-5 ring-1 ring-white/12 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-haze">Course finder</span>
-        <span className="flex items-center gap-1.5" aria-label={step === 4 ? "Done" : `Question ${shown} of ${total + 1}`}>
+        <span className="text-[10px] font-bold uppercase tracking-[0.26em] text-haze">{t("Course finder")}</span>
+        <span className="flex items-center gap-1.5" aria-label={step === 4 ? t("Done") : t("Question {n} of {total}").replace("{n}", String(shown)).replace("{total}", String(total + 1))}>
           {Array.from({ length: total + 1 }, (_, k) => (
             <span key={k} className={`h-1.5 rounded-full transition-all duration-500 ${k < (step === 4 ? total + 1 : shown) ? "w-6 bg-crimson" : "w-3 bg-white/15"}`} />
           ))}
@@ -139,21 +145,21 @@ function Finder() {
           <motion.div key={step} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -8 }} transition={{ duration: 0.3, ease: EASE }}>
             {step === 1 && (
               <>
-                <p className="font-display text-3xl leading-none tracking-wide text-paper">Where is your business today?</p>
-                <div className="mt-5 space-y-2">{stages.map((x, i) => option(x.label, () => setStage(i), i))}</div>
+                <p className="font-display text-3xl leading-none tracking-wide text-paper">{t("Where is your business today?")}</p>
+                <div className="mt-5 space-y-2">{stages.map((x, i) => option(t(x.label), () => setStage(i), i))}</div>
               </>
             )}
             {step === 2 && (
               <>
-                <p className="font-display text-3xl leading-none tracking-wide text-paper">What hurts most right now?</p>
-                <p className="mt-2 text-sm text-haze">Pick the line that sounds most like what you said to yourself last week.</p>
-                <div className="rail mt-4 max-h-[22rem] space-y-2 overflow-y-auto pr-1">{problems.map((x, i) => option(`“${x.quote}”`, () => setProblem(i), i))}</div>
+                <p className="font-display text-3xl leading-none tracking-wide text-paper">{t("What hurts most right now?")}</p>
+                <p className="mt-2 text-sm text-haze">{t("Pick the line that sounds most like what you said to yourself last week.")}</p>
+                <div className="rail mt-4 max-h-[22rem] space-y-2 overflow-y-auto pr-1">{problems.map((x, i) => option(`“${t(x.quote)}”`, () => setProblem(i), i))}</div>
               </>
             )}
             {step === 3 && (
               <>
-                <p className="font-display text-3xl leading-none tracking-wide text-paper">How do you like to learn?</p>
-                <div className="mt-5 space-y-2">{styles.map((x, i) => option(x.label, () => setStyle(x.key), i))}</div>
+                <p className="font-display text-3xl leading-none tracking-wide text-paper">{t("How do you like to learn?")}</p>
+                <div className="mt-5 space-y-2">{styles.map((x, i) => option(t(x.label), () => setStyle(x.key), i))}</div>
               </>
             )}
             {step === 4 && pick && <Result pick={pick} then={then} why={why} style={style ?? ""} />}
@@ -164,10 +170,10 @@ function Finder() {
       {step > 1 && (
         <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
           <button type="button" onClick={back} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-haze hover:text-paper">
-            <ArrowLeft className="size-4" aria-hidden /> Back
+            <ArrowLeft className="size-4" aria-hidden /> {t("Back")}
           </button>
           <button type="button" onClick={reset} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-haze hover:text-paper">
-            <RotateCcw className="size-4" aria-hidden /> Start over
+            <RotateCcw className="size-4" aria-hidden /> {t("Start over")}
           </button>
         </div>
       )}
@@ -178,7 +184,7 @@ function Finder() {
 /* 1. Hero: the question on the left, the working finder on the right. */
 export function WCHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const load = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
 
   return (
@@ -192,21 +198,21 @@ export function WCHero() {
             {lang === "mr" ? wcHero.kickerMr : wcHero.kickerEn}
           </motion.p>
           <motion.h1 {...load(0.08)} id="wc-title" className="mt-5 font-display text-[clamp(3rem,7vw,6.4rem)] leading-[0.88] tracking-wide text-bone">
-            {wcHero.title} <span className="font-serif text-[0.7em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">{wcHero.accent}</span>
+            {t(wcHero.title)} <span className="font-serif text-[0.7em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">{t(wcHero.accent)}</span>
           </motion.h1>
           <motion.p {...load(0.16)} className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
-            {wcHero.sub}
+            {t(wcHero.sub)}
           </motion.p>
           <motion.ol {...load(0.24)} className="mt-8 grid max-w-xl grid-cols-3 gap-px overflow-hidden rounded-xl bg-veil/10">
             {["Your stage", "Your biggest problem", "How you learn"].map((l, i) => (
               <li key={l} className="bg-ink-2 p-4">
                 <span className="font-display text-3xl leading-none text-crimson-2">{i + 1}</span>
-                <span className="mt-2 block text-[10px] font-bold uppercase leading-snug tracking-[0.2em] text-smoke">{l}</span>
+                <span className="mt-2 block text-[10px] font-bold uppercase leading-snug tracking-[0.2em] text-smoke">{t(l)}</span>
               </li>
             ))}
           </motion.ol>
           <motion.p {...load(0.3)} className="mt-6 text-sm text-mist">
-            Answers stay on this page. Nothing is saved or sent.
+            {t("Answers stay on this page. Nothing is saved or sent.")}
           </motion.p>
         </div>
         <motion.div initial={{ opacity: 0, y: reduced ? 0 : 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.2, ease: EASE }}>
@@ -221,21 +227,22 @@ export function WCHero() {
 const PROBLEM_GLYPHS = ["₹", "?", "!", "%", "1", "9", "B2B", "3"];
 
 export function WCProblems() {
+  const { t } = useLanguage();
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
   const [hovered, setHovered] = useState<number | null>(null);
   const rail = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-label="What hurts most right now" className="relative">
+    <section aria-label={t("What hurts most right now")} className="relative">
       <div className="gutter mb-2 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
           <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2">
-            <span className="h-px w-8 bg-crimson-2" /> Between ₹10 lakh and ₹2 crore
+            <span className="h-px w-8 bg-crimson-2" /> {t("Between ₹10 lakh and ₹2 crore")}
           </p>
-          <RevealText as="h2" text="What Hurts Most Right Now?" className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.9] tracking-wide text-bone" />
+          <RevealText as="h2" text={t("What Hurts Most Right Now?")} className="font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.9] tracking-wide text-bone" />
         </div>
-        <span className="max-w-sm text-base text-mist">At this stage your biggest problem decides the course, not your turnover.</span>
+        <span className="max-w-sm text-base text-mist">{t("At this stage your biggest problem decides the course, not your turnover.")}</span>
       </div>
       <div className="group/rail relative pl-16">
         <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-3 overflow-x-auto py-8 sm:gap-4" data-cursor={fine ? undefined : "drag"}>
@@ -251,14 +258,14 @@ export function WCProblems() {
                   </PosterBackdrop>
                 </motion.div>
                 <div className="absolute inset-0 flex flex-col justify-end p-4">
-                  <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[#ff3d5a]">Problem {String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-[1.55rem] leading-[0.95] tracking-wide text-paper transition-transform duration-500 group-hover:-translate-y-1 sm:text-[1.75rem]">&ldquo;{p.quote}&rdquo;</span>
+                  <span className="mb-1 text-[10px] font-bold uppercase tracking-[0.3em] text-[#ff3d5a]">{t("Problem")} {String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-[1.55rem] leading-[0.95] tracking-wide text-paper transition-transform duration-500 group-hover:-translate-y-1 sm:text-[1.75rem]">&ldquo;{t(p.quote)}&rdquo;</span>
                   <span className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="rounded-full bg-crimson px-2.5 py-0.5 text-[11px] font-bold text-white">{pickTitle(p.pick)}</span>
-                    {p.then && <span className="rounded-full bg-black/50 px-2.5 py-0.5 text-[11px] font-semibold text-paper ring-1 ring-white/20">then {pickTitle(p.then)}</span>}
+                    <span className="rounded-full bg-crimson px-2.5 py-0.5 text-[11px] font-bold text-white">{t(pickTitle(p.pick))}</span>
+                    {p.then && <span className="rounded-full bg-black/50 px-2.5 py-0.5 text-[11px] font-semibold text-paper ring-1 ring-white/20">{t("then")} {t(pickTitle(p.then))}</span>}
                   </span>
                   <span className="mt-2 text-sm leading-snug text-haze opacity-100 transition duration-500 lg:pointer-fine:max-h-0 lg:pointer-fine:translate-y-2 lg:pointer-fine:opacity-0 lg:pointer-fine:group-hover:max-h-20 lg:pointer-fine:group-hover:translate-y-0 lg:pointer-fine:group-hover:opacity-100 lg:pointer-fine:group-focus-visible:max-h-20 lg:pointer-fine:group-focus-visible:translate-y-0 lg:pointer-fine:group-focus-visible:opacity-100">
-                    {p.why}
+                    {t(p.why)}
                   </span>
                 </div>
                 <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-black/40 text-paper backdrop-blur transition duration-500 group-hover:scale-110 group-hover:border-bone group-hover:bg-bone group-hover:text-ink">
@@ -280,7 +287,7 @@ export function WCProblems() {
                 transition={{ duration: 0.5, ease: EASE }}
               >
                 {c ? (
-                  <Link href={c.href} aria-label={`${p.quote} Start with ${c.title}`} onFocus={() => setHovered(i)} onBlur={() => setHovered(null)} className="group block aspect-[4/3] outline-none">
+                  <Link href={c.href} aria-label={`${t(p.quote)} ${t(c.title)}`} onFocus={() => setHovered(i)} onBlur={() => setHovered(null)} className="group block aspect-[4/3] outline-none">
                     {inner}
                   </Link>
                 ) : (
@@ -309,10 +316,11 @@ export function WCProblems() {
 
 /* 3. How you like to learn: three cards, the middle one points to mentorship. */
 export function WCStyles() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const icons = [User, UserCheck, Users];
   return (
-    <section aria-label="How do you like to learn" className="pt-16">
+    <section aria-label={t("How do you like to learn")} className="pt-16">
       <SectionHeading kicker="Question 3" title="How Do You Like to Learn?" />
       <ul className="gutter grid grid-cols-1 gap-4 md:grid-cols-3">
         {styles.map((s, i) => {
@@ -324,8 +332,8 @@ export function WCStyles() {
                 <span className={`grid size-12 place-items-center rounded-xl ${i === 1 ? "bg-white text-crimson" : "bg-crimson text-white"}`}>
                   <Icon className="size-5" aria-hidden />
                 </span>
-                <h3 className={`mt-5 font-display text-3xl leading-[0.95] tracking-wide ${i === 1 ? "text-paper" : "text-bone"}`}>{s.label}</h3>
-                <p className={`mt-3 text-base leading-relaxed ${i === 1 ? "text-haze" : "text-mist"}`}>{s.text}</p>
+                <h3 className={`mt-5 font-display text-3xl leading-[0.95] tracking-wide ${i === 1 ? "text-paper" : "text-bone"}`}>{t(s.label)}</h3>
+                <p className={`mt-3 text-base leading-relaxed ${i === 1 ? "text-haze" : "text-mist"}`}>{t(s.text)}</p>
               </div>
             </motion.li>
           );
@@ -337,13 +345,14 @@ export function WCStyles() {
 
 /* 4. Profiles, grouped by the course each person should start with: the course poster on the left, the people it suits beside it. */
 export function WCProfiles() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const order: Pick[] = ["business-canvas", "business-1", "sales-marketing", "linkedin-growth", "ultimate-bundle", "mentorship"];
   const groups = order.map((pick) => ({ pick, people: profiles.filter((p) => p.picks[0] === pick) })).filter((g) => g.people.length > 0);
 
   return (
-    <section aria-label="Profiles that might sound like you" className="pt-16">
-      <SectionHeading kicker="Find yourself" title="Profiles That Might Sound Like You" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Eleven made-up profiles, written to show how the choice works, grouped by the course each one starts with.</p>} />
+    <section aria-label={t("Profiles that might sound like you")} className="pt-16">
+      <SectionHeading kicker="Find yourself" title="Profiles That Might Sound Like You" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Eleven made-up profiles, written to show how the choice works, grouped by the course each one starts with.")}</p>} />
       <ol className="gutter space-y-4">
         {groups.map((g, gi) => {
           const c = g.pick === "mentorship" ? null : course(g.pick)!;
@@ -352,16 +361,16 @@ export function WCProfiles() {
               <span className="absolute inset-0 transition-transform duration-700 group-hover:scale-105">{c ? <CourseArt course={c} sizes="(max-width: 1024px) 92vw, 30vw" /> : <PosterBackdrop palette={crimson} />}</span>
               <span className="absolute left-4 top-4 flex items-center gap-2">
                 <span className="font-display text-lg leading-none text-[#ff3d5a]">S</span>
-                <span className="text-[9px] font-bold tracking-[0.34em] text-paper/80">START HERE</span>
+                <span className="text-[9px] font-bold tracking-[0.34em] text-paper/80">{t("START HERE")}</span>
               </span>
               <span className="relative mt-auto block p-5">
                 <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-haze">
-                  {g.people.length} {g.people.length === 1 ? "profile" : "profiles"}
+                  {g.people.length} {t(g.people.length === 1 ? "profile" : "profiles")}
                 </span>
-                <span className="mt-1 block font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-[0.9] tracking-wide text-paper">{pickTitle(g.pick)}</span>
+                <span className="mt-1 block font-display text-[clamp(2.2rem,3.4vw,3rem)] leading-[0.9] tracking-wide text-paper">{t(pickTitle(g.pick))}</span>
                 {c ? (
                   <span className="mt-2 flex items-center gap-2 text-sm text-paper/85">
-                    <span className="font-bold text-paper">{c.price}</span> View course <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    <span className="font-bold text-paper">{c.price}</span> {t("View course")} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                   </span>
                 ) : (
                   <span className="mt-2 flex items-center gap-1.5 text-sm text-haze">
@@ -399,17 +408,17 @@ export function WCProfiles() {
                     transition={{ duration: 0.45, delay: reduced ? 0 : 0.15 + k * 0.1, ease: EASE }}
                   >
                     <span className="flex items-center gap-3">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson to-ink-3 font-display text-xl text-paper">{p.name.charAt(0)}</span>
+                      <span className="grid size-11 shrink-0 place-items-center rounded-full bg-gradient-to-br from-crimson to-[#5e0b1b] font-display text-xl text-paper">{t(p.name).charAt(0)}</span>
                       <span className="min-w-0">
-                        <span className="block font-semibold text-bone">{p.name}</span>
-                        <span className="block text-xs leading-snug text-mist">{p.meta}</span>
+                        <span className="block font-semibold text-bone">{t(p.name)}</span>
+                        <span className="block text-xs leading-snug text-mist">{t(p.meta)}</span>
                       </span>
                     </span>
-                    <p className="mt-3 text-sm leading-relaxed text-bone/85">{p.story}</p>
-                    <p className="mt-auto pt-3 font-serif text-base italic leading-snug text-bone">{p.note}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-bone/85">{t(p.story)}</p>
+                    <p className="mt-auto pt-3 font-serif text-base italic leading-snug text-bone">{t(p.note)}</p>
                     {p.picks.length > 1 && (
                       <span className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-mist">
-                        Then {p.picks.slice(1).map((x) => <PickChip key={x} p={x} />)}
+                        {t("Then")} {p.picks.slice(1).map((x) => <PickChip key={x} p={x} />)}
                       </span>
                     )}
                   </motion.li>

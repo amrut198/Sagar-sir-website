@@ -1,8 +1,10 @@
 import { mrCourses } from "./i18n.mr.courses";
+import { mrPages } from "./i18n.mr.pages";
 
 /** Loaded only for visitors who read the site in Marathi. */
 export const mr: Record<string, string> = {
   ...mrCourses,
+  ...mrPages,
   "common.home": "मुख्यपृष्ठ",
   "header.aboutMe": "माझ्याबद्दल",
   "header.courses": "अभ्यासक्रम",

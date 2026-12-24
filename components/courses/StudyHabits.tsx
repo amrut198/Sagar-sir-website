@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { CalendarDays, Clock, ListChecks, Users, type LucideIcon } from "lucide-react";
+import { useLanguage } from "@/app/i18n";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 
 const habits: { title: string; text: string; icon: LucideIcon }[] = [
@@ -12,13 +13,14 @@ const habits: { title: string; text: string; icon: LucideIcon }[] = [
 ];
 
 export default function StudyHabits() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="Studying while running a business" className="pt-16">
+    <section aria-label={t("Studying while running a business")} className="pt-16">
       <SectionHeading
         kicker="A few habits that make it work"
         title="Studying While Running a Business"
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Most people who take these courses already have a full day.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Most people who take these courses already have a full day.")}</p>}
       />
 
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14">
@@ -41,9 +43,9 @@ export default function StudyHabits() {
                 <span>
                   <span className="block text-lg font-semibold text-bone">
                     <span className="mr-2 font-display text-xl text-crimson-2 sm:hidden">{String(i + 1).padStart(2, "0")}</span>
-                    {h.title}
+                    {t(h.title)}
                   </span>
-                  <span className="mt-1 block text-base leading-relaxed text-mist">{h.text}</span>
+                  <span className="mt-1 block text-base leading-relaxed text-mist">{t(h.text)}</span>
                 </span>
               </motion.li>
             );
@@ -58,8 +60,8 @@ export default function StudyHabits() {
           transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
         >
           <span className="font-display text-3xl leading-none text-crimson-2">05</span>
-          <p className="mt-5 font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.9] tracking-wide text-bone">Don&apos;t wait for a quiet month.</p>
-          <p className="mt-4 font-serif text-[clamp(1.3rem,2vw,1.7rem)] italic leading-snug text-mist">In a running business, it rarely comes.</p>
+          <p className="mt-5 font-display text-[clamp(2.6rem,5vw,4.2rem)] leading-[0.9] tracking-wide text-bone">{t("Don't wait for a quiet month.")}</p>
+          <p className="mt-4 font-serif text-[clamp(1.3rem,2vw,1.7rem)] italic leading-snug text-mist">{t("In a running business, it rarely comes.")}</p>
         </motion.div>
       </div>
     </section>

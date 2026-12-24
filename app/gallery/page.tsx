@@ -25,7 +25,7 @@ const sections = [
 
 export default function GalleryPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <PageJsonLd path="/gallery" name="Gallery" description={description} faqs={gaFaqs} />
       <main>
         <PhotoViewer>
