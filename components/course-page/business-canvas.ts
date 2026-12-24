@@ -15,15 +15,21 @@ export const bcHero = {
 export const bcTeacher = {
   kicker: "Why this tool",
   title: "A Plan Short Enough to Use, Honest Enough to Matter",
-  body: [
-    "The Business Model Canvas puts the questions every owner should answer onto one sheet: who buys, why they buy from you, how money comes in, and what it costs to stay open.",
-    "It is Module 6 of Business 1.0. This course gives it a full, focused treatment for people who want to spend real time on it before a big decision.",
+  questions: [
+    { q: "Who buys?", block: "segments" },
+    { q: "Why from you?", block: "value" },
+    { q: "How does money come in?", block: "revenue" },
+    { q: "What does it cost to stay open?", block: "costs" },
   ],
+  note: "The answers are from a home bakery in Nashik, an example written for this page.",
+  lead: "The Business Model Canvas puts the questions every owner should answer onto one sheet.",
+  anyone: "Startups and large companies use it across the world. A tiffin service in Nashik can use it just as well.",
+  module: "It is Module 6 of Business 1.0. This course gives it full attention, for people who want to spend proper time on it before a big decision.",
   bio: "Sagar Babar co-founded Comsense Technologies after a career at IBM. He teaches in Marathi because that is how most business owners in Maharashtra think about their business.",
   stats: [
-    { n: "10", unit: "yrs", label: "with IBM, USA and UK" },
-    { n: "100+", unit: "", label: "Comsense clients" },
-    { n: "5", unit: "", label: "countries served" },
+    { n: "10", label: "years with IBM, USA and UK" },
+    { n: "100+", label: "Comsense clients" },
+    { n: "5", label: "countries served" },
   ],
 };
 
@@ -210,6 +216,22 @@ export const bcQuote = {
   name: "Rishikesh Mane",
   business: "HR Consultancy",
   avatar: "/images/avatar-rishikesh.webp",
+};
+
+export const bcPricing = {
+  title: "One Page. One Payment.",
+  terms: "One-time payment on course.sagarbabar.com. There is no monthly fee.",
+  points: [
+    "All nine blocks explained in simple Marathi",
+    "A canvas sheet to download and fill in for your own business",
+    "Examples from local shops, services and home businesses",
+    "How to read the finished page and find its weak spots",
+  ],
+  larger: [
+    { id: "business-1", href: "/courses/business-1.0", when: "Want the full foundation?", text: "Business 1.0 has 15 modules. The canvas is one of them, in a shorter form." },
+    { id: "ultimate-bundle", href: "/courses/ultimate-business-bundle", when: "Want all three courses?", text: "The bundle has Business Canvas, Business 1.0 and Sales & Marketing." },
+  ],
+  before: "Want to know the terms before you pay?",
 };
 
 export const bcAfterPay = [

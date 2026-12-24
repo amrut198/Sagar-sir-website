@@ -32,7 +32,6 @@ import {
   bcHero,
   bcProblem,
   bcQuote,
-  bcTeacher,
   blocks,
   checks,
   cheapTests,
@@ -199,88 +198,6 @@ export function BCHero() {
             course fills them
           </p>
         </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* 2. Why this tool: the argument on the left; Sagar's portrait with three facts on the right. */
-export function BCTeacher() {
-  const { reduced, rise } = useRise();
-  return (
-    <section aria-label="Why this tool" className="pt-20">
-      <SectionHeading kicker={bcTeacher.kicker} title={bcTeacher.title} />
-      <div className="gutter grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14">
-        <div>
-          {bcTeacher.body.map((p, i) => (
-            <motion.p
-              key={i}
-              {...rise(i * 0.08)}
-              className={
-                i === 0
-                  ? "font-serif text-[clamp(1.5rem,2.4vw,2.1rem)] italic leading-snug text-bone"
-                  : "mt-6 max-w-2xl text-lg leading-relaxed text-mist"
-              }
-            >
-              {p}
-            </motion.p>
-          ))}
-          <motion.dl
-            {...rise(0.16)}
-            className="mt-10 grid grid-cols-3 divide-x divide-veil/15 rounded-2xl bg-ink-2 ring-1 ring-veil/10"
-          >
-            {bcTeacher.stats.map((s) => (
-              <div
-                key={s.label}
-                className="flex flex-col-reverse px-4 py-5 sm:px-6"
-              >
-                <dt className="mt-2 text-xs leading-snug text-mist sm:text-sm">
-                  {s.label}
-                </dt>
-                <dd className="font-display text-4xl leading-none text-bone sm:text-5xl">
-                  {s.n}
-                  {s.unit && (
-                    <span className="ml-1 text-xl text-crimson-2">
-                      {s.unit}
-                    </span>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-        </div>
-        <motion.figure
-          className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10"
-          initial={{
-            clipPath: reduced
-              ? "inset(0% 0% 0% 0% round 16px)"
-              : "inset(0% 100% 0% 0% round 16px)",
-          }}
-          whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 1.1, ease: EASE }}
-        >
-          <Image
-            src="/images/sagar-blazer.webp"
-            alt="Sagar Babar in a navy blazer and white shirt"
-            fill
-            sizes="(max-width: 1024px) 100vw, 40vw"
-            quality={90}
-            className="object-cover object-top"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent"
-          />
-          <figcaption className="absolute inset-x-0 bottom-0 p-6">
-            <p className="font-display text-3xl leading-none tracking-wide text-paper">
-              Sagar Babar
-            </p>
-            <p className="mt-2 text-sm leading-relaxed text-haze">
-              {bcTeacher.bio}
-            </p>
-          </figcaption>
-        </motion.figure>
       </div>
     </section>
   );
@@ -667,7 +584,7 @@ export function BCMoments() {
   );
 }
 
-/* 11. After you pay: three steps along one line. */
+/* 12. After you pay: three steps along one line. */
 export function BCAfterPay() {
   const { rise } = useRise();
   return (
