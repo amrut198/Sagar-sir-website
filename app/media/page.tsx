@@ -2,10 +2,12 @@ import SeriesRoot from "@/components/home/SeriesRoot";
 import Scene from "@/components/home/sections/Scene";
 import PageJsonLd from "@/components/seo/PageJsonLd";
 import ClosingCta from "@/components/shared/ClosingCta";
-import { MENotes, MEReference } from "@/components/media/MERead";
+import { MENotes } from "@/components/media/MERead";
 import { meFaqs } from "@/components/media/data";
-import { MEBio, MEHero, MEKit } from "@/components/media/METop";
-import { MEFacts, MEFaq, MEPromise, MEQuestions, MEShows, MEStories } from "@/components/media/MEMore";
+import { MEKit } from "@/components/media/METop";
+import { MEBio, MEHero } from "@/components/media/MEDesk";
+import { MEPromise, MEReference } from "@/components/media/MERack";
+import { MEFacts, MEFaq, MEQuestions, MEShows, MEStories } from "@/components/media/MEMore";
 import { description } from "./meta";
 
 const sections = [

@@ -12,7 +12,7 @@ import { EASE, SectionHeading } from "@/components/home/sections/sectionFx";
 import Faq from "@/components/home/sections/Faq";
 import { useRise } from "@/components/mentorship/MT";
 import { PlayerProvider, Screen } from "@/components/videos/Player";
-import { comments, facts, meFaqs, promises, questions, shows, stories } from "./data";
+import { comments, facts, meFaqs, questions, shows, stories } from "./data";
 import { CopyButton } from "./METop";
 
 const factSheet = facts.map((f) => `${f.word.toUpperCase()} (${f.note})\n${f.items.map((x) => `- ${x.k}: ${x.v}`).join("\n")}`).join("\n\n");
@@ -148,29 +148,6 @@ export function MEQuestions() {
           </ul>
         </div>
       </motion.div>
-    </section>
-  );
-}
-
-/* 8. How the team works with press: one promise large, four details under it. */
-export function MEPromise() {
-  const { rise } = useRise();
-  return (
-    <section aria-labelledby="me-promise" className="pt-16 lg:pt-24">
-      <div className="gutter">
-        <motion.h2 {...rise()} id="me-promise" className="max-w-[18ch] font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone">
-          We will never ask to approve your article.
-        </motion.h2>
-        <p className="mt-5 max-w-3xl text-base leading-[1.75] text-mist lg:text-lg">We may ask to check the facts and figures about his companies or courses, only so that a wrong number does not get printed. Everything else is yours to write as you see it. If you want to speak to people who have learned from him, tell us. We do not share anybody’s contact details without their permission.</p>
-        <ul className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-          {promises.map((p, k) => (
-            <motion.li key={p.head} {...rise(k * 0.07)} className="border-t-2 border-crimson-2 pb-7 pt-4">
-              <h3 className="text-lg font-semibold leading-snug text-bone">{p.head}</h3>
-              <p className="mt-2 text-base leading-relaxed text-mist">{p.text}</p>
-            </motion.li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

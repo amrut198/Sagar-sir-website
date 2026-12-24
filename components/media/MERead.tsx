@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "@/components/shared/SiteLink";
 import { motion } from "motion/react";
-import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
 
 const news = [
@@ -30,62 +28,6 @@ export function MENotes() {
           ))}
         </div>
       </motion.div>
-    </section>
-  );
-}
-
-const offers = [
-  { name: "Business 1.0", price: "₹999", what: "A Marathi course you take at your own pace. It has 15 modules, from choosing an idea to cash flow and sales, with worksheets and templates." },
-  { name: "Sales & Marketing", price: "₹2,999", what: "A Marathi course on finding customers and selling to them, including how to answer objections." },
-  { name: "Business Canvas", price: "₹499", what: "A short course on putting a business model on one page." },
-  { name: "LinkedIn Playbook", price: "₹1,999", what: "Selling to other businesses through a personal profile. It can be refunded within 7 days." },
-  { name: "Ultimate Business Bundle", price: "₹3,499", what: "Business 1.0, Sales & Marketing and Business Canvas together." },
-  { name: "6-month mentorship", price: "By application", what: "A small batch with six sessions, one-on-one time in each, and a review call every week." },
-  { name: "Growth community", price: "Free", what: "A WhatsApp community for business owners." },
-];
-
-const guests = [
-  ["Prathmesh Rane", "Business lessons from Shivaji Maharaj’s forts"],
-  ["Ashish Achlerkar", "From Nagar to a business in the USA"],
-  ["Atul Shirodkar", "Building a real estate business as a first-generation owner"],
-  ["Sunil Kulkarni", "Fidel Softech and working with Japan"],
-  ["Sundeep Waslekar", "From Maharashtra to global influence"],
-  ["Dr. Prasad Pradhaan", "Taking a company from ₹1 crore to ₹1,000 crore"],
-  ["Vinod Jadhav", "Thirteen years in a job, then his own business"],
-];
-
-/* 10. Reference: what he offers and whom he has interviewed, as two plain ledgers of different widths. */
-export function MEReference() {
-  const { rise } = useRise();
-  return (
-    <section aria-label="Courses and podcast, for reference" className="pt-16 lg:pt-24">
-      <SectionHeading kicker="For your reference" title="His Courses and His Podcast" aside={<p className="max-w-md text-base leading-relaxed text-mist">Writers often need one accurate line about what he offers, so here it is for each course. The prices are from the course platform in December 2026. Please check the courses page before you print one, because prices can change.</p>} />
-      <div className="gutter grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:gap-20">
-        <motion.dl {...rise()}>
-          {offers.map((o) => (
-            <div key={o.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 border-t border-veil/15 py-4">
-              <dt className="text-lg font-semibold leading-snug text-bone">{o.name}</dt>
-              <dd className="font-display text-2xl leading-none tracking-wide text-crimson-2">{o.price}</dd>
-              <dd className="col-span-2 max-w-2xl text-base leading-relaxed text-mist">{o.what}</dd>
-            </div>
-          ))}
-        </motion.dl>
-        <motion.div {...rise(0.1)}>
-          <h3 className="font-serif text-[clamp(1.6rem,2.2vw,2.1rem)] italic leading-tight text-bone">Conversations That Matter</h3>
-          <p className="mt-3 text-base leading-[1.7] text-mist">This is his own Marathi interview show. He talks to people who have built something themselves, and most of the time goes into how they did it. The conversations usually last about an hour. These are some of the early guests.</p>
-          <ul className="mt-5">
-            {guests.map(([name, topic]) => (
-              <li key={name} className="border-t border-veil/15 py-3">
-                <span className="block text-base font-semibold text-bone">{name}</span>
-                <span className="block text-base leading-snug text-mist">{topic}</span>
-              </li>
-            ))}
-          </ul>
-          <Link href="/podcast" className="mt-3 inline-flex min-h-11 items-center text-base font-bold text-bone underline decoration-crimson-2 underline-offset-4 hover:text-crimson-2">
-            See every conversation
-          </Link>
-        </motion.div>
-      </div>
     </section>
   );
 }
