@@ -1,5 +1,8 @@
+import { mrCourses } from "./i18n.mr.courses";
+
 /** Loaded only for visitors who read the site in Marathi. */
 export const mr: Record<string, string> = {
+  ...mrCourses,
   "common.home": "मुख्यपृष्ठ",
   "header.aboutMe": "माझ्याबद्दल",
   "header.courses": "अभ्यासक्रम",
@@ -259,7 +262,7 @@ export const mr: Record<string, string> = {
 
   /* ---------- reviews ---------- */
   "Rated by learners": "शिकणाऱ्यांचे मत",
-  "What Learners Say": "शिकणाऱ्यांनी काय म्हणतात",
+  "What Learners Say": "शिकणारे काय म्हणतात",
   "Real experiences from entrepreneurs who transformed their businesses through structured learning":
     "संरचित शिक्षणाद्वारे आपला व्यवसाय बदलणाऱ्या उद्योजकांचे खरे अनुभव",
   "Rated 5 out of 5": "5 पैकी 5 रेटिंग",

@@ -51,6 +51,7 @@ function Count({ to, prefix = "", suffix = "", delay = 0.4 }: { to: number; pref
 
 /* A product-style window used for the interface mock-ups. */
 function Window({ url, badge = "Preview", children, className = "" }: { url: string; badge?: string; children: ReactNode; className?: string }) {
+  const { t } = useLanguage();
   return (
     <div className={`overflow-hidden rounded-2xl bg-ink-2 ring-1 ring-veil/15 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.55)] ${className}`}>
       <div className="flex items-center gap-3 border-b border-veil/10 px-4 py-3">
@@ -59,8 +60,8 @@ function Window({ url, badge = "Preview", children, className = "" }: { url: str
           <span className="size-2.5 rounded-full bg-[#d9b46a]/70" />
           <span className="size-2.5 rounded-full bg-veil/25" />
         </span>
-        <span className="mx-auto truncate rounded-md bg-veil/[0.06] px-3 py-1 text-[11px] text-smoke">{url}</span>
-        <span className="rounded-full bg-crimson-2/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-crimson-2">{badge}</span>
+        <span className="mx-auto truncate rounded-md bg-veil/[0.06] px-3 py-1 text-[11px] text-smoke">{t(url)}</span>
+        <span className="rounded-full bg-crimson-2/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-crimson-2">{t(badge)}</span>
       </div>
       {children}
     </div>
@@ -78,7 +79,7 @@ const preview = [
 
 export function B1Hero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const h = page.hero;
   const load = (d: number) => ({ initial: { opacity: 0, y: reduced ? 0 : 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: d, ease: EASE } });
 
@@ -89,16 +90,16 @@ export function B1Hero() {
         <div>
           <Breadcrumb parent={{ name: "Courses", path: "/courses" }} here="Business 1.0" />
           <motion.span {...load(0)} className="inline-flex items-center gap-2 rounded-full border border-crimson-2/30 bg-crimson-2/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-crimson-2">
-            <span className="size-1.5 rounded-full bg-crimson-2" /> Business course in Marathi
+            <span className="size-1.5 rounded-full bg-crimson-2" /> {t("Business course in Marathi")}
           </motion.span>
           <motion.h1 {...load(0.08)} id="b1-title" className="mt-5 font-display text-[clamp(2.9rem,6.6vw,6.2rem)] leading-[0.88] tracking-wide text-bone">
-            {h.title} <span className="font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">{h.accent}</span>
+            {t(h.title)} <span className="font-serif text-[0.8em] normal-case italic tracking-normal text-crimson-2">{t(h.accent)}</span>
           </motion.h1>
           <motion.p {...load(0.14)} lang={lang} className="mt-5 text-sm font-semibold text-mist">
             {lang === "mr" ? h.kickerMr : h.kickerEn}
           </motion.p>
           <motion.p {...load(0.2)} className="mt-3 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg">
-            {h.sub}
+            {t(h.sub)}
           </motion.p>
           <motion.div {...load(0.28)} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
@@ -108,14 +109,14 @@ export function B1Hero() {
                 rel="noopener noreferrer"
                 className="sb-slide-btn shine-sweep group inline-flex min-h-12 items-center gap-2 overflow-hidden rounded-full px-7 text-sm font-bold tracking-[0.12em] text-white lg:shadow-[0_0_40px_rgba(229,19,43,0.4)]"
               >
-                ▶ {h.enrolLabel}
+                ▶ {t(h.enrolLabel)}
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
               </a>
             </Magnetic>
             <a href="#modules" className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2">
-              See all 15 modules <ArrowDown className="size-4" aria-hidden />
+              {t("See all 15 modules")} <ArrowDown className="size-4" aria-hidden />
             </a>
           </motion.div>
           <motion.dl {...load(0.36)} className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
@@ -128,10 +129,10 @@ export function B1Hero() {
                 <dt className="mt-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-smoke">
                   {s.l.includes("list") ? (
                     <>
-                      <s>{course.mrp}</s> list price
+                      <s>{course.mrp}</s> {t("list price")}
                     </>
                   ) : (
-                    s.l
+                    t(s.l)
                   )}
                 </dt>
                 <dd className="font-display text-4xl leading-none tracking-wide text-bone">{s.n}</dd>
@@ -146,11 +147,11 @@ export function B1Hero() {
               <div className="p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-sm font-semibold text-bone">Business 1.0</p>
-                    <p className="text-xs text-mist">Week 1 · Idea to Vision</p>
+                    <p className="text-sm font-semibold text-bone">{t("Business 1.0")}</p>
+                    <p className="text-xs text-mist">{t("Week 1 · Idea to Vision")}</p>
                   </div>
                   <span className="flex items-center gap-1.5 rounded-full bg-crimson-2/10 px-2.5 py-1 text-[11px] font-semibold text-crimson-2">
-                    <span className="size-1.5 animate-pulse rounded-full bg-crimson-2" /> Watching
+                    <span className="size-1.5 animate-pulse rounded-full bg-crimson-2" /> {t("Watching")}
                   </span>
                 </div>
                 <div className="mt-5 grid grid-cols-3 gap-2">
@@ -160,8 +161,8 @@ export function B1Hero() {
                     ["Video", "~3 hrs"],
                   ].map(([k, v]) => (
                     <div key={k} className="rounded-xl bg-veil/[0.04] p-3 ring-1 ring-veil/10">
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-smoke">{k}</p>
-                      <p className="mt-1 font-display text-2xl leading-none text-bone">{v}</p>
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-smoke">{t(k)}</p>
+                      <p className="mt-1 font-display text-2xl leading-none text-bone">{t(v)}</p>
                     </div>
                   ))}
                 </div>
@@ -171,7 +172,7 @@ export function B1Hero() {
                       <Pause className="size-4" aria-hidden />
                     </span>
                     <div className="flex-1">
-                      <p className="text-xs font-semibold text-paper">Module 03 · Market Research</p>
+                      <p className="text-xs font-semibold text-paper">{t("Module 03 · Market Research")}</p>
                       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
                         <motion.div className="h-full origin-left rounded-full bg-crimson" initial={{ scaleX: 0 }} animate={{ scaleX: 0.62 }} transition={{ duration: reduced ? 0 : 1.6, delay: 0.9, ease: EASE }} />
                       </div>
@@ -195,8 +196,8 @@ export function B1Hero() {
                         <Circle className="size-4 text-smoke" aria-hidden />
                       )}
                       <span className="w-6 text-xs text-smoke">{String(m.n).padStart(2, "0")}</span>
-                      <span className="flex-1">{m.t}</span>
-                      {m.state === "done" && <span className="text-[10px] font-semibold uppercase tracking-wider text-smoke">Worksheet done</span>}
+                      <span className="flex-1">{t(m.t)}</span>
+                      {m.state === "done" && <span className="text-[10px] font-semibold uppercase tracking-wider text-smoke">{t("Worksheet done")}</span>}
                     </motion.li>
                   ))}
                 </ul>
@@ -221,6 +222,7 @@ const navItems = [
 ];
 
 export function B1SectionNav() {
+  const { t } = useLanguage();
   const [active, setActive] = useState("overview");
   useEffect(() => {
     const els = navItems.map((n) => document.getElementById(n.id)).filter((e): e is HTMLElement => Boolean(e));
@@ -236,7 +238,7 @@ export function B1SectionNav() {
   }, []);
 
   return (
-    <nav aria-label="On this page" className="sticky top-[4.75rem] z-40 flex justify-center px-4 lg:top-[5.5rem]">
+    <nav aria-label={t("On this page")} className="sticky top-[4.75rem] z-40 flex justify-center px-4 lg:top-[5.5rem]">
       <ul className="rail flex max-w-full gap-1 overflow-x-auto rounded-full bg-ink-2/85 p-1.5 ring-1 ring-veil/15 backdrop-blur-xl">
         {navItems.map((n) => (
           <li key={n.id}>
@@ -246,7 +248,7 @@ export function B1SectionNav() {
               className={`relative block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${active === n.id ? "text-white" : "text-mist hover:text-bone"}`}
             >
               {active === n.id && <motion.span layoutId="b1-nav-pill" className="absolute inset-0 -z-10 rounded-full bg-crimson" transition={{ type: "spring", stiffness: 380, damping: 32 }} />}
-              {n.label}
+              {t(n.label)}
             </a>
           </li>
         ))}
@@ -257,30 +259,32 @@ export function B1SectionNav() {
 
 /* 3. Quick answer: the short version of the page, with four facts. */
 export function B1QuickAnswer() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   const facts = [
-    ["Price", `${course.price} one-time`],
+    ["Price", t("{price} one-time").replace("{price}", course.price)],
     ["Modules", "15, idea to mentorship"],
     ["Video", "About 31 lessons, ~3 hrs"],
     ["Access", "Lifetime"],
   ];
   return (
-    <section aria-label="Quick answer" className="pt-16">
+    <section aria-label={t("Quick answer")} className="pt-16">
       <div className="gutter">
         <motion.div {...rise()} className="rounded-2xl bg-ink-2 p-6 ring-1 ring-veil/10 sm:p-9">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-crimson-2">
-            <span className="size-1.5 rounded-full bg-crimson-2" /> Quick answer
+            <span className="size-1.5 rounded-full bg-crimson-2" /> {t("Quick answer")}
           </p>
-          <h2 className="mt-3 text-2xl font-semibold leading-snug text-bone sm:text-3xl">What is Business 1.0, and what does it cost?</h2>
+          <h2 className="mt-3 text-2xl font-semibold leading-snug text-bone sm:text-3xl">{t("What is Business 1.0, and what does it cost?")}</h2>
           <p className="mt-3 max-w-4xl text-base leading-relaxed text-mist">
-            Business 1.0 is Sagar Babar&apos;s step-by-step course on how to start a business, taught in simple Marathi. It takes you from an idea to a business that pays its own bills,
-            with worksheets about your own business, a canvas template and an Excel cash-flow sheet. It costs {course.price} once, with lifetime access.
+            {t(
+              "Business 1.0 is Sagar Babar's step-by-step course on how to start a business, taught in simple Marathi. It takes you from an idea to a business that pays its own bills, with worksheets about your own business, a canvas template and an Excel cash-flow sheet. It costs {price} once, with lifetime access.",
+            ).replace("{price}", course.price)}
           </p>
           <dl className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map(([k, v]) => (
               <div key={k} className="rounded-xl bg-veil/[0.03] p-4 ring-1 ring-veil/10">
-                <dt className="text-[10px] font-bold uppercase tracking-[0.22em] text-smoke">{k}</dt>
-                <dd className="mt-1 text-base font-semibold text-bone">{v}</dd>
+                <dt className="text-[10px] font-bold uppercase tracking-[0.22em] text-smoke">{t(k)}</dt>
+                <dd className="mt-1 text-base font-semibold text-bone">{t(v)}</dd>
               </div>
             ))}
           </dl>
@@ -294,6 +298,7 @@ export function B1QuickAnswer() {
 const lessons = ["Cash flow", "Standing out", "Marketing"].map((word) => fifteen.find((f) => f.word === word)!.video);
 
 function LessonVideos() {
+  const { t } = useLanguage();
   const [now, setNow] = useState(lessons[0]);
   const play = usePlayVideo("b1-lesson");
   return (
@@ -313,20 +318,21 @@ function LessonVideos() {
                 className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2 text-left text-base transition ${l.id === now.id ? "bg-crimson-2/10 font-semibold text-bone ring-1 ring-crimson-2/40" : "bg-veil/[0.04] text-bone/85 hover:bg-veil/[0.09]"}`}
               >
                 <span className="flex items-center gap-2.5">
-                  <Play className="size-3.5 shrink-0 fill-current text-crimson-2" aria-hidden /> {l.title}
+                  <Play className="size-3.5 shrink-0 fill-current text-crimson-2" aria-hidden /> {t(l.title)}
                 </span>
                 <span className="text-sm tabular-nums text-mist">{l.len}</span>
               </button>
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-relaxed text-mist">Free videos from Sagar&rsquo;s YouTube channel, so you can see how he teaches. The course lessons are separate and open after you join.</p>
+        <p className="mt-4 text-sm leading-relaxed text-mist">{t("Free videos from Sagar’s YouTube channel, so you can see how he teaches. The course lessons are separate and open after you join.")}</p>
       </div>
     </Window>
   );
 }
 
 function WorksheetPreview() {
+  const { t } = useLanguage();
   return (
     <Window url="Worksheet · Module 03">
       <div className="space-y-3 p-5">
@@ -336,27 +342,28 @@ function WorksheetPreview() {
           ["What annoys them", "Same food, late delivery"],
         ].map(([k, v], i) => (
           <div key={k}>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{k}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{t(k)}</p>
             <p className="mt-1 rounded-lg border border-dashed border-veil/25 px-3 py-2 text-sm text-bone/85">
-              {v}
+              {t(v)}
               {i === 2 && <span className="ml-0.5 inline-block h-4 w-px animate-pulse bg-crimson-2 align-middle" aria-hidden />}
             </p>
           </div>
         ))}
-        <p className="pt-1 text-xs text-smoke">Example answers. Worksheets come in Marathi and English.</p>
+        <p className="pt-1 text-xs text-smoke">{t("Example answers. Worksheets come in Marathi and English.")}</p>
       </div>
     </Window>
   );
 }
 
 function CanvasPreview() {
+  const { t } = useLanguage();
   const boxes = ["Customer", "Offer", "Channels", "Revenue", "Resources", "Costs"];
   return (
     <Window url="Business canvas template">
       <div className="grid grid-cols-3 gap-2 p-5">
         {boxes.map((b, i) => (
           <div key={b} className={`flex min-h-20 flex-col justify-between rounded-lg p-3 ring-1 ${i === 0 ? "bg-crimson-2/10 ring-crimson-2/40" : "bg-veil/[0.03] ring-veil/10"}`}>
-            <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${i === 0 ? "text-crimson-2" : "text-smoke"}`}>{b}</span>
+            <span className={`text-[10px] font-bold uppercase tracking-[0.16em] ${i === 0 ? "text-crimson-2" : "text-smoke"}`}>{t(b)}</span>
             <span className="mt-2 h-1.5 w-3/4 rounded-full bg-veil/10" />
           </div>
         ))}
@@ -406,9 +413,10 @@ const features = [
 ];
 
 export function B1Built() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="How the course is built" className="pt-24">
+    <section aria-label={t("How the course is built")} className="pt-24">
       <SectionHeading kicker="How the course is built" title="Made for a Running Business" />
       <div className="gutter space-y-20 lg:space-y-28">
         {features.map((f, i) => {
@@ -417,19 +425,19 @@ export function B1Built() {
             <div key={f.kicker} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <motion.div {...rise()} className={i % 2 ? "lg:order-last" : ""}>
                 <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.26em] text-crimson-2">
-                  <Icon className="size-4" aria-hidden /> {f.kicker}
+                  <Icon className="size-4" aria-hidden /> {t(f.kicker)}
                 </p>
-                <h3 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{f.title}</h3>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">{f.text}</p>
+                <h3 className="mt-4 font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{t(f.title)}</h3>
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">{t(f.text)}</p>
                 <ul className="mt-6 divide-y divide-veil/10 border-y border-veil/10">
                   {f.facts.map(([k, v]) => (
                     <li key={k} className="py-3 text-base">
-                      <span className="font-semibold text-bone">{k}</span> <span className="text-mist">{v}</span>
+                      <span className="font-semibold text-bone">{t(k)}</span> <span className="text-mist">{t(v)}</span>
                     </li>
                   ))}
                 </ul>
                 <a href="#pricing" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson-2 hover:underline">
-                  See the price <ArrowRight className="size-4" aria-hidden />
+                  {t("See the price")} <ArrowRight className="size-4" aria-hidden />
                 </a>
               </motion.div>
               <motion.div
@@ -450,6 +458,7 @@ export function B1Built() {
 
 /* 6. Cash flow as a dark stat band: a big circled shortfall beside the month's numbers. */
 export function B1CashBand() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { once: true, margin: "-15% 0px" });
@@ -459,7 +468,7 @@ export function B1CashBand() {
     ["₹78,000", "due for groceries, wages and rent"],
   ];
   return (
-    <section aria-label="A worked example: why the cash flow module matters" className="pt-24">
+    <section aria-label={t("A worked example: why the cash flow module matters")} className="pt-24">
       <div className="dark-panel relative isolate overflow-hidden bg-[#0b0a0d] py-16 sm:py-20">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_15%_50%,rgba(229,19,43,0.28),transparent_65%)]" />
         <div ref={ref} className="gutter grid grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
@@ -482,31 +491,30 @@ export function B1CashBand() {
               </svg>
               <span className="text-center">
                 <span className="block font-display text-5xl leading-none text-paper">−₹3,000</span>
-                <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.2em] text-haze">in the bank</span>
+                <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.2em] text-haze">{t("in the bank")}</span>
               </span>
             </div>
             <ul className="space-y-4">
-              {stats.map(([n, t]) => (
+              {stats.map(([n, what]) => (
                 <li key={n} className="flex items-start gap-3">
                   <Check className="mt-1 size-4 shrink-0 text-[#ff3d5a]" aria-hidden />
                   <span className="text-base text-paper/85">
-                    <span className="font-semibold text-paper">{n}</span> {t}
+                    <span className="font-semibold text-paper">{n}</span> {t(what)}
                   </span>
                 </li>
               ))}
             </ul>
           </div>
           <motion.div {...rise(0.1)}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff3d5a]">A worked example · home tiffin service</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#ff3d5a]">{t("A worked example · home tiffin service")}</p>
             <h2 className="mt-4 font-display text-[clamp(2.6rem,5vw,4.4rem)] leading-[0.9] tracking-wide text-paper">
-              On paper a profit. <span className="text-[#ff3d5a]">In the bank, short.</span>
+              {t("On paper a profit.")} <span className="text-[#ff3d5a]">{t("In the bank, short.")}</span>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-haze">
-              The cash-flow sheet shows this before it happens. The usual fixes: ask office customers for advance payment, buy groceries on a short supplier credit, or keep one month
-              of costs as a buffer.
+              {t("The cash-flow sheet shows this before it happens. The usual fixes: ask office customers for advance payment, buy groceries on a short supplier credit, or keep one month of costs as a buffer.")}
             </p>
-            <p className="mt-6 text-base font-semibold text-paper">These are the choices Module 09 trains you to see early.</p>
-            <p className="mt-2 text-xs text-haze">An illustration with round numbers, not a real learner&apos;s business.</p>
+            <p className="mt-6 text-base font-semibold text-paper">{t("These are the choices Module 09 trains you to see early.")}</p>
+            <p className="mt-2 text-xs text-haze">{t("An illustration with round numbers, not a real learner's business.")}</p>
           </motion.div>
         </div>
       </div>
@@ -527,10 +535,11 @@ const plans = [
 ];
 
 export function B1Plans() {
+  const { t } = useLanguage();
   const { reduced } = useRise();
   return (
-    <section id="pricing" aria-label="Pricing" className="scroll-mt-40 pt-24">
-      <SectionHeading kicker="Plans and pricing" title="One Payment. No Subscription." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Pay once on course.sagarbabar.com. You see the final price at checkout first.</p>} />
+    <section id="pricing" aria-label={t("Pricing")} className="scroll-mt-40 pt-24">
+      <SectionHeading kicker="Plans and pricing" title="One Payment. No Subscription." aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Pay once on course.sagarbabar.com. You see the final price at checkout first.")}</p>} />
       <div className="gutter grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-center">
         {plans.map((p, i) => {
           const c = byId(p.id);
@@ -545,17 +554,17 @@ export function B1Plans() {
               viewport={{ once: true, margin: "-8% 0px" }}
               transition={{ duration: 0.7, delay: reduced ? 0 : i * 0.1, ease: EASE }}
             >
-              <span className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] ${main ? "bg-crimson text-white" : "bg-veil/[0.06] text-mist"}`}>{p.tag}</span>
-              <h3 className="mt-4 font-display text-4xl leading-none tracking-wide text-bone">{c.title}</h3>
+              <span className={`w-fit rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] ${main ? "bg-crimson text-white" : "bg-veil/[0.06] text-mist"}`}>{t(p.tag)}</span>
+              <h3 className="mt-4 font-display text-4xl leading-none tracking-wide text-bone">{t(c.title)}</h3>
               <p className="mt-4 flex items-baseline gap-2">
                 <span className="font-display text-6xl leading-none text-bone">{c.price}</span>
                 {c.mrp && <s className="text-base text-smoke">{c.mrp}</s>}
               </p>
-              <p className="mt-1 text-xs text-mist">One-time payment</p>
+              <p className="mt-1 text-xs text-mist">{t("One-time payment")}</p>
               <ul className="mt-6 flex-1 space-y-2.5 border-t border-veil/10 pt-5">
                 {p.features.map((f) => (
                   <li key={f} className="flex items-start gap-2.5 text-sm leading-snug text-bone/85">
-                    <BadgeCheck className={`mt-px size-4 shrink-0 ${main ? "text-crimson-2" : "text-smoke"}`} aria-hidden /> {f}
+                    <BadgeCheck className={`mt-px size-4 shrink-0 ${main ? "text-crimson-2" : "text-smoke"}`} aria-hidden /> {t(f)}
                   </li>
                 ))}
               </ul>
@@ -566,11 +575,11 @@ export function B1Plans() {
                   rel="noopener noreferrer"
                   className="sb-slide-btn mt-7 flex min-h-12 items-center justify-center gap-2 rounded-full text-sm font-bold tracking-[0.12em] text-white"
                 >
-                  ▶ ENROL NOW
+                  ▶ {t("ENROL NOW")}
                 </a>
               ) : (
                 <Link href={p.href} className="mt-7 flex min-h-12 items-center justify-center rounded-full border border-veil/25 text-sm font-bold tracking-[0.12em] text-bone transition hover:border-bone hover:bg-veil/10">
-                  VIEW COURSE
+                  {t("VIEW COURSE")}
                 </Link>
               )}
             </motion.article>
@@ -583,9 +592,10 @@ export function B1Plans() {
 
 /* 8. After you pay: five numbered steps on a line. */
 export function B1Steps() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="After you pay" className="pt-24">
+    <section aria-label={t("After you pay")} className="pt-24">
       <SectionHeading kicker="After you pay" title="Start Learning in Five Steps" />
       <div className="gutter">
         <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
@@ -600,11 +610,11 @@ export function B1Steps() {
           {page.afterPay.map((s, i) => (
             <motion.li key={s.title} {...rise(i * 0.08)} className="relative">
               <span className="relative grid h-12 w-16 place-items-center rounded-full bg-crimson font-display text-2xl leading-none text-white ring-4 ring-ink">{String(i + 1).padStart(2, "0")}</span>
-              <p className="mt-5 text-lg font-semibold text-bone">{s.title}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-mist">{s.text}</p>
+              <p className="mt-5 text-lg font-semibold text-bone">{t(s.title)}</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-mist">{t(s.text)}</p>
               {s.access && (
                 <a href={ACCESS_URL} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2">
-                  Access your courses <ArrowRight className="size-4" aria-hidden />
+                  {t("Access your courses")} <ArrowRight className="size-4" aria-hidden />
                 </a>
               )}
             </motion.li>

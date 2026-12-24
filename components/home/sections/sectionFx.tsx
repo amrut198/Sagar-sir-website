@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode } from "react";
 import { motion, useMotionValue, useSpring, useTransform, type HTMLMotionProps } from "motion/react";
 import { EASE, useFinePointer, useReducedMotionPref } from "../fx";
+import { useLanguage } from "@/app/i18n";
 
 export { EASE, Magnetic, Particles, useFinePointer, useReducedMotionPref } from "../fx";
 
@@ -81,6 +82,7 @@ export function RevealText({ text, className = "", delay = 0, as = "span" }: { t
 }
 
 export function SectionHeading({ kicker, title, aside }: { kicker: string; title: string; aside?: ReactNode }) {
+  const { t } = useLanguage();
   return (
     <div className="gutter mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9">
       <div>
@@ -92,9 +94,9 @@ export function SectionHeading({ kicker, title, aside }: { kicker: string; title
           className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2"
         >
           <span className="h-px w-8 bg-crimson-2" />
-          {kicker}
+          {t(kicker)}
         </motion.div>
-        <RevealText as="h2" text={title} className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone" />
+        <RevealText as="h2" text={t(title)} className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone" />
       </div>
       {aside}
     </div>

@@ -5,101 +5,101 @@ import Image from "next/image";
 import { motion, useInView, useScroll, useTransform } from "motion/react";
 import { useDesktopLayout, useReducedMotionPref } from "@/components/home/fx";
 import { EASE } from "@/components/home/sections/sectionFx";
+import { useLanguage } from "@/app/i18n";
 import { photoAlt } from "@/lib/photo-alt";
 import { dailyReport, funnel, heroChat, monthlyNumbers } from "./sales-marketing";
 
 const CUTOUT = "/images/sagar-cutout-bw.webp";
 const big = "font-serif text-[clamp(1.35rem,1.9vw,1.75rem)] italic leading-snug";
 
-const notes: { title: string; text: string; photo: string; pos: string; example: ReactNode }[] = [
-  {
-    title: "Where customers leave",
-    text: "Count people at each step and the weak step shows itself.",
-    photo: "/images/gallery/reci-07.webp",
-    pos: "40% 50%",
-    example: (
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12">
-        <ol className="grid grid-cols-4 gap-3">
-          {["asked", "heard the price", "came to see", "paid"].map((t, i) => (
-            <li key={t}>
-              <span className={`block font-display text-[clamp(2.6rem,4.6vw,4.6rem)] leading-none ${i === 3 ? "lg:text-[#ff3d5a]" : ""}`}>{funnel[i].count}</span>
-              <span className="mt-1 block text-sm leading-snug lg:text-base">{t}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="text-base leading-relaxed">A computer repair business, one month. The owner thought he needed more enquiries. In fact ten people never got an answer, and thirty stopped after hearing the price.</p>
-      </div>
-    ),
-  },
-  {
-    title: "What to say to “too costly”",
-    text: "Answer the worry behind the words and keep your price.",
-    photo: "/images/women/sewing.webp",
-    pos: "55% 50%",
-    example: (
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-        <p className="text-base leading-relaxed">A customer at a tailoring boutique says that next door they stitch the blouse for ₹200 less. You can say:</p>
-        <p className={big}>&ldquo;Yes, theirs may be cheaper. Ours includes one free alteration within a month and delivery on the date we promise. If the date matters for your function, that is what the extra ₹200 covers.&rdquo;</p>
-      </div>
-    ),
-  },
-  {
-    title: "How today really went",
-    text: "One line in a notebook every evening. It takes five minutes.",
-    photo: "/images/msme/bills.webp",
-    pos: "50% 45%",
-    example: (
-      <dl className="grid gap-5 lg:grid-cols-2 lg:gap-12">
-        {dailyReport.map((r) => (
-          <div key={r.day} className="grid grid-cols-[4rem_minmax(0,1fr)] items-baseline gap-4">
-            <dt className="font-display text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{r.day}</dt>
-            <dd className="text-base leading-relaxed lg:text-lg">
-              {r.enquiries} enquiries, {r.followed} followed up, {r.quotes} quotes sent, {r.closed} closed for ₹{r.amount}. Lost {r.lost.replace(":", ", reason:")}.
-            </dd>
-          </div>
-        ))}
-      </dl>
-    ),
-  },
-  {
-    title: "When to call again",
-    text: "Most lost sales are silence. Three polite messages, then stop.",
-    photo: "/images/msme/chair.webp",
-    pos: "50% 55%",
-    example: (
-      <ol className="grid gap-4 lg:grid-cols-3 lg:gap-10">
-        {heroChat.flatMap((m) =>
-          m.from === "you" ? (
-            <li key={m.day}>
-              <span className="font-display text-2xl leading-none lg:text-3xl">{m.day}</span>
-              <span className="mt-1.5 block text-base leading-relaxed">&ldquo;{m.text}&rdquo;</span>
-            </li>
-          ) : (
-            []
-          ),
-        )}
-      </ol>
-    ),
-  },
-  {
-    title: "Which numbers matter",
-    text: "Six of them on one page, once a month.",
-    photo: "/images/msme/reports.webp",
-    pos: "50% 42%",
-    example: (
-      <ol className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-        {monthlyNumbers.map((n, i) => (
-          <li key={n} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 text-base leading-snug">
-            <span className="font-display text-2xl leading-none">{i + 1}</span> {n}
+function CountExample() {
+  const { t } = useLanguage();
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-12">
+      <ol className="grid grid-cols-4 gap-3">
+        {["asked", "heard the price", "came to see", "paid"].map((step, i) => (
+          <li key={step}>
+            <span className={`block font-display text-[clamp(2.6rem,4.6vw,4.6rem)] leading-none ${i === 3 ? "lg:text-[#ff3d5a]" : ""}`}>{funnel[i].count}</span>
+            <span className="mt-1 block text-sm leading-snug lg:text-base">{t(step)}</span>
           </li>
         ))}
       </ol>
-    ),
-  },
+      <p className="text-base leading-relaxed">{t("A computer repair business, one month. The owner thought he needed more enquiries. In fact ten people never got an answer, and thirty stopped after hearing the price.")}</p>
+    </div>
+  );
+}
+
+function CostlyExample() {
+  const { t } = useLanguage();
+  return (
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
+      <p className="text-base leading-relaxed">{t("A customer at a tailoring boutique says that next door they stitch the blouse for ₹200 less. You can say:")}</p>
+      <p className={big}>&ldquo;{t("Yes, theirs may be cheaper. Ours includes one free alteration within a month and delivery on the date we promise. If the date matters for your function, that is what the extra ₹200 covers.")}&rdquo;</p>
+    </div>
+  );
+}
+
+function ReportExample() {
+  const { t } = useLanguage();
+  return (
+    <dl className="grid gap-5 lg:grid-cols-2 lg:gap-12">
+      {dailyReport.map((r) => {
+        const values: Record<string, string | number> = { ...r, lost: t(r.lost.replace(":", ", reason:")) };
+        return (
+          <div key={r.day} className="grid grid-cols-[minmax(4rem,max-content)_minmax(0,1fr)] items-baseline gap-4">
+            <dt className="font-display text-[clamp(2.2rem,3.6vw,3.4rem)] leading-none">{t(r.day)}</dt>
+            <dd className="text-base leading-relaxed lg:text-lg">
+              {t("{enquiries} enquiries, {followed} followed up, {quotes} quotes sent, {closed} closed for ₹{amount}. Lost {lost}.").replace(/\{(\w+)\}/g, (_, k) => String(values[k]))}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+function CallExample() {
+  const { t } = useLanguage();
+  return (
+    <ol className="grid gap-4 lg:grid-cols-3 lg:gap-10">
+      {heroChat.flatMap((m) =>
+        m.from === "you" ? (
+          <li key={m.day}>
+            <span className="font-display text-2xl leading-none lg:text-3xl">{t(m.day)}</span>
+            <span className="mt-1.5 block text-base leading-relaxed">&ldquo;{t(m.text)}&rdquo;</span>
+          </li>
+        ) : (
+          []
+        ),
+      )}
+    </ol>
+  );
+}
+
+function NumbersExample() {
+  const { t } = useLanguage();
+  return (
+    <ol className="grid gap-x-10 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+      {monthlyNumbers.map((n, i) => (
+        <li key={n} className="grid grid-cols-[1.5rem_minmax(0,1fr)] gap-2 text-base leading-snug">
+          <span className="font-display text-2xl leading-none">{i + 1}</span> {t(n)}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const notes: { title: string; text: string; photo: string; pos: string; example: ReactNode }[] = [
+  { title: "Where customers leave", text: "Count people at each step and the weak step shows itself.", photo: "/images/gallery/reci-07.webp", pos: "40% 50%", example: <CountExample /> },
+  { title: "What to say to “too costly”", text: "Answer the worry behind the words and keep your price.", photo: "/images/women/sewing.webp", pos: "55% 50%", example: <CostlyExample /> },
+  { title: "How today really went", text: "One line in a notebook every evening. It takes five minutes.", photo: "/images/msme/bills.webp", pos: "50% 45%", example: <ReportExample /> },
+  { title: "When to call again", text: "Most lost sales are silence. Three polite messages, then stop.", photo: "/images/msme/chair.webp", pos: "50% 55%", example: <CallExample /> },
+  { title: "Which numbers matter", text: "Six of them on one page, once a month.", photo: "/images/msme/reports.webp", pos: "50% 42%", example: <NumbersExample /> },
 ];
 
 /* 5. The playbook: an off-white art screen. Sagar stands in black and white in front of a tall crimson photo, with five notes around him. The chosen note changes the photo behind him and the example on the black strip. */
 export function SMPlaybook() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
   const [at, setAt] = useState(0);
@@ -114,8 +114,8 @@ export function SMPlaybook() {
 
   useEffect(() => {
     if (!run) return;
-    const t = setTimeout(() => setAt((i) => (i + 1) % notes.length), 6000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setAt((i) => (i + 1) % notes.length), 6000);
+    return () => clearTimeout(timer);
   }, [run, at]);
 
   const note = (i: number, side: "left" | "right") => {
@@ -134,9 +134,9 @@ export function SMPlaybook() {
         >
           <span className="min-w-0 flex-1 lg:w-60 lg:flex-none">
             <span className={`flex items-baseline gap-3 font-display text-[1.7rem] leading-none tracking-wide transition-colors ${on ? "text-crimson" : "group-hover:text-crimson"}`}>
-              <span className="text-lg">0{i + 1}</span> {n.title}
+              <span className="text-lg">0{i + 1}</span> {t(n.title)}
             </span>
-            <span className="mt-1.5 block text-base leading-snug text-[#0b0a0d]/75">{n.text}</span>
+            <span className="mt-1.5 block text-base leading-snug text-[#0b0a0d]/75">{t(n.text)}</span>
           </span>
           <span aria-hidden className={`mt-3 hidden min-w-0 flex-1 items-center lg:flex ${side === "right" ? "flex-row-reverse" : ""}`}>
             <span className={`h-0 flex-1 border-t-2 border-dotted transition-colors ${on ? "border-crimson" : "border-black/25"}`} />
@@ -153,10 +153,10 @@ export function SMPlaybook() {
       <div ref={stage} className="gutter relative grid lg:h-[43rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,27rem)_minmax(0,1fr)]">
         <div className="relative z-20 flex flex-col">
           <p className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em]">
-            <span aria-hidden className="h-px w-8 bg-crimson" /> The playbook
+            <span aria-hidden className="h-px w-8 bg-crimson" /> {t("The playbook")}
           </p>
           <h2 id="sm-see" className="font-display text-[clamp(2.4rem,5vw,5rem)] leading-[0.9] tracking-wide">
-            What the course teaches you <span className="text-crimson">to see</span>
+            {t("What the course teaches you")} <span className="text-crimson">{t("to see")}</span>
           </h2>
           <ol className="hidden flex-1 flex-col justify-center gap-10 pb-10 lg:flex">{[0, 1].map((i) => note(i, "left"))}</ol>
         </div>

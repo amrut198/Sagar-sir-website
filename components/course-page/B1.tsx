@@ -8,6 +8,7 @@ import { crimson, ember, gold, rose, silver, type Palette } from "@/components/h
 import { EASE, SectionHeading, useFinePointer, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import Faq from "@/components/home/sections/Faq";
 import Reviews from "@/components/home/sections/Reviews";
+import { useLanguage } from "@/app/i18n";
 import { business1 as page } from "./business-1";
 
 const weekPalettes: Palette[] = [crimson, gold, silver];
@@ -27,12 +28,13 @@ function useRise() {
 
 /* The teacher: a wide cinematic photo with what he built over it, then the story beside the credentials. */
 export function B1Teacher() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
-  const t = page.teacher;
-  const [p1, p2, ...rest] = t.paragraphs;
+  const who = page.teacher;
+  const [p1, p2, ...rest] = who.paragraphs;
   return (
-    <section aria-label="Who is teaching you" className="pt-20">
-      <SectionHeading kicker={t.kicker} title={t.title} />
+    <section aria-label={t("Who is teaching you")} className="pt-20">
+      <SectionHeading kicker={who.kicker} title={who.title} />
       <div className="gutter">
         <motion.figure
           className="relative aspect-[4/5] overflow-hidden rounded-2xl ring-1 ring-white/10 sm:aspect-[16/9] lg:aspect-[21/9]"
@@ -44,8 +46,8 @@ export function B1Teacher() {
           <Image src="/images/sagar-lounge.webp" alt="Sagar Babar in his office" fill sizes="100vw" quality={90} className="object-cover object-[35%_40%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
           <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
-            <p className="max-w-3xl font-serif text-[clamp(1.7rem,3.6vw,3.2rem)] italic leading-[1.1] text-paper">&ldquo;{p2}&rdquo;</p>
-            <p className="mt-3 text-sm font-semibold uppercase tracking-[0.24em] text-haze">Sagar Babar · Co-founder, Comsense Technologies</p>
+            <p className="max-w-3xl font-serif text-[clamp(1.7rem,3.6vw,3.2rem)] italic leading-[1.1] text-paper">&ldquo;{t(p2)}&rdquo;</p>
+            <p className="mt-3 text-sm font-semibold uppercase tracking-[0.24em] text-haze">{t("Sagar Babar")} · {t("Co-founder, Comsense Technologies")}</p>
           </figcaption>
         </motion.figure>
 
@@ -53,14 +55,14 @@ export function B1Teacher() {
           <div className="space-y-5">
             {[p1, ...rest].map((p, i) => (
               <motion.p key={p} {...rise(i * 0.08)} className="max-w-[62ch] text-base leading-relaxed text-bone/80 sm:text-lg">
-                {p}
+                {t(p)}
               </motion.p>
             ))}
           </div>
           <motion.ul {...rise(0.1)} className="grid gap-px self-start overflow-hidden rounded-xl bg-veil/10">
-            {t.chips.map((c) => (
+            {who.chips.map((c) => (
               <li key={c} className="flex items-center gap-3 bg-ink-2 px-5 py-4 text-sm font-semibold text-bone">
-                <span className="size-2 shrink-0 rounded-full bg-crimson-2" aria-hidden /> {c}
+                <span className="size-2 shrink-0 rounded-full bg-crimson-2" aria-hidden /> {t(c)}
               </li>
             ))}
           </motion.ul>
@@ -87,6 +89,7 @@ type PathwayCardProps = {
 };
 
 function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker, backText, ctaLead, ctaLabel, ctaHref, height }: PathwayCardProps) {
+  const { t } = useLanguage();
   const hue = palette.accent;
   const fine = useFinePointer();
   const reduced = useReducedMotionPref();
@@ -107,7 +110,7 @@ function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker
         role="button"
         tabIndex={0}
         aria-pressed={flipped}
-        aria-label={`${title}. ${backText}`}
+        aria-label={`${t(title)} ${t(backText)}`}
         onClick={toggle}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -127,9 +130,9 @@ function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker
           <div aria-hidden className="absolute inset-0 opacity-[0.15] [background-image:repeating-linear-gradient(0deg,rgba(255,255,255,0.06)_0px,rgba(255,255,255,0.06)_1px,transparent_1px,transparent_4px)]" />
           <div className="relative flex items-center justify-between gap-3">
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              {label}
+              {t(label)}
             </span>
-            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-paper/70">{tag}</span>
+            <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.22em] text-paper/70">{t(tag)}</span>
           </div>
           <motion.span
             className="relative mt-8 grid size-16 place-items-center rounded-2xl"
@@ -141,10 +144,10 @@ function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker
             <Icon className="size-7" strokeWidth={1.7} />
           </motion.span>
           <div className="relative mt-auto">
-            <h3 className="font-display text-[clamp(1.8rem,2.4vw,2.5rem)] leading-[0.95] tracking-wide text-paper">{title}</h3>
+            <h3 className="font-display text-[clamp(1.8rem,2.4vw,2.5rem)] leading-[0.95] tracking-wide text-paper">{t(title)}</h3>
             <span className="mt-5 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-haze">
               <RotateCw className="size-3.5" strokeWidth={2} aria-hidden />
-              {fine ? "Hover to see more" : "Tap to see more"}
+              {t(fine ? "Hover to see more" : "Tap to see more")}
             </span>
           </div>
         </div>
@@ -159,12 +162,12 @@ function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker
               <Icon className="size-5" strokeWidth={1.8} />
             </span>
             <span className="text-[10px] font-bold uppercase tracking-[0.3em]" style={{ color: hue }}>
-              {backKicker}
+              {t(backKicker)}
             </span>
           </div>
-          <p className="relative mt-6 font-serif text-[clamp(1.3rem,1.8vw,1.7rem)] italic leading-[1.22] text-bone">&ldquo;{backText}&rdquo;</p>
+          <p className="relative mt-6 font-serif text-[clamp(1.3rem,1.8vw,1.7rem)] italic leading-[1.22] text-bone">&ldquo;{t(backText)}&rdquo;</p>
           <div className="relative mt-auto">
-            <p className="mb-4 text-sm leading-relaxed text-mist">{ctaLead}</p>
+            <p className="mb-4 text-sm leading-relaxed text-mist">{t(ctaLead)}</p>
             <a
               href={ctaHref}
               onClick={(e) => e.stopPropagation()}
@@ -172,7 +175,7 @@ function PathwayCard({ index, label, tag, icon: Icon, palette, title, backKicker
               className="group/cta inline-flex min-h-11 items-center gap-2 rounded-md px-5 text-sm font-bold text-[#0b0a0d] transition hover:brightness-110"
               style={{ background: hue }}
             >
-              {ctaLabel}
+              {t(ctaLabel)}
               <span className="transition-transform group-hover/cta:translate-x-1">→</span>
             </a>
           </div>
@@ -219,10 +222,11 @@ const basics: { palette: Palette; icon: LucideIcon; tag: string; fix: string }[]
 const fourHeights = ["lg:h-[380px]", "lg:h-[420px]", "lg:h-[460px]", "lg:h-[500px]"];
 
 export function B1Problem() {
+  const { t } = useLanguage();
   const p = page.problem;
   return (
-    <section aria-label="The problem" className="pt-24">
-      <SectionHeading kicker="4 missing basics" title={p.title} aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{p.intro}</p>} />
+    <section aria-label={t("The problem")} className="pt-24">
+      <SectionHeading kicker="4 missing basics" title={p.title} aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(p.intro)}</p>} />
       <div className="gutter relative">
         <GrowthLine id="basicsGrowth" />
         <div className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-end">
@@ -245,20 +249,21 @@ export function B1Problem() {
           ))}
         </div>
       </div>
-      <p className="gutter mt-10 font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-bone">{p.close}</p>
+      <p className="gutter mt-10 font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-bone">{t(p.close)}</p>
     </section>
   );
 }
 
 /* The three-week plan: three rising pathway cards, one per week. */
 const weekIcons: LucideIcon[] = [Lightbulb, LayoutGrid, Flag];
-const threeHeights = ["lg:h-[400px]", "lg:h-[460px]", "lg:h-[520px]"];
+const threeHeights = ["md:h-[460px] lg:h-[400px]", "md:h-[460px]", "md:h-[460px] lg:h-[520px]"];
 
 export function B1StudyPlan() {
+  const { t } = useLanguage();
   const s = page.studyPlan;
   return (
-    <section aria-label="A three-week way to study it" className="pt-24">
-      <SectionHeading kicker="3 weeks" title="A Three-Week Way to Study It" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{s.intro}</p>} />
+    <section aria-label={t("A three-week way to study it")} className="pt-24">
+      <SectionHeading kicker="3 weeks" title="A Three-Week Way to Study It" aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t(s.intro)}</p>} />
       <div className="gutter relative">
         <GrowthLine id="weeksGrowth" />
         <div className="relative grid gap-5 md:grid-cols-3 lg:items-end lg:gap-6">
@@ -284,25 +289,27 @@ export function B1StudyPlan() {
           })}
         </div>
       </div>
-      <p className="gutter mt-10 max-w-4xl font-serif text-[clamp(1.3rem,2.2vw,1.8rem)] italic leading-snug text-bone">{s.tip}</p>
+      <p className="gutter mt-10 max-w-4xl font-serif text-[clamp(1.3rem,2.2vw,1.8rem)] italic leading-snug text-bone">{t(s.tip)}</p>
     </section>
   );
 }
 
 /* 8. Learners: the home "Rated by learners" slider. */
 export function B1Voices() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="What learners say" className="pt-24">
+    <section aria-label={t("What learners say")} className="pt-24">
       <Reviews />
-      <p className="gutter mt-2 text-sm text-mist">{page.quotes.note}</p>
+      <p className="gutter mt-2 text-sm text-mist">{t(page.quotes.note!)}</p>
     </section>
   );
 }
 
 /* The site's standard FAQ. */
 export function B1Faq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Course questions" className="pt-24">
+    <section aria-label={t("Course questions")} className="pt-24">
       <Faq items={page.faqs} kicker="Before you buy" title="Course Questions" intro="What new owners want to know before they spend ₹999." />
     </section>
   );

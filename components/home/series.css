@@ -141,19 +141,19 @@ html[data-mode="light"] .series-root .glass {
 }
 
 /* Marathi letters have signs above and below the line, and a line on top that joins them. English heading spacing cuts the signs off and
-   letter spacing breaks the line, so the home page gets its own spacing in Marathi. */
-html[lang="mr"] #top .font-display:not(h1) {
+   letter spacing breaks the line, so Marathi mode gets its own spacing. #top is the home page; .mr-type marks other pages whose main heading is in Marathi. */
+html[lang="mr"] :is(#top, .series-root) .font-display:not(h1) {
   line-height: 1.18;
   letter-spacing: 0 !important;
 }
-html[lang="mr"] #top :is([class*="tracking-["], .tracking-wide, .tracking-wider, .tracking-widest) {
+html[lang="mr"] :is(#top, .series-root) :is([class*="tracking-["], .tracking-wide, .tracking-wider, .tracking-widest) {
   letter-spacing: 0.01em;
 }
-html[lang="mr"] #top :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) {
+html[lang="mr"] :is(#top, .series-root) :is(.text-\[9px\], .text-\[10px\], .text-\[11px\]) {
   font-size: 12px;
 }
 
-html[lang="mr"] #top .font-serif {
+html[lang="mr"] :is(#top, .series-root) .font-serif:not([aria-hidden]) {
   font-style: normal;
   line-height: 1.35;
 }
@@ -195,7 +195,23 @@ html[lang="mr"] .reveal-mask {
 }
 
 /* The same room for one-line text that is cut with dots. */
-html[lang="mr"] #top .truncate,
+html[lang="mr"] :is(#top, .series-root) .truncate,
 html[lang="mr"] header .line-clamp-1 {
   line-height: 1.6;
+}
+
+html[lang="mr"] .mr-type h1.font-display {
+  font-size: clamp(2.5rem, 5.2vw, 4.8rem);
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+html[lang="mr"] .series-root p[style*="letter-spacing"] {
+  letter-spacing: 0.01em !important;
+  font-size: 14px;
+}
+html[lang="mr"] .mr-type figcaption .font-serif {
+  font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+}
+html[lang="mr"] .mr-type .font-display.leading-\[0\.8\] {
+  line-height: 0.8 !important;
 }

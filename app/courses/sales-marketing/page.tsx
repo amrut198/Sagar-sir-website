@@ -22,7 +22,7 @@ const sections = [
 
 export default function SalesMarketingPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <SMHero />
         {sections.map((s) => (

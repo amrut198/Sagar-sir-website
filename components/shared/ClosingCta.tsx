@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRightCircle } from "lucide-react";
 import { EASE, Magnetic, Particles, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import { useDesktopLayout } from "@/components/home/fx";
+import { useLanguage } from "@/app/i18n";
 
 const ACCESS_URL = "https://course.sagarbabar.com/s/authenticate?url=/t/activecourses";
 
@@ -35,6 +36,7 @@ function CtaAnchor({ link, className, children }: { link: CtaLink; className: st
 
 /* The site's closing call to action. Same design on every page; only the text and links change. */
 export default function ClosingCta({ id, lead, title, primary, secondary, kicker = "The next episode is yours", showAccess = true }: ClosingCtaProps) {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   const desktop = useDesktopLayout();
   const ref = useRef<HTMLElement>(null);
@@ -62,7 +64,7 @@ export default function ClosingCta({ id, lead, title, primary, secondary, kicker
         viewport={{ once: true }}
         transition={{ duration: 1.2, ease: EASE }}
       >
-        {kicker}
+        {t(kicker)}
       </motion.p>
       <motion.h2
         {...rise(0.08)}
@@ -70,8 +72,8 @@ export default function ClosingCta({ id, lead, title, primary, secondary, kicker
         className="mt-6 font-display uppercase leading-[0.86] text-bone"
         style={{ fontSize: "clamp(3rem, 9vw, 8rem)", ...(scrollLinked ? { letterSpacing: spacing, filter: blur } : {}) }}
       >
-        <span className="mb-1 block text-[0.42em] text-crimson-2 sm:mb-2">{lead}</span>
-        {title}
+        <span className="mb-1 block text-[0.42em] text-crimson-2 sm:mb-2">{t(lead)}</span>
+        {t(title)}
       </motion.h2>
 
       <motion.div
@@ -99,7 +101,7 @@ export default function ClosingCta({ id, lead, title, primary, secondary, kicker
                 }
               >
                 {i === 0 && <span aria-hidden>▶</span>}
-                {l.label.toUpperCase()}
+                {t(l.label).toUpperCase()}
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
@@ -111,14 +113,14 @@ export default function ClosingCta({ id, lead, title, primary, secondary, kicker
 
       {showAccess && (
         <motion.p {...rise(0.4)} className="mt-8 text-base text-mist">
-          Already a learner?{" "}
+          {t("Already a learner?")}{" "}
           <a
             href={ACCESS_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 transition-colors hover:text-crimson-2"
           >
-            Access your courses <ArrowRightCircle className="size-4" aria-hidden />
+            {t("Access your courses")} <ArrowRightCircle className="size-4" aria-hidden />
           </a>
         </motion.p>
       )}

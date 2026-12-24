@@ -14,7 +14,7 @@ export const smHero = {
 
 /* A short enquiry played out in the hero phone. The follow-ups are the course's own example. */
 export const heroChat = [
-  { from: "them", text: "Kalavto.", note: "After hearing the price" },
+  { from: "them", text: "I'll let you know.", note: "After hearing the price" },
   { from: "you", day: "Day 1", text: "Namaskar, thank you for asking about the AMC plan. If it helps, I can visit tomorrow evening and check the machines for free." },
   { from: "you", day: "Day 3", text: "Just checking if you had a chance to look at the plan. Most offices your size choose the quarterly option." },
   { from: "you", day: "Day 7", text: "I won't disturb you further. I'll keep your number and share our seasonal offer before Diwali." },
@@ -40,7 +40,7 @@ export const smProblem = {
   title: "Why Good Businesses Stay Small",
   intro: "Many owners don't have a product problem. They have a customer problem. It usually looks like one of these:",
   items: [
-    { title: "Enquiries come in, but don't convert.", text: "Someone calls, asks the price, says \"kalavto\", and never comes back. Nobody follows up." },
+    { title: "Enquiries come in, but don't convert.", text: "Someone calls, asks the price, says \"I'll let you know\", and never comes back. Nobody follows up." },
     { title: "Every customer asks for a discount.", text: "So you give one. The margin shrinks every month, and the customer still compares you with the cheapest option in the area." },
     { title: "Sales depend on the owner's mood and time.", text: "In a calm week you call people. In a busy week, new sales stop." },
     { title: "Marketing means one pamphlet a year.", text: "Or an Instagram page that posts whenever someone remembers." },
@@ -127,7 +127,7 @@ export const smFaqs: Faq[] = [
     a: "You can use the offline and local topics straight away. But your customers already search on Google and scroll Instagram, even in small towns. The digital topics stay simple and low-cost.",
   },
   {
-    q: "I don't have a marketing budget. Marketing kase karave without one?",
+    q: "I don't have a marketing budget. Can I still do marketing?",
     a: "Most of what's here costs time, not money: following up, asking for referrals, a Google Business Profile, a clear WhatsApp message. Spend money only once you know what works.",
   },
   {

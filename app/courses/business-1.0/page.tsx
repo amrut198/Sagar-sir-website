@@ -22,7 +22,7 @@ const sections = [
 
 export default function Business1Page() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <B1Hero />
         <B1SectionNav />
