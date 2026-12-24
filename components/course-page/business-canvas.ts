@@ -172,7 +172,7 @@ export const cheapTests = [
   { block: "Customer segment", test: "Talk to ten people who match it. If you struggle to find ten, the segment may be too small or too vague." },
   { block: "Value proposition", test: "Describe your offer in one line on WhatsApp to twenty contacts and see how many ask a follow-up question." },
   { block: "Channels", test: "Take three pre-orders through the channel you plan to use." },
-  { block: "Revenue", test: "Ask for a small advance. People who pay an advance are telling you more than people who say \"chhan\"." },
+  { block: "Revenue", test: "Ask for a small advance. People who pay an advance are telling you more than people who only say \"nice idea\"." },
   { block: "Costs", test: "Get written quotes from two suppliers instead of guessing." },
 ];
 

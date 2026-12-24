@@ -4,6 +4,7 @@ import ClosingCta from "@/components/shared/ClosingCta";
 import { lgEnrolUrl } from "@/components/course-page/linkedin-growth";
 import { LGHero, LGModules, LGProblem, LGWhy } from "@/components/course-page/LG";
 import { LGAfterPay, LGChecklist, LGExamples, LGFaq, LGFits, LGLeadPath, LGMeasure, LGMistakes, LGPostingPlan, LGRoutine, LGStudy } from "@/components/course-page/LGPlaybook";
+import { LGPricing } from "@/components/course-page/LGPricing";
 
 const sections = [
   { id: "why", el: <LGWhy /> },
@@ -18,13 +19,14 @@ const sections = [
   { id: "measure", el: <LGMeasure /> },
   { id: "study", el: <LGStudy /> },
   { id: "fits", el: <LGFits /> },
+  { id: "pricing-wrap", el: <LGPricing /> },
   { id: "after-pay", el: <LGAfterPay /> },
   { id: "questions", el: <LGFaq /> },
 ];
 
 export default function LinkedInGrowthPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <LGHero />
         {sections.map((s) => (

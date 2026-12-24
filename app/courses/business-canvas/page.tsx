@@ -25,7 +25,7 @@ const sections = [
 
 export default function BusinessCanvasPage() {
   return (
-    <SeriesRoot className="flex-1 bg-ink text-bone">
+    <SeriesRoot className="mr-type flex-1 bg-ink text-bone">
       <main>
         <BCHero />
         {sections.map((s) => (

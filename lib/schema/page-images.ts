@@ -4,7 +4,7 @@ export const pageImages: Record<string, string[]> = {
   "/business-coach/pune": ["sagar-lounge", "women/needle", "women/slice", "msme/workshop", "women/dinner", "avatar-rishikesh", "avatar-vanita", "women/thali", "msme/aisle", "women/spoon", "course-bundle", "sagar-office-team"],
   "/courses/business-1.0": ["sagar-lounge", "avatar-rishikesh", "avatar-datta", "avatar-vanita"],
   "/courses/business-canvas": ["sagar-blazer", "course-s4", "avatar-rishikesh"],
-  "/courses/linkedin-growth": ["course-linkedin", "sagar-about"],
+  "/courses/linkedin-growth": ["course-linkedin", "sagar-about", "course-s1", "gallery/podcast-01", "gallery/people-04", "gallery/reci-05", "msme/stock"],
   "/courses/sales-marketing": ["sagar-office-team", "gallery/conclave-02", "course-sales-marketing"],
   "/courses/ultimate-business-bundle": ["course-canvas", "course-business-1", "course-sales-marketing", "avatar-rishikesh"],
   "/courses/which-course": ["course-canvas", "course-business-1", "course-sales-marketing", "course-linkedin", "course-bundle"],

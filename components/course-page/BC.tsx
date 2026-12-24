@@ -61,7 +61,7 @@ function useRise() {
 /* 1. Hero: the promise on the left; on the right an empty canvas that fills in, block by block, in reading order. */
 export function BCHero() {
   const reduced = useReducedMotionPref();
-  const { lang } = useLanguage();
+  const { lang, t } = useLanguage();
   const load = (d: number) => ({
     initial: { opacity: 0, y: reduced ? 0 : 24 },
     animate: { opacity: 1, y: 0 },
@@ -84,8 +84,7 @@ export function BCHero() {
             {...load(0)}
             className="inline-flex items-center gap-2 rounded-full border border-crimson-2/30 bg-crimson-2/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-crimson-2"
           >
-            <LayoutGrid className="size-3.5" aria-hidden /> Business canvas
-            course
+            <LayoutGrid className="size-3.5" aria-hidden /> {t("Business canvas course")}
           </motion.span>
           <motion.p
             {...load(0.06)}
@@ -99,16 +98,16 @@ export function BCHero() {
             id="bc-title"
             className="mt-3 font-display text-[clamp(2.8rem,6vw,5.6rem)] leading-[0.88] tracking-wide text-bone"
           >
-            {bcHero.title}{" "}
+            {t(bcHero.title)}{" "}
             <span className="font-serif text-[0.62em] normal-case italic leading-[1.05] tracking-normal text-crimson-2">
-              {bcHero.accent}
+              {t(bcHero.accent)}
             </span>
           </motion.h1>
           <motion.p
             {...load(0.2)}
             className="mt-6 max-w-2xl text-base leading-relaxed text-bone/80 sm:text-lg"
           >
-            {bcHero.sub}
+            {t(bcHero.sub)}
           </motion.p>
           <motion.div
             {...load(0.28)}
@@ -121,7 +120,7 @@ export function BCHero() {
                 rel="noopener noreferrer"
                 className="sb-slide-btn shine-sweep group inline-flex min-h-12 items-center gap-2 overflow-hidden rounded-full px-7 text-sm font-bold tracking-[0.12em] text-white lg:shadow-[0_0_40px_rgba(229,19,43,0.4)]"
               >
-                ▶ START FOR {course.price}
+                ▶ {t("START FOR {price}").replace("{price}", course.price)}
                 <span
                   aria-hidden
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -134,7 +133,7 @@ export function BCHero() {
               href="#nine-blocks"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2"
             >
-              See the nine blocks <ArrowDown className="size-4" aria-hidden />
+              {t("See the nine blocks")} <ArrowDown className="size-4" aria-hidden />
             </a>
           </motion.div>
         </div>
@@ -148,7 +147,7 @@ export function BCHero() {
             <div className="rounded-3xl bg-[#0b0a0d] p-3 ring-1 ring-white/15 shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)] sm:p-4">
               <div className="mb-3 flex items-center justify-between px-1">
                 <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-haze">
-                  Your business, one page
+                  {t("Your business, one page")}
                 </span>
                 <span className="font-display text-lg leading-none text-crimson-2">
                   9 / 9
@@ -186,7 +185,7 @@ export function BCHero() {
                       {b.n}
                     </span>
                     <span className="hidden text-[10px] font-semibold leading-tight text-paper/85 sm:block md:text-[11px]">
-                      {b.title}
+                      {t(b.title)}
                     </span>
                   </motion.div>
                 ))}
@@ -194,8 +193,7 @@ export function BCHero() {
             </div>
           </Tilt>
           <p className="mt-3 text-center text-xs text-smoke">
-            The nine blocks of the Business Model Canvas, in the order the
-            course fills them
+            {t("The nine blocks of the Business Model Canvas, in the order the course fills them")}
           </p>
         </motion.div>
       </div>
@@ -205,9 +203,10 @@ export function BCHero() {
 
 /* 3. The problem: two failing extremes meet one bar, the canvas, which answers five questions. */
 export function BCProblem() {
+  const { t } = useLanguage();
   const { reduced, rise } = useRise();
   return (
-    <section aria-label="The problem" className="pt-24">
+    <section aria-label={t("The problem")} className="pt-24">
       <SectionHeading kicker="The problem" title={bcProblem.title} />
       <div className="gutter">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -217,18 +216,18 @@ export function BCProblem() {
               {...rise(i * 0.1)}
               className="rounded-2xl bg-ink-2 p-6 ring-1 ring-veil/10 sm:p-8"
             >
-              <p className="font-display text-[clamp(2.6rem,5vw,4rem)] leading-none tracking-wide text-bone/35">
-                {s.label}
+              <p className="font-display text-[clamp(2.6rem,5vw,4rem)] leading-none tracking-wide text-[color-mix(in_oklab,var(--bone)_35%,var(--ink-2))]">
+                {t(s.label)}
               </p>
               <p className="mt-3 max-w-md text-base leading-relaxed text-mist">
-                {s.text}
+                {t(s.text)}
               </p>
               {i === 0 ? <TooLongArt /> : <MissingArt />}
             </motion.div>
           ))}
         </div>
         <motion.div
-          className="relative mt-3 overflow-hidden rounded-2xl p-6 ring-1 ring-crimson-2/30 sm:p-8"
+          className="relative mt-3 overflow-hidden rounded-2xl bg-[#0b0a0d] p-6 ring-1 ring-crimson-2/30 sm:p-8"
           initial={{ opacity: 0, y: reduced ? 0 : 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-8% 0px" }}
@@ -238,13 +237,13 @@ export function BCProblem() {
           <div className="relative grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-10">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-white/75">
-                What you need
+                {t("What you need")}
               </p>
               <p className="mt-3 font-display text-[clamp(2.4rem,4.4vw,3.6rem)] leading-[0.92] tracking-wide text-paper">
-                One evening. One page.
+                {t("One evening. One page.")}
               </p>
               <p className="mt-3 text-base leading-relaxed text-haze">
-                {bcProblem.need}
+                {t(bcProblem.need)}
               </p>
             </div>
             <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -266,7 +265,7 @@ export function BCProblem() {
                     aria-hidden
                   />
                   <span className="text-sm leading-relaxed text-paper/90">
-                    {q.charAt(0).toUpperCase() + q.slice(1)}
+                    {t(q.charAt(0).toUpperCase() + q.slice(1))}
                   </span>
                 </motion.li>
               ))}
@@ -277,7 +276,7 @@ export function BCProblem() {
           {...rise(0.1)}
           className="mt-6 text-center font-serif text-xl italic text-bone"
         >
-          {bcProblem.close}
+          {t(bcProblem.close)}
         </motion.p>
       </div>
     </section>
@@ -286,9 +285,10 @@ export function BCProblem() {
 
 /* 5. Reading the page: the bakery's reading as a pull quote, then the three checks. */
 export function BCChecks() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Reading a finished canvas" className="pt-24">
+    <section aria-label={t("Reading a finished canvas")} className="pt-24">
       <SectionHeading
         kicker="Filling is the easy part"
         title="Three Checks to Run on Any Finished Canvas"
@@ -296,10 +296,10 @@ export function BCChecks() {
       <div className="gutter">
         <motion.figure {...rise()} className="max-w-4xl">
           <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-smoke">
-            Reading the bakery canvas as a whole
+            {t("Reading the bakery canvas as a whole")}
           </p>
           <blockquote className="mt-3 font-serif text-[clamp(1.4rem,2.4vw,2rem)] italic leading-snug text-bone">
-            {bakeryReading}
+            {t(bakeryReading)}
           </blockquote>
         </motion.figure>
         <ol className="mt-12 grid grid-cols-1 border-t border-veil/15 md:grid-cols-3">
@@ -312,17 +312,16 @@ export function BCChecks() {
               <CheckArt i={i} />
               <h3 className="mt-5 flex items-baseline gap-3 font-display text-3xl leading-none tracking-wide text-bone">
                 <span className="text-xl text-crimson-2">{i + 1}</span>
-                {c.title}
+                {t(c.title)}
               </h3>
               <p className="mt-3 text-base leading-relaxed text-mist">
-                {c.text}
+                {t(c.text)}
               </p>
             </motion.li>
           ))}
         </ol>
         <motion.p {...rise(0.1)} className="mt-6 text-base text-mist">
-          The course spends time on reading the canvas this way, because filling
-          the boxes is the easy part.
+          {t("The course spends time on reading the canvas this way, because filling the boxes is the easy part.")}
         </motion.p>
       </div>
     </section>
@@ -331,17 +330,17 @@ export function BCChecks() {
 
 /* 6. The same block in three businesses: three posters, each ending in what the canvas revealed. */
 export function BCThree() {
+  const { t } = useLanguage();
   const { reduced } = useRise();
   const palettes = [crimson, gold, ember];
   return (
-    <section aria-label="The same block in three businesses" className="pt-24">
+    <section aria-label={t("The same block in three businesses")} className="pt-24">
       <SectionHeading
         kicker="Same canvas, different answers"
         title="The Same Block, Three Different Businesses"
         aside={
           <p className="max-w-3xl text-base leading-relaxed text-mist">
-            How the value proposition and channels blocks might read for three
-            local businesses. All three are illustrations written for this page.
+            {t("How the value proposition and channels blocks might read for three local businesses. All three are illustrations written for this page.")}
           </p>
         }
       />
@@ -362,26 +361,26 @@ export function BCThree() {
             <PosterBackdrop palette={palettes[i]} />
             <div className="relative flex flex-1 flex-col p-6 sm:p-7">
               <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-haze">
-                {x.place}
+                {t(x.place)}
               </p>
               <h3 className="mt-2 font-display text-[2.4rem] leading-[0.95] tracking-wide text-paper">
-                {x.name}
+                {t(x.name)}
               </h3>
               <dl className="mt-6 space-y-4">
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-[0.2em] text-paper/60">
-                    Value proposition
+                    {t("Value proposition")}
                   </dt>
                   <dd className="mt-1 text-sm leading-relaxed text-paper/90">
-                    {x.value}
+                    {t(x.value)}
                   </dd>
                 </div>
                 <div>
                   <dt className="text-xs font-bold uppercase tracking-[0.2em] text-paper/60">
-                    Channels
+                    {t("Channels")}
                   </dt>
                   <dd className="mt-1 text-sm leading-relaxed text-paper/90">
-                    {x.channels}
+                    {t(x.channels)}
                   </dd>
                 </div>
               </dl>
@@ -391,10 +390,10 @@ export function BCThree() {
                 className="text-xs font-bold uppercase tracking-[0.2em]"
                 style={{ color: palettes[i].accent }}
               >
-                What the canvas reveals
+                {t("What the canvas reveals")}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-paper">
-                {x.reveals}
+                {t(x.reveals)}
               </p>
             </div>
           </motion.li>
@@ -415,23 +414,23 @@ function TestIcon({ i }: { i: number }) {
 
 /* 7. Cheap tests: one row per block, the test reading across. */
 export function BCTests() {
+  const { t } = useLanguage();
   const { reduced } = useRise();
   return (
-    <section aria-label="How to test a block cheaply" className="pt-24">
+    <section aria-label={t("How to test a block cheaply")} className="pt-24">
       <SectionHeading
         kicker="Before you spend"
         title="How to Test a Block Cheaply"
         aside={
           <p className="max-w-3xl text-base leading-relaxed text-mist">
-            The canvas is a set of guesses until you check them. Each test costs
-            little and can save a large mistake.
+            {t("The canvas is a set of guesses until you check them. Each test costs little and can save a large mistake.")}
           </p>
         }
       />
       <ol className="gutter">
-        {cheapTests.map((t, i) => (
+        {cheapTests.map((row, i) => (
           <motion.li
-            key={t.block}
+            key={row.block}
             className="group relative grid grid-cols-1 gap-2 border-t border-veil/15 py-6 last:border-b md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-baseline md:gap-10"
             initial={{ opacity: 0, x: reduced ? 0 : -24 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -448,10 +447,10 @@ export function BCTests() {
             />
             <h3 className="flex items-center gap-4 font-display text-[clamp(1.9rem,3vw,2.6rem)] leading-none tracking-wide text-bone">
               <TestIcon i={i} />
-              {t.block}
+              {t(row.block)}
             </h3>
             <p className="text-base leading-relaxed text-bone/85 md:text-lg">
-              {t.test}
+              {t(row.test)}
             </p>
           </motion.li>
         ))}
@@ -462,9 +461,10 @@ export function BCTests() {
 
 /* 8. Canvas or project report: two columns facing each other, the row names between them. */
 export function BCVersus() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="Canvas or project report" className="pt-24">
+    <section aria-label={t("Canvas or project report")} className="pt-24">
       <SectionHeading
         kicker="Canvas or project report"
         title="You Will Probably Need Both"
@@ -476,13 +476,13 @@ export function BCVersus() {
         >
           <div className="grid grid-cols-2 md:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)]">
             <p className="bg-crimson p-5 font-display text-2xl leading-none tracking-wide text-white sm:p-6 sm:text-3xl">
-              Business Model Canvas
+              {t("Business Model Canvas")}
             </p>
             <p className="hidden items-center justify-center bg-ink-3 font-display text-3xl text-smoke md:flex">
               VS
             </p>
-            <p className="bg-ink-2 p-5 font-display text-2xl leading-none tracking-wide text-bone/70 sm:p-6 sm:text-3xl">
-              Bank or scheme project report
+            <p className="bg-ink-2 p-5 font-display text-2xl leading-none tracking-wide text-[color-mix(in_oklab,var(--bone)_70%,var(--ink-2))] sm:p-6 sm:text-3xl">
+              {t("Bank or scheme project report")}
             </p>
           </div>
           {versus.rows.map((r) => (
@@ -491,15 +491,15 @@ export function BCVersus() {
               className="grid grid-cols-2 border-t border-veil/10 md:grid-cols-[minmax(0,1fr)_8rem_minmax(0,1fr)]"
             >
               <p className="col-span-2 bg-veil/[0.03] px-5 pt-4 text-[11px] font-bold uppercase tracking-[0.2em] text-smoke md:hidden">
-                {r.k}
+                {t(r.k)}
               </p>
               <p className="bg-crimson-2/[0.06] p-5 text-base font-semibold text-bone sm:p-6">
-                {r.canvas}
+                {t(r.canvas)}
               </p>
               <p className="hidden items-center justify-center bg-ink-3/60 text-[11px] font-bold uppercase tracking-[0.2em] text-smoke md:flex">
-                {r.k}
+                {t(r.k)}
               </p>
-              <p className="p-5 text-base text-mist sm:p-6">{r.report}</p>
+              <p className="p-5 text-base text-mist sm:p-6">{t(r.report)}</p>
             </div>
           ))}
         </motion.div>
@@ -507,7 +507,7 @@ export function BCVersus() {
           {...rise(0.1)}
           className="mt-6 max-w-3xl text-base leading-relaxed text-mist"
         >
-          {versus.note}
+          {t(versus.note)}
         </motion.p>
       </div>
     </section>
@@ -516,9 +516,10 @@ export function BCVersus() {
 
 /* 10. When people reach for the canvas, with a learner's words beside it. */
 export function BCMoments() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="When people reach for the canvas" className="pt-24">
+    <section aria-label={t("When people reach for the canvas")} className="pt-24">
       <SectionHeading
         kicker="Where it fits"
         title="When People Reach for the Canvas"
@@ -536,10 +537,10 @@ export function BCMoments() {
               </span>
               <span>
                 <span className="block text-lg font-semibold text-bone">
-                  {m.title}
+                  {t(m.title)}
                 </span>
                 <span className="mt-1 block text-base leading-relaxed text-mist">
-                  {m.text}
+                  {t(m.text)}
                 </span>
               </span>
             </motion.li>
@@ -558,7 +559,7 @@ export function BCMoments() {
               &ldquo;
             </span>
             <blockquote className="mt-5 font-serif text-xl italic leading-snug text-paper">
-              {bcQuote.quote}
+              {t(bcQuote.quote)}
             </blockquote>
             <figcaption className="mt-6 flex items-center gap-3">
               <Image
@@ -570,10 +571,10 @@ export function BCMoments() {
               />
               <span>
                 <span className="block text-base font-semibold text-paper">
-                  {bcQuote.name}
+                  {t(bcQuote.name)}
                 </span>
                 <span className="block text-sm text-haze">
-                  {bcQuote.business}
+                  {t(bcQuote.business)}
                 </span>
               </span>
             </figcaption>
@@ -586,9 +587,10 @@ export function BCMoments() {
 
 /* 12. After you pay: three steps along one line. */
 export function BCAfterPay() {
+  const { t } = useLanguage();
   const { rise } = useRise();
   return (
-    <section aria-label="After you pay" className="pt-24">
+    <section aria-label={t("After you pay")} className="pt-24">
       <SectionHeading
         kicker="After you pay"
         title="Three Steps to Your Canvas Sheet"
@@ -603,8 +605,8 @@ export function BCAfterPay() {
             <span className="font-display text-6xl leading-none text-crimson-2">
               {i + 1}
             </span>
-            <p className="mt-4 text-lg font-semibold text-bone">{s.title}</p>
-            <p className="mt-1 text-sm leading-relaxed text-mist">{s.text}</p>
+            <p className="mt-4 text-lg font-semibold text-bone">{t(s.title)}</p>
+            <p className="mt-1 text-sm leading-relaxed text-mist">{t(s.text)}</p>
             {s.access && (
               <a
                 href={ACCESS_URL}
@@ -612,7 +614,7 @@ export function BCAfterPay() {
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-crimson-2 underline underline-offset-4"
               >
-                Access your courses{" "}
+                {t("Access your courses")}{" "}
                 <ArrowRight className="size-4" aria-hidden />
               </a>
             )}
@@ -628,12 +630,12 @@ export function BCAfterPay() {
         ))}
       </ol>
       <p className="gutter mt-5 text-sm text-mist">
-        Want the full business, not just the plan?{" "}
+        {t("Want the full business, not just the plan?")}{" "}
         <Link
           href="/courses/business-1.0"
           className="font-semibold text-bone underline decoration-crimson-2/60 underline-offset-4 hover:text-crimson-2"
         >
-          See Business 1.0
+          {t("See Business 1.0")}
         </Link>
       </p>
     </section>
@@ -642,8 +644,9 @@ export function BCAfterPay() {
 
 /* The site's standard FAQ. */
 export function BCFaq() {
+  const { t } = useLanguage();
   return (
-    <section aria-label="Course questions" className="pt-24">
+    <section aria-label={t("Course questions")} className="pt-24">
       <Faq
         items={bcFaqs}
         kicker="Before you enrol"

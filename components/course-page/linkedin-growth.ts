@@ -66,6 +66,41 @@ export const lgModules = [
   },
 ];
 
+/* The pictures beside the modules. The profile uses Sagar's real roles; the post and the search belong to the packaging supplier in `icp`. */
+export const moduleArt = {
+  profile: {
+    name: "Sagar Babar",
+    headline: "Co-founder, President & Chief AI Officer at Comsense Technologies",
+    about: "Data, analytics, Salesforce and martech for 100+ clients in five countries.",
+    featured: [
+      { src: "/images/gallery/podcast-01.webp", label: "Podcast" },
+      { src: "/images/gallery/people-04.webp", label: "Dreamforce" },
+      { src: "/images/gallery/reci-05.webp", label: "Talk" },
+    ],
+  },
+  post: {
+    author: "Packaging supplier, Ahilyanagar",
+    when: "Friday",
+    text: "A pharma unit needed its boxes two days early. We moved one night shift and the truck left on time. Ask your supplier what happens when your date changes.",
+    commenter: "Purchase manager, Pune:",
+    comment: "This happens to us every month. How do you plan for it?",
+  },
+  search: {
+    query: "Purchase managers and owners, food and pharma",
+    results: [
+      { role: "Purchase manager", place: "Pharma unit, Pune", src: "/images/msme/racks.webp" },
+      { role: "Owner", place: "Food processing unit, Nashik", src: "/images/women/masala.webp" },
+      { role: "Purchase manager", place: "Food processing unit, Ahilyanagar", src: "/images/msme/warehouse.webp" },
+    ],
+    chartTitle: "Which posts brought buyers",
+    bars: [
+      { label: "Customer mistakes", size: 92, keep: true },
+      { label: "Photos from work", size: 64, keep: true },
+      { label: "Announcements", size: 14, keep: false },
+    ],
+  },
+};
+
 export const headline = {
   who: "The owner of a small HR consultancy in Pune",
   before: "Founder at ABC Consultants | Passionate about people",
@@ -162,6 +197,28 @@ export const lgQuote = {
     "The strategies shared in this course are practical and result-oriented. I was struggling to scale my agency, but the frameworks provided by Sagar Sir gave me a new perspective. The Marathi content made it even easier to grasp complex business concepts. Highly recommended for anyone looking to grow their service business!",
   name: "Rohan Deshmukh",
   business: "Digital Marketing Agency",
+};
+
+export const lgPricing = {
+  title: "Pay Today. Decide by Day Seven.",
+  terms: "One-time payment on course.sagarbabar.com, with a 7-day money-back guarantee.",
+  points: [
+    "Three modules: your profile, your posts, then finding buyers",
+    "A posting routine you can keep while running a business",
+    "Sales Navigator, LinkedIn Ads and analytics in Module 3",
+    "Modules 1 and 2 work on a free LinkedIn account",
+  ],
+  daysTitle: "What you can finish before the guarantee ends",
+  days: [
+    "Pay and start Module 1",
+    "Write your ICP, the exact buyer you want",
+    "Rewrite your headline",
+    "Rewrite your About section",
+    "Update your Featured section",
+    "Ask two trusted customers if it describes you",
+    "Keep the course, or ask for your money back",
+  ],
+  refund: "The seven days count from the date you pay. To use the guarantee, write to contact@sagarbabar.com with your order details.",
 };
 
 export const lgAfterPay = [

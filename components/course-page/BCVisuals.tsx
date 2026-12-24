@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { EASE, SectionHeading, useReducedMotionPref } from "@/components/home/sections/sectionFx";
 import { DragRail } from "@/components/home/sections/Rail";
+import { useLanguage } from "@/app/i18n";
 import { blocks, outcomes, week } from "./business-canvas";
 
 type Area = (typeof blocks)[number]["area"];
@@ -78,6 +79,7 @@ function useShow() {
 
 /* One small animated picture per block, drawn from the bakery example. */
 function BlockArt({ area }: { area: Area }) {
+  const { t } = useLanguage();
   const show = useShow();
   const chip = "inline-flex items-center gap-2 rounded-full bg-ink-2 px-3 py-1.5 text-xs font-semibold text-bone ring-1 ring-veil/15";
 
@@ -96,7 +98,7 @@ function BlockArt({ area }: { area: Area }) {
             })}
           </div>
           <motion.p {...show(0.9)} className="mt-4 text-xs text-mist">
-            Not &ldquo;everyone&rdquo;: <span className="font-semibold text-bone">working parents in two societies</span>
+            {t("Not “everyone”:")} <span className="font-semibold text-bone">{t("working parents in two societies")}</span>
           </motion.p>
         </Stage>
       );
@@ -104,11 +106,11 @@ function BlockArt({ area }: { area: Area }) {
       return (
         <Stage className="space-y-3">
           <motion.div {...show(0.1, { x: -16 })} className="flex items-center justify-between rounded-xl bg-veil/[0.05] px-4 py-3 ring-1 ring-veil/10">
-            <span className="text-sm text-mist line-through decoration-crimson-2">Good quality, fair price</span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-smoke">Every shop</span>
+            <span className="text-sm text-mist line-through decoration-crimson-2">{t("Good quality, fair price")}</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-smoke">{t("Every shop")}</span>
           </motion.div>
           <motion.div {...show(0.45, { x: 16 })} className="flex items-center justify-between gap-3 rounded-xl bg-crimson px-4 py-3">
-            <span className="text-sm font-semibold text-white">Eggless, made to order, same evening</span>
+            <span className="text-sm font-semibold text-white">{t("Eggless, made to order, same evening")}</span>
             <Check className="size-4 shrink-0 text-white" />
           </motion.div>
         </Stage>
@@ -126,7 +128,7 @@ function BlockArt({ area }: { area: Area }) {
                 const I = Icon as typeof Camera;
                 return (
                   <motion.span key={label as string} {...show(i * 0.15, { x: -14 })} className={chip}>
-                    <I className="size-3.5 text-crimson-2" /> {label as string}
+                    <I className="size-3.5 text-crimson-2" /> {t(label as string)}
                   </motion.span>
                 );
               })}
@@ -141,7 +143,7 @@ function BlockArt({ area }: { area: Area }) {
     case "rel":
       return (
         <Stage>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">Loyalty card</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-smoke">{t("Loyalty card")}</p>
           <div className="mt-3 flex gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <motion.span key={n} {...show(0.15 * n, { scale: 0.5 })} className={`grid size-11 place-items-center rounded-full text-sm font-bold ${n === 5 ? "bg-crimson text-white" : "bg-crimson-2/20 text-crimson-2"}`}>
@@ -150,7 +152,7 @@ function BlockArt({ area }: { area: Area }) {
             ))}
           </div>
           <motion.span {...show(0.9)} className={`${chip} mt-4`}>
-            <Bell className="size-3.5 text-crimson-2" /> Birthday reminder list
+            <Bell className="size-3.5 text-crimson-2" /> {t("Birthday reminder list")}
           </motion.span>
         </Stage>
       );
@@ -164,15 +166,15 @@ function BlockArt({ area }: { area: Area }) {
           ].map(([label, w, tag], i) => (
             <div key={label}>
               <p className="flex justify-between text-xs text-mist">
-                <span className="font-semibold text-bone">{label}</span>
-                <span>{tag}</span>
+                <span className="font-semibold text-bone">{t(label)}</span>
+                <span>{t(tag)}</span>
               </p>
               <div className="mt-1.5 h-3 overflow-hidden rounded-full bg-veil/10">
                 <motion.span {...show(0.2 + i * 0.15)} className="block h-full origin-left rounded-full bg-crimson" style={{ width: w }} />
               </div>
             </div>
           ))}
-          <p className="pt-1 text-[11px] text-smoke">Bar lengths are illustrative.</p>
+          <p className="pt-1 text-[11px] text-smoke">{t("Bar lengths are illustrative.")}</p>
         </Stage>
       );
     case "res":
@@ -189,12 +191,12 @@ function BlockArt({ area }: { area: Area }) {
               const I = Icon as typeof Flame;
               return (
                 <motion.li key={label as string} {...show(i * 0.1)} className="flex items-center gap-2 rounded-lg bg-ink-2 px-3 py-2 text-xs font-semibold text-bone ring-1 ring-veil/10">
-                  <I className="size-3.5 text-crimson-2" /> {label as string}
+                  <I className="size-3.5 text-crimson-2" /> {t(label as string)}
                 </motion.li>
               );
             })}
             <motion.li {...show(0.7)} className="flex items-center gap-2 rounded-lg border border-dashed border-crimson-2/60 bg-crimson-2/10 px-3 py-2 text-xs font-semibold text-crimson-2">
-              <AlertTriangle className="size-3.5" /> Working capital?
+              <AlertTriangle className="size-3.5" /> {t("Working capital?")}
             </motion.li>
           </ul>
         </Stage>
@@ -212,7 +214,7 @@ function BlockArt({ area }: { area: Area }) {
             ].map(([label, key], i) => (
               <motion.li key={label as string} {...show(i * 0.1, { x: -10 })} className={`flex items-center gap-3 text-sm ${key ? "font-semibold text-bone" : "text-smoke line-through"}`}>
                 <span className={`grid size-6 place-items-center rounded-full ${key ? "bg-crimson text-white" : "bg-veil/10 text-smoke"}`}>{key ? <Check className="size-3.5" /> : <X className="size-3.5" />}</span>
-                {label as string}
+                {t(label as string)}
               </motion.li>
             ))}
           </ul>
@@ -239,7 +241,7 @@ function BlockArt({ area }: { area: Area }) {
                     dashed ? "border border-dashed border-crimson-2 text-crimson-2" : "bg-ink-2 text-bone ring-1 ring-veil/15"
                   }`}
                 >
-                  <I className="size-3.5" /> {label as string}
+                  <I className="size-3.5" /> {t(label as string)}
                 </motion.span>
               );
             })}
@@ -257,16 +259,16 @@ function BlockArt({ area }: { area: Area }) {
               ["Delivery", "12%", "bg-veil/10"],
               ["Her own time", "34%", "bg-crimson"],
             ].map(([label, w, c], i) => (
-              <motion.span key={label} {...show(0.1 + i * 0.15, { x: -8 })} title={label} className={`${c} h-full border-r border-ink`} style={{ width: w }} />
+              <motion.span key={label} {...show(0.1 + i * 0.15, { x: -8 })} title={t(label)} className={`${c} h-full border-r border-ink`} style={{ width: w }} />
             ))}
           </div>
           <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-mist">
             {["Ingredients", "Gas & power", "Packaging", "Delivery"].map((l) => (
-              <span key={l}>{l}</span>
+              <span key={l}>{t(l)}</span>
             ))}
-            <span className="font-bold text-crimson-2">Her own time</span>
+            <span className="font-bold text-crimson-2">{t("Her own time")}</span>
           </div>
-          <p className="mt-2 text-[11px] text-smoke">Proportions are illustrative.</p>
+          <p className="mt-2 text-[11px] text-smoke">{t("Proportions are illustrative.")}</p>
         </Stage>
       );
   }
@@ -274,28 +276,29 @@ function BlockArt({ area }: { area: Area }) {
 
 /* 4. The nine blocks as a scroll story: a canvas stays pinned and lights up the block you are reading. */
 export function BCSteps() {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const show = useShow();
   const current = blocks[active];
 
   return (
-    <section id="nine-blocks" aria-label="The nine blocks" className="scroll-mt-28 pt-24">
+    <section id="nine-blocks" aria-label={t("The nine blocks")} className="scroll-mt-28 pt-24">
       <SectionHeading
         kicker="The 9 steps"
         title="Nine Blocks. One Page. Your Whole Business."
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Each block with what it asks, the mistake people most often make in it, and what a home bakery in Nashik wrote. The bakery is an illustration written for this page.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Each block with what it asks, the mistake people most often make in it, and what a home bakery in Nashik wrote. The bakery is an illustration written for this page.")}</p>}
       />
       <div className="gutter grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div className="hidden lg:block">
           <div className="sticky top-28 rounded-3xl bg-ink-2 p-5 ring-1 ring-veil/10">
             <div className="mb-4 flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">The canvas</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-smoke">{t("The canvas")}</span>
               <span className="font-display text-2xl leading-none text-crimson-2">
                 {current.n} <span className="text-smoke">/ 9</span>
               </span>
             </div>
             <MiniCanvas className="aspect-[10/7]" filled={blocks.slice(0, active).map((b) => b.area)} hot={current.area} />
-            <p className="mt-4 font-display text-3xl leading-none tracking-wide text-bone">{current.title}</p>
+            <p className="mt-4 font-display text-3xl leading-none tracking-wide text-bone">{t(current.title)}</p>
             <div className="mt-4 h-1 overflow-hidden rounded-full bg-veil/10">
               <motion.span className="block h-full origin-left rounded-full bg-crimson" animate={{ scaleX: (active + 1) / 9 }} transition={{ duration: 0.5, ease: EASE }} />
             </div>
@@ -308,10 +311,10 @@ export function BCSteps() {
               <motion.div {...show(0)}>
                 <p className="flex items-baseline gap-3">
                   <span className="font-display text-6xl leading-none text-crimson-2">{String(b.n).padStart(2, "0")}</span>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-smoke">Block {b.n} of 9</span>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-smoke">{t("Block {n} of 9").replace("{n}", String(b.n))}</span>
                 </p>
-                <h3 className="mt-3 font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{b.title}</h3>
-                <p className="mt-3 max-w-xl text-lg leading-relaxed text-bone/85">{b.asks}</p>
+                <h3 className="mt-3 font-display text-[clamp(2.4rem,4vw,3.4rem)] leading-[0.92] tracking-wide text-bone">{t(b.title)}</h3>
+                <p className="mt-3 max-w-xl text-lg leading-relaxed text-bone/85">{t(b.asks)}</p>
               </motion.div>
               <div className="mt-6">
                 <BlockArt area={b.area} />
@@ -319,13 +322,13 @@ export function BCSteps() {
               <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <motion.div {...show(0.1)} className="rounded-xl bg-crimson-2/[0.08] p-4 ring-1 ring-crimson-2/25">
                   <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson-2">
-                    <AlertTriangle className="size-4" aria-hidden /> Common mistake
+                    <AlertTriangle className="size-4" aria-hidden /> {t("Common mistake")}
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-bone/90">{b.mistake}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-bone/90">{t(b.mistake)}</p>
                 </motion.div>
                 <motion.div {...show(0.2)} className="rounded-xl bg-ink-2 p-4 ring-1 ring-veil/10">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-smoke">The bakery wrote</p>
-                  <p className="mt-2 text-sm leading-relaxed text-bone/85">{b.bakery}</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-smoke">{t("The bakery wrote")}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-bone/85">{t(b.bakery)}</p>
                 </motion.div>
               </div>
             </motion.li>
@@ -349,16 +352,17 @@ const weekFill: { filled: Area[]; hot?: Area; danger?: Area; label: string }[] =
 
 /* The one-week plan: seven cards in a drag rail, each showing how much of the canvas is done by that evening. */
 export function BCWeekPlan() {
+  const { t } = useLanguage();
   const reduced = useReducedMotionPref();
   return (
-    <section aria-label="How to use this course in one week" className="pt-24">
+    <section aria-label={t("How to use this course in one week")} className="pt-24">
       <SectionHeading
         kicker="A suggested pace"
         title="How to Use This Course in One Week"
-        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">Each card shows how much of your canvas is done by that evening. Drag to see the whole week.</p>}
+        aside={<p className="max-w-3xl text-base leading-relaxed text-mist">{t("Each card shows how much of your canvas is done by that evening. Drag to see the whole week.")}</p>}
       />
       <motion.div initial={{ opacity: 0, x: reduced ? 0 : 60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-8% 0px" }} transition={{ duration: 0.9, ease: EASE }}>
-        <DragRail label="The week plan" slideClassName="w-[80vw] sm:w-[44vw] md:w-[34vw] lg:w-[20rem]">
+        <DragRail label={t("The week plan")} slideClassName="w-[80vw] sm:w-[44vw] md:w-[34vw] lg:w-[20rem]">
           {week.map((d, i) => {
             const f = weekFill[i];
             const last = i === week.length - 1;
@@ -366,14 +370,14 @@ export function BCWeekPlan() {
             return (
               <article key={d.d} className={`flex h-full flex-col rounded-2xl p-5 ring-1 ${last ? "bg-ink-2 ring-2 ring-crimson" : "bg-ink-2 ring-veil/10"}`}>
                 <div className="flex items-baseline justify-between">
-                  <span className={`font-display text-5xl leading-none ${last ? "text-crimson-2" : "text-bone"}`}>Day {d.d}</span>
-                  <span className={`text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2`}>{done} / 9 blocks</span>
+                  <span className={`font-display text-5xl leading-none ${last ? "text-crimson-2" : "text-bone"}`}>{t(`Day ${d.d}`)}</span>
+                  <span className={`text-[10px] font-bold uppercase tracking-[0.2em] text-crimson-2`}>{done} / 9 {t("blocks")}</span>
                 </div>
                 <div className={`mt-4 rounded-xl p-2.5 bg-ink-3/60`}>
                   <MiniCanvas className="aspect-[10/6]" numbers={false} filled={f.filled} hot={f.hot} danger={f.danger} />
                 </div>
-                <p className={`mt-4 text-xs font-bold uppercase tracking-[0.18em] ${last ? "text-crimson-2" : "text-smoke"}`}>{f.label}</p>
-                <p className={`mt-1 text-sm leading-relaxed text-bone/85`}>{d.t}</p>
+                <p className={`mt-4 text-xs font-bold uppercase tracking-[0.18em] ${last ? "text-crimson-2" : "text-smoke"}`}>{t(f.label)}</p>
+                <p className={`mt-1 text-sm leading-relaxed text-bone/85`}>{t(d.t)}</p>
               </article>
             );
           })}
@@ -385,6 +389,7 @@ export function BCWeekPlan() {
 
 /* What you will have: four deliverables, each with a small picture of the thing itself. */
 export function BCOutcomes() {
+  const { t } = useLanguage();
   const show = useShow();
   const arts: ReactNode[] = [
     <MiniCanvas key="a" className="aspect-[10/6]" numbers={false} filled={blocks.map((b) => b.area)} />,
@@ -392,7 +397,7 @@ export function BCOutcomes() {
       {["Will the society groups keep allowing posts?", "Is the price covering her time?", "One supplier, no backup"].map((r, i) => (
         <li key={r} className="flex items-center gap-2 rounded-md bg-veil/[0.06] px-2.5 py-1.5 text-[11px] text-bone/85">
           <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${i === 0 ? "bg-crimson text-white" : "bg-crimson-2/20 text-crimson-2"}`}>{i + 1}</span>
-          {r}
+          {t(r)}
         </li>
       ))}
     </ol>,
@@ -413,7 +418,7 @@ export function BCOutcomes() {
         ["Owner's salary", true],
       ].map(([l, hot]) => (
         <li key={l as string} className={`flex items-center justify-between rounded-md px-2.5 py-1.5 ${hot ? "bg-crimson font-semibold text-white" : "bg-veil/[0.06] text-bone/85"}`}>
-          {l as string} <IndianRupee className="size-3" />
+          {t(l as string)} <IndianRupee className="size-3" />
         </li>
       ))}
     </ul>,
@@ -421,7 +426,7 @@ export function BCOutcomes() {
   const icons = [LayoutGrid, ListOrdered, Target, Wallet];
 
   return (
-    <section aria-label="What you will have at the end" className="pt-24">
+    <section aria-label={t("What you will have at the end")} className="pt-24">
       <SectionHeading kicker="At the end" title="What You Will Have" />
       <div className="gutter">
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -433,13 +438,13 @@ export function BCOutcomes() {
                 <span className="mt-5 grid size-9 place-items-center rounded-full bg-crimson text-white">
                   <Icon className="size-4" aria-hidden />
                 </span>
-                <p className="mt-3 text-base leading-relaxed text-bone/90">{o}</p>
+                <p className="mt-3 text-base leading-relaxed text-bone/90">{t(o)}</p>
               </motion.li>
             );
           })}
         </ul>
         <motion.p {...show(0.1)} className="mt-6 font-serif text-xl italic text-bone">
-          None of this needs special software. A printout, a pencil and an honest evening are enough.
+          {t("None of this needs special software. A printout, a pencil and an honest evening are enough.")}
         </motion.p>
       </div>
     </section>
@@ -448,6 +453,7 @@ export function BCOutcomes() {
 
 /* Small pictures for the problem cards: a plan that never ends, and a plan that is not there. */
 export function TooLongArt() {
+  const { t } = useLanguage();
   const show = useShow();
   return (
     <div aria-hidden className="relative mt-6 h-28 overflow-hidden rounded-xl bg-ink-3/60 p-4 ring-1 ring-veil/10">
@@ -455,7 +461,7 @@ export function TooLongArt() {
         <motion.span key={i} {...show(i * 0.05, { x: -10 })} className="mb-2 block h-1.5 rounded-full bg-veil/15" style={{ width: `${[92, 80, 88, 60, 95, 75, 85, 70, 90][i]}%` }} />
       ))}
       <span className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-ink-2 to-transparent" />
-      <span className="absolute right-3 top-3 rounded-full bg-ink-2 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-smoke ring-1 ring-veil/15">Page 1 of many</span>
+      <span className="absolute right-3 top-3 rounded-full bg-ink-2 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-smoke ring-1 ring-veil/15">{t("Page 1 of many")}</span>
     </div>
   );
 }
@@ -477,6 +483,7 @@ export function MissingArt() {
 
 /* Pictures for the three checks: money in against money out, a channel reaching its segment, one block everything leans on. */
 export function CheckArt({ i }: { i: number }) {
+  const { t } = useLanguage();
   const show = useShow();
   if (i === 0)
     return (
@@ -487,7 +494,7 @@ export function CheckArt({ i }: { i: number }) {
         ].map(([l, h, c], k) => (
           <div key={l} className="flex h-full flex-1 flex-col justify-end">
             <motion.span {...show(0.2 + k * 0.2, { y: 20 })} className={`block rounded-t-md ${c}`} style={{ height: h }} />
-            <span className="mt-1.5 text-[10px] leading-tight text-mist">{l}</span>
+            <span className="mt-1.5 text-[10px] leading-tight text-mist">{t(l)}</span>
           </div>
         ))}
       </div>
@@ -496,11 +503,11 @@ export function CheckArt({ i }: { i: number }) {
     return (
       <div aria-hidden className="flex h-28 items-center gap-3 rounded-xl bg-ink-3/60 px-5 ring-1 ring-veil/10">
         <motion.span {...show(0.1, { x: -10 })} className="inline-flex items-center gap-1.5 rounded-full bg-ink-2 px-3 py-1.5 text-[11px] font-semibold text-bone ring-1 ring-veil/15">
-          <MessageCircle className="size-3.5 text-crimson-2" /> Channel
+          <MessageCircle className="size-3.5 text-crimson-2" /> {t("Channel")}
         </motion.span>
         <motion.span {...show(0.35)} className="h-0.5 flex-1 bg-crimson-2" />
         <motion.span {...show(0.6, { scale: 0.6 })} className="inline-flex items-center gap-1.5 rounded-full bg-crimson px-3 py-1.5 text-[11px] font-semibold text-white">
-          <Users className="size-3.5" /> Segment <Check className="size-3.5" />
+          <Users className="size-3.5" /> {t("Segment")} <Check className="size-3.5" />
         </motion.span>
       </div>
     );
