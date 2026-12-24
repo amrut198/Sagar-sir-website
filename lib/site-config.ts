@@ -26,7 +26,7 @@ export const alternatesFor = (path: string, marathi?: string, en = path) => ({
 export const HOME = { title: "Sagar Babar | Marathi Business Coach and Courses", description: "Learn to start and grow a business in simple Marathi with Sagar Babar. Courses from ₹499, six-month mentorship and a free WhatsApp community." };
 
 /** Sagar's X (Twitter) username, such as "@name", for the twitter:site and twitter:creator tags. Empty means both tags are left out. */
-export const X_HANDLE: string = "";
+export const X_HANDLE: string = "@sagarsbabar";
 
 export const ROBOTS = { index: true, follow: true, "max-video-preview": -1, "max-image-preview": "large" as const, "max-snippet": -1 };
 
