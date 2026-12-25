@@ -25,10 +25,6 @@ export const kitPhotos = [
   { name: "At the office", alt: "Sagar Babar at the Comsense office", img: "/images/sagar-office-team.webp", file: "/press/sagar-babar-office.jpg", pos: "35% 20%", span: "col-span-2 sm:col-span-1 lg:col-span-5" },
   { name: "Seated", alt: "Sagar Babar seated by a window above the city", img: "/images/sagar-lounge.webp", file: "/press/sagar-babar-seated.jpg", pos: "30% 30%", span: "col-span-2 lg:col-span-7" },
 ];
-export const kitLogos = [
-  { name: "Logo, white", file: "/logo-white.png" },
-  { name: "Logo, black", file: "/logo-black.png" },
-];
 
 export const facts: { word: string; note: string; palette: Palette; items: { k: string; v: string }[] }[] = [
   {

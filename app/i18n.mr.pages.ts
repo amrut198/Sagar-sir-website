@@ -1236,7 +1236,7 @@ export const mrPages: Record<string, string> = {
   "Can he be part of a panel, or only speak alone?": "ते चर्चेत भाग घेतात की फक्त एकटे बोलतात?",
   "He does both. For a panel or a fireside chat, send us the names of the other speakers, the questions you have in mind and who will moderate. Thirty to sixty minutes is usual.": "दोन्ही करतात. चर्चा किंवा गप्पांसाठी इतर वक्त्यांची नावे, तुमचे प्रश्न आणि सूत्रसंचालक कोण ते कळवा. सहसा तीस ते साठ मिनिटे लागतात.",
   "Can we use his photo and bio on our poster?": "त्यांचा फोटो आणि परिचय पोस्टरवर वापरता येईल का?",
-  "Yes, once the talk is confirmed. The media page has photos, logos and a bio in three lengths. Please do not write anything on the poster that promises income or success.": "हो, व्याख्यान निश्चित झाल्यावर. मीडिया पानावर फोटो, लोगो आणि तीन लांबींचा परिचय आहे. पोस्टरवर कमाईचे किंवा यशाचे वचन देणारे काहीही लिहू नका.",
+  "Yes, once the talk is confirmed. The media page has photos and a bio in three lengths. Please do not write anything on the poster that promises income or success.": "हो, व्याख्यान निश्चित झाल्यावर. मीडिया पानावर फोटो आणि तीन लांबींचा परिचय आहे. पोस्टरवर कमाईचे किंवा यशाचे वचन देणारे काहीही लिहू नका.",
   "We have a small budget. Should we still write?": "आमचे बजेट कमी आहे. तरी लिहावे का?",
   "Yes, please write. Tell us your budget, the audience and the city in the first message, and we will say what is possible. An online session may be a good choice if travel is a problem.": "हो, नक्की लिहा. पहिल्याच मेसेजमध्ये बजेट, श्रोते आणि शहर सांगा, काय शक्य आहे ते आम्ही सांगू. प्रवासाची अडचण असेल, तर ऑनलाइन सत्र चांगला पर्याय ठरू शकतो.",
   "The mic is yours to give": "माइक तुमच्या हातात आहे",

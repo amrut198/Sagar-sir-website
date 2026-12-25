@@ -42,8 +42,6 @@ export const mrStories: Record<string, string> = {
   "On stage": "मंचावर",
   "At the office": "ऑफिसमध्ये",
   Seated: "बसलेले",
-  "Logo, white": "लोगो, पांढरा",
-  "Logo, black": "लोगो, काळा",
   "Please credit “Photo: Sagar Babar”. The ZIP also has the bios and the fact sheet as a text file, so you can keep everything for the story in one folder. If you need a larger photo for print, or one of him at a particular event, write to us and we will look for it.":
     "कृपया “Photo: Sagar Babar” असे श्रेय द्या. ZIP मध्ये परिचय आणि माहिती पत्रकही टेक्स्ट फाइलमध्ये आहे, म्हणजे बातमीचे सगळे एकाच फोल्डरमध्ये राहते. छपाईसाठी मोठा फोटो किंवा एखाद्या कार्यक्रमातला फोटो हवा असेल, तर आम्हाला लिहा, आम्ही शोधू.",
 

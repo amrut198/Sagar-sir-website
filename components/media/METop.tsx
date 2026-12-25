@@ -1,14 +1,13 @@
 "use client";
 
 import { useLanguage } from "@/app/i18n";
-import { photoAlt } from "@/lib/photo-alt";
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { Check, Copy, Download } from "lucide-react";
 import { SectionHeading } from "@/components/home/sections/sectionFx";
 import { useRise } from "@/components/mentorship/MT";
-import { kitLogos, kitPhotos, kitZip } from "./data";
+import { kitPhotos, kitZip } from "./data";
 
 export function CopyButton({ text, label, className = "" }: { text: string; label: string; className?: string }) {
   const { t } = useLanguage();
@@ -30,7 +29,7 @@ export function CopyButton({ text, label, className = "" }: { text: string; labe
   );
 }
 
-/* 3. Press kit: four photos that download one by one, the logos, and everything in one ZIP. */
+/* 3. Press kit: four photos that download one by one, and everything in one ZIP. */
 export function MEKit() {
   const { t } = useLanguage();
   const { rise } = useRise();
@@ -58,14 +57,6 @@ export function MEKit() {
               </span>
             </span>
           </motion.a>
-        ))}
-        {kitLogos.map((l, k) => (
-          <a key={l.file} href={l.file} download className={`group relative h-[9rem] overflow-hidden rounded-2xl ring-1 lg:col-span-6 lg:h-[13rem] ${k ? "bg-white text-[#0b0a0d] ring-black/15" : "bg-black text-paper ring-white/15"}`}>
-            <Image src={l.file} alt={photoAlt(l.file)} fill sizes="(max-width: 1024px) 50vw, 30vw" className="object-contain p-8 pb-12 lg:p-12 lg:pb-14" />
-            <span className="absolute inset-x-0 bottom-0 flex items-center justify-between p-3 text-sm font-semibold lg:p-5 lg:text-base">
-              {t(l.name)} <Download className="size-4" aria-hidden />
-            </span>
-          </a>
         ))}
       </div>
       <p className="gutter mt-5 max-w-3xl text-base leading-relaxed text-mist">{t("Please credit “Photo: Sagar Babar”. The ZIP also has the bios and the fact sheet as a text file, so you can keep everything for the story in one folder. If you need a larger photo for print, or one of him at a particular event, write to us and we will look for it.")}</p>

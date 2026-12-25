@@ -122,6 +122,6 @@ export const spFaqs: Faq[] = [
   { q: "Do you speak to school students or only colleges?", a: "Most sessions for students are at colleges and incubation centres. If you are from a school, write to us with the age group and what you have in mind, and we will tell you honestly whether it is a good fit." },
   { q: "What do you need in the hall?", a: "A projector, a clicker, a microphone that has been tested and somebody who knows how to switch everything on. For a workshop we also need tables, chairs that can be moved, and printed worksheets." },
   { q: "Can he be part of a panel, or only speak alone?", a: "He does both. For a panel or a fireside chat, send us the names of the other speakers, the questions you have in mind and who will moderate. Thirty to sixty minutes is usual." },
-  { q: "Can we use his photo and bio on our poster?", a: "Yes, once the talk is confirmed. The media page has photos, logos and a bio in three lengths. Please do not write anything on the poster that promises income or success." },
+  { q: "Can we use his photo and bio on our poster?", a: "Yes, once the talk is confirmed. The media page has photos and a bio in three lengths. Please do not write anything on the poster that promises income or success." },
   { q: "We have a small budget. Should we still write?", a: "Yes, please write. Tell us your budget, the audience and the city in the first message, and we will say what is possible. An online session may be a good choice if travel is a problem." },
 ];
